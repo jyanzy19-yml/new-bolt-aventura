@@ -28,7 +28,7 @@
 6. Só depois do merge autorizado, registrar o SHA real de main e reavaliar as PRs acumuladas/supersedidas.
 7. Planejar a prova Capacitor/WebView e Android físico como gates separados; não declarar release ou performance validada antes das medições.
 
-## Entrega em desenvolvimento — BOLT-001 W1-L1 (2026-11-28)
+## Registro histórico — BOLT-001 W1-L1 (snapshot anterior à integração de W1-L2)
 
 - **Primary writer:** ChatGPT. **Branch:** agent/chatgpt/w1-l1-production-playable.
 - **Base:** PR #161, commit 3ef82158aa45c21af51e2eea793b0ebbdfc44570. A PR #161 é uma integração agregada ainda aberta; contém o runtime HTML5, input multitouch, física, câmera e uma fixture de debug.
