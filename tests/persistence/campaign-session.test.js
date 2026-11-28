@@ -148,6 +148,40 @@ describe('CampaignSession', () => {
     expect(createStore(storage).load().status).toBe('loaded');
   });
 
+  it('reports recoverable slot writes when the active pointer cannot be committed', () => {
+    const values = new Map();
+    const storage = {
+      getItem(key) {
+        return values.has(key) ? values.get(key) : null;
+      },
+      setItem(key, value) {
+        if (key === 'bolt-aventura:active') throw new Error('pointer write denied');
+        values.set(key, String(value));
+      },
+    };
+    const session = new CampaignSession({ store: createStore(storage) });
+
+    session.startNewGame();
+
+    expect(session.snapshot.saveStatus).toBe('recovered');
+    expect(session.snapshot.canContinue).toBe(true);
+    expect(createStore(storage).load().status).toBe('recovered');
+  });
+
+  it('does not expose mutable internal save errors through its snapshot', () => {
+    const storage = {
+      getItem() { return null; },
+      setItem() { throw new Error('quota exceeded'); },
+    };
+    const session = new CampaignSession({ store: createStore(storage) });
+    session.startNewGame();
+
+    const exposed = session.snapshot;
+    exposed.lastError.message = 'tampered';
+
+    expect(session.snapshot.lastError.message).toBe('Não foi possível gravar e validar o novo slot; o slot anterior foi preservado.');
+  });
+
   it('keeps the in-memory campaign usable when a storage write fails', () => {
     const storage = {
       getItem() { return null; },
