@@ -168,7 +168,7 @@ function bootW1L2({ checkpoint = null } = {}) {
   let completionPersisted = false;
   let persistedCheckpointId = initialCheckpoint?.checkpointId ?? null;
 
-  const pauseGame = () => {}
+  const pauseGame = () => {
     if (paused || disposed || gameRuntime.snapshot.completed || defeated) return;
     paused = true;
     loop?.stop();
@@ -442,7 +442,7 @@ function bootLevel() {
   let disposed = false;
   let completionPersisted = false;
 
-  const pauseGame = () => {}
+  const pauseGame = () => {
     if (paused || disposed || gameRuntime.snapshot.completed) return;
     paused = true;
     loop?.stop();
