@@ -274,16 +274,29 @@ class FakeElement {
   }
 
   append(...nodes) {
-    this.children.push(...nodes);
+    for (const node of nodes) {
+      node.parentNode = this;
+      this.children.push(node);
+    }
   }
 
   appendChild(node) {
+    node.parentNode = this;
     this.children.push(node);
     return node;
   }
 
+  removeChild(node) {
+    const index = this.children.indexOf(node);
+    if (index >= 0) this.children.splice(index, 1);
+    node.parentNode = null;
+    return node;
+  }
+
   replaceChildren(...nodes) {
-    this.children = [...nodes];
+    for (const child of this.children) child.parentNode = null;
+    this.children = [];
+    this.append(...nodes);
   }
 
   addEventListener(type, callback) {
@@ -355,6 +368,10 @@ describe('main application flow composition', () => {
       observe() {}
       disconnect() {}
     };
+    globalThis.requestAnimationFrame = (callback) => {
+      callback(0);
+      return 1;
+    };
     globalThis.__boltTestRoot = root;
   });
 
@@ -365,6 +382,7 @@ describe('main application flow composition', () => {
     const root = globalThis.__boltTestRoot;
     expect(findButton(root, 'NOVO JOGO')).not.toBeNull();
     findButton(root, 'NOVO JOGO').click();
+    await Promise.resolve();
 
     expect(mocks.loops).toHaveLength(1);
     expect(mocks.l1Runtimes).toHaveLength(1);
@@ -389,6 +407,7 @@ describe('main application flow composition', () => {
     firstRuntime.state.completed = true;
     firstLoop.options.render(1);
     findButton(root, 'CONTINUAR PARA W1-L2').click();
+    await Promise.resolve();
 
     expect(mocks.loops).toHaveLength(2);
     expect(mocks.l2Runtimes).toHaveLength(1);
