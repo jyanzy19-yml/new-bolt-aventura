@@ -392,11 +392,13 @@ describe('main application flow composition', () => {
     expect(findButton(root, 'CANCELAR')).not.toBeNull();
     expect(root.children[0].children.some((child) => child.className === 'loading-overlay')).toBe(true);
 
+    pendingFrames[0](0);
+    expect(pendingFrames).toHaveLength(2);
     findButton(root, 'CANCELAR').click();
     expect(root.children[0].className).toBe('start-screen');
     expect(findButton(root, 'CANCELAR')).toBeNull();
 
-    pendingFrames[0](0);
+    pendingFrames[1](0);
     await Promise.resolve();
     expect(mocks.loops).toHaveLength(0);
   });
