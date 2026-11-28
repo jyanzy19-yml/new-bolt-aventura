@@ -10,14 +10,15 @@
 |---:|---|---|---|---|---|
 | #165 | ChatGPT | `agent/chatgpt/w1-l2-combat-integration` | `main` | Runtime HTML5, W1-L1, combate e W1-L2 | Web CI, docs e CodeQL SUCCESS; blockouts sem playtest manual |
 | #168 | ChatGPT | `agent/chatgpt/cybercore-persistent-progression` | branch #165 | CampaignSession, Novo Jogo/Continuar, progresso e checkpoint persistente | Código validado em `a4351cf`: Web CI/docs/CodeQL SUCCESS; HEAD posterior é documentação |
-| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | HEAD `6d8ba7246d21b530f487b318369bd06015740f1e`: Web CI SUCCESS (27 arquivos/201 testes), docs SUCCESS e CodeQL SUCCESS |
+| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | HEAD `20800d320c9255c3e4e2c4e356c1ccd98b8433f9`: Web CI/docs/CodeQL SUCCESS; código 27 arquivos/201 testes | 
+| #170 | ChatGPT | `agent/chatgpt/art-direction-proposal` | branch #169 | Proposta não normativa de direção de arte global 2D | Web CI/docs SUCCESS; CodeQL em execução; aguarda decisão visual explícita do usuário |
 
 ### Outras PRs e governança
 
 - **PR #164:** Bíblia Mestre HTML5 e plano de 32 etapas; checks Web CI/docs/CodeQL SUCCESS.
 - **PR #167:** governança e limpeza documental HTML5; checks Web CI/docs/CodeQL SUCCESS.
 - **PR #166:** variante alternativa de W1-L1; bloqueada por ESLint `events` não utilizada em `scripts/levels/validate-level-package.js:539`; incompatível com a variante #165.
-- **Ordem de integração recomendada, sempre sujeita à aprovação do usuário:** #167 → #164 → #165 → #168 → #169. Após integrar cada base, atualizar a base da PR empilhada e repetir CI.
+- **Ordem de integração recomendada, sempre sujeita à aprovação do usuário:** #167 → #164 → #165 → #168 → #169 → #170. #170 é documental e sua aprovação de PR não substitui a escolha explícita da direção visual. Após integrar cada base, atualizar a base da PR empilhada e repetir CI.
 - **Nenhum merge automático:** o usuário continua responsável por autorizar integração.
 
 ### Tarefa ativa — BOLT-004 / loading HTML5 de bootstrap
@@ -50,7 +51,7 @@
 - **Evidence:** Web CI, documentação e CodeQL SUCCESS no HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`.
 - **Limites:** blockout/tuning provisório; playtest browser e Android físico não comprovados; sem W1-L3+ ou arte/áudio final.
 
-**Status:** ACTIVE — ChatGPT executa as unidades #168 e #169 em branches empilhadas. Claude Code permanece disponível como agente autorizado, mas não tem tarefa de escrita concorrente atribuída nesta cadeia.
+**Status:** ACTIVE — ChatGPT concluiu a unidade técnica #169 em CI e preparou a proposta documental #170. A produção visual aguarda aprovação explícita do usuário. Claude Code permanece disponível como agente autorizado, mas não tem tarefa de escrita concorrente atribuída nesta cadeia.
 **Authority:** instrução mais recente do usuário, `MASTER_DIRECTIVE.md`, ADRs e fontes canônicas HTML5.
 **Technology:** clean-start HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite; Capacitor ainda candidato.
 **Integration owner:** usuário.
