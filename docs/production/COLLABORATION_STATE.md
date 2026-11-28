@@ -1,6 +1,76 @@
 # Collaboration State — BOLT · AVENTURA
 
-**Status:** ACTIVE — ChatGPT and Claude Code are both authorized development agents.  
+## Tarefa ativa — BOLT-002 / vertical slice Cybercore W1-L1 + combate + W1-L2 (2026-11-28)
+
+- **Primary writer:** ChatGPT.
+- **Reviewer:** revisão automatizada/CI e revisão técnica read-only; usuário mantém autoridade de integração.
+- **Base commit:** `27c34070a9ee1746076a1ca034833a577858b306` (main).
+- **Working branch:** `agent/chatgpt/w1-l2-combat-integration`.
+- **Current HEAD:** consultar a PR #165; não usar SHA antigo como baseline após novos commits.
+- **Objective:** entregar uma vertical slice acumulada com runtime HTML5, W1-L1 jogável, fundação de combate e W1-L2 conectada ao fluxo.
+- **Allowed paths:** runtime/gameplay/input/physics/rendering/levels necessários à slice; testes correspondentes; `README.md`, `docs/README.md`, `docs/production/CONTINUITY.md`, `docs/production/COLLABORATION_STATE.md` e documentação específica W1-L1/W1-L2.
+- **Forbidden:** reintroduzir Godot/engine; alterar canon ou balanceamento final sem aprovação; integrar arte final sem aprovação; alegar save persistente, W1-L3, Capacitor ou validação Android física sem implementação/evidência.
+- **Dependencies:** a branch acumula o conteúdo técnico anteriormente proposto em #162 (W1-L1) e #163 (combate). Se #165 for escolhida para merge, não mesclar #162/#163 em separado. A PR #166 é uma proposta alternativa de W1-L1 incompatível; não combinar os layouts sem decisão do Product Owner.
+- **Acceptance:** lint, testes e build verdes no HEAD final; documentação validada; diff revisado; fluxo W1-L1 → W1-L2 testado em browser; limitações de WebView/Android físico declaradas separadamente.
+- **Known limits:** arte vetorial placeholder; tuning provisório; sem save persistente, áudio final, loading assíncrono ou W1-L3; playtest browser e Android físico ainda não comprovados.
+- **Next owner:** ChatGPT para correções/revisão; usuário para decisão de integração.
+
+**Status:** ACTIVE — ChatGPT e Claude Code são agentes autorizados, com um escritor primário por tarefa e revisor read-only.
+**Authority:** instrução mais recente do usuário, `MASTER_DIRECTIVE.md`, ADRs e fontes canônicas HTML5.
+**Technology:** clean-start HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite.
+**Integration owner:** usuário.
+
+## Current assignment
+A unidade ativa é a PR #165, descrita acima. Não abrir outra frente que altere os mesmos paths. Antes de iniciar uma nova tarefa, inspecionar o HEAD atual, PRs abertas, dependências, checks e ownership; declarar baseline, escritor, revisor, paths permitidos/proibidos e critérios de aceite.
+
+## Default responsibility map
+| Area | Default lead | Notes |
+|---|---|---|
+| Cross-system architecture/integration | ChatGPT | Claude may implement scoped architecture tasks by assignment |
+| Runtime, physics/input contracts | ChatGPT | Claude may implement isolated features with explicit contracts |
+| Level/content production | Claude Code | ChatGPT may review or take an explicitly assigned task |
+| Enemy/boss behavior | Claude Code | Requires gameplay acceptance tests |
+| UI/content systems | Claude Code | Respect mobile UX and asset approval rules |
+| Performance/Android integration/CI | ChatGPT | Claude may take bounded implementation tasks |
+| QA/regression review | Either, assigned per task | Non-authoring agent reviews read-only |
+
+This table is default routing, not an exclusive capability restriction.
+
+## Binding coordination rules
+- Exactly one primary writer per task; reviewer remains read-only until handoff.
+- Prefer isolated branches: `agent/claude/<task>` or `agent/chatgpt/<task>`.
+- Do not edit the same paths concurrently.
+- No force-push, shared-history rewrite or self-merge.
+- User chooses agent sequence and approves merges.
+- Inspect current Git state and open PRs before assigning work.
+- Update this file and `CONTINUITY.md` after substantial work.
+- Asset approval remains independent: no final art asset is integrated before approval of that exact version.
+
+## Handoff template
+```text
+TASK ID:
+PRIMARY WRITER:
+REVIEWER:
+BASE COMMIT:
+BRANCH:
+OBJECTIVE:
+IN SCOPE:
+ALLOWED PATHS:
+FORBIDDEN / RESERVED PATHS:
+DEPENDENCIES:
+ACCEPTANCE CRITERIA:
+REQUIRED TESTS:
+KNOWN RISKS:
+DELIVERABLE / PR:
+NEXT OWNER:
+```
+
+## Historical record
+The sections below are retained as historical evidence from the former Godot/GDScript project. Their old assignments, HEAD hashes, 26/32-stage status, PR references and claims that Claude was inactive or ChatGPT was the sole writer are not current instructions. They must not be used as the current runtime baseline. The user's later decision to rebuild from zero in HTML5 and authorize both agents supersedes those historical operational states.
+
+---
+
+  
 **Authority:** latest user instruction and `MASTER_DIRECTIVE.md`.  
 **Technology:** clean-start HTML5, CSS3, JavaScript ES Modules, Canvas 2D and Vite.  
 **Integration owner:** user.
