@@ -107,7 +107,7 @@ describe('LoadingOverlay', () => {
     const node = root.children[0];
     const panel = node.children[0];
     const retryButton = panel.children.find((child) => child.className.includes('loading-retry'));
-    const cancelButton = panel.children.find((child) => child.className === 'loading-cancel');
+    const cancelButton = panel.children.find((child) => child.className.includes('loading-cancel'));
 
     expect(node.attributes.get('role')).toBe('alert');
     expect(node.attributes.get('aria-busy')).toBe('false');
