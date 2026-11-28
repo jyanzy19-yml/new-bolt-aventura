@@ -9,20 +9,21 @@
 - **PR #165 — vertical slice Cybercore:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, documentação e CodeQL SUCCESS. Inclui runtime Canvas, W1-L1, combate e W1-L2. W1-L1/W1-L2 continuam blockouts e tuning provisório; CI não comprova playtest browser nem Android.
 - **PR #166 — variante alternativa W1-L1:** HEAD `82eb6e9c2c41950c297e61c212caa8bfe1b207be`; Web CI falhou no ESLint por `events` não utilizada em `scripts/levels/validate-level-package.js:539`; testes/build não executados após lint. Incompatível com o layout de W1-L1 escolhido em #165; aguarda correção e decisão explícita.
 - **PR #168 — persistência HTML5 (empilhada sobre #165):** branch `agent/chatgpt/cybercore-persistent-progression`; base `agent/chatgpt/w1-l2-combat-integration`. HEAD de código validado: `a4351cf719dfa258683b80d86a24640db807a754`. Adiciona CampaignSession, Novo Jogo/Continuar, persistência W1-L1→W1-L2, checkpoint W1-L2, proteção de saves e testes. Web CI SUCCESS (26 arquivos/196 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. A PR permanece aberta e empilhada sobre #165.
-- **PRs abertas:** #164, #165, #166, #167 e #168. Nenhuma foi mesclada. A PR #168 depende da #165 e não deve ser integrada diretamente em `main` antes da sua base.
+- **PR #169 — loading HTML5 (empilhada sobre #168):** branch `agent/chatgpt/html5-loading-overlay`; base `agent/chatgpt/cybercore-persistent-progression`. O código mais recente é `b7a92affc80dbd52159bee925a7f6d90bc4c55f8`; adiciona LoadingOverlay indeterminado, uma frame visível antes do bootstrap, cancelamento pré-bootstrap, falha/retry e cleanup. Uma execução anterior falhou por seletor de classe no teste; a correção está no commit `b7a92a`, com CI nova em andamento. O HEAD documental atual é `4a72d3e80ca47bc6fed36250d366589bebaebc21` e aguarda confirmação de todos os workflows.
+- **PRs abertas:** #164, #165, #166, #167, #168 e #169. Nenhuma foi mesclada. A cadeia é #165 → #168 → #169; não integrar uma PR empilhada diretamente em `main` antes da sua base.
 - **Documentação operacional:** `stage-status.md` e `implementation-tracker.md` foram reconciliados para apresentar a stack HTML5 ativa e classificar o ledger Godot como histórico não normativo.
 - **Persistência:** o envelope versionado e CampaignSaveStore já existiam; #168 conecta o domínio CampaignProgress ao menu e aos marcos de campanha. O escopo atual cobre somente W1-L1/W1-L2, não as 42 fases.
 - **Limites de evidência:** nenhuma validação browser manual, WebView, Android físico, FPS, memória, temperatura, lifecycle OEM ou encerramento forçado é alegada. CI L2 e testes DOM mockados não substituem essas etapas.
 
 ## Próximas ações verificáveis
 
-1. Confirmar lint, Vitest, build, documentação e CodeQL no HEAD mais recente da PR #168; corrigir toda falha reproduzível e repetir a CI.
-2. Revisar o diff de #168, especialmente New Game/Continue, transição W1-L1→W1-L2, checkpoint persistido, recuperação de save e falha de storage.
+1. Confirmar lint, Vitest, build, documentação e CodeQL no HEAD mais recente da PR #169; corrigir toda falha reproduzível e repetir a CI.
+2. Revisar o diff de #169, especialmente overlay, cancelamento pré-bootstrap, erro/retry e cleanup; depois revisar a cadeia de persistência #168.
 3. Executar playtest browser manual da jornada menu → W1-L1 → conclusão → W1-L2 → combate → checkpoint → derrota/respawn → conclusão/replay.
 4. Validar multitouch, pausa, blur, visibilitychange, resize, disposal e save/load em WebView/Android físico; registrar aparelho, build, passos e medições.
-5. Após autorização explícita, integrar #167 → #164 → #165 → #168. Depois do merge de #165, retargetar #168 para `main` e executar CI final novamente.
+5. Após autorização explícita, integrar #167 → #164 → #165 → #168 → #169. Depois do merge de cada base, retargetar a PR empilhada seguinte e executar CI final novamente.
 6. Não iniciar W1-L3 sobre uma base de gameplay que ainda não tenha passado pelo playtest manual e aceite da vertical slice.
-7. Completar loading HTML5, áudio e prova técnica de empacotamento Android por etapas separadas; Capacitor permanece candidato até ADR/prova.
+7. Completar pipeline de assets/preload, áudio e prova técnica de empacotamento Android por etapas separadas; Capacitor permanece candidato até ADR/prova.
 
 ## Registro histórico — BOLT-001 W1-L1 (snapshot anterior à integração de W1-L2)
 
