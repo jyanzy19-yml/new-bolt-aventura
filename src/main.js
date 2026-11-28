@@ -397,6 +397,7 @@ function bootLevel() {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay);
   root.replaceChildren(screen);
+  const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
     logicalWidth: LOGICAL_WIDTH,
