@@ -45,7 +45,7 @@ const campaignSession = createCampaignSession();
 function nextPaint() {
   return new Promise((resolve) => {
     if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(() => resolve());
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
     } else {
       setTimeout(resolve, 0);
     }
