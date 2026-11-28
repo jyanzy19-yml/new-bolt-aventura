@@ -8,9 +8,26 @@ function isRecord(value) {
   return prototype === Object.prototype || prototype === null;
 }
 
+function isJsonValue(value, ancestors = new Set()) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') {
+    return true;
+  }
+  if (typeof value === 'number') return Number.isFinite(value);
+  if (typeof value !== 'object') return false;
+  if (!Array.isArray(value) && !isRecord(value)) return false;
+  if (ancestors.has(value)) return false;
+
+  ancestors.add(value);
+  const values = Array.isArray(value) ? value : Object.values(value);
+  const valid = values.every((entry) => isJsonValue(entry, ancestors));
+  ancestors.delete(value);
+  return valid;
+}
+
 function isValidTimestamp(value) {
-  return typeof value === 'string' && value.length > 0 &&
-    Number.isFinite(Date.parse(value));
+  if (typeof value !== 'string' || value.length === 0) return false;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString() === value;
 }
 
 export function validateSaveData(data) {
@@ -22,6 +39,9 @@ export function validateSaveData(data) {
   }
   if (!isRecord(data.settings)) {
     return { valid: false, reason: 'settings-not-object' };
+  }
+  if (!isJsonValue(data)) {
+    return { valid: false, reason: 'data-not-json-safe' };
   }
   return { valid: true };
 }
