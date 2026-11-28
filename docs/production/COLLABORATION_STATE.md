@@ -10,7 +10,7 @@
 |---:|---|---|---|---|---|
 | #165 | ChatGPT | `agent/chatgpt/w1-l2-combat-integration` | `main` | Runtime HTML5, W1-L1, combate e W1-L2 | Web CI, docs e CodeQL SUCCESS; blockouts sem playtest manual |
 | #168 | ChatGPT | `agent/chatgpt/cybercore-persistent-progression` | branch #165 | CampaignSession, Novo Jogo/Continuar, progresso e checkpoint persistente | Código validado em `a4351cf`: Web CI/docs/CodeQL SUCCESS; HEAD posterior é documentação |
-| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | HEAD `e211e83b68817cb5a2c1a83d19150afd7fa5a15f`: Web CI SUCCESS (27 arquivos/201 testes), docs SUCCESS e CodeQL SUCCESS |
+| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | HEAD `6d8ba7246d21b530f487b318369bd06015740f1e`: Web CI SUCCESS (27 arquivos/201 testes), docs SUCCESS e CodeQL SUCCESS |
 
 ### Outras PRs e governança
 
@@ -30,7 +30,7 @@
 - **Allowed paths:** `src/ui/loading-overlay.js`, `src/main.js`, `src/styles.css`, testes de loading/integração e `docs/technical/03-loading-and-assets.md`; documentação de continuidade/ownership desta unidade.
 - **Forbidden:** reintroduzir Godot/engine; inventar preload ou assets que não existem; declarar progresso por porcentagem sem tarefas mensuráveis; alterar canon, geometria, armas ou tuning de gameplay.
 - **Dependencies:** PR #168 (persistência) e PR #165 (runtime W1-L1/W1-L2).
-- **Acceptance:** lint, Vitest, build, documentação e CodeQL verdes no HEAD final; teste de cancelamento antes do bootstrap; falha/retry; cleanup de recursos; playtest browser e validação WebView/Android permanecem gates manuais.
+- **Acceptance:** lint, Vitest, build, documentação e CodeQL verdes; testes cobrem cancelamento, retry, cleanup e rejeição de boots concorrentes. Playtest browser e validação WebView/Android permanecem gates manuais.
 - **Known limits:** fase e conteúdo atuais são módulos JS já carregados; não existe pipeline de assets externos. Loading é indeterminado e visível por oportunidade de pintura; cancelamento só ocorre antes do bloco de bootstrap síncrono. Manifesto/preload/cache, áudio e unload de assets externos não implementados.
 - **Next owner:** ChatGPT para revisar CI e documentar evidências; usuário para decisão de integração.
 

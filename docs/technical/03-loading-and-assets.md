@@ -13,6 +13,7 @@ Evitar travamentos perceptíveis durante o jogo, controlar a inicialização/tra
 - O entrypoint `src/main.js` compõe a aplicação e os runtimes W1-L1/W1-L2.
 - Os dados de fase atuais são módulos JavaScript importados estaticamente; não existe nesta slice um catálogo de sprites, texturas, música ou SFX externos sendo decodificados durante a transição.
 - `LoadingOverlay` em `src/ui/loading-overlay.js` fornece estado acessível de preparação, cancelamento antes do bootstrap síncrono, falha, retry e retorno ao menu.
+- `src/main.js` usa `bootInProgress` como gate single-flight; pedidos repetidos de boot/transição são rejeitados até sucesso, cancelamento ou falha.
 - O overlay usa um elemento `progress` indeterminado sem atributo `value`. Nenhuma porcentagem é inventada.
 - O bootstrap cede uma frame visível por duas callbacks `requestAnimationFrame` antes de construir os sistemas síncronos da fase. Isso permite que o overlay seja pintado; não impõe duração mínima artificial nem simula trabalho.
 - `activeDispose`, `TouchControls.dispose()`, `InputManager.dispose()` e `LevelRuntime.unload()` fazem parte do ciclo de encerramento da fase; transições devem encerrar a fase anterior antes de iniciar a próxima.
@@ -79,7 +80,7 @@ Registrar commit, build, navegador/WebView, aparelho, versão Android, resoluç�
 ## 8. Cobertura automatizada atual
 
 - `tests/ui/loading-overlay.test.js`: progresso indeterminado, sem porcentagem inventada; cancelamento; falha/retry/retorno ao menu; remoção no sucesso.
-- `tests/integration/main-flow.test.js`: composição do menu e boot assíncrono de W1-L1/W1-L2 com DOM controlado.
+- `tests/integration/main-flow.test.js`: composição do menu, boot assíncrono W1-L1/W1-L2, cancelamento pré-bootstrap e rejeição de solicitação duplicada com DOM controlado.
 - Testes não substituem inspeção visual do overlay em navegador real, WebView e Android físico.
 
 ## 9. Próximos gates
