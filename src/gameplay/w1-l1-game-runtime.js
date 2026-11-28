@@ -164,6 +164,23 @@ export class W1L1GameRuntime {
     return this.snapshot;
   }
 
+  reset() {
+    this.#objectiveIndex = 0;
+    this.#secretFound = false;
+    this.#checkpointActive = false;
+    this.#completed = false;
+    this.#enemy = { ...this.#level.enemy, direction: 1 };
+    this.#message = 'NEXO // SINAL FRAGMENTADO DETECTADO';
+    this.#messageRemaining = 5;
+    this.#messageFlags = new Set(['awakening']);
+    this.#interactPrompt = '';
+    this.#time = 0;
+    this.#enemyContact = false;
+    this.#contactCooldown = 0;
+    this.#contactResolution = null;
+    return this.snapshot;
+  }
+
   #setMessage(message, duration) {
     this.#message = message;
     this.#messageRemaining = duration;
