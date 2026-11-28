@@ -163,7 +163,25 @@ function bootW1L2() {
 
   pauseButton.addEventListener('click', () => paused ? resumeGame() : pauseGame());
   resumeButton.addEventListener('click', resumeGame);
-  restartButton.addEventListener('click', () => window.location.reload());
+  restartButton.addEventListener('click', () => {
+    const state = gameRuntime.reset();
+    sceneRuntime.reset({
+      x: level.spawn.x,
+      y: level.spawn.y,
+      width: 30,
+      height: 46,
+    });
+    defeated = false;
+    paused = false;
+    completionOverlay.hidden = true;
+    defeatOverlay.hidden = true;
+    pauseOverlay.hidden = true;
+    pauseButton.hidden = false;
+    pauseButton.textContent = 'PAUSAR';
+    inputManager.setEnabled(true);
+    renderer.setState(state);
+    loop.start();
+  });
   retryButton.addEventListener('click', () => {
     const respawnPosition = gameRuntime.respawn();
     const currentBody = sceneRuntime.playerSnapshot.body;
@@ -376,7 +394,23 @@ function bootLevel() {
 
   pauseButton.addEventListener('click', () => paused ? resumeGame() : pauseGame());
   resumeButton.addEventListener('click', resumeGame);
-  restartButton.addEventListener('click', () => window.location.reload());
+  restartButton.addEventListener('click', () => {
+    const state = gameRuntime.reset();
+    sceneRuntime.reset({
+      x: level.spawn.x,
+      y: level.spawn.y,
+      width: 30,
+      height: 46,
+    });
+    paused = false;
+    completionOverlay.hidden = true;
+    pauseOverlay.hidden = true;
+    pauseButton.hidden = false;
+    pauseButton.textContent = 'PAUSAR';
+    inputManager.setEnabled(true);
+    renderer.setState(state);
+    loop.start();
+  });
   continueButton.addEventListener('click', () => {
     activeDispose?.();
     bootW1L2();
