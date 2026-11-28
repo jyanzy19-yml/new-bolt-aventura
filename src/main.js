@@ -20,11 +20,13 @@ import { W1L1CanvasRenderer } from './rendering/w1-l1-canvas-renderer.js';
 import { W1L2CanvasRenderer } from './rendering/w1-l2-canvas-renderer.js';
 import { CampaignSession } from './persistence/campaign-session.js';
 import { CampaignSaveStore } from './persistence/campaign-save-store.js';
+import { LoadingOverlay } from './ui/loading-overlay.js';
 
 const LOGICAL_WIDTH = 800;
 const LOGICAL_HEIGHT = 450;
 const root = document.querySelector('#app');
 let activeDispose = null;
+let activeLoadingOverlay = null;
 
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
 
@@ -39,6 +41,16 @@ function createCampaignSession() {
 }
 
 const campaignSession = createCampaignSession();
+
+function nextPaint() {
+  return new Promise((resolve) => {
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => resolve());
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -61,7 +73,7 @@ function createSaveWarning(screen) {
 }
 
 
-function bootW1L2({ checkpoint = null } = {}) {
+async function bootW1L2({ checkpoint = null } = {}) {
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -109,6 +121,20 @@ function bootW1L2({ checkpoint = null } = {}) {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay, defeatOverlay);
   root.replaceChildren(screen);
+  activeLoadingOverlay?.dispose();
+  const loadingOverlay = new LoadingOverlay(screen, {
+    title: 'PREPARANDO W1-L2',
+    message: 'Validando a fase e preparando os sistemas de Cybercore...',
+    onCancel: () => {
+      if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+      showStartScreen();
+    },
+  });
+  activeLoadingOverlay = loadingOverlay;
+  await nextPaint();
+  if (loadingOverlay.cancelled) return null;
+
+  try {
   const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
@@ -309,11 +335,21 @@ function bootW1L2({ checkpoint = null } = {}) {
   window.addEventListener('focus', onFocus);
   window.addEventListener('pagehide', dispose, { once: true });
   resizeSurface();
+  loadingOverlay.complete();
+  if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
   loop.start();
   return dispose;
+  } catch (error) {
+    loadingOverlay.fail(error, {
+      onRetry: () => { void bootW1L2({ checkpoint }); },
+    });
+    return null;
+  }
 }
 
 function showStartScreen() {
+  activeLoadingOverlay?.dispose();
+  activeLoadingOverlay = null;
   const screen = element('main', 'start-screen');
   const panel = element('section', 'start-panel');
   const eyebrow = element('p', 'start-eyebrow', 'UMA AVENTURA COMEÇA');
@@ -344,14 +380,14 @@ function showStartScreen() {
   root.replaceChildren(screen);
   start.addEventListener('click', () => {
     campaignSession.startNewGame();
-    bootLevel();
+    void bootLevel();
   });
   continueButton.addEventListener('click', () => {
     const state = campaignSession.snapshot;
     if (!state.canContinue || !state.resumeLevelId) return;
     if (state.resumeLevelId === 'w1-l2') {
       campaignSession.beginLevel('w1-l2');
-      bootW1L2({ checkpoint: state.progress.checkpoint });
+      void bootW1L2({ checkpoint: state.progress.checkpoint });
     } else {
       campaignSession.beginLevel('w1-l1');
       bootLevel();
@@ -359,7 +395,7 @@ function showStartScreen() {
   });
 }
 
-function bootLevel() {
+async function bootLevel() {
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -397,6 +433,20 @@ function bootLevel() {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay);
   root.replaceChildren(screen);
+  activeLoadingOverlay?.dispose();
+  const loadingOverlay = new LoadingOverlay(screen, {
+    title: 'PREPARANDO W1-L1',
+    message: 'Validando a fase e preparando os sistemas de Cybercore...',
+    onCancel: () => {
+      if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+      showStartScreen();
+    },
+  });
+  activeLoadingOverlay = loadingOverlay;
+  await nextPaint();
+  if (loadingOverlay.cancelled) return null;
+
+  try {
   const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
@@ -501,7 +551,8 @@ function bootLevel() {
   continueButton.addEventListener('click', () => {
     campaignSession.beginLevel('w1-l2');
     activeDispose?.();
-    bootW1L2();
+    activeDispose = null;
+    void bootW1L2();
   });
 
   loop = new FixedStepLoop({
@@ -570,9 +621,17 @@ function bootLevel() {
   window.addEventListener('focus', onFocus);
   window.addEventListener('pagehide', dispose, { once: true });
   resizeSurface();
+  loadingOverlay.complete();
+  if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
   loop.start();
 
   return dispose;
+  } catch (error) {
+    loadingOverlay.fail(error, {
+      onRetry: () => { void bootLevel(); },
+    });
+    return null;
+  }
 }
 
 showStartScreen();
