@@ -83,6 +83,27 @@ describe('CampaignSession', () => {
     });
   });
 
+  it('keeps W1-L2 as the last supported destination and clears its checkpoint on completion', () => {
+    const storage = createStorage();
+    const session = new CampaignSession({ store: createStore(storage) });
+    session.startNewGame();
+    session.completeLevel('w1-l1', { nextLevelId: 'w1-l2' });
+    session.beginLevel('w1-l2');
+    session.setCheckpoint('w1-l2', 'communications-plaza-checkpoint', {
+      x: 3540,
+      y: 504,
+    });
+
+    const completed = session.completeLevel('w1-l2');
+    expect(completed.progress.currentLevelId).toBe('w1-l2');
+    expect(completed.progress.completedLevelIds).toContain('w1-l2');
+    expect(completed.progress.checkpoint).toBeNull();
+
+    const restored = new CampaignSession({ store: createStore(storage) });
+    expect(restored.snapshot.resumeLevelId).toBe('w1-l2');
+    expect(restored.snapshot.progress.checkpoint).toBeNull();
+  });
+
   it('protects corrupt data until New Game is explicitly selected', () => {
     const storage = createStorage({ 'bolt-aventura:a': '{invalid-json' });
     const session = new CampaignSession({ store: createStore(storage) });
