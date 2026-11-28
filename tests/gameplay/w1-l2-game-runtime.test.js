@@ -150,6 +150,33 @@ describe('W1L2GameRuntime', () => {
     expect(runtime.snapshot.combat.playerHealth).toBe(5);
   });
 
+  it('restores a persisted checkpoint as the initial spawn and respawn target', () => {
+    const checkpoint = {
+      checkpointId: 'communications-plaza-checkpoint',
+      position: { x: 3540, y: 504 },
+    };
+    const runtime = new W1L2GameRuntime({
+      level: W1_L2,
+      combatSystem: makeCombat(),
+      checkpoint,
+    });
+
+    expect(runtime.snapshot.checkpointId).toBe('communications-plaza-checkpoint');
+    expect(runtime.snapshot.respawnPosition).toEqual(checkpoint.position);
+    expect(runtime.respawn()).toEqual(checkpoint.position);
+  });
+
+  it('rejects an unknown persisted checkpoint instead of silently starting elsewhere', () => {
+    expect(() => new W1L2GameRuntime({
+      level: W1_L2,
+      combatSystem: makeCombat(),
+      checkpoint: {
+        checkpointId: 'future-phase-checkpoint',
+        position: { x: 100, y: 100 },
+      },
+    })).toThrow('Checkpoint desconhecido');
+  });
+
   it('resets combat, enemy health, objective and optional progress', () => {
     const runtime = new W1L2GameRuntime({ level: W1_L2, combatSystem: makeCombat() });
     runtime.update(1 / 60, player, { pressed: ['weapon-2'], released: [], held: [] });
