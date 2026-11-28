@@ -137,7 +137,7 @@ async function bootW1L2({ checkpoint = null } = {}) {
   const cleanup = [];
   const runCleanup = () => {
     while (cleanup.length > 0) {
-      try { cleanup.pop()(); } catch {}
+      try { cleanup.pop()(); } catch (cleanupError) { console.warn('Falha ao liberar recurso durante cleanup.', cleanupError); }
     }
   };
   try {
@@ -357,7 +357,7 @@ async function bootW1L2({ checkpoint = null } = {}) {
   return dispose;
   } catch (error) {
     if (activeDispose) {
-      try { activeDispose(); } catch {}
+      try { activeDispose(); } catch (cleanupError) { console.warn('Falha ao encerrar fase anterior.', cleanupError); }
     } else {
       runCleanup();
     }
@@ -473,7 +473,7 @@ async function bootLevel() {
   const cleanup = [];
   const runCleanup = () => {
     while (cleanup.length > 0) {
-      try { cleanup.pop()(); } catch {}
+      try { cleanup.pop()(); } catch (cleanupError) { console.warn('Falha ao liberar recurso durante cleanup.', cleanupError); }
     }
   };
   try {
@@ -668,7 +668,7 @@ async function bootLevel() {
   return dispose;
   } catch (error) {
     if (activeDispose) {
-      try { activeDispose(); } catch {}
+      try { activeDispose(); } catch (cleanupError) { console.warn('Falha ao encerrar fase anterior.', cleanupError); }
     } else {
       runCleanup();
     }
