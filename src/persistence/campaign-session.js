@@ -93,6 +93,9 @@ export class CampaignSession {
     this.#assertSupportedLevel(levelId);
     if (nextLevelId !== null) this.#assertSupportedLevel(nextLevelId);
 
+    if (this.#progress.snapshot.currentLevelId !== levelId) {
+      throw new RangeError('Somente a fase atual pode ser concluída na sessão.');
+    }
     this.#progress.completeLevel(levelId, {
       unlockLevelIds: nextLevelId === null ? [] : [nextLevelId],
     });
