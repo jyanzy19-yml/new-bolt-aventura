@@ -331,6 +331,7 @@ async function bootW1L2({ checkpoint = null } = {}) {
     if (disposed) return;
     disposed = true;
     loop.stop();
+    window.removeEventListener('pagehide', dispose);
     resizeObserver?.disconnect();
     window.removeEventListener('resize', resizeSurface);
     window.removeEventListener('blur', onBlur);
@@ -641,6 +642,7 @@ async function bootLevel() {
     if (disposed) return;
     disposed = true;
     loop.stop();
+    window.removeEventListener('pagehide', dispose);
     resizeObserver?.disconnect();
     window.removeEventListener('resize', resizeSurface);
     window.removeEventListener('blur', onBlur);
