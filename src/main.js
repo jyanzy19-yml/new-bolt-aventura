@@ -27,6 +27,7 @@ const LOGICAL_HEIGHT = 450;
 const root = document.querySelector('#app');
 let activeDispose = null;
 let activeLoadingOverlay = null;
+let bootInProgress = false;
 
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
 
@@ -74,6 +75,8 @@ function createSaveWarning(screen) {
 
 
 async function bootW1L2({ checkpoint = null } = {}) {
+  if (bootInProgress) return null;
+  bootInProgress = true;
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -132,7 +135,10 @@ async function bootW1L2({ checkpoint = null } = {}) {
   });
   activeLoadingOverlay = loadingOverlay;
   await nextPaint();
-  if (loadingOverlay.cancelled) return null;
+  if (loadingOverlay.cancelled) {
+    bootInProgress = false;
+    return null;
+  }
 
   const cleanup = [];
   const runCleanup = () => {
@@ -355,8 +361,10 @@ async function bootW1L2({ checkpoint = null } = {}) {
   loop.start();
   loadingOverlay.complete();
   if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+  bootInProgress = false;
   return dispose;
   } catch (error) {
+    bootInProgress = false;
     if (activeDispose) {
       try { activeDispose(); } catch (cleanupError) { console.warn('Falha ao encerrar fase anterior.', cleanupError); }
     } else {
@@ -371,6 +379,7 @@ async function bootW1L2({ checkpoint = null } = {}) {
 }
 
 function showStartScreen() {
+  bootInProgress = false;
   activeLoadingOverlay?.dispose();
   activeLoadingOverlay = null;
   activeDispose?.();
@@ -421,6 +430,8 @@ function showStartScreen() {
 }
 
 async function bootLevel() {
+  if (bootInProgress) return null;
+  bootInProgress = true;
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -469,7 +480,10 @@ async function bootLevel() {
   });
   activeLoadingOverlay = loadingOverlay;
   await nextPaint();
-  if (loadingOverlay.cancelled) return null;
+  if (loadingOverlay.cancelled) {
+    bootInProgress = false;
+    return null;
+  }
 
   const cleanup = [];
   const runCleanup = () => {
@@ -666,9 +680,11 @@ async function bootLevel() {
   loop.start();
   loadingOverlay.complete();
   if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+  bootInProgress = false;
 
   return dispose;
   } catch (error) {
+    bootInProgress = false;
     if (activeDispose) {
       try { activeDispose(); } catch (cleanupError) { console.warn('Falha ao encerrar fase anterior.', cleanupError); }
     } else {
