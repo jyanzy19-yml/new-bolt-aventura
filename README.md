@@ -1,34 +1,42 @@
 # BOLT · AVENTURA
 
-**Jogo 2D de plataforma, ação e aventura criado do zero em HTML5, com Android como plataforma-alvo.**
+**Jogo 2D original de plataforma, ação e aventura.** Reconstrução clean-start em HTML5, com Android como plataforma-alvo e orientação paisagem.
 
-## Comece aqui
-1. [MASTER_DIRECTIVE.md](MASTER_DIRECTIVE.md) — diretiva soberana, canon, tecnologia, workflow e colaboração.
-2. [AGENTS.md](AGENTS.md) — contrato comum dos agentes.
-3. [CLAUDE.md](CLAUDE.md) — instruções específicas para Claude Code.
-4. [docs/PROJECT_CONTEXT_HTML5.md](docs/PROJECT_CONTEXT_HTML5.md) — contexto do produto sob a decisão HTML5.
-5. [docs/production/](docs/production/) — planejamento, status, handoffs e evidências.
+## Autoridade — leia nesta ordem
+1. [MASTER_DIRECTIVE.md](MASTER_DIRECTIVE.md) — missão, precedência, canon, decisões e gates.
+2. [AGENTS.md](AGENTS.md) — contrato operacional comum de todos os agentes.
+3. [CLAUDE.md](CLAUDE.md) — instruções específicas do Claude Code.
+4. [Padrão operacional HTML5](docs/production/HTML5_AGENT_OPERATING_STANDARD.md) — arquitetura, implementação, QA, segurança e handoff.
+5. [Contexto consolidado HTML5](docs/PROJECT_CONTEXT_HTML5.md) — produto e requisitos adaptados à stack atual.
+6. [Índice documental](docs/README.md) — bíblias, ADRs, contratos, produção e QA.
 
-## Stack oficial
-- HTML5, CSS3 e JavaScript ES Modules
-- Canvas 2D
-- Vite
-- Web Audio API
-- Pointer Events e multitouch
-- Capacitor como candidato de empacotamento Android, condicionado a validação técnica
+## Stack ativa
+- HTML5, CSS3 e JavaScript ES Modules.
+- Canvas 2D.
+- Vite.
+- Web Audio API.
+- Pointer Events e multitouch.
+- Capacitor: candidato de empacotamento Android, condicionado a validação técnica e decisão registrada.
 
-Godot/GDScript não fazem parte da implementação ativa. O jogo é uma reconstrução clean-start, não um port ou migração.
+**Godot/GDScript não fazem parte da árvore executável ativa.** Não introduzir arquivos, ferramentas, workflows ou instruções Godot em novas alterações. Material Godot legado, se mantido para proveniência, é histórico e não normativo. O histórico Git não deve ser reescrito.
 
-## Estado técnico
-A fundação HTML5/Vite foi adicionada em branch de integração e contém shell inicial, lint, testes unitários básicos e build web. Isso ainda não representa gameplay, vertical slice, APK Android ou validação física. O inventário de 28/11/2026 remove da árvore ativa os arquivos executáveis e workflows exclusivos Godot; os registros históricos de design e produção permanecem preservados.
+## Estado do produto
+A fundação HTML5/Vite contém runtime e gameplay em evolução por branches/PRs. A existência de uma PR não significa integração em `main`. Antes de escolher uma implementação, consultar PRs abertas, dependências, conflitos e a decisão do proprietário. Não confundir blockout/placeholder com conteúdo final, nem CI com playtest Android.
 
 ## Colaboração
-ChatGPT e Claude Code são agentes implementadores autorizados. Cada tarefa deve ter um escritor primário, escopo delimitado, branch isolada e revisão. Não editar os mesmos arquivos simultaneamente. Registrar resultados reais de testes e limitações.
-
-## Skills e agentes
-- Skills: `.claude/skills/` — comece pelo `router`.
-- Agentes consultivos: `.claude/agents/` — revisões read-only.
-- Comandos: `.claude/commands/` — continuidade, handoff e revisão.
+ChatGPT e Claude Code são agentes implementadores autorizados. Cada tarefa tem um escritor primário, revisor read-only, branch isolada, baseline, paths permitidos/proibidos e critérios de aceite. Não editar os mesmos arquivos em paralelo. Não fazer auto-merge nem alterar `main` diretamente para trabalho substancial. O usuário controla a integração.
 
 ## Qualidade e evidência
-Não prometer ausência absoluta de bugs. Prevenir regressões com lint, testes, build, revisão de diff e validação em browser/WebView/dispositivo conforme o nível exigido. Não confundir planejado, implementado, testado e verificado.
+Estados: PLANNED, SPECIFIED, IMPLEMENTED, TESTED e VERIFIED. Registrar o que foi realmente inspecionado e executado. CI verde não comprova gameplay manual, WebView ou aparelho físico; APK gerado não comprova instalação; meta de 60 FPS não é garantia universal.
+
+## Comandos locais
+```bash
+npm ci
+npm run dev
+npm run lint
+npm test
+npm run build
+npm run format:check
+```
+
+Use Node.js 22+ e npm 10+ conforme `package.json`. Consulte os workflows antes de alterar o pipeline.

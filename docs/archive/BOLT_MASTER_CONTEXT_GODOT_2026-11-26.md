@@ -1,3 +1,14 @@
+# ARQUIVO HISTÓRICO — DOSSIÊ GODOT (26/11/2026)
+
+> **NÃO NORMATIVO. NÃO EXECUTAR. NÃO USAR COMO DIRETRIZ DE IMPLEMENTAÇÃO.**
+> Este documento foi preservado exclusivamente para rastreabilidade do contexto original fornecido pelo proprietário do produto. Suas referências a Godot/GDScript, arquitetura, paths, comandos, status, testes, métricas, CI, fases e implementação estão obsoletas para a árvore ativa. A decisão vigente é reconstrução clean-start HTML5/CSS3/JavaScript ES Modules/Canvas 2D/Vite para Android.
+>
+> Fontes ativas: `MASTER_DIRECTIVE.md`, `AGENTS.md`, `CLAUDE.md`, `docs/PROJECT_CONTEXT_HTML5.md`, bíblias de game design, ADRs e `docs/production/HTML5_AGENT_OPERATING_STANDARD.md`.
+>
+> O conteúdo narrativo e requisitos de produto só podem ser reutilizados após reconciliação com as fontes ativas. Em conflito, este arquivo perde sempre.
+
+---
+
 # BOLT · AVENTURA
 
 > **AVISO DE AUTORIDADE — CONTEXTO HISTÓRICO (28/11/2026):** Este dossiê foi consolidado quando o projeto adotava Godot 4.7.2/GDScript. A decisão posterior e soberana determina reconstrução clean-start em HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Conteúdo narrativo, de produto e requisitos ainda compatível permanece como referência; instruções Godot, estado de implementação, paths, comandos, métricas e afirmações de engine estão superados e não podem orientar a implementação ativa. Consulte `MASTER_DIRECTIVE.md`, `AGENTS.md`, `docs/PROJECT_CONTEXT_HTML5.md` e o estado atual do GitHub. O histórico Git preserva o original integral.
