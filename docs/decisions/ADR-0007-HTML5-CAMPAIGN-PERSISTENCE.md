@@ -40,7 +40,7 @@ The envelope is versioned and contains a monotonically increasing revision, time
 - Do not automatically clear a corrupt or unsupported save.
 - A new-game flow must explicitly decide how to handle an existing valid save; replacement of corrupt data requires an explicit option/confirmation in the UI.
 - WebView/Android persistence, process death, quota behavior and device-specific storage lifecycle remain manual acceptance gates.
-- The initial implementation is a storage primitive. Campaign domain rules and UI integration remain separate tasks.
+- The initial implementation now includes the storage primitive and an idempotent CampaignProgress domain model. UI/menu integration, checkpoint wiring, reload recovery and browser/WebView acceptance remain separate tasks.
 
 ## Validation
 
