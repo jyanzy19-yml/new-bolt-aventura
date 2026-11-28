@@ -386,8 +386,11 @@ describe('main application flow composition', () => {
     await import('../../src/main.js');
 
     const root = globalThis.__boltTestRoot;
-    findButton(root, 'NOVO JOGO').click();
+    const newGameButton = findButton(root, 'NOVO JOGO');
+    newGameButton.click();
+    newGameButton.click();
 
+    expect(pendingFrames).toHaveLength(1);
     expect(root.children[0].className).toBe('game-screen');
     expect(findButton(root, 'CANCELAR')).not.toBeNull();
     expect(root.children[0].children.some((child) => child.className === 'loading-overlay')).toBe(true);
