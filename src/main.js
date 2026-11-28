@@ -145,7 +145,7 @@ function bootW1L2({ checkpoint = null } = {}) {
     combatSystem,
     checkpoint: initialCheckpoint,
   });
-  const initialSpawn = gameRuntime.snapshot.respawnPosition;
+  const initialSpawn = gameRuntime.snapshot.respawnPosition ?? level.spawn;
   const playerMotor = new PlayerMotor({
     body: { x: initialSpawn.x, y: initialSpawn.y, width: 30, height: 46 },
     collisionWorld,
