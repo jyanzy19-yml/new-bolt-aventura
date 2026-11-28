@@ -32,7 +32,7 @@
 - **PR #164:** Bíblia Mestre HTML5 e plano de 32 etapas; Web CI, documentação e CodeQL SUCCESS no HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`. Aberta, não mesclada.
 - **PR #167:** governança/limpeza documental HTML5; os três checks SUCCESS no HEAD `9db9774e0b558329d7951069540e87025a5b023c`. Aberta, não mesclada.
 - **PR #165:** vertical slice W1-L1/W1-L2; HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, documentação e CodeQL SUCCESS. Aberta, não mesclada.
-- **PR #168:** persistência HTML5 empilhada sobre #165. No commit de código `a551a2da067cd2f2c2c96179a5d8241d407be37e`, Web CI SUCCESS (26 arquivos de teste/194 testes, lint e build) e documentação SUCCESS; CodeQL ainda em execução. O HEAD posterior `655682654abb65121a19019ca1a8610336c60237` atualiza somente continuidade e aguarda nova confirmação de CI.
+- **PR #168:** persistência HTML5 empilhada sobre #165. No commit de código `a4351cf719dfa258683b80d86a24640db807a754`, Web CI SUCCESS (26 arquivos de teste/196 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. PR #168 permanece aberta e empilhada sobre #165; browser e Android físico não foram validados.
 - **PR #166:** variante de conteúdo W1-L1 incompatível com #165 e bloqueada por erro ESLint `no-unused-vars` em `scripts/levels/validate-level-package.js:539`. Não integrar até correção, CI completa e decisão explícita de produto.
 
 ## Regras de classificação
