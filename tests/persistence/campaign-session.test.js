@@ -97,6 +97,41 @@ describe('CampaignSession', () => {
     expect(createStore(storage).load().status).toBe('loaded');
   });
 
+  it('treats a structurally invalid campaign domain as corrupt and waits for explicit New Game', () => {
+    const invalidDomain = createSaveEnvelope({
+      campaign: {},
+      settings: {},
+    }, {
+      revision: 3,
+      savedAt: '2026-11-28T12:00:00.000Z',
+    });
+    const serialized = JSON.stringify(invalidDomain);
+    const storage = createStorage({ 'bolt-aventura:a': serialized });
+    const session = new CampaignSession({ store: createStore(storage) });
+
+    expect(session.snapshot.saveStatus).toBe('corrupt');
+    expect(session.snapshot.lastError.code).toBe('invalid-campaign-domain');
+    expect(storage.getItem('bolt-aventura:a')).toBe(serialized);
+
+    session.startNewGame();
+    expect(session.snapshot.saveStatus).toBe('saved');
+    expect(createStore(storage).load().status).toBe('loaded');
+  });
+
+  it('keeps the in-memory campaign usable when a storage write fails', () => {
+    const storage = {
+      getItem() { return null; },
+      setItem() { throw new Error('quota exceeded'); },
+    };
+    const session = new CampaignSession({ store: createStore(storage) });
+
+    session.startNewGame();
+
+    expect(session.snapshot.progress.currentLevelId).toBe('w1-l1');
+    expect(session.snapshot.saveStatus).toBe('save-failed');
+    expect(session.snapshot.lastError.code).toBe('save-write-failed');
+  });
+
   it('never overwrites a save created by a newer unsupported schema', () => {
     const futureEnvelope = createSaveEnvelope({
       campaign: {
