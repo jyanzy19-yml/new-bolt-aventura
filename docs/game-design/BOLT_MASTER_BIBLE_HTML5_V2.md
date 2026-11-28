@@ -172,7 +172,7 @@ Estados devem distinguir PLANNED, IMPLEMENTED, TESTED e VERIFIED. CI verde não 
 
 ## 11. Produção e governança
 
-Desenvolver em 26 etapas conforme `docs/production/26_STAGE_WORKFLOW.md`. Cada tarefa deve declarar escritor primário, revisor, baseline, branch, paths permitidos/proibidos, dependências, critérios de aceite, testes e evidências.
+Executar a produção conforme o plano operacional vigente de 32 etapas em `docs/production/32-stage-production-plan.md`. O documento `docs/production/26_STAGE_WORKFLOW.md` é somente referência histórica de rastreabilidade e não deve ser usado para ordenar ou atribuir trabalho. Cada tarefa deve declarar escritor primário, revisor, baseline, branch, paths permitidos/proibidos, dependências, critérios de aceite, testes e evidências.
 
 ChatGPT e Claude Code são agentes autorizados, com um escritor por tarefa. O usuário controla a sequência e o merge. Não editar os mesmos paths simultaneamente, não fazer force-push, não integrar PR automaticamente e não alegar trabalho/testes não realizados.
 
