@@ -467,3 +467,28 @@ Foram retirados apenas projeto/configuração/export Godot, cenas `.tscn`, recur
 ## Limites
 
 O inventário comprova a classificação do baseline. A remoção efetiva, integridade do diff e qualidade do novo scaffold dependem da validação da branch e dos workflows. A fundação HTML5 é apenas scaffold; não comprova gameplay, vertical slice, APK Capacitor ou validação Android física.
+
+
+## Aditivo de saneamento documental — 28/11/2026
+
+Esta revisão posterior ao inventário inicial foi realizada em branch isolada `agent/chatgpt/html5-governance-cleanup`. Não reescreve o histórico Git e não altera a implementação/runtime.
+
+### Ações nesta revisão
+- Reforçado `AGENTS.md` com exclusão explícita de Godot/GDScript na árvore ativa, regras de ownership, evidência, segurança, QA e entrega.
+- Reescrito `CLAUDE.md` para alinhar o agente à stack HTML5 e ao workflow atual.
+- Criado `docs/production/HTML5_AGENT_OPERATING_STANDARD.md` como norma operacional detalhada.
+- Atualizados `README.md` e `docs/README.md` para apontar apenas fontes HTML5 ativas.
+- Movido `BOLT_MASTER_CONTEXT.md` para `docs/archive/BOLT_MASTER_CONTEXT_GODOT_2026-11-26.md`, preservando o conteúdo original com aviso explícito de obsolescência.
+- Removido `docs/technical/06-godot-project-foundation.md` da documentação ativa; o histórico Git permanece preservado.
+- Criada política de arquivo histórico em `docs/archive/README.md`.
+
+### Limites e coordenação
+- Esta mudança é documental/governança; não remove nem altera código de gameplay.
+- A PR #164 já aberta contém alterações em `MASTER_DIRECTIVE.md` e na Bíblia HTML5. Esse path foi deliberadamente evitado para não disputar ownership. A revisão atual deve ser reavaliada contra o resultado da #164 antes da integração.
+- Há PRs de runtime e conteúdo concorrentes/empilhadas. Nenhuma foi mesclada, fechada ou rebaseada nesta tarefa.
+- A limpeza não afirma que toda ocorrência textual da palavra Godot desapareceu do histórico ou de material arquivado. O critério é que nenhuma instrução Godot permaneça como orientação operacional ativa.
+
+### Validação
+- Revisão dos arquivos de instrução e índices realizada por leitura do conteúdo no GitHub.
+- Testes de runtime/build não foram executados: nenhuma alteração em código executável ou dependências.
+- A validação documental automatizada e a CI devem ser observadas na PR antes da integração.
