@@ -14,7 +14,7 @@ Evitar travamentos perceptíveis durante o jogo, controlar a inicialização/tra
 - Os dados de fase atuais são módulos JavaScript importados estaticamente; não existe nesta slice um catálogo de sprites, texturas, música ou SFX externos sendo decodificados durante a transição.
 - `LoadingOverlay` em `src/ui/loading-overlay.js` fornece estado acessível de preparação, cancelamento antes do bootstrap síncrono, falha, retry e retorno ao menu.
 - O overlay usa um elemento `progress` indeterminado sem atributo `value`. Nenhuma porcentagem é inventada.
-- O bootstrap aguarda a oportunidade de pintura do overlay e então constrói os sistemas síncronos da fase. Não existe duração mínima artificial.
+- O bootstrap cede uma frame visível por duas callbacks `requestAnimationFrame` antes de construir os sistemas síncronos da fase. Isso permite que o overlay seja pintado; não impõe duração mínima artificial nem simula trabalho.
 - `activeDispose`, `TouchControls.dispose()`, `InputManager.dispose()` e `LevelRuntime.unload()` fazem parte do ciclo de encerramento da fase; transições devem encerrar a fase anterior antes de iniciar a próxima.
 
 ## 3. Contrato de loading
