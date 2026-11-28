@@ -350,6 +350,8 @@ async function bootW1L2({ checkpoint = null } = {}) {
 function showStartScreen() {
   activeLoadingOverlay?.dispose();
   activeLoadingOverlay = null;
+  activeDispose?.();
+  activeDispose = null;
   const screen = element('main', 'start-screen');
   const panel = element('section', 'start-panel');
   const eyebrow = element('p', 'start-eyebrow', 'UMA AVENTURA COMEÇA');
@@ -390,7 +392,7 @@ function showStartScreen() {
       void bootW1L2({ checkpoint: state.progress.checkpoint });
     } else {
       campaignSession.beginLevel('w1-l1');
-      bootLevel();
+      void bootLevel();
     }
   });
 }
