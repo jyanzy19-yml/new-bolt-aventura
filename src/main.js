@@ -155,10 +155,10 @@ async function bootW1L2({ checkpoint = null } = {}) {
     }
   };
   const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resizeSurface) : null;
-  resizeObserver?.observe(canvas);
   cleanup.push(() => resizeObserver?.disconnect());
-  window.addEventListener('resize', resizeSurface);
+  resizeObserver?.observe(canvas);
   cleanup.push(() => window.removeEventListener('resize', resizeSurface));
+  window.addEventListener('resize', resizeSurface);
 
   const inputManager = new InputManager({ keyboardBindings: W1_L2_KEYBOARD_BINDINGS });
   cleanup.push(() => inputManager.dispose());
@@ -166,8 +166,8 @@ async function bootW1L2({ checkpoint = null } = {}) {
     inputManager,
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'fire', 'weapon-next', 'interact'],
   });
-  touchControls.mount(screen);
   cleanup.push(() => touchControls.dispose());
+  touchControls.mount(screen);
 
   const levelRuntime = new LevelRuntime();
   cleanup.push(() => levelRuntime.unload());
@@ -502,8 +502,8 @@ async function bootLevel() {
     inputManager,
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'interact'],
   });
-  touchControls.mount(screen);
   cleanup.push(() => touchControls.dispose());
+  touchControls.mount(screen);
 
   const levelRuntime = new LevelRuntime();
   cleanup.push(() => levelRuntime.unload());
