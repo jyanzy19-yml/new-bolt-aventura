@@ -363,8 +363,8 @@ describe('main application flow composition', () => {
     await import('../../src/main.js');
 
     const root = globalThis.__boltTestRoot;
-    expect(findButton(root, 'INICIAR FASE')).not.toBeNull();
-    findButton(root, 'INICIAR FASE').click();
+    expect(findButton(root, 'NOVO JOGO')).not.toBeNull();
+    findButton(root, 'NOVO JOGO').click();
 
     expect(mocks.loops).toHaveLength(1);
     expect(mocks.l1Runtimes).toHaveLength(1);

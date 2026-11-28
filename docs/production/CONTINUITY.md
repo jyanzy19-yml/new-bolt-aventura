@@ -1,36 +1,28 @@
 # BOLT · AVENTURA — Continuity Log
 
-## Snapshot operacional — 2026-11-28 (reconciliação HTML5)
+## Snapshot operacional — 2026-11-28 (HTML5)
 
-- **Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite; Web Audio API e Pointer Events.
-- **Plataforma-alvo:** Android em paisagem. Capacitor permanece candidato de empacotamento, condicionado a ADR/prova técnica; não há APK/instalação Android declarados nesta entrega.
-- **Main baseline das PRs de gameplay/documentação:** `27c34070a9ee1746076a1ca034833a577858b306`. A `main` permanece como fonte de verdade; consultar SHA atual antes de qualquer nova integração.
-- **Branch agregadora de gameplay:** `agent/chatgpt/w1-l2-combat-integration`; PR #165.
-- **HEAD verificado da PR #165:** `a7ab026060e740b0015ff272c46f3f122fcc99f8`.
-- **PR #165:** integra runtime HTML5, W1-L1, fundação de combate e W1-L2. A branch acumula o trabalho-base de #162 e #163; se #165 for escolhida para integração, não mesclar #162/#163 separadamente.
-- **W1-L1:** blockout jogável com câmara de despertar, corredor, pátio, abrigo, objetivos, segredo opcional, patrulha, checkpoint/conclusão e fluxo para W1-L2.
-- **W1-L2:** blockout com avenida, estação, telhados, praça, repetidor, três arquétipos de inimigos, projéteis, armas, dano, checkpoints e respawn. Balanceamento e arte permanecem provisórios.
-- **Correção de interface:** a conclusão de W1-L1 informa que a rota para W1-L2 está liberada; W1-L2 está integrada nesta branch. W1-L3 permanece fora do escopo implementado.
-- **Correção de replay:** os botões REJOGAR W1-L1 e REJOGAR W1-L2 agora reinicializam runtime, jogador, câmera, overlays e input na própria fase, em vez de recarregar a página e devolver o jogador ao menu. W1-L1 recebeu método `reset()` e teste de regressão; W1-L2 reutiliza seu reset já coberto pela suíte.
-- **Teste de composição da aplicação:** `tests/integration/main-flow.test.js` percorre menu → W1-L1 → replay → transição W1-L2 → replay, usando DOM mínimo controlado e serviços de browser/runtime mockados. É cobertura automatizada dos handlers reais de `src/main.js`, não um browser E2E real.
-- **CI da PR #165 no HEAD `a7ab026`:** Web CI SUCCESS (lint, suíte Vitest e build), BOLT documentation validation SUCCESS e CodeQL SUCCESS. Isso valida automação e análise estática conforme os workflows, não uma sessão de jogo manual.
-- **PR #167 — governança HTML5:** Web CI, validação documental e CodeQL SUCCESS no HEAD `9db9774e0b558329d7951069540e87025a5b023c`. Continua aberta; não integrada.
-- **PR #164 — Bíblia Mestre HTML5 e plano de 32 etapas:** Web CI, validação documental e CodeQL SUCCESS no HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`. Além da reconciliação do plano, a antiga diretiva operacional Godot foi substituída por um mandato HTML5/Canvas 2D e a tabela de fontes técnicas foi corrigida. Continua aberta; não integrada.
-- **PR #166 — pacote alternativo W1-L1:** continua incompatível com a variante acumulada em #165. Web CI falhou no HEAD `82eb6e9c2c41950c297e61c212caa8bfe1b207be`, no ESLint: `scripts/levels/validate-level-package.js:539:9`, variável `events` atribuída e nunca utilizada (`no-unused-vars`). Testes e build não foram executados após a falha de lint; documentação e CodeQL passaram. O comentário de revisão já identifica a remoção da declaração como correção mínima. Não integrar até nova execução completa verde e decisão explícita sobre qual variante W1-L1 será mantida.
-- **Ordem documental sugerida, ainda sujeita à autorização do proprietário:** #167 → #164 → #165. A ordem evita que a integração da gameplay reverta os pontos de entrada e os padrões de governança. Não mesclar automaticamente.
-- **Conflitos de produto:** a variante #166 não deve ser combinada com W1-L1/#162/#165 sem decisão explícita sobre layout, dimensões e tutorialização.
-- **Limites de evidência:** o teste de composição usa DOM mínimo e mocks; não comprova renderização, timing ou comportamento em navegador real. Ainda faltam playtest browser visual, WebView, Android físico, FPS, memória, acessibilidade touch e estabilidade térmica. Nenhuma dessas validações é alegada.
-- **Estado de integração:** as PRs #164, #165, #166 e #167 permanecem abertas e não mescladas na última verificação. A autorização de merge continua pertencendo ao proprietário do repositório.
+- **Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Godot/GDScript e artefatos anteriores são históricos, não normativos.
+- **Main HEAD:** `27c34070a9ee1746076a1ca034833a577858b306`. O GitHub permanece como fonte de verdade; confirmar refs antes de cada nova edição.
+- **PR #164 — Bíblia Mestre/plano de 32 etapas:** HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`; Web CI, validação documental e CodeQL SUCCESS. Aberta, não mesclada.
+- **PR #167 — governança HTML5:** HEAD `9db9774e0b558329d7951069540e87025a5b023c`; Web CI, validação documental e CodeQL SUCCESS. Aberta, não mesclada.
+- **PR #165 — vertical slice Cybercore:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, documentação e CodeQL SUCCESS. Inclui runtime Canvas, W1-L1, combate e W1-L2. W1-L1/W1-L2 continuam blockouts e tuning provisório; CI não comprova playtest browser nem Android.
+- **PR #166 — variante alternativa W1-L1:** HEAD `82eb6e9c2c41950c297e61c212caa8bfe1b207be`; Web CI falhou no ESLint por `events` não utilizada em `scripts/levels/validate-level-package.js:539`; testes/build não executados após lint. Incompatível com o layout de W1-L1 escolhido em #165; aguarda correção e decisão explícita.
+- **PR #168 — persistência HTML5 (empilhada sobre #165):** branch `agent/chatgpt/cybercore-persistent-progression`; base `agent/chatgpt/w1-l2-combat-integration`. HEAD de código validado: `a4351cf719dfa258683b80d86a24640db807a754`. Adiciona CampaignSession, Novo Jogo/Continuar, persistência W1-L1→W1-L2, checkpoint W1-L2, proteção de saves e testes. Web CI SUCCESS (26 arquivos/196 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. A PR permanece aberta e empilhada sobre #165.
+- **PRs abertas:** #164, #165, #166, #167 e #168. Nenhuma foi mesclada. A PR #168 depende da #165 e não deve ser integrada diretamente em `main` antes da sua base.
+- **Documentação operacional:** `stage-status.md` e `implementation-tracker.md` foram reconciliados para apresentar a stack HTML5 ativa e classificar o ledger Godot como histórico não normativo.
+- **Persistência:** o envelope versionado e CampaignSaveStore já existiam; #168 conecta o domínio CampaignProgress ao menu e aos marcos de campanha. O escopo atual cobre somente W1-L1/W1-L2, não as 42 fases.
+- **Limites de evidência:** nenhuma validação browser manual, WebView, Android físico, FPS, memória, temperatura, lifecycle OEM ou encerramento forçado é alegada. CI L2 e testes DOM mockados não substituem essas etapas.
 
 ## Próximas ações verificáveis
 
-1. **Gate manual da vertical slice:** executar no navegador a jornada menu → W1-L1 → transição → W1-L2; validar rota principal, interação com objetivos, combate, troca de armas, dano, checkpoint, respawn, derrota, conclusão e replay de ambas as fases. Registrar ambiente, passos, resultados e defeitos reproduzíveis.
-2. **Gate mobile separado:** validar controles multitouch, hit targets, pausa, blur, visibilitychange, resize, orientação e disposal em navegador Android/WebView; medir FPS, frame time, memória e comportamento térmico em dispositivos-alvo.
-3. **Revisão técnica final da PR #165:** conferir os contratos entre input, motor do jogador, colisão, combate, runtime de fase, renderer e ciclo de vida; corrigir somente findings reproduzíveis e cobertos por testes.
-4. **Resolver PR #166:** aguardar a correção do autor na branch Claude, exigir CI completa verde e obter decisão de produto sobre a variante W1-L1. Não editar a branch do outro escritor nem combinar os dois layouts por conveniência.
-5. **Integração documental:** após autorização explícita, integrar #167 e #164 na ordem aprovada; então atualizar a base da PR #165 e revalidar todos os workflows antes de qualquer merge.
-6. **Próximo escopo de produção:** somente após aceite da vertical slice, especificar e implementar persistência de campanha/configurações, fluxo de loading e áudio com base nos contratos da Bíblia Mestre HTML5; não inventar comportamento divergente do documento normativo.
-7. **Plataforma:** produzir ADR e prova técnica para decidir Capacitor/WebView; APK, instalação e teste físico Android são gates separados. Não declarar release ou performance validada antes das medições.
+1. Confirmar lint, Vitest, build, documentação e CodeQL no HEAD mais recente da PR #168; corrigir toda falha reproduzível e repetir a CI.
+2. Revisar o diff de #168, especialmente New Game/Continue, transição W1-L1→W1-L2, checkpoint persistido, recuperação de save e falha de storage.
+3. Executar playtest browser manual da jornada menu → W1-L1 → conclusão → W1-L2 → combate → checkpoint → derrota/respawn → conclusão/replay.
+4. Validar multitouch, pausa, blur, visibilitychange, resize, disposal e save/load em WebView/Android físico; registrar aparelho, build, passos e medições.
+5. Após autorização explícita, integrar #167 → #164 → #165 → #168. Depois do merge de #165, retargetar #168 para `main` e executar CI final novamente.
+6. Não iniciar W1-L3 sobre uma base de gameplay que ainda não tenha passado pelo playtest manual e aceite da vertical slice.
+7. Completar loading HTML5, áudio e prova técnica de empacotamento Android por etapas separadas; Capacitor permanece candidato até ADR/prova.
 
 ## Registro histórico — BOLT-001 W1-L1 (snapshot anterior à integração de W1-L2)
 

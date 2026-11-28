@@ -18,6 +18,8 @@ import { Camera2D } from './rendering/camera-2d.js';
 import { CanvasSurface } from './rendering/canvas-surface.js';
 import { W1L1CanvasRenderer } from './rendering/w1-l1-canvas-renderer.js';
 import { W1L2CanvasRenderer } from './rendering/w1-l2-canvas-renderer.js';
+import { CampaignSession } from './persistence/campaign-session.js';
+import { CampaignSaveStore } from './persistence/campaign-save-store.js';
 
 const LOGICAL_WIDTH = 800;
 const LOGICAL_HEIGHT = 450;
@@ -26,6 +28,18 @@ let activeDispose = null;
 
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
 
+function createCampaignSession() {
+  try {
+    return new CampaignSession({
+      store: new CampaignSaveStore({ storage: globalThis.localStorage }),
+    });
+  } catch {
+    return new CampaignSession();
+  }
+}
+
+const campaignSession = createCampaignSession();
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -33,8 +47,21 @@ function element(tag, className, text) {
   return node;
 }
 
+function createSaveWarning(screen) {
+  const warning = element('p', 'game-status', '');
+  warning.hidden = true;
+  screen.appendChild(warning);
+  const refresh = () => {
+    const error = campaignSession.snapshot.lastError;
+    warning.hidden = !error;
+    warning.textContent = error ? `SAVE NÃO CONFIRMADO // ${error.message}` : '';
+  };
+  refresh();
+  return refresh;
+}
 
-function bootW1L2() {
+
+function bootW1L2({ checkpoint = null } = {}) {
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -82,6 +109,7 @@ function bootW1L2() {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay, defeatOverlay);
   root.replaceChildren(screen);
+  const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
     logicalWidth: LOGICAL_WIDTH,
@@ -109,9 +137,17 @@ function bootW1L2() {
   const level = levelRuntime.load(validateW1L2Content(W1_L2));
   const collisionWorld = createLevelCollisionWorld(level);
   const combatSystem = new CombatSystem({ collisionWorld, worldBounds: level.bounds });
-  const gameRuntime = new W1L2GameRuntime({ level, combatSystem });
+  const initialCheckpoint = checkpoint?.levelId === 'w1-l2'
+    ? { checkpointId: checkpoint.checkpointId, position: checkpoint.position }
+    : null;
+  const gameRuntime = new W1L2GameRuntime({
+    level,
+    combatSystem,
+    checkpoint: initialCheckpoint,
+  });
+  const initialSpawn = gameRuntime.snapshot.respawnPosition ?? level.spawn;
   const playerMotor = new PlayerMotor({
-    body: { x: level.spawn.x, y: level.spawn.y, width: 30, height: 46 },
+    body: { x: initialSpawn.x, y: initialSpawn.y, width: 30, height: 46 },
     collisionWorld,
     config: W1_L2_PLAYER_TUNING,
   });
@@ -143,6 +179,8 @@ function bootW1L2() {
   let paused = false;
   let disposed = false;
   let defeated = false;
+  let completionPersisted = false;
+  let persistedCheckpointId = initialCheckpoint?.checkpointId ?? null;
 
   const pauseGame = () => {
     if (paused || disposed || gameRuntime.snapshot.completed || defeated) return;
@@ -164,7 +202,11 @@ function bootW1L2() {
   pauseButton.addEventListener('click', () => paused ? resumeGame() : pauseGame());
   resumeButton.addEventListener('click', resumeGame);
   restartButton.addEventListener('click', () => {
+    campaignSession.beginLevel('w1-l2');
+    refreshSaveWarning();
     const state = gameRuntime.reset();
+    completionPersisted = false;
+    persistedCheckpointId = null;
     sceneRuntime.reset({
       x: level.spawn.x,
       y: level.spawn.y,
@@ -202,6 +244,11 @@ function bootW1L2() {
     update: (deltaSeconds) => {
       sceneRuntime.update(deltaSeconds);
       const state = gameRuntime.update(deltaSeconds, sceneRuntime.playerSnapshot, latestInputFrame);
+      if (state.checkpointId && state.checkpointId !== persistedCheckpointId) {
+        campaignSession.setCheckpoint('w1-l2', state.checkpointId, state.respawnPosition);
+        persistedCheckpointId = state.checkpointId;
+        refreshSaveWarning();
+      }
       renderer.setState(state);
       if (state.combat.playerDefeated && !defeated) {
         defeated = true;
@@ -215,6 +262,11 @@ function bootW1L2() {
     render: (alpha) => {
       sceneRuntime.render(alpha);
       if (gameRuntime.snapshot.completed) {
+        if (!completionPersisted) {
+          campaignSession.completeLevel('w1-l2');
+          completionPersisted = true;
+          refreshSaveWarning();
+        }
         completionOverlay.hidden = false;
         pauseButton.hidden = true;
         inputManager.setEnabled(false);
@@ -268,13 +320,43 @@ function showStartScreen() {
   const title = element('h1', 'start-title', 'BOLT · AVENTURA');
   const phase = element('h2', 'start-phase', 'DESPERTAR ENTRE RUÍNAS');
   const copy = element('p', 'start-copy', 'BOLT desperta em Cybercore sem memória. Um sinal fragmentado aponta o caminho para fora das ruínas.');
-  const start = element('button', 'primary-button', 'INICIAR FASE');
+  const start = element('button', 'primary-button', 'NOVO JOGO');
   start.type = 'button';
+  const continueButton = element('button', 'primary-button', 'CONTINUAR');
+  continueButton.type = 'button';
+  const sessionState = campaignSession.snapshot;
+  continueButton.hidden = !sessionState.canContinue || !sessionState.resumeLevelId;
+  const saveNoticeText = sessionState.saveStatus === 'unsupported'
+    ? 'SAVE DE VERSÃO MAIS NOVA DETECTADO. OS DADOS FORAM PRESERVADOS.'
+    : sessionState.saveStatus === 'corrupt'
+      ? 'SAVE CORROMPIDO. UM NOVO JOGO SÓ SUBSTITUIRÁ ESSA CÓPIA APÓS SUA ESCOLHA.'
+      : sessionState.saveStatus === 'unavailable'
+        ? 'ARMAZENAMENTO INDISPONÍVEL. O PROGRESSO DESTA SESSÃO NÃO SERÁ PERSISTIDO.'
+        : sessionState.saveStatus === 'save-failed'
+          ? 'FALHA AO SALVAR. O PROGRESSO NÃO FOI CONFIRMADO.'
+          : sessionState.canContinue
+            ? `PROGRESSO DISPONÍVEL — ${sessionState.progress.currentLevelId.toUpperCase()}.`
+            : 'NENHUM PROGRESSO SALVO.';
+  const saveNotice = element('p', 'start-copy', saveNoticeText);
   const controls = element('p', 'start-controls', 'TECLADO: A/D ou setas · Espaço: pular · Shift/C: Dash · E: interagir · P: pausar');
-  panel.append(eyebrow, title, phase, copy, start, controls);
+  panel.append(eyebrow, title, phase, copy, start, continueButton, saveNotice, controls);
   screen.appendChild(panel);
   root.replaceChildren(screen);
-  start.addEventListener('click', () => bootLevel());
+  start.addEventListener('click', () => {
+    campaignSession.startNewGame();
+    bootLevel();
+  });
+  continueButton.addEventListener('click', () => {
+    const state = campaignSession.snapshot;
+    if (!state.canContinue || !state.resumeLevelId) return;
+    if (state.resumeLevelId === 'w1-l2') {
+      campaignSession.beginLevel('w1-l2');
+      bootW1L2({ checkpoint: state.progress.checkpoint });
+    } else {
+      campaignSession.beginLevel('w1-l1');
+      bootLevel();
+    }
+  });
 }
 
 function bootLevel() {
@@ -315,6 +397,7 @@ function bootLevel() {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay);
   root.replaceChildren(screen);
+  const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
     logicalWidth: LOGICAL_WIDTH,
@@ -374,6 +457,7 @@ function bootLevel() {
   let loop = null;
   let paused = false;
   let disposed = false;
+  let completionPersisted = false;
 
   const pauseGame = () => {
     if (paused || disposed || gameRuntime.snapshot.completed) return;
@@ -395,7 +479,10 @@ function bootLevel() {
   pauseButton.addEventListener('click', () => paused ? resumeGame() : pauseGame());
   resumeButton.addEventListener('click', resumeGame);
   restartButton.addEventListener('click', () => {
+    campaignSession.beginLevel('w1-l1');
+    refreshSaveWarning();
     const state = gameRuntime.reset();
+    completionPersisted = false;
     sceneRuntime.reset({
       x: level.spawn.x,
       y: level.spawn.y,
@@ -412,6 +499,7 @@ function bootLevel() {
     loop.start();
   });
   continueButton.addEventListener('click', () => {
+    campaignSession.beginLevel('w1-l2');
     activeDispose?.();
     bootW1L2();
   });
@@ -433,6 +521,11 @@ function bootLevel() {
     render: (alpha) => {
       sceneRuntime.render(alpha);
       if (gameRuntime.snapshot.completed) {
+        if (!completionPersisted) {
+          campaignSession.completeLevel('w1-l1', { nextLevelId: 'w1-l2' });
+          completionPersisted = true;
+          refreshSaveWarning();
+        }
         completionOverlay.hidden = false;
         pauseButton.hidden = true;
         inputManager.setEnabled(false);

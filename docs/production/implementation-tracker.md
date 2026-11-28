@@ -1,14 +1,55 @@
-# Snapshot do plano de 32 etapas — 27/11/2026
+# Rastreador operacional — stack HTML5
 
-Plano operacional primário: [32-stage-production-plan.md](32-stage-production-plan.md).  
-Matriz de 26 etapas: registro histórico e crosswalk; preservar IDs e evidências antigas.  
-Main HEAD no início da consolidação: `79023eabb6b31bccc456d3a2d005731733e8444e`. As unidades de contrato da Etapa 14 antes separadas nas PRs #93–#96 foram reunidas nesta branch para validação integrada, evitando conflitos de documentação e workflow.
+**Atualização:** 2026-11-28  
+**Main baseline verificado:** `27c34070a9ee1746076a1ca034833a577858b306`.  
+**Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Godot/GDScript, cenas, autoloads, exportações APK antigas e seus testes permanecem apenas como histórico, sem autoridade sobre a reconstrução atual.  
+**Plano primário:** [32-stage-production-plan.md](32-stage-production-plan.md).  
+**Regra:** estados abaixo se referem à stack HTML5 e às branches/PRs explicitamente citadas. CI não equivale a playtest manual, WebView ou validação Android física.
 
-**Migração de estado:** novas Etapas 01–04 preservam o estado concluído das antigas 01–04, com limite L2. A antiga Etapa 05 (recursos/loading) migra para a nova Etapa 29 e continua EM ANDAMENTO. Novas Etapas 05–09 são trabalho artístico novo e não herdam conclusão. Nenhuma outra etapa herda status apenas por equivalência temática.
+## Snapshot de execução HTML5
 
-**Ownership:** ChatGPT — arquitetura, sistemas centrais, integração, Android/performance, QA e criação dos assets visuais sujeitos à aprovação do usuário. Claude — frentes autorizadas de fases, inimigos/chefes, interativos, UI/conteúdo visual e sistemas independentes, em branch/PR isolada; não integrar assets não aprovados.
+| Subsistema | Estado | Implementação/evidência atual | Pendência principal |
+|---|---|---|---|
+| Bootstrap e aplicação | IMPLEMENTADO (L2 parcial) | Vite, ES Modules, entrypoint `src/main.js`, menu inicial e composição de fases na PR #165 | Loading robusto, tratamento de erro de boot e teste visual browser |
+| Loop e renderização | IMPLEMENTADO (L2 parcial) | Fixed-step 60 Hz, CanvasSurface, viewport/câmera e renderers W1-L1/W1-L2 na PR #165 | Profiling em dispositivos reais e regressão visual |
+| Input e controles touch | IMPLEMENTADO (L2 parcial) | InputManager, ActionBuffer e TouchControls com Pointer Events/multitouch | Teste manual de combinações touch, interrupções e WebView |
+| Movimento e física | IMPLEMENTADO (L2 parcial) | PlayerMotor, colisão AABB, salto variável/duplo, buffer/coyote e Dash | Tuning/feel, acessibilidade e playtest Android |
+| W1-L1 — Despertar entre Ruínas | IMPLEMENTADO como blockout | Geometria, objetivos, segredo, patrulha, checkpoint/conclusão e transição para W1-L2 na PR #165 | Arte final, balanceamento, playtest e aceite de fase |
+| Combate | IMPLEMENTADO (tuning provisório) | Pistola Crono, Tríplice Prisma, Laser Nexo, projéteis, dano, saúde, invulnerabilidade e limites de entidades na PR #165 | Balanceamento, feedback final, acessibilidade e playtest |
+| W1-L2 — Ruas sem Sinal | IMPLEMENTADO como blockout | Avenida, estação, telhados, praça, repetidor, três arquétipos, projéteis, checkpoints e respawn na PR #165 | Arte final, ajuste de encontros, playtest e aceite de fase |
+| Progresso de campanha | IMPLEMENTADO em domínio; integração de runtime EM VALIDAÇÃO | `CampaignProgress`, `CampaignSaveStore` e envelope versionado já existem; branch `agent/chatgpt/cybercore-persistent-progression` adiciona `CampaignSession`, Novo Jogo/Continuar e persistência de checkpoints | CI da branch, revisão de fluxo, browser/WebView e Android físico |
+| Save e integridade | IMPLEMENTADO em módulo; integração parcial | Dois slots, read-back, recuperação e proteção de schema futuro; novos testes de domínio e sessão adicionados | Quota/permissões WebView, encerramento forçado e migração futura |
+| Menu e UX | EM ANDAMENTO | Menu inicial, pausa, derrota, conclusão; Novo Jogo/Continuar na branch de persistência | Menu completo, configurações, loading, acessibilidade e safe areas |
+| Inimigos e IA | EM ANDAMENTO | Patrulha e três arquétipos provisórios com telegraph/disparo em W1-L2 | Arquitetura reutilizável, variedade canônica, tuning e chefes |
+| Narrativa | EM ANDAMENTO | Abertura de Cybercore e mensagens de NEXO em W1-L1/W1-L2 | Roteiro completo, flags globais, NPCs e cutscenes |
+| Áudio | NÃO INICIADO | Nenhum pacote final de áudio integrado nesta slice | Pipeline, assets licenciados/originais, mix e lifecycle |
+| Android/WebView | NÃO INICIADO | Android em paisagem é alvo; Capacitor ainda é candidato | ADR/prova técnica, instalação, touch, safe areas e aparelho identificado |
+| Performance | NÃO INICIADO | Loop fixo e limites de entidades existem, mas não constituem profiling | Instrumentação e baselines CPU/GPU/memória/frame-time em aparelhos |
+| QA de campanha | EM ANDAMENTO | Vitest, ESLint, Vite build, testes de subsistemas e validação documental via CI | Playthrough browser, WebView, regressão visual e matriz das 42 fases |
 
-**Restrições preservadas:** Gate 1 em andamento; W1-L1/W1-L2 blockouts; validação Android física pendente; não alterar schema, IDs, Dash, física, InputMap, canon ou decisões de display por causa da migração.
+## Estado das entregas e PRs
+
+- **PR #164:** Bíblia Mestre HTML5 e plano de 32 etapas; Web CI, documentação e CodeQL SUCCESS no HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`. Aberta, não mesclada.
+- **PR #167:** governança/limpeza documental HTML5; os três checks SUCCESS no HEAD `9db9774e0b558329d7951069540e87025a5b023c`. Aberta, não mesclada.
+- **PR #165:** vertical slice W1-L1/W1-L2; HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, documentação e CodeQL SUCCESS. Aberta, não mesclada.
+- **PR #168:** persistência HTML5 empilhada sobre #165. No commit de código `a4351cf719dfa258683b80d86a24640db807a754`, Web CI SUCCESS (26 arquivos de teste/196 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. PR #168 permanece aberta e empilhada sobre #165; browser e Android físico não foram validados.
+- **PR #166:** variante de conteúdo W1-L1 incompatível com #165 e bloqueada por erro ESLint `no-unused-vars` em `scripts/levels/validate-level-package.js:539`. Não integrar até correção, CI completa e decisão explícita de produto.
+
+## Regras de classificação
+
+- **IMPLEMENTADO** significa código presente; não significa validado.
+- **VALIDADO** exige critérios e evidências da stack atual, branch e ambiente identificados.
+- Blockout, placeholder e tuning provisório nunca são arte final aprovada.
+- Não transferir status de Godot para HTML5 por equivalência de nome de sistema.
+- Não declarar save global de campanha: a integração atual cobre apenas W1-L1/W1-L2.
+- Não declarar Android exportado/instalado, FPS, memória ou temperatura sem artefato/medição correspondente.
+- O usuário mantém autoridade de merge, canon, decisões materiais e aprovação de assets.
+
+---
+
+## Registro histórico — implementações e decisões da stack Godot (não normativo)
+
+O conteúdo abaixo foi preservado para rastreabilidade histórica. Não descreve a arquitetura executável atual e não deve orientar novas implementações HTML5. Consulte `MASTER_DIRECTIVE.md`, a Bíblia Mestre HTML5 e o plano de 32 etapas para decisões vigentes.
 
 ---
 

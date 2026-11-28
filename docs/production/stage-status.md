@@ -1,52 +1,55 @@
-# Snapshot operacional vigente — adoção do plano de 32 etapas (27/11/2026)
+# Snapshot operacional HTML5 — 2026-11-28
 
-**Main HEAD no início desta consolidação:** `79023eabb6b31bccc456d3a2d005731733e8444e`. Contratos de recuperação da Etapa 14 reunidos na branch de integração; CI combinado pendente.  
-**PR #73:** formalizou o plano de 32 etapas e o pipeline de aprovação visual; merge commit `d90ac2c78e96b32233f8d003ea6673a38079ecb3`.
-**Plano primário:** [32-stage-production-plan.md](32-stage-production-plan.md). A matriz de 26 etapas permanece como histórico/crosswalk, não como plano operacional primário.  
-**Etapas novas 01–04:** concluídas no nível automatizado/documental L2 descrito nas evidências históricas; isso não aprova Gate 1 nem QA Android físico.  
-**Nova Etapa 29:** EM ANDAMENTO — recebe o trabalho da antiga Etapa 05 sobre recursos, carregamento, ciclo de vida e instrumentação. PR #69, #70, #71 e #72 integradas; medições físicas ainda pendentes.  
-**Novas Etapas 05–09:** NÃO INICIADAS — direção de arte, guia técnico e produção visual ainda precisam ser executados. A criação visual deverá ser apresentada ao usuário e aprovada antes de integração.  
-**Gate 1:** EM ANDAMENTO. W1-L1 e W1-L2 permanecem blockouts. Instalação, touch, safe areas, barras, FPS, memória, temperatura e lifecycle ainda carecem de validação Android física.  
-**PR #72:** integrada por squash antes deste plano; teste determinístico de overflow do buffer de 600 amostras. Godot Validation `45969491642` e Android Debug Export `45969491660` SUCCESS no HEAD da PR. Isso não é profiling físico.
+**Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Godot/GDScript e seus artefatos permanecem apenas como histórico não normativo.  
+**Main HEAD verificado:** `27c34070a9ee1746076a1ca034833a577858b306`. Nenhuma PR abaixo foi mesclada nesta atualização.  
+**Plano operacional:** [32-stage-production-plan.md](32-stage-production-plan.md). A matriz de 26 etapas permanece histórica/crosswalk.
 
-## Estado inicial das 32 etapas
+## Branches e evidências atuais
 
-| Etapa | Estado no checkpoint de adoção | Fundamentação |
+- **PR #164 — Bíblia Mestre HTML5/plano de 32 etapas:** HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`; Web CI, documentação e CodeQL SUCCESS. PR aberta, não integrada.
+- **PR #167 — governança HTML5:** HEAD `9db9774e0b558329d7951069540e87025a5b023c`; Web CI, documentação e CodeQL SUCCESS. PR aberta, não integrada.
+- **PR #165 — vertical slice Cybercore W1-L1/W1-L2:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, validação documental e CodeQL SUCCESS. Blockout/placeholder, sem playtest browser ou Android físico declarado.
+- **PR #168 — persistência HTML5, empilhada sobre #165:** branch `agent/chatgpt/cybercore-persistent-progression`; base `agent/chatgpt/w1-l2-combat-integration`. No commit de código `a4351cf719dfa258683b80d86a24640db807a754`, Web CI SUCCESS (lint, 26 arquivos de teste/196 testes e build), documentação SUCCESS e CodeQL SUCCESS. PR aberta, empilhada sobre #165; browser e Android físico permanecem pendentes.
+- **PR #166 — variante alternativa W1-L1:** bloqueada pelo ESLint em `scripts/levels/validate-level-package.js:539` (variável `events` não utilizada). Incompatível com a variante W1-L1 de #165; não combinar sem decisão de produto.
+
+## Estado atual das 32 etapas
+
+| Etapa | Estado HTML5 | Fundamentação e limite |
 |---:|---|---|
-| 01 | VALIDADA (L2 documental/estático) | Auditoria histórica preservada; não equivale a QA físico |
-| 02 | VALIDADA (L2 documental) | Requisitos, GAPs e conflitos documentais rastreados |
-| 03 | VALIDADA (L2 documental) | Baseline arquitetural e contratos mapeados |
-| 04 | VALIDADA (L2) | Boot, SceneFlow, SaveSystem, CampaignProgress e LoadingOverlay endurecidos |
-| 05 | NÃO INICIADA | Nova etapa de direção de arte global |
-| 06 | NÃO INICIADA | Guia técnico de assets a formalizar |
-| 07 | NÃO INICIADA | Concept final de BOLT depende de produção e aprovação |
-| 08 | NÃO INICIADA | Spritesheets finais dependem da Etapa 07 |
-| 09 | NÃO INICIADA | Kit visual inicial de UI/HUD depende de aprovação |
-| 10 | EM ANDAMENTO | BoltPlayer e componentes existem; personagem final ainda não consolidado |
-| 11 | EM ANDAMENTO | Movimento, Dash e touch possuem base/testes; feel e Android físico pendentes |
-| 12 | EM ANDAMENTO | Estados/feedback parciais; animações finais dependem de assets aprovados |
-| 13 | EM ANDAMENTO | Camera2D e componentes espaciais existem; validação visual/device incompleta |
-| 14 | EM ANDAMENTO | Vida, checkpoints, pickups e progressão parciais |
-| 15 | EM ANDAMENTO | Componentes de inimigo-base existem; arquitetura completa não fechada |
-| 16 | NÃO INICIADA | Produção visual de inimigos aguarda direção e aprovação |
-| 17 | EM ANDAMENTO | Patrulha simples provisória; IA/arquetipagem incompletas |
-| 18 | NÃO INICIADA | Dossiers/concepts dos sete chefes pendentes |
-| 19 | NÃO INICIADA | Arenas e confrontos finais não identificados |
-| 20 | EM ANDAMENTO | Blueprint de 42 fases existe; rastreabilidade/integração completa pendente |
-| 21 | NÃO INICIADA | Concepts visuais dos sete mundos pendentes |
-| 22 | NÃO INICIADA | Tilesets e kits finais não identificados; blockouts não contam como arte final |
-| 23 | EM ANDAMENTO | W1-L1/W1-L2 em blockout; demais fases não construídas |
-| 24 | EM ANDAMENTO | Componentes reutilizáveis existem; integração e exploração da campanha parciais |
-| 25 | EM ANDAMENTO | Abertura/tutorial e progressão inicial existem; arco completo pendente |
-| 26 | EM ANDAMENTO | Menu/HUD/Loading existem em estágio parcial; UX completa pendente |
-| 27 | NÃO INICIADA | Áudio final de campanha não identificado |
-| 28 | EM ANDAMENTO | Export Android CI existe; instalação, safe areas, barras e lifecycle físico pendentes |
-| 29 | EM ANDAMENTO | Antiga Etapa 05 migrada; instrumentação/política documental integradas, baseline físico pendente |
-| 30 | EM ANDAMENTO | CI/regressões existentes; QA integral 42 fases e validação física pendentes |
-| 31 | NÃO INICIADA | Polimento final depende de conteúdo e arte aprovados |
-| 32 | NÃO INICIADA | Release Candidate e auditoria final não iniciados |
+| 01 | VALIDADA (L2 documental/estático em PRs abertas) | Auditoria e inventário do repositório; não equivale a validação de runtime ou dispositivo |
+| 02 | VALIDADA (L2 documental em PR #164) | Bíblia Mestre, requisitos e plano operacional reconciliados; PR não mesclada |
+| 03 | VALIDADA (L2 documental em PRs #164/#167) | Stack, ownership, contratos e padrão operacional HTML5 documentados |
+| 04 | EM ANDAMENTO | SaveStore/CampaignProgress já existem; integração CampaignSession e fluxo Novo Jogo/Continuar/checkpoint está em branch empilhada, ainda sem CI; loading completo e prova Android pendentes |
+| 05 | NÃO INICIADA | Direção de arte global HTML5 ainda não produzida/aprovada |
+| 06 | NÃO INICIADA | Guia técnico final de spritesheets/assets ainda pendente |
+| 07 | NÃO INICIADA | Concept oficial de BOLT aguarda produção e aprovação explícita |
+| 08 | NÃO INICIADA | Spritesheets finais dependem da aprovação da Etapa 07 |
+| 09 | NÃO INICIADA | Kit visual final de UI/HUD aguarda direção e aprovação |
+| 10 | EM ANDAMENTO | PlayerMotor e composição de cena HTML5 existem; tuning e arte final provisórios |
+| 11 | EM ANDAMENTO | Física, salto, Dash e controles touch têm base/testes; feel e multitouch em Android físico não validados |
+| 12 | EM ANDAMENTO | Estados e feedback funcionais parciais; animações finais dependem de assets aprovados |
+| 13 | EM ANDAMENTO | Camera2D, viewport e colisões existem; enquadramento e comportamento mobile ainda sem playtest físico |
+| 14 | EM ANDAMENTO | Saúde, dano, checkpoints e respawn parciais; persistência integrada está em branch aguardando CI |
+| 15 | EM ANDAMENTO | Inimigos e combate existem na slice W1-L2; arquitetura geral e contratos de campanha incompletos |
+| 16 | NÃO INICIADA | Concepts/sprites de inimigos aguardam direção de arte e aprovação |
+| 17 | EM ANDAMENTO | Patrulha e disparo telegráfico provisórios; IA/arquetipagem final pendentes |
+| 18 | NÃO INICIADA | Dossiers e concepts dos sete chefes pendentes |
+| 19 | NÃO INICIADA | Arenas e confrontos finais não implementados |
+| 20 | VALIDADA (L2 documental em PR #164) | Matriz de 42 fases e estrutura de campanha documentadas; integração jogável completa pendente |
+| 21 | NÃO INICIADA | Direção visual/concepts dos sete mundos pendentes |
+| 22 | NÃO INICIADA | Tilesets e kits ambientais finais pendentes |
+| 23 | EM ANDAMENTO | W1-L1 e W1-L2 são blockouts na PR #165; W1-L3+ não pertencem à slice atual |
+| 24 | EM ANDAMENTO | Interações e segredos básicos existem; catálogo de obstáculos/exploração da campanha incompleto |
+| 25 | EM ANDAMENTO | Abertura, tutorial e mensagens de NEXO parciais; arco narrativo/cutscenes completos pendentes |
+| 26 | EM ANDAMENTO | Menu inicial e pausa existem; Novo Jogo/Continuar em implementação na branch de persistência; menus/configurações completos pendentes |
+| 27 | NÃO INICIADA | Áudio final, trilhas e efeitos de campanha não integrados |
+| 28 | NÃO INICIADA | Capacitor permanece candidato; prova WebView, pacote, instalação e validação física Android pendentes |
+| 29 | NÃO INICIADA | Baseline HTML5 de CPU/GPU/memória/frame-time em dispositivo ainda não produzido; instrumentação física não comprovada |
+| 30 | EM ANDAMENTO | Lint/testes/build e regressões automatizadas existem; QA visual/browser, WebView e validação das 42 fases incompletos |
+| 31 | NÃO INICIADA | Polimento final depende de conteúdo, arte e áudio aprovados |
+| 32 | NÃO INICIADA | Auditoria final e Release Candidate não iniciados |
 
-Os estados são um snapshot inicial, não percentuais. Atualizar somente com evidências novas. A correspondência histórica 26→32 está documentada no plano mestre.
+**Gate 1:** EM ANDAMENTO. A slice W1-L1→W1-L2 ainda precisa de CI final, playtest browser manual e validação Android/WebView separada. Nenhum status acima herda validação Godot antiga. Estados são evidência por stack/branch, não percentuais.
 
 ---
 
