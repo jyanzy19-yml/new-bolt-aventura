@@ -492,3 +492,12 @@ Esta revisão posterior ao inventário inicial foi realizada em branch isolada `
 - Revisão dos arquivos de instrução e índices realizada por leitura do conteúdo no GitHub.
 - Testes de runtime/build não foram executados: nenhuma alteração em código executável ou dependências.
 - A validação documental automatizada e a CI devem ser observadas na PR antes da integração.
+
+
+## Correção de compatibilidade documental — 28/11/2026
+
+A primeira execução de CI da PR #167 identificou uma referência histórica quebrada em `docs/production/implementation-tracker.md`, que ainda aponta para `docs/technical/06-godot-project-foundation.md`. O tracker é um registro histórico extenso e possui ownership concorrente na PR #165; por isso, esta branch não altera esse arquivo. Em vez disso, o caminho antigo foi preservado como um **stub de compatibilidade não normativo**, que informa a obsolescência do conteúdo e encaminha o leitor ao arquivo histórico e ao padrão HTML5 vigente. O stub não contém instruções Godot executáveis.
+
+- Falha original observada: `scripts/validate_project_docs.py` — 1 link local quebrado.
+- Correção aplicada nesta branch: restaurar o caminho como aviso histórico, sem reintroduzir a especificação Godot.
+- Estado da revalidação: aguardando nova execução de CI; não declarar a falha resolvida até o workflow confirmar sucesso.
