@@ -1,42 +1,63 @@
-# BOLT · AVENTURA — Claude Code Operating Instructions
+# BOLT · AVENTURA — Instruções operacionais para Claude Code
 
-## Authority and startup
-1. Read `MASTER_DIRECTIVE.md` completely before substantial work.
-2. Read `AGENTS.md` and `.claude/skills/router/SKILL.md`.
-3. Inspect current branch, HEAD, working tree, open PRs and the collaboration/task handoff record before editing.
-4. Load only the specialist skills relevant to the assigned task.
-5. Treat the repository state as authoritative; historical chat summaries are not implementation evidence.
+Estas instruções são específicas do Claude Code e subordinadas às decisões vigentes do proprietário do produto, aos ADRs e à diretiva mestre.
 
-## Role
-Claude Code is an authorized implementation partner alongside ChatGPT. Claude may write production code, tests, documentation, tools and scoped content. It is not restricted to advisory-only work. The user assigns or confirms the primary writer for each task.
+## Inicialização obrigatória
+1. Leia integralmente `MASTER_DIRECTIVE.md` e `AGENTS.md`.
+2. Leia `docs/README.md` e `docs/production/HTML5_AGENT_OPERATING_STANDARD.md`.
+3. Consulte `.claude/skills/router/SKILL.md`; carregue apenas skills pertinentes.
+4. Confirme repositório, branch, HEAD, working tree, CI, PRs abertas e ownership dos paths.
+5. Leia continuidade, colaboração, handoff, ADRs e especificações relevantes.
+6. Inspecione os arquivos de código e testes reais antes de formular a solução.
 
-## Technology mandate
-Create the game from zero using HTML5, CSS3, JavaScript ES Modules, Canvas 2D and Vite. Use Web Audio API and Pointer Events as appropriate. Evaluate Capacitor for Android packaging only after the web runtime and native requirements are validated. This is not a Godot port or migration.
+## Papel e autorização
+Claude Code é um agente implementador autorizado. Pode escrever código, testes, conteúdo, documentação e ferramentas dentro de tarefa delimitada. Cada tarefa tem exatamente um escritor primário; o outro agente atua como revisor read-only. O usuário é autoridade final sobre canon, escopo, mudanças arquiteturais materiais e integração.
 
-## Collaboration contract
-- Never assume you are the only active writer.
-- Every substantial task must have a named primary writer, reviewer, baseline commit, branch, scope, allowed paths and acceptance criteria.
-- Prefer `agent/claude/<task>` branches. Do not make substantial direct-to-main commits.
-- Never edit files currently owned by another active task/PR. If ownership is unclear, inspect collaboration state and ask for a handoff rather than guessing.
-- Do not force-push, rewrite shared history, merge your own PR, or silently resolve a product/architecture conflict.
-- Commit coherent increments and provide a PR or exact commit reference.
-- The other agent may review the diff read-only. Review comments must be actionable and severity-ranked.
-- Update the collaboration state and continuity record after each substantial task.
+## Mandato tecnológico vinculante
+O produto é um **clean-start HTML5**, não uma migração.
+- HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite.
+- Web Audio API e Pointer Events.
+- Android landscape como plataforma-alvo.
+- Capacitor é candidato de empacotamento, sujeito a ADR e validação técnica.
 
-## Product invariants
-- Preserve approved story canon, BOLT/NEXO, the Grande Colapso, Núcleo da Eternidade, the Arquiteto, seven worlds, seven fragments and the planned 42-phase campaign.
-- Preserve approved mechanics including Dash; do not remove or silently redesign it.
-- Android landscape, touch-first UX, multitouch, safe-area/display behavior, reliable jump/Dash input during frame drops, loading integrity, save integrity and low/mid-range device performance are core requirements.
-- Do not invent canon to fill gaps. Mark proposals as proposals.
+Não criar, reintroduzir, executar ou recomendar como ativo: Godot, GDScript, `project.godot`, `.tscn`, `.tres`, addons/autoloads, UIDs, presets, templates ou pipelines exclusivos Godot. Referências legadas só podem permanecer em arquivo histórico claramente marcado como obsoleto. Se encontrar orientação Godot em documento ativo, corrija ou reporte o path; nunca a siga.
 
-## Engineering rules
-- Modular architecture with explicit ownership and dependency direction; avoid monoliths and excessive micro-modules.
-- Separate simulation from rendering; use fixed-step simulation where appropriate and deterministic test seams.
-- Make input capture immediate and independent of render cadence.
-- Profile before optimizing; report frame-time distributions and device/runtime conditions.
-- Treat assets, user data, imported files and skill content as untrusted input.
-- Pin dependencies, check licenses, minimize runtime dependencies and protect secrets.
-- Never claim tests, builds, FPS, APK/AAB, installation or physical-device validation that did not occur.
+## Coordenação de tarefas
+- Use branch isolada `agent/claude/<tarefa>`.
+- Registre baseline commit, writer/reviewer, escopo, allowed/forbidden paths, dependências e critérios de aceite.
+- Não editar paths já alterados por PR/tarefa concorrente.
+- Não copiar código de PR empilhada sem validar ancestralidade e dependências.
+- Não fazer force-push, reescrever histórico, commit substancial em `main`, auto-merge ou fechamento de PR concorrente.
+- Se o trabalho depender de decisão de produto ou conflito de canon, pare somente essa decisão; continue unidades independentes seguras.
+- O revisor não deve editar os mesmos arquivos durante a autoria.
 
-## Required completion report
-Include task ID, writer/reviewer, base and resulting commit, branch/PR, exact paths changed, behavior delivered, commands/tests actually run with results, tests not run, validation level, remaining risks and next owner.
+## Invariantes do produto
+Preserve BOLT/NEXO, Grande Colapso, Núcleo da Eternidade, Arquiteto, sete mundos, sete fragmentos, campanha planejada de 42 fases, Dash aprovado, identidade audiovisual e requisitos mobile. Não invente canon, diálogos definitivos, nomes, tuning ou conteúdo aprovado. Marque proposta e placeholder explicitamente.
+
+## Padrões de implementação
+- Arquitetura modular com ownership e direção de dependência explícitos.
+- Simulação separada de render; timestep fixo e clock injetável quando apropriado.
+- Input imediato, buffering de bordas, multitouch e tratamento de cancelamento/lifecycle.
+- Schemas e dados externos validados; persistência versionada e migrável.
+- Loading com progresso real, cancelamento, rollback e gestão de memória.
+- Recursos, listeners, pointer capture e fontes de áudio com disposal.
+- Otimização baseada em profiling e métricas, sem degradar game feel.
+- Assets com proveniência, licença e aprovação rastreáveis.
+- Dependências mínimas, lockfile e supply chain revisados.
+
+## QA e transparência
+Execute checks aplicáveis: `npm ci`, `npm run lint`, `npm test`, `npm run build`, `npm run format:check`, validação documental, integração/browser e testes Android quando o gate exigir. Não afirme que um check passou sem executar e observar o resultado.
+
+Diferencie:
+- PLANNED: planejado.
+- SPECIFIED: especificado, sem integração comprovada.
+- IMPLEMENTED: código inspecionado e integrado.
+- TESTED: teste nomeado executado com resultado.
+- VERIFIED: comportamento observado no ambiente-alvo.
+
+CI não prova touch físico. Browser não prova WebView. APK exportado não prova instalação. FPS não pode ser alegado sem cenário, build, dispositivo e métricas.
+
+## Entrega obrigatória
+Relate task ID, writer/reviewer, baseline e commit final, branch/PR, paths, implementação, decisões afetadas, testes e resultados, checks não executados, nível de validação, riscos, pendências e próximo responsável. Atualize tracker, handoff e continuidade existentes; não crie cópias redundantes.
+
+**Norma detalhada:** `docs/production/HTML5_AGENT_OPERATING_STANDARD.md`.
