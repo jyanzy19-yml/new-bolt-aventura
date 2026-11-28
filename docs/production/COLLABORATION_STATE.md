@@ -1,27 +1,59 @@
 # Collaboration State — BOLT · AVENTURA
 
-## Tarefa ativa — BOLT-002 / vertical slice Cybercore W1-L1 + combate + W1-L2 (2026-11-28)
+## Snapshot de ownership e integração — 2026-11-28
+
+**Fonte de verdade:** GitHub `jyanzy19-yml/new-bolt-aventura`; branch `main` permanece em `27c34070a9ee1746076a1ca034833a577858b306`. Nenhuma PR foi mesclada nesta cadeia.
+
+### Cadeia ativa de trabalho
+
+| PR | Escritor | Branch | Base | Escopo | Estado conhecido |
+|---:|---|---|---|---|---|
+| #165 | ChatGPT | `agent/chatgpt/w1-l2-combat-integration` | `main` | Runtime HTML5, W1-L1, combate e W1-L2 | Web CI, docs e CodeQL SUCCESS; blockouts sem playtest manual |
+| #168 | ChatGPT | `agent/chatgpt/cybercore-persistent-progression` | branch #165 | CampaignSession, Novo Jogo/Continuar, progresso e checkpoint persistente | Código validado em `a4351cf`: Web CI/docs/CodeQL SUCCESS; HEAD posterior é documentação |
+| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | Web CI em execução no HEAD `b7a92affc80dbd52159bee925a7f6d90bc4c55f8`; docs SUCCESS no commit anterior; CodeQL em execução |
+
+### Outras PRs e governança
+
+- **PR #164:** Bíblia Mestre HTML5 e plano de 32 etapas; checks Web CI/docs/CodeQL SUCCESS.
+- **PR #167:** governança e limpeza documental HTML5; checks Web CI/docs/CodeQL SUCCESS.
+- **PR #166:** variante alternativa de W1-L1; bloqueada por ESLint `events` não utilizada em `scripts/levels/validate-level-package.js:539`; incompatível com a variante #165.
+- **Ordem de integração recomendada, sempre sujeita à aprovação do usuário:** #167 → #164 → #165 → #168 → #169. Após integrar cada base, atualizar a base da PR empilhada e repetir CI.
+- **Nenhum merge automático:** o usuário continua responsável por autorizar integração.
+
+### Tarefa ativa — BOLT-004 / loading HTML5 de bootstrap
 
 - **Primary writer:** ChatGPT.
-- **Reviewer:** revisão automatizada/CI e revisão técnica read-only; usuário mantém autoridade de integração.
-- **Base commit:** `27c34070a9ee1746076a1ca034833a577858b306` (main).
-- **Working branch:** `agent/chatgpt/w1-l2-combat-integration`.
-- **Current HEAD:** consultar a PR #165; não usar SHA antigo como baseline após novos commits.
-- **Objective:** entregar uma vertical slice acumulada com runtime HTML5, W1-L1 jogável, fundação de combate e W1-L2 conectada ao fluxo.
-- **Allowed paths:** runtime/gameplay/input/physics/rendering/levels necessários à slice; testes correspondentes; `README.md`, `docs/README.md`, `docs/production/CONTINUITY.md`, `docs/production/COLLABORATION_STATE.md` e documentação específica W1-L1/W1-L2.
-- **Forbidden:** reintroduzir Godot/engine; alterar canon ou balanceamento final sem aprovação; integrar arte final sem aprovação; alegar save persistente, W1-L3, Capacitor ou validação Android física sem implementação/evidência.
-- **Dependencies:** a branch acumula o conteúdo técnico anteriormente proposto em #162 (W1-L1) e #163 (combate). Se #165 for escolhida para merge, não mesclar #162/#163 em separado. A PR #166 é uma proposta alternativa de W1-L1 incompatível; não combinar os layouts sem decisão do Product Owner.
-- **Acceptance:** lint, testes e build verdes no HEAD final; documentação validada; diff revisado; fluxo W1-L1 → W1-L2 testado em browser; limitações de WebView/Android físico declaradas separadamente.
-- **Known limits:** arte vetorial placeholder; tuning provisório; sem save persistente, áudio final, loading assíncrono ou W1-L3; playtest browser e Android físico ainda não comprovados.
-- **Next owner:** ChatGPT para correções/revisão; usuário para decisão de integração.
+- **Reviewer:** CI e revisão técnica read-only; o usuário mantém autoridade de integração.
+- **Base commit:** HEAD da PR #168, branch `agent/chatgpt/cybercore-persistent-progression`.
+- **Working branch:** `agent/chatgpt/html5-loading-overlay`.
+- **Objective:** apresentar estado real de preparação W1-L1/W1-L2 sem atraso artificial, percentual inventado ou input prematuro.
+- **Allowed paths:** `src/ui/loading-overlay.js`, `src/main.js`, `src/styles.css`, testes de loading/integração e `docs/technical/03-loading-and-assets.md`; documentação de continuidade/ownership desta unidade.
+- **Forbidden:** reintroduzir Godot/engine; inventar preload ou assets que não existem; declarar progresso por porcentagem sem tarefas mensuráveis; alterar canon, geometria, armas ou tuning de gameplay.
+- **Dependencies:** PR #168 (persistência) e PR #165 (runtime W1-L1/W1-L2).
+- **Acceptance:** lint, Vitest, build, documentação e CodeQL verdes no HEAD final; teste de cancelamento antes do bootstrap; falha/retry; cleanup de recursos; playtest browser e validação WebView/Android permanecem gates manuais.
+- **Known limits:** fase e conteúdo atuais são módulos JS já carregados; não existe pipeline de assets externos. Loading é indeterminado e visível por oportunidade de pintura; cancelamento só ocorre antes do bloco de bootstrap síncrono. Manifesto/preload/cache, áudio e unload de assets externos não implementados.
+- **Next owner:** ChatGPT para revisar CI e documentar evidências; usuário para decisão de integração.
 
-**Status:** ACTIVE — ChatGPT e Claude Code são agentes autorizados, com um escritor primário por tarefa e revisor read-only.
+### Unidade de persistência — BOLT-003 / PR #168
+
+- **Primary writer:** ChatGPT.
+- **Branch:** `agent/chatgpt/cybercore-persistent-progression`; base PR #165.
+- **Escopo:** CampaignSession; integração de CampaignProgress/CampaignSaveStore; Novo Jogo/Continuar; conclusão W1-L1, unlock W1-L2, checkpoint e conclusão W1-L2; proteção de corrupção/schema futuro.
+- **Evidence:** commit de código `a4351cf719dfa258683b80d86a24640db807a754`; Web CI SUCCESS (26 arquivos/196 testes, lint/build), docs SUCCESS e CodeQL SUCCESS.
+- **Limites:** persistência cobre apenas W1-L1/W1-L2; sem prova browser manual, WebView, Android físico, encerramento forçado ou quota OEM.
+
+### Unidade de gameplay — BOLT-002 / PR #165
+
+- **Primary writer:** ChatGPT.
+- **Branch:** `agent/chatgpt/w1-l2-combat-integration`; base `main` `27c34070a9ee1746076a1ca034833a577858b306`.
+- **Escopo:** runtime HTML5, W1-L1, combate e W1-L2.
+- **Evidence:** Web CI, documentação e CodeQL SUCCESS no HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`.
+- **Limites:** blockout/tuning provisório; playtest browser e Android físico não comprovados; sem W1-L3+ ou arte/áudio final.
+
+**Status:** ACTIVE — ChatGPT executa as unidades #168 e #169 em branches empilhadas. Claude Code permanece disponível como agente autorizado, mas não tem tarefa de escrita concorrente atribuída nesta cadeia.
 **Authority:** instrução mais recente do usuário, `MASTER_DIRECTIVE.md`, ADRs e fontes canônicas HTML5.
-**Technology:** clean-start HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite.
+**Technology:** clean-start HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite; Capacitor ainda candidato.
 **Integration owner:** usuário.
-
-## Current assignment
-A unidade ativa é a PR #165, descrita acima. Não abrir outra frente que altere os mesmos paths. Antes de iniciar uma nova tarefa, inspecionar o HEAD atual, PRs abertas, dependências, checks e ownership; declarar baseline, escritor, revisor, paths permitidos/proibidos e critérios de aceite.
 
 ## Default responsibility map
 | Area | Default lead | Notes |
