@@ -60,7 +60,7 @@ export class CampaignSession {
       progress,
       settings: copy(this.#settings),
       saveStatus: this.#status,
-      lastError: this.#lastError,
+      lastError: this.#lastError ? { ...this.#lastError } : null,
       canContinue: this.#status === 'loaded' || this.#status === 'recovered' ||
         this.#status === 'saved',
       resumeLevelId: SUPPORTED_LEVELS.has(progress.currentLevelId) &&
@@ -147,7 +147,7 @@ export class CampaignSession {
         this.#progress.toSaveData(this.#settings),
         { replaceCorrupt: this.#replaceCorrupt },
       );
-      this.#status = result.status;
+      this.#status = result.pointerCommitted ? result.status : 'recovered';
       this.#replaceCorrupt = false;
       this.#lastError = null;
       return true;
