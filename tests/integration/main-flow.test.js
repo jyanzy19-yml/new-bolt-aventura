@@ -375,6 +375,32 @@ describe('main application flow composition', () => {
     globalThis.__boltTestRoot = root;
   });
 
+  it('shows honest loading state and can cancel before synchronous phase bootstrap', async () => {
+    const pendingFrames = [];
+    globalThis.requestAnimationFrame = (callback) => {
+      pendingFrames.push(callback);
+      return pendingFrames.length;
+    };
+
+    vi.resetModules();
+    await import('../../src/main.js');
+
+    const root = globalThis.__boltTestRoot;
+    findButton(root, 'NOVO JOGO').click();
+
+    expect(root.children[0].className).toBe('game-screen');
+    expect(findButton(root, 'CANCELAR')).not.toBeNull();
+    expect(root.children[0].children.some((child) => child.className === 'loading-overlay')).toBe(true);
+
+    findButton(root, 'CANCELAR').click();
+    expect(root.children[0].className).toBe('start-screen');
+    expect(findButton(root, 'CANCELAR')).toBeNull();
+
+    pendingFrames[0](0);
+    await Promise.resolve();
+    expect(mocks.loops).toHaveLength(0);
+  });
+
   it('replays W1-L1 and W1-L2 in place and preserves the phase transition', async () => {
     vi.resetModules();
     await import('../../src/main.js');
