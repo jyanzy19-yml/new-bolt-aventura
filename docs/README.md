@@ -20,7 +20,6 @@ Consulte `architecture/`, `technical/`, `assets/` e `performance/` para contrato
 ## Primeira vertical slice
 - [W1-L1 — Despertar entre Ruínas](production/W1-L1-PLAYABLE-IMPLEMENTATION.md) — estado da implementação, percurso, mecânicas, QA e limitações.
 - [W1-L2 — Ruas sem Sinal](production/W1-L2-COMBAT-PACKAGE.md) — pacote de combate, inimigos, objetivos, checkpoints e limitações.
-- [Plano Mestre de Produção — 32 etapas](production/32-stage-production-plan.md) — sequência operacional vigente; verificar HEAD e trackers para o estado de cada etapa.
 
 ## Skills, agentes e comandos
 - `.claude/skills/router/SKILL.md` — seleção de skills por tarefa.
@@ -29,7 +28,7 @@ Consulte `architecture/`, `technical/`, `assets/` e `performance/` para contrato
 - `.claude/commands/` — continuidade, handoff, auditoria e revisão.
 
 ## Produção e QA
-- `production/` — roadmap, ownership, handoffs, decisões, continuidade, rastreabilidade e gates.
+- `production/` — roadmap, plano operacional vigente definido pela diretiva mestre, ownership, handoffs, decisões, continuidade, rastreabilidade e gates. Consulte a diretiva e os trackers no HEAD atual antes de escolher a próxima etapa.
 - `qa/` — matriz de testes, templates e evidências.
 - `release/` — planejamento e critérios de distribuição Android.
 
