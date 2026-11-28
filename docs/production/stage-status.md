@@ -8,8 +8,8 @@
 
 - **PR #164 — Bíblia Mestre HTML5/plano de 32 etapas:** HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`; Web CI, documentação e CodeQL SUCCESS. PR aberta, não integrada.
 - **PR #167 — governança HTML5:** HEAD `9db9774e0b558329d7951069540e87025a5b023c`; Web CI, documentação e CodeQL SUCCESS. PR aberta, não integrada.
-- **PR #165 — vertical slice Cybercore W1-L1/W1-L2:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; validação documental SUCCESS; Web CI e CodeQL estavam em execução na última consulta. Blockout/placeholder, sem playtest browser ou Android físico declarado.
-- **Branch empilhada de persistência:** `agent/chatgpt/cybercore-persistent-progression`, baseada no HEAD da PR #165. Integra CampaignSession, menu Novo Jogo/Continuar, progresso W1-L1→W1-L2 e restauração de checkpoint W1-L2. Aguarda PR e CI; não considerar validada.
+- **PR #165 — vertical slice Cybercore W1-L1/W1-L2:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, validação documental e CodeQL SUCCESS. Blockout/placeholder, sem playtest browser ou Android físico declarado.
+- **PR #168 — persistência HTML5, empilhada sobre #165:** branch `agent/chatgpt/cybercore-persistent-progression`; base `agent/chatgpt/w1-l2-combat-integration`. No commit de código `a551a2da067cd2f2c2c96179a5d8241d407be37e`, Web CI SUCCESS (lint, 26 arquivos de teste/194 testes e build), documentação SUCCESS e CodeQL em execução. O HEAD posterior `655682654abb65121a19019ca1a8610336c60237` atualiza somente continuidade e ainda precisa de confirmação dos workflows próprios.
 - **PR #166 — variante alternativa W1-L1:** bloqueada pelo ESLint em `scripts/levels/validate-level-package.js:539` (variável `events` não utilizada). Incompatível com a variante W1-L1 de #165; não combinar sem decisão de produto.
 
 ## Estado atual das 32 etapas
