@@ -66,8 +66,8 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 
 ### 04 — Infraestrutura central, inicialização, salvamento e progressão
 **Objetivo:** garantir runtime confiável para a campanha.  
-**Escopo:** Boot; SceneFlow; LoadingOverlay; SaveSystem; CampaignProgress; integridade; checkpoints; novo jogo/continuar; falhas e lifecycle.  
-**Entregáveis:** serviços integrados; schema/contratos; regressões; fluxo inicial e recuperação segura.  
+**Escopo:** bootstrap; lifecycle da aplicação; roteamento de telas e fases; interface de loading; camada de persistência; modelo de progresso da campanha; integridade; checkpoints; novo jogo/continuar; falhas e recuperação.  
+**Entregáveis:** contratos de bootstrap/lifecycle; fluxo inicial e transições; schema de save versionado; modelo de progresso; recuperação segura; testes de regressão.  
 **Aceite:** boot/transições previsíveis; concorrência controlada; save versionado/validado; dados válidos preservados; CI aprovada. CI não substitui validação física.
 
 # FASE II — FUNDAÇÃO VISUAL E IDENTIDADE ARTÍSTICA
@@ -79,10 +79,10 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 **Aceite:** direção documentada, coerente com as bíblias e aprovada pelo usuário quando constituir decisão visual material.
 
 ### 06 — Guia técnico de produção de sprites e assets
-**Objetivo:** tornar a direção de arte reproduzível e tecnicamente importável.  
+**Objetivo:** tornar a direção de arte reproduzível e tecnicamente consumível pelo pipeline de assets HTML5.  
 **Escopo:** dimensões; resolução-base; escala; alpha; pivôs; margens; frame grid; ordem; FPS; nomenclatura; formatos; compressão; filtros; atlas; colisões; budgets e proveniência.  
 **Entregáveis:** guia técnico; templates; convenções; manifesto; checklist de revisão e budgets iniciais marcados como hipóteses.  
-**Aceite:** especificação suficiente para produção/importação sem adivinhação; campos não aplicáveis são omitidos, não inventados.
+**Aceite:** especificação suficiente para produção, otimização, carregamento e decodificação sem adivinhação; campos não aplicáveis são omitidos, não inventados.
 
 ### 07 — Concept art do protagonista BOLT e aprovação visual
 **Objetivo:** estabelecer a representação visual consistente do protagonista.  
@@ -131,7 +131,7 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 ### 14 — Interações, sobrevivência, checkpoints e recuperação
 **Objetivo:** consolidar interação ambiental e continuidade do jogador.  
 **Escopo:** objetos; pickups; hazards; checkpoints; respawn; recuperação conforme design; falhas; persistência e feedback.  
-**Entregáveis:** contratos; cenas reutilizáveis; testes de contato/estado; integração com SaveSystem/CampaignProgress.  
+**Entregáveis:** contratos reutilizáveis de interação/recuperação; testes de contato/estado; integração com persistência e progresso de campanha.  
 **Aceite:** sem eventos duplicados, perda indevida de progresso ou softlocks; estado persistente e transitório separados.
 
 # FASE IV — INIMIGOS E CONFRONTOS
@@ -183,14 +183,14 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 ### 22 — Produção dos tilesets, cenários e elementos ambientais
 **Objetivo:** produzir kits visuais a partir das direções aprovadas.  
 **Escopo:** tilesets; fundos; parallax; plataformas; módulos; decoração; hazards visuais; sinalização; colisões visuais e budgets.  
-**Entregáveis:** kits por mundo; manifests; atlas/import presets; catálogo de variantes.  
+**Entregáveis:** kits por mundo; manifests; atlas/spritesheets; parâmetros de carregamento e decodificação; catálogo de variantes.  
 **Aceite:** cada entrega artística aprovada antes da integração; escala, encaixe, leitura, proveniência e performance verificados.
 
 ### 23 — Construção das fases e integração dos ambientes
 **Objetivo:** transformar fichas e blockouts em fases jogáveis e autorais.  
 **Escopo:** layout; ritmo; rotas; checkpoints; encontros; assets aprovados; iluminação; parallax; objetivos; segredos e composição.  
 **Entregáveis:** sequências de gameplay; fichas atualizadas; ambientes integrados; relatórios de rota principal/opcional e QA por fase.  
-**Aceite:** fase concluível, sem softlock, com função própria e assets aprovados; cena existente não basta para declarar fase final.
+**Aceite:** fase concluível, sem softlock, com função própria e assets aprovados; arquivo de dados ou blockout isolado não basta para declarar fase final.
 
 ### 24 — Obstáculos, exploração, segredos e elementos interativos
 **Objetivo:** enriquecer os mundos com desafios sistêmicos e exploração significativa.  
@@ -278,7 +278,7 @@ A matriz `26-stage-traceability-matrix.md` permanece preservada como histórico 
 | 02 Requisitos | 02 | Correspondência direta; preservar lacunas/decisões |
 | 03 Arquitetura | 03 | Correspondência direta; preservar ADRs/mapa |
 | 04 Infraestrutura | 04 | Correspondência direta; preservar aceite L2 |
-| 05 Recursos/loading | 29 | Migrar SceneFlow, lifecycle, loading e PerformanceProbe; não confundir com nova Etapa 05 artística |
+| 05 Recursos/loading | 29 | Migrar o trabalho de transições, lifecycle, loading e instrumentação de desempenho; não confundir com nova Etapa 05 artística |
 | 06 Personagem | 07–08 e 10 | Separar concept/arte do runtime |
 | 07 Física/movimento | 11 | Correspondência predominante |
 | 08 Animações/feedback | 08, 12, 16 | Separar produção de asset e integração |
