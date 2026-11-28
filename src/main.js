@@ -343,7 +343,6 @@ function showStartScreen() {
 }
 
 function bootLevel() {
-  campaignSession.beginLevel('w1-l1');
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
