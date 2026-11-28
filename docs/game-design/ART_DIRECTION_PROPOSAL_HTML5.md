@@ -1,6 +1,6 @@
 # BOLT · AVENTURA — Proposta de Direção de Arte Global 2D
 
-<badge>PROPOSTA — NÃO APROVADA</badge>
+> **STATUS: PROPOSTA — NÃO APROVADA**
 
 **Documento:** ART-DIR-001  
 **Estado:** submetido para decisão do usuário; não normativo até aprovação explícita.  
