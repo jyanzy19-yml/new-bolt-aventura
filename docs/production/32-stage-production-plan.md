@@ -200,9 +200,9 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 
 # FASE VI — NARRATIVA E EXPERIÊNCIA DO JOGADOR
 
-### 25 — Narrativa, diálogos, cutphases e progressão
+### 25 — Narrativa, diálogos, cutscenes e progressão
 **Objetivo:** integrar arco narrativo à campanha jogável.  
-**Escopo:** cenas; diálogos; NPCs; flags; objetivos; eventos; fragmentos; cutphases puláveis; consequências e encerramento.  
+**Escopo:** cenas; diálogos; NPCs; flags; objetivos; eventos; fragmentos; cutscenes puláveis; consequências e encerramento.  
 **Entregáveis:** roteiro rastreável; IDs; grafo de flags; integração de eventos e cenas.  
 **Aceite:** continuidade canônica; cenas puláveis sem perda de estado obrigatório; diálogos funcionais; progressão compreensível; final coerente com fontes aprovadas.
 
