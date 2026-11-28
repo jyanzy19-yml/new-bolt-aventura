@@ -10,7 +10,7 @@
 - **PR #167 — governança HTML5:** HEAD `9db9774e0b558329d7951069540e87025a5b023c`; Web CI, documentação e CodeQL SUCCESS. PR aberta, não integrada.
 - **PR #165 — vertical slice Cybercore W1-L1/W1-L2:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, validação documental e CodeQL SUCCESS. Blockout/placeholder, sem playtest browser ou Android físico declarado.
 - **PR #168 — persistência HTML5, empilhada sobre #165:** branch `agent/chatgpt/cybercore-persistent-progression`; base `agent/chatgpt/w1-l2-combat-integration`. No commit de código `a4351cf719dfa258683b80d86a24640db807a754`, Web CI SUCCESS (lint, 26 arquivos de teste/196 testes e build), documentação SUCCESS e CodeQL SUCCESS. PR aberta, empilhada sobre #165; browser e Android físico permanecem pendentes.
-- **PR #169 — loading HTML5, empilhada sobre #168:** branch `agent/chatgpt/html5-loading-overlay`, HEAD `a16eb157cd03f8b87d442a5a4ea5131980b9aac5`. Adiciona overlay indeterminado sem porcentagem, cancelamento pré-bootstrap, retry/falha e cleanup; CI deste HEAD ainda precisa concluir. Não existe pipeline de assets externos.
+- **PR #169 — loading HTML5, empilhada sobre #168:** branch `agent/chatgpt/html5-loading-overlay`, HEAD validado `e211e83b68817cb5a2c1a83d19150afd7fa5a15f`; Web CI SUCCESS (27 arquivos/201 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. Adiciona overlay indeterminado sem porcentagem, cancelamento pré-bootstrap, retry/falha e cleanup. Pipeline de assets externos ainda não existe.
 - **PR #166 — variante alternativa W1-L1:** bloqueada pelo ESLint em `scripts/levels/validate-level-package.js:539` (variável `events` não utilizada). Incompatível com a variante W1-L1 de #165; não combinar sem decisão de produto.
 
 ## Estado atual das 32 etapas

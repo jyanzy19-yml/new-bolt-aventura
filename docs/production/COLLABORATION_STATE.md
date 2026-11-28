@@ -10,7 +10,7 @@
 |---:|---|---|---|---|---|
 | #165 | ChatGPT | `agent/chatgpt/w1-l2-combat-integration` | `main` | Runtime HTML5, W1-L1, combate e W1-L2 | Web CI, docs e CodeQL SUCCESS; blockouts sem playtest manual |
 | #168 | ChatGPT | `agent/chatgpt/cybercore-persistent-progression` | branch #165 | CampaignSession, Novo Jogo/Continuar, progresso e checkpoint persistente | Código validado em `a4351cf`: Web CI/docs/CodeQL SUCCESS; HEAD posterior é documentação |
-| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | Web CI em execução no HEAD `b7a92affc80dbd52159bee925a7f6d90bc4c55f8`; docs SUCCESS no commit anterior; CodeQL em execução |
+| #169 | ChatGPT | `agent/chatgpt/html5-loading-overlay` | branch #168 | Loading honesto, cancelamento pré-bootstrap, erro/retry, cleanup e contrato técnico HTML5 | HEAD `e211e83b68817cb5a2c1a83d19150afd7fa5a15f`: Web CI SUCCESS (27 arquivos/201 testes), docs SUCCESS e CodeQL SUCCESS |
 
 ### Outras PRs e governança
 
