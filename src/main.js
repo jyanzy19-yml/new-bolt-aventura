@@ -47,6 +47,19 @@ function element(tag, className, text) {
   return node;
 }
 
+function createSaveWarning(screen) {
+  const warning = element('p', 'game-status', '');
+  warning.hidden = true;
+  screen.appendChild(warning);
+  const refresh = () => {
+    const error = campaignSession.snapshot.lastError;
+    warning.hidden = !error;
+    warning.textContent = error ? `SAVE NÃO CONFIRMADO // ${error.message}` : '';
+  };
+  refresh();
+  return refresh;
+}
+
 
 function bootW1L2({ checkpoint = null } = {}) {
   const screen = element('main', 'game-screen');
@@ -96,6 +109,7 @@ function bootW1L2({ checkpoint = null } = {}) {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay, defeatOverlay);
   root.replaceChildren(screen);
+  const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
     logicalWidth: LOGICAL_WIDTH,
@@ -189,6 +203,7 @@ function bootW1L2({ checkpoint = null } = {}) {
   resumeButton.addEventListener('click', resumeGame);
   restartButton.addEventListener('click', () => {
     campaignSession.beginLevel('w1-l2');
+    refreshSaveWarning();
     const state = gameRuntime.reset();
     completionPersisted = false;
     persistedCheckpointId = null;
@@ -232,6 +247,7 @@ function bootW1L2({ checkpoint = null } = {}) {
       if (state.checkpointId && state.checkpointId !== persistedCheckpointId) {
         campaignSession.setCheckpoint('w1-l2', state.checkpointId, state.respawnPosition);
         persistedCheckpointId = state.checkpointId;
+        refreshSaveWarning();
       }
       renderer.setState(state);
       if (state.combat.playerDefeated && !defeated) {
@@ -249,6 +265,7 @@ function bootW1L2({ checkpoint = null } = {}) {
         if (!completionPersisted) {
           campaignSession.completeLevel('w1-l2');
           completionPersisted = true;
+          refreshSaveWarning();
         }
         completionOverlay.hidden = false;
         pauseButton.hidden = true;
@@ -462,6 +479,7 @@ function bootLevel() {
   resumeButton.addEventListener('click', resumeGame);
   restartButton.addEventListener('click', () => {
     campaignSession.beginLevel('w1-l1');
+    refreshSaveWarning();
     const state = gameRuntime.reset();
     completionPersisted = false;
     sceneRuntime.reset({
@@ -505,6 +523,7 @@ function bootLevel() {
         if (!completionPersisted) {
           campaignSession.completeLevel('w1-l1', { nextLevelId: 'w1-l2' });
           completionPersisted = true;
+          refreshSaveWarning();
         }
         completionOverlay.hidden = false;
         pauseButton.hidden = true;
