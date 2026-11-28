@@ -83,6 +83,15 @@ describe('CampaignSession', () => {
     });
   });
 
+  it('rejects completion events for a phase that is no longer current', () => {
+    const session = new CampaignSession({ store: createStore(createStorage()) });
+    session.startNewGame();
+    session.completeLevel('w1-l1', { nextLevelId: 'w1-l2' });
+
+    expect(() => session.completeLevel('w1-l1', { nextLevelId: 'w1-l2' }))
+      .toThrow('Somente a fase atual');
+  });
+
   it('keeps W1-L2 as the last supported destination and clears its checkpoint on completion', () => {
     const storage = createStorage();
     const session = new CampaignSession({ store: createStore(storage) });
