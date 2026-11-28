@@ -59,6 +59,23 @@ describe('W1L1GameRuntime', () => {
     expect(result.contactResolution.x + 30).toBeLessThanOrEqual(result.enemy.x + 0.001);
   });
 
+  it('resets all phase progress and patrol state for replay', () => {
+    const runtime = new W1L1GameRuntime(W1_L1);
+    runtime.update(1 / 60, playerAt(2210, 230), frame(['interact']));
+    runtime.update(1 / 60, playerAt(3230, 500), frame(['interact']));
+    expect(runtime.snapshot.completed).toBe(true);
+    expect(runtime.snapshot.secretFound).toBe(true);
+
+    const state = runtime.reset();
+
+    expect(state.objectiveIndex).toBe(0);
+    expect(state.secretFound).toBe(false);
+    expect(state.checkpointActive).toBe(false);
+    expect(state.completed).toBe(false);
+    expect(state.time).toBe(0);
+    expect(state.enemy.x).toBe(W1_L1.enemy.x);
+  });
+
   it('keeps the maintenance unit inside its patrol bounds', () => {
     const runtime = new W1L1GameRuntime(W1_L1);
     for (let index = 0; index < 500; index += 1) {
