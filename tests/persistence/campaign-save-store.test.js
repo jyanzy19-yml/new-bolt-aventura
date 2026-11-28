@@ -191,6 +191,24 @@ describe('CampaignSaveStore', () => {
     expect(storage.values.size).toBe(0);
   });
 
+  it('rejects values that cannot be represented losslessly as JSON', () => {
+    const storage = createStorage();
+    const store = createStore(storage);
+    const withUndefined = createData({
+      campaign: { optionalValue: undefined },
+    });
+    const withFunction = createData({
+      settings: { callback: () => true },
+    });
+    const cyclic = createData();
+    cyclic.campaign.self = cyclic.campaign;
+
+    expect(() => store.save(withUndefined)).toThrow(TypeError);
+    expect(() => store.save(withFunction)).toThrow(TypeError);
+    expect(() => store.save(cyclic)).toThrow(TypeError);
+    expect(storage.values.size).toBe(0);
+  });
+
   it('requires a Storage-compatible adapter', () => {
     expect(() => new CampaignSaveStore({ storage: {} })).toThrow(TypeError);
   });
