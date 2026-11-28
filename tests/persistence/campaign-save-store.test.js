@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  CampaignSaveStore,
-  SaveStoreError,
-} from '../../src/persistence/campaign-save-store.js';
+import { CampaignSaveStore } from '../../src/persistence/campaign-save-store.js';
 import { SAVE_SCHEMA_VERSION } from '../../src/persistence/save-envelope.js';
 
 function createStorage(seed = {}) {
