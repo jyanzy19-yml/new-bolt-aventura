@@ -10,7 +10,8 @@
 - **PR #167 — governança HTML5:** HEAD `9db9774e0b558329d7951069540e87025a5b023c`; Web CI, documentação e CodeQL SUCCESS. PR aberta, não integrada.
 - **PR #165 — vertical slice Cybercore W1-L1/W1-L2:** HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, validação documental e CodeQL SUCCESS. Blockout/placeholder, sem playtest browser ou Android físico declarado.
 - **PR #168 — persistência HTML5, empilhada sobre #165:** branch `agent/chatgpt/cybercore-persistent-progression`; HEAD `1c1ab77c5beb996fff6523921bf0494bc4336edb`; Web CI, documentação e CodeQL SUCCESS. O commit de código `a4351cf719dfa258683b80d86a24640db807a754` passou lint, build e 196 testes em 26 arquivos. PR aberta, empilhada sobre #165; browser e Android físico permanecem pendentes.
-- **PR #169 — loading HTML5, empilhada sobre #168:** branch `agent/chatgpt/html5-loading-overlay`, HEAD validado `6d8ba7246d21b530f487b318369bd06015740f1e`; Web CI SUCCESS (27 arquivos/201 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. Adiciona overlay indeterminado sem porcentagem, cancelamento pré-bootstrap, retry/falha, cleanup e bloqueio single-flight. Pipeline de assets externos ainda não existe.
+- **PR #169 — loading HTML5, empilhada sobre #168:** branch `agent/chatgpt/html5-loading-overlay`, HEAD `20800d320c9255c3e4e2c4e356c1ccd98b8433f9`; Web CI, documentação e CodeQL SUCCESS. O código validado em `6d8ba72` passou 27 arquivos/201 testes. Loading indeterminado, cancelamento pré-bootstrap, retry/falha, cleanup e gate single-flight.
+- **PR #170 — proposta de direção de arte:** branch `agent/chatgpt/art-direction-proposal`, HEAD `3d3d9e83348d29456ad349a5f76c662f0e77a00d`; Web CI e documentação SUCCESS, CodeQL em execução. Proposta não normativa aguardando aprovação; nenhum asset criado/integrado.
 - **PR #166 — variante alternativa W1-L1:** bloqueada pelo ESLint em `scripts/levels/validate-level-package.js:539` (variável `events` não utilizada). Incompatível com a variante W1-L1 de #165; não combinar sem decisão de produto.
 
 ## Estado atual das 32 etapas
@@ -21,7 +22,7 @@
 | 02 | VALIDADA (L2 documental em PR #164) | Bíblia Mestre, requisitos e plano operacional reconciliados; PR não mesclada |
 | 03 | VALIDADA (L2 documental em PRs #164/#167) | Stack, ownership, contratos e padrão operacional HTML5 documentados |
 | 04 | VALIDADA (L2 CI em PRs abertas) | PR #168 integra CampaignSession, Novo Jogo/Continuar, progresso e checkpoint; PR #169 integra loading indeterminado, cancelamento pré-bootstrap, retry, cleanup e bloqueio de boots concorrentes. Web CI, documentação e CodeQL verdes. Pipeline de assets externos/áudio e validação física permanecem gates separados |
-| 05 | NÃO INICIADA | Direção de arte global HTML5 ainda não produzida/aprovada |
+| 05 | PROPOSTA SUBMETIDA — AGUARDANDO APROVAÇÃO | PR #170 apresenta três direções globais 2D e proposta preliminar; não é canon, não produz assets e não autoriza integração visual sem decisão explícita do usuário |
 | 06 | NÃO INICIADA | Guia técnico final de spritesheets/assets ainda pendente |
 | 07 | NÃO INICIADA | Concept oficial de BOLT aguarda produção e aprovação explícita |
 | 08 | NÃO INICIADA | Spritesheets finais dependem da aprovação da Etapa 07 |

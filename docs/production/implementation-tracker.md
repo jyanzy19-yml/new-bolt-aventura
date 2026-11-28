@@ -12,7 +12,8 @@
 |---|---|---|---|
 | Bootstrap e aplicação | IMPLEMENTADO (L2 parcial) | Vite, ES Modules, entrypoint `src/main.js`, menu e composição de fases na PR #165; loading de bootstrap W1-L1/W1-L2 na PR #169 | Pipeline de assets assíncronos, profiling e teste visual browser |
 | Loop e renderização | IMPLEMENTADO (L2 parcial) | Fixed-step 60 Hz, CanvasSurface, viewport/câmera e renderers W1-L1/W1-L2 na PR #165 | Profiling em dispositivos reais e regressão visual |
-| Loading de fase | IMPLEMENTADO parcialmente (CI automatizada verde) | `LoadingOverlay` em PR #169: estado indeterminado sem porcentagem, uma frame visível, cancelamento pré-bootstrap, falha/retry, cleanup e gate single-flight; Web CI 27 arquivos/201 testes, docs e CodeQL SUCCESS no HEAD `6d8ba72` | Pipeline de manifesto/preload/decode/cache não existe; validar visualmente em browser/WebView/Android |
+| Loading de fase | IMPLEMENTADO parcialmente (CI automatizada verde) | `LoadingOverlay` em PR #169: estado indeterminado sem porcentagem, uma frame visível, cancelamento pré-bootstrap, falha/retry, cleanup e gate single-flight; Web CI 27 arquivos/201 testes, docs e CodeQL SUCCESS no código `6d8ba72` | Pipeline de manifesto/preload/decode/cache não existe; validar visualmente em browser/WebView/Android |
+| Direção de arte global | PROPOSTA SUBMETIDA — NÃO APROVADA | PR #170 compara Pixel Art 2D, Ilustração 2D estilizada e Vetorial 2D; recomendação B é preliminar e não normativa | Aguardar decisão explícita do usuário antes de concepts, spritesheets, tilesets ou integração visual |
 | Input e controles touch | IMPLEMENTADO (L2 parcial) | InputManager, ActionBuffer e TouchControls com Pointer Events/multitouch | Teste manual de combinações touch, interrupções e WebView |
 | Movimento e física | IMPLEMENTADO (L2 parcial) | PlayerMotor, colisão AABB, salto variável/duplo, buffer/coyote e Dash | Tuning/feel, acessibilidade e playtest Android |
 | W1-L1 — Despertar entre Ruínas | IMPLEMENTADO como blockout | Geometria, objetivos, segredo, patrulha, checkpoint/conclusão e transição para W1-L2 na PR #165 | Arte final, balanceamento, playtest e aceite de fase |
@@ -34,7 +35,8 @@
 - **PR #167:** governança/limpeza documental HTML5; os três checks SUCCESS no HEAD `9db9774e0b558329d7951069540e87025a5b023c`. Aberta, não mesclada.
 - **PR #165:** vertical slice W1-L1/W1-L2; HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, documentação e CodeQL SUCCESS. Aberta, não mesclada.
 - **PR #168:** persistência HTML5 empilhada sobre #165. HEAD `1c1ab77c5beb996fff6523921bf0494bc4336edb` com Web CI, documentação e CodeQL SUCCESS; commit de código `a4351cf719dfa258683b80d86a24640db807a754` passou 196 testes, lint e build. Browser e Android físico não foram validados.
-- **PR #169:** loading HTML5 empilhado sobre #168. Branch `agent/chatgpt/html5-loading-overlay`; HEAD validado `6d8ba7246d21b530f487b318369bd06015740f1e`; Web CI SUCCESS (27 arquivos/201 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. Inclui gate single-flight contra inicializações concorrentes.
+- **PR #169:** loading HTML5 empilhado sobre #168. HEAD `20800d320c9255c3e4e2c4e356c1ccd98b8433f9`; Web CI/docs/CodeQL SUCCESS; código `6d8ba72` validado com 27 arquivos/201 testes.
+- **PR #170:** proposta documental de direção de arte global 2D empilhada sobre #169; Web CI e documentação SUCCESS, CodeQL em execução. Nenhuma arte final ou alteração de canon.
 - **PR #166:** variante de conteúdo W1-L1 incompatível com #165 e bloqueada por erro ESLint `no-unused-vars` em `scripts/levels/validate-level-package.js:539`. Não integrar até correção, CI completa e decisão explícita de produto.
 
 ## Regras de classificação
