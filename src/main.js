@@ -168,10 +168,8 @@ async function bootW1L2({ checkpoint = null } = {}) {
   });
   touchControls.mount(screen);
   cleanup.push(() => touchControls.dispose());
-  cleanup.push(() => touchControls.dispose());
 
   const levelRuntime = new LevelRuntime();
-  cleanup.push(() => levelRuntime.unload());
   cleanup.push(() => levelRuntime.unload());
   const level = levelRuntime.load(validateW1L2Content(W1_L2));
   const collisionWorld = createLevelCollisionWorld(level);
@@ -505,8 +503,10 @@ async function bootLevel() {
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'interact'],
   });
   touchControls.mount(screen);
+  cleanup.push(() => touchControls.dispose());
 
   const levelRuntime = new LevelRuntime();
+  cleanup.push(() => levelRuntime.unload());
   const level = levelRuntime.load(validateW1L1Content(W1_L1));
   const collisionWorld = createLevelCollisionWorld(level);
   const playerMotor = new PlayerMotor({
