@@ -37,8 +37,18 @@ export class CampaignSession {
     this.#status = loaded.status;
 
     if (loaded.status === 'loaded' || loaded.status === 'recovered') {
-      this.#progress = CampaignProgress.fromSaveData(loaded.data);
-      this.#settings = { ...this.#settings, ...copy(loaded.data.settings) };
+      try {
+        this.#progress = CampaignProgress.fromSaveData(loaded.data);
+        this.#settings = { ...this.#settings, ...copy(loaded.data.settings) };
+      } catch (error) {
+        this.#progress = new CampaignProgress();
+        this.#status = 'corrupt';
+        this.#lastError = {
+          name: error?.name ?? 'Error',
+          code: 'invalid-campaign-domain',
+          message: error?.message ?? 'O domínio da campanha salvo é inválido.',
+        };
+      }
     } else {
       this.#progress = new CampaignProgress();
     }
