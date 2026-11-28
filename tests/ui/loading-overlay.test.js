@@ -87,7 +87,7 @@ describe('LoadingOverlay', () => {
     const overlay = new LoadingOverlay(root, { onCancel });
 
     const cancelButton = root.children[0].children[0].children.find(
-      (child) => child.className === 'loading-cancel',
+      (child) => child.className.includes('loading-cancel'),
     );
     cancelButton.click();
 
@@ -106,7 +106,7 @@ describe('LoadingOverlay', () => {
 
     const node = root.children[0];
     const panel = node.children[0];
-    const retryButton = panel.children.find((child) => child.className === 'loading-retry');
+    const retryButton = panel.children.find((child) => child.className.includes('loading-retry'));
     const cancelButton = panel.children.find((child) => child.className === 'loading-cancel');
 
     expect(node.attributes.get('role')).toBe('alert');
