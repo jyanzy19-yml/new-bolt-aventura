@@ -1,6 +1,6 @@
-# Workflow de produção — 26 etapas
+# Referência histórica — workflow de 26 etapas (não operacional)
 
-Este documento organiza o trabalho em unidades e **não substitui o prompt mestre**. Cada agente deve ler `MASTER_DIRECTIVE.md` e as fontes de design reais. As etapas não autorizam inventar conteúdo nem iniciar todas as frentes em paralelo.
+**STATUS: HISTÓRICO / CROSSWALK — NÃO USAR COMO PLANO OPERACIONAL.** A sequência operacional vigente é `docs/production/32-stage-production-plan.md`. Este documento é preservado para rastrear a antiga decomposição de 26 etapas; não atribui tarefas, não determina a próxima etapa e não substitui o prompt mestre. Cada agente deve ler `MASTER_DIRECTIVE.md` e as fontes de design reais. As etapas históricas não autorizam inventar conteúdo nem iniciar frentes em paralelo.
 
 1. Inventário completo do repositório e baseline.
 2. Reconciliação de canon, requisitos e fontes de verdade.
@@ -31,3 +31,6 @@ Este documento organiza o trabalho em unidades e **não substitui o prompt mestr
 
 ## Gate de avanço
 Cada etapa exige objetivo, paths, escritor, revisor, dependências, critérios de aceite, testes, evidência, riscos e handoff. Não marcar etapa concluída por existência de arquivo ou texto.
+
+
+> **Regra de precedência:** em caso de divergência de número, ordem, estado ou responsabilidade, prevalecem `MASTER_DIRECTIVE.md`, o plano operacional de 32 etapas e os trackers atuais. Esta lista de 26 itens é exclusivamente histórica.

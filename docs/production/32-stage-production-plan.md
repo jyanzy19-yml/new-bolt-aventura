@@ -2,7 +2,7 @@
 ## Estrutura operacional aprovada em 32 etapas
 
 **Versão:** 1.0 · **Aprovação do usuário:** 27/11/2026  
-**Engine:** Godot 4.7.2 / GDScript · **Produto:** Android empacotado, paisagem  
+**Stack:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite · **Produto:** jogo 2D para Android em paisagem; empacotamento nativo depende de ADR e validação  
 **Escopo macro:** sete mundos e 42 fases, conforme as fontes canônicas do repositório  
 **Autoridade:** subordinado às instruções atuais do usuário, ADRs, bíblias e `MASTER_DIRECTIVE.md`
 
@@ -30,7 +30,7 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 ### Princípios transversais
 
 1. Inspecionar HEAD, branch, PRs, arquivos, dependências e contratos antes de editar.
-2. Evoluir a fundação Godot existente; não recriar o projeto nem duplicar sistemas.
+2. Evoluir a fundação HTML5 existente e integrada; não reintroduzir engine de jogos, duplicar runtimes ou reconstruir módulos já aceitos.
 3. Rastrear requisito → fonte → etapa → sistema/fase/asset → implementação → teste → evidência.
 4. Preservar IDs persistentes, schema de save, InputMap, Dash aprovado, física, multitouch, progressão, canon, orientação e decisões Android.
 5. Otimizar com medições comparáveis; não degradar qualidade por suposição.
@@ -48,7 +48,7 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 
 ### 01 — Auditoria integral do repositório
 **Objetivo:** estabelecer o estado real do produto e do repositório.  
-**Escopo:** branch/HEAD/histórico; árvore; versão Godot; project/export settings; cenas; scripts; recursos; autoloads; dependências; plugins; workflows; testes; ADRs; documentação; PRs; riscos.  
+**Escopo:** branch/HEAD/histórico; árvore; versões Node/npm; package.json e lockfile; Vite/configuração; entrypoints; módulos ES; DOM; Canvas; CSS; assets; dependências; plugins; workflows; testes; ADRs; documentação; PRs; riscos.  
 **Entregáveis:** inventário; mapa arquitetural observado; classificação implementado/parcial/provisório/ausente/defeituoso/não verificado; baseline de CI e lista de riscos.  
 **Aceite:** evidências ligadas a arquivos/commits; nenhuma alegação de teste físico sem aparelho; divergências e limites explicitados.
 
@@ -59,15 +59,15 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 **Aceite:** requisitos materiais possuem fonte, classificação, etapa e critério verificável; conflitos de canon permanecem abertos até decisão autorizada.
 
 ### 03 — Arquitetura técnica e contratos dos sistemas
-**Objetivo:** definir limites de responsabilidade, ownership e interfaces.  
-**Escopo:** arquitetura Godot; composição de cenas; autoloads; sinais; recursos de dados; persistência; input; fluxo de cenas; interfaces entre player, fase, UI, narrativa e conteúdo.  
+**Objetivo:** definir limites de responsabilidade, ownership e interfaces para a stack web sem engine.  
+**Escopo:** arquitetura HTML5; bootstrap e composição; módulos ES; contratos/eventos; schemas e dados; persistência; input; lifecycle; fluxo de fases; interfaces entre player, fase, UI, narrativa e conteúdo.  
 **Entregáveis:** mapa arquitetural; contratos; dependências; convenções de nomes/IDs; ADRs necessárias.  
 **Aceite:** ownership explícito; dependências sem ciclos indevidos; contratos verificáveis; nenhuma duplicação de autoridade.
 
 ### 04 — Infraestrutura central, inicialização, salvamento e progressão
 **Objetivo:** garantir runtime confiável para a campanha.  
-**Escopo:** Boot; SceneFlow; LoadingOverlay; SaveSystem; CampaignProgress; integridade; checkpoints; novo jogo/continuar; falhas e lifecycle.  
-**Entregáveis:** serviços integrados; schema/contratos; regressões; fluxo inicial e recuperação segura.  
+**Escopo:** bootstrap; lifecycle da aplicação; roteamento de telas e fases; interface de loading; camada de persistência; modelo de progresso da campanha; integridade; checkpoints; novo jogo/continuar; falhas e recuperação.  
+**Entregáveis:** contratos de bootstrap/lifecycle; fluxo inicial e transições; schema de save versionado; modelo de progresso; recuperação segura; testes de regressão.  
 **Aceite:** boot/transições previsíveis; concorrência controlada; save versionado/validado; dados válidos preservados; CI aprovada. CI não substitui validação física.
 
 # FASE II — FUNDAÇÃO VISUAL E IDENTIDADE ARTÍSTICA
@@ -79,10 +79,10 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 **Aceite:** direção documentada, coerente com as bíblias e aprovada pelo usuário quando constituir decisão visual material.
 
 ### 06 — Guia técnico de produção de sprites e assets
-**Objetivo:** tornar a direção de arte reproduzível e tecnicamente importável.  
+**Objetivo:** tornar a direção de arte reproduzível e tecnicamente consumível pelo pipeline de assets HTML5.  
 **Escopo:** dimensões; resolução-base; escala; alpha; pivôs; margens; frame grid; ordem; FPS; nomenclatura; formatos; compressão; filtros; atlas; colisões; budgets e proveniência.  
 **Entregáveis:** guia técnico; templates; convenções; manifesto; checklist de revisão e budgets iniciais marcados como hipóteses.  
-**Aceite:** especificação suficiente para produção/importação sem adivinhação; campos não aplicáveis são omitidos, não inventados.
+**Aceite:** especificação suficiente para produção, otimização, carregamento e decodificação sem adivinhação; campos não aplicáveis são omitidos, não inventados.
 
 ### 07 — Concept art do protagonista BOLT e aprovação visual
 **Objetivo:** estabelecer a representação visual consistente do protagonista.  
@@ -94,7 +94,7 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 **Objetivo:** produzir recursos finais a partir do concept aprovado.  
 **Escopo:** estados aprovados; consistência entre frames; pivôs; alpha; margens; timing; exportação; otimização.  
 **Entregáveis:** spritesheets; mapa de frames; especificação de animação; exports; proveniência; prévia em escala nativa e contexto de gameplay.  
-**Aceite:** apresentar cada entrega e aguardar aprovação explícita antes de integrar; depois verificar import, alinhamento, timing e custo no Godot.
+**Aceite:** apresentar cada entrega e aguardar aprovação explícita antes de integrar; depois verificar decodificação, transparência, alinhamento, timing, draw path, fallback e custo de memória no browser/WebView.
 
 ### 09 — Primeiros elementos de interface e HUD, com aprovação
 **Objetivo:** estabelecer linguagem visual funcional da interface.  
@@ -131,7 +131,7 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 ### 14 — Interações, sobrevivência, checkpoints e recuperação
 **Objetivo:** consolidar interação ambiental e continuidade do jogador.  
 **Escopo:** objetos; pickups; hazards; checkpoints; respawn; recuperação conforme design; falhas; persistência e feedback.  
-**Entregáveis:** contratos; cenas reutilizáveis; testes de contato/estado; integração com SaveSystem/CampaignProgress.  
+**Entregáveis:** contratos reutilizáveis de interação/recuperação; testes de contato/estado; integração com persistência e progresso de campanha.  
 **Aceite:** sem eventos duplicados, perda indevida de progresso ou softlocks; estado persistente e transitório separados.
 
 # FASE IV — INIMIGOS E CONFRONTOS
@@ -183,14 +183,14 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 ### 22 — Produção dos tilesets, cenários e elementos ambientais
 **Objetivo:** produzir kits visuais a partir das direções aprovadas.  
 **Escopo:** tilesets; fundos; parallax; plataformas; módulos; decoração; hazards visuais; sinalização; colisões visuais e budgets.  
-**Entregáveis:** kits por mundo; manifests; atlas/import presets; catálogo de variantes.  
+**Entregáveis:** kits por mundo; manifests; atlas/spritesheets; parâmetros de carregamento e decodificação; catálogo de variantes.  
 **Aceite:** cada entrega artística aprovada antes da integração; escala, encaixe, leitura, proveniência e performance verificados.
 
 ### 23 — Construção das fases e integração dos ambientes
 **Objetivo:** transformar fichas e blockouts em fases jogáveis e autorais.  
 **Escopo:** layout; ritmo; rotas; checkpoints; encontros; assets aprovados; iluminação; parallax; objetivos; segredos e composição.  
-**Entregáveis:** cenas; fichas atualizadas; ambientes integrados; relatórios de rota principal/opcional e QA por fase.  
-**Aceite:** fase concluível, sem softlock, com função própria e assets aprovados; cena existente não basta para declarar fase final.
+**Entregáveis:** sequências de gameplay; fichas atualizadas; ambientes integrados; relatórios de rota principal/opcional e QA por fase.  
+**Aceite:** fase concluível, sem softlock, com função própria e assets aprovados; arquivo de dados ou blockout isolado não basta para declarar fase final.
 
 ### 24 — Obstáculos, exploração, segredos e elementos interativos
 **Objetivo:** enriquecer os mundos com desafios sistêmicos e exploração significativa.  
@@ -221,16 +221,16 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 # FASE VII — ANDROID E QUALIDADE TÉCNICA
 
 ### 28 — Integração Android, touchscreen, safe areas e ciclo de vida
-**Objetivo:** validar a aplicação no ambiente real de distribuição.  
-**Escopo:** export preset; package ID; orientação; barras de status/navegação; modo imersivo conforme decisão; recortes; safe areas; multitouch; permissões; foco; suspensão/retomada; instalação/atualização.  
+**Objetivo:** validar a aplicação web no ambiente Android escolhido e decidir, por evidência, se é necessário um shell nativo.  
+**Escopo:** decisão documentada de empacotamento (Capacitor permanece candidato até ADR/prova); identificador de pacote; orientação; barras de status/navegação; modo imersivo conforme decisão; recortes; safe areas; multitouch; permissões; foco; suspensão/retomada; instalação/atualização.  
 **Entregáveis:** checklist; matriz de aparelhos; builds identificadas; relatórios físicos; identidade de pacote aprovada.  
 **Aceite:** instalação e fluxos essenciais validados em aparelhos identificados; barras/safe areas respeitam decisão do usuário; touch e lifecycle confiáveis.
 
 ### 29 — Otimização de CPU, GPU, memória e estabilidade
-**Objetivo:** atingir performance sustentável sem degradar experiência.  
+**Objetivo:** atingir performance sustentável em browser/WebView Android sem degradar experiência.  
 **Escopo:** profiling; frame time; p95/p99; alocações; memória; draw calls; overdraw; texturas; áudio; loading; ownership; temperatura e regressões.  
 **Entregáveis:** baselines; budgets medidos; relatórios; otimizações justificadas; mitigação por classe de aparelho.  
-**Aceite:** hipótese e comparação antes/depois para cada otimização; física/input/arte preservados; 60 FPS declarado apenas para aparelho/cena/duração medidos. O trabalho da antiga Etapa 05 (recursos, loading, PerformanceProbe) migra para esta etapa.
+**Aceite:** hipótese e comparação antes/depois para cada otimização; física/input/arte preservados; 60 FPS declarado apenas para aparelho/cena/duração medidos. O trabalho da antiga Etapa 05 (recursos, loading, instrumentação de desempenho) migra para esta etapa.
 
 ### 30 — Testes de qualidade, regressão e validação das 42 fases
 **Objetivo:** verificar integridade funcional e qualidade da campanha.  
@@ -256,7 +256,7 @@ Não usar percentuais subjetivos. Arquivo criado, documento escrito, APK exporta
 
 ## 3. Pipeline obrigatório de arte e assets
 
-**ChatGPT cria os assets visuais do jogo e apresenta cada entrega ao usuário. A integração no repositório/Godot só pode ocorrer depois da aprovação explícita do usuário.** A regra vale para BOLT, NPCs, inimigos, chefes, tilesets, cenários, objetos, VFX, UI, ícones e demais elementos visuais.
+**ChatGPT cria os assets visuais do jogo e apresenta cada entrega ao usuário. A integração no repositório/runtime HTML5 só pode ocorrer depois da aprovação explícita do usuário.** A regra vale para BOLT, NPCs, inimigos, chefes, tilesets, cenários, objetos, VFX, UI, ícones e demais elementos visuais.
 
 Estados: `PLANNED → SPECIFIED → CONCEPT_CREATED → AWAITING_USER_APPROVAL → APPROVED → INTEGRATED → VERIFIED`. Também são permitidos `REVISION_REQUESTED`, `REJECTED` e `PLACEHOLDER`.
 
@@ -264,7 +264,7 @@ Cada brief registra ID, função, consumidor, direção visual, dimensões, prop
 
 Aprovação vale somente para a versão e finalidade apresentadas. Silêncio, aprovação de outro asset, geração concluída ou presença de arquivo não equivalem a aprovação. Após feedback, revisar e reapresentar. Não substituir asset aprovado sem nova aprovação.
 
-Após integração, validar import settings na versão Godot fixada, transparência, pivô, frames, escala, legibilidade, cenas consumidoras e custo Android quando pertinente. Atualizar manifesto, fila, tracker e commit. Placeholder nunca é arte final.
+Após integração, validar manifesto, carregamento/decodificação, transparência, pivô, frames, escala, legibilidade, módulos consumidores, descarte de recursos e custo Android/WebView quando pertinente. Atualizar manifesto, fila, tracker e commit. Placeholder nunca é arte final.
 
 ---
 
@@ -278,7 +278,7 @@ A matriz `26-stage-traceability-matrix.md` permanece preservada como histórico 
 | 02 Requisitos | 02 | Correspondência direta; preservar lacunas/decisões |
 | 03 Arquitetura | 03 | Correspondência direta; preservar ADRs/mapa |
 | 04 Infraestrutura | 04 | Correspondência direta; preservar aceite L2 |
-| 05 Recursos/loading | 29 | Migrar SceneFlow, lifecycle, loading e PerformanceProbe; não confundir com nova Etapa 05 artística |
+| 05 Recursos/loading | 29 | Migrar o trabalho de transições, lifecycle, loading e instrumentação de desempenho; não confundir com nova Etapa 05 artística |
 | 06 Personagem | 07–08 e 10 | Separar concept/arte do runtime |
 | 07 Física/movimento | 11 | Correspondência predominante |
 | 08 Animações/feedback | 08, 12, 16 | Separar produção de asset e integração |
@@ -355,7 +355,7 @@ Uma etapa só pode ser VALIDADA quando:
 11. blockers/criticals tratados;
 12. aprovações exigidas obtidas.
 
-L0 inspeção; L1 estático; L2 Godot/headless/CI; L3 editor/emulador; L4 Android físico identificado; L5 sessão prolongada. Nenhum nível substitui automaticamente o seguinte.
+L0 inspeção de fonte/estado; L1 análise estática e contratos; L2 testes automatizados (unitários/integração), lint e build/CI; L3 execução e playtest em browser ou emulador identificado; L4 WebView/Android físico identificado; L5 sessão prolongada e profiling térmico/memória. Nenhum nível substitui automaticamente o seguinte.
 
 ---
 
@@ -371,9 +371,10 @@ Em cada entrega substancial:
 - confirmar HEAD real após merge; nunca usar SHA presumido.
 
 ### Próximas ações após adoção
-1. Manter Etapas 01–04 concluídas conforme evidências existentes.
-2. Continuar nova Etapa 29 (migração da antiga Etapa 05), preparando captura Android e medições reais, sem tuning especulativo.
-3. Iniciar nova Etapa 05 com direção de arte baseada nas bíblias; não integrar arte não aprovada.
-4. Preparar Etapa 06 e fila/manifesto de assets.
-5. Manter W1-L1/W1-L2 como blockouts até construção, arte, áudio, playtest e QA.
-6. Não declarar Gate 1 concluído enquanto validação Android física e demais critérios estiverem pendentes.
+A ordem de execução concreta deve ser calculada a partir do HEAD, PRs abertas, estado dos trackers e evidências atuais. Este plano não congela um snapshot operacional. Antes de iniciar uma etapa, o agente deve:
+1. Confirmar o HEAD e a ancestralidade da branch de trabalho.
+2. Ler `stage-status.md`, `implementation-tracker.md`, `CONTINUITY.md` e `COLLABORATION_STATE.md`.
+3. Verificar dependências, PRs concorrentes e ownership dos paths.
+4. Selecionar a próxima unidade não concluída ou o bloqueio de maior risco, sem duplicar trabalho em andamento.
+5. Distinguir CI automatizada, execução browser, WebView, Android físico e sessão prolongada.
+6. Não declarar Gate concluído sem todos os critérios aplicáveis e evidências.

@@ -1,3 +1,13 @@
+# CURRENT DOCUMENTATION ENTRYPOINT — HTML5 MASTER BIBLE v2.0 (2026-11-28)
+
+**Mandatory reading for substantial product, gameplay, narrative, architecture or QA work:** `docs/game-design/BOLT_MASTER_BIBLE_HTML5_V2.md`.
+
+This consolidated Bible is the current product-and-engineering context under the accepted clean-start decision. It does not replace this file's operational authority, specialized accepted ADRs, source code or test evidence. The active stack remains HTML5 + CSS3 + JavaScript ES Modules + Canvas 2D + Vite; no game engine. Godot/GDScript passages retained below are historical and superseded by the HTML5 addenda and accepted ADRs.
+
+Adoption record: `docs/decisions/ADR-0006-MASTER-BIBLE-HTML5-V2.md`. Repository update handoff: `docs/production/BIBLE_V2_REPOSITORY_UPDATE.md`.
+
+---
+
 # COLLABORATION OVERRIDE — CHATGPT + CLAUDE CODE (2026-11-27)
 
 **This is the current operational collaboration decision. It supersedes every older statement in the retained prompt or historical documentation that describes Claude as inactive, ChatGPT as the sole writer, or collaboration as awaiting reactivation.**
@@ -136,7 +146,7 @@ Leia `docs/README.md` para o índice completo. Para cada tarefa, consulte os doc
 | WORLD_AND_LEVEL_DESIGN | `docs/game-design/02-world-bible.md`, `05-level-design-standard.md` e prompt mestre | Mundos, fases, ritmo, desafios, chefes e critérios de fase |
 | GAMEPLAY_SPECIFICATION | `docs/game-design/04-gameplay-systems.md` e `03-character-bible.md` | Movimento, combate, inimigos, chefes, habilidades e progressão |
 | UI_UX_SPECIFICATION | `docs/game-design/06-ui-ux.md` | Menus, HUD, navegação, touch e acessibilidade |
-| TECHNICAL_SPECIFICATION | `docs/technical/` | Godot, arquitetura, Android, input, loading, recursos e contratos |
+| TECHNICAL_SPECIFICATION | `docs/PROJECT_CONTEXT_HTML5.md`, `docs/production/from-zero-implementation-directive.md`, ADRs aceitos e contratos/testes em `src/` e `tests/` | Arquitetura HTML5/Canvas 2D, runtime, input, Android, loading, assets, áudio, persistência e contratos |
 | PRODUCTION_ROADMAP | `docs/production/roadmap.md`, `stage-status.md` e `change-management.md` | Gates, sequência, estado e controle de mudanças |
 | QA_AND_ACCEPTANCE | `docs/qa/test-matrix.md`, `docs/production/definition-of-done.md` | Testes, evidências, severidade e critérios de conclusão |
 
