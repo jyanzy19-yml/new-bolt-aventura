@@ -335,11 +335,13 @@ async function bootW1L2({ checkpoint = null } = {}) {
   window.addEventListener('focus', onFocus);
   window.addEventListener('pagehide', dispose, { once: true });
   resizeSurface();
+  loop.start();
   loadingOverlay.complete();
   if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
-  loop.start();
   return dispose;
   } catch (error) {
+    try { activeDispose?.(); } catch {}
+    activeDispose = null;
     loadingOverlay.fail(error, {
       onRetry: () => { void bootW1L2({ checkpoint }); },
     });
@@ -623,12 +625,14 @@ async function bootLevel() {
   window.addEventListener('focus', onFocus);
   window.addEventListener('pagehide', dispose, { once: true });
   resizeSurface();
+  loop.start();
   loadingOverlay.complete();
   if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
-  loop.start();
 
   return dispose;
   } catch (error) {
+    try { activeDispose?.(); } catch {}
+    activeDispose = null;
     loadingOverlay.fail(error, {
       onRetry: () => { void bootLevel(); },
     });
