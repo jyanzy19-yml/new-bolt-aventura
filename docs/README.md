@@ -11,6 +11,7 @@ A stack ativa é HTML5/CSS3, JavaScript ES Modules, Canvas 2D e Vite. O produto 
 - [Estado de colaboração](production/COLLABORATION_STATE.md).
 - [Continuidade](production/CONTINUITY.md).
 - [Inventário de limpeza](production/REPOSITORY_CLEANUP_2026-11-28.md).
+- [Dossiê Godot arquivado](archive/BOLT_MASTER_CONTEXT_GODOT_2026-11-26.md) — proveniência histórica, não normativo e não executável.
 
 ## Fontes de produto e game design
 Consulte `game-design/` para canon narrativo, personagens, mundos, campanha, gameplay, arte, áudio e UX. Não inventar nomes, sequência, motivações ou revelações ausentes nas fontes aprovadas.
