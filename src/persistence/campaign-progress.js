@@ -170,6 +170,9 @@ export class CampaignProgress {
 
   setFlag(flagId, enabled = true) {
     this.#assertId(flagId, 'flagId');
+    if (typeof enabled !== 'boolean') {
+      throw new TypeError('enabled precisa ser booleano.');
+    }
     const index = this.#state.flags.indexOf(flagId);
     if (enabled && index < 0) this.#state.flags.push(flagId);
     if (!enabled && index >= 0) this.#state.flags.splice(index, 1);
