@@ -281,7 +281,7 @@ function bootLevel() {
   completionOverlay.hidden = true;
   const completionPanel = element('div', 'completion-panel');
   const completionTitle = element('h2', '', 'FASE CONCLUÍDA');
-  const completionCopy = element('p', '', 'O primeiro ponto de sincronização foi ativado. W1-L2 ainda está em produção.');
+  const completionCopy = element('p', '', 'O primeiro ponto de sincronização foi ativado. A rota para Ruas sem Sinal está liberada.');
   const restartButton = element('button', 'primary-button', 'REJOGAR W1-L1');
   restartButton.type = 'button';
   const continueButton = element('button', 'primary-button', 'CONTINUAR PARA W1-L2');
