@@ -44,7 +44,7 @@ export class W1L2GameRuntime {
   #checkpointIndex = -1;
   #respawnPosition;
 
-  constructor({ level, combatSystem }) {
+  constructor({ level, combatSystem, checkpoint = null }) {
     if (level?.id !== 'w1-l2' || !Array.isArray(level.enemies)) {
       throw new TypeError('W1L2GameRuntime exige o pacote de dados W1-L2.');
     }
@@ -57,6 +57,32 @@ export class W1L2GameRuntime {
     this.#combat = combatSystem;
     this.#enemies = level.enemies.map(cloneEnemy);
     this.#respawnPosition = { ...level.spawn };
+
+    if (checkpoint !== null) {
+      if (!checkpoint || typeof checkpoint.checkpointId !== 'string') {
+        throw new TypeError('checkpoint precisa conter checkpointId estável.');
+      }
+      const checkpointIndex = level.checkpoints.findIndex(
+        (item) => item.id === checkpoint.checkpointId,
+      );
+      if (checkpointIndex < 0) {
+        throw new RangeError(`Checkpoint desconhecido em W1-L2: ${checkpoint.checkpointId}.`);
+      }
+      const source = level.checkpoints[checkpointIndex];
+      const position = checkpoint.position ?? {
+        x: source.x,
+        y: source.y - 46,
+      };
+      if (!Number.isFinite(position.x) || !Number.isFinite(position.y) ||
+          position.x < level.bounds.x ||
+          position.y < level.bounds.y ||
+          position.x >= level.bounds.x + level.bounds.width ||
+          position.y >= level.bounds.y + level.bounds.height) {
+        throw new RangeError('A posição persistida do checkpoint está fora dos limites de W1-L2.');
+      }
+      this.#checkpointIndex = checkpointIndex;
+      this.#respawnPosition = { x: position.x, y: position.y };
+    }
   }
 
   get snapshot() {
