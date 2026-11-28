@@ -10,8 +10,9 @@
 
 | Subsistema | Estado | Implementação/evidência atual | Pendência principal |
 |---|---|---|---|
-| Bootstrap e aplicação | IMPLEMENTADO (L2 parcial) | Vite, ES Modules, entrypoint `src/main.js`, menu inicial e composição de fases na PR #165 | Loading robusto, tratamento de erro de boot e teste visual browser |
+| Bootstrap e aplicação | IMPLEMENTADO (L2 parcial) | Vite, ES Modules, entrypoint `src/main.js`, menu e composição de fases na PR #165; loading de bootstrap W1-L1/W1-L2 na PR #169 | Pipeline de assets assíncronos, profiling e teste visual browser |
 | Loop e renderização | IMPLEMENTADO (L2 parcial) | Fixed-step 60 Hz, CanvasSurface, viewport/câmera e renderers W1-L1/W1-L2 na PR #165 | Profiling em dispositivos reais e regressão visual |
+| Loading de fase | IMPLEMENTADO parcialmente (L2 automatizado pendente) | `LoadingOverlay` em PR #169: estado indeterminado sem porcentagem, uma frame visível, cancelamento pré-bootstrap, falha/retry e cleanup | Pipeline de manifesto/preload/decode/cache não existe; validar visualmente em browser/WebView/Android |
 | Input e controles touch | IMPLEMENTADO (L2 parcial) | InputManager, ActionBuffer e TouchControls com Pointer Events/multitouch | Teste manual de combinações touch, interrupções e WebView |
 | Movimento e física | IMPLEMENTADO (L2 parcial) | PlayerMotor, colisão AABB, salto variável/duplo, buffer/coyote e Dash | Tuning/feel, acessibilidade e playtest Android |
 | W1-L1 — Despertar entre Ruínas | IMPLEMENTADO como blockout | Geometria, objetivos, segredo, patrulha, checkpoint/conclusão e transição para W1-L2 na PR #165 | Arte final, balanceamento, playtest e aceite de fase |
@@ -19,7 +20,7 @@
 | W1-L2 — Ruas sem Sinal | IMPLEMENTADO como blockout | Avenida, estação, telhados, praça, repetidor, três arquétipos, projéteis, checkpoints e respawn na PR #165 | Arte final, ajuste de encontros, playtest e aceite de fase |
 | Progresso de campanha | IMPLEMENTADO em domínio; integração de runtime EM VALIDAÇÃO | `CampaignProgress`, `CampaignSaveStore` e envelope versionado já existem; branch `agent/chatgpt/cybercore-persistent-progression` adiciona `CampaignSession`, Novo Jogo/Continuar e persistência de checkpoints | CI da branch, revisão de fluxo, browser/WebView e Android físico |
 | Save e integridade | IMPLEMENTADO em módulo; integração parcial | Dois slots, read-back, recuperação e proteção de schema futuro; novos testes de domínio e sessão adicionados | Quota/permissões WebView, encerramento forçado e migração futura |
-| Menu e UX | EM ANDAMENTO | Menu inicial, pausa, derrota, conclusão; Novo Jogo/Continuar na branch de persistência | Menu completo, configurações, loading, acessibilidade e safe areas |
+| Menu e UX | EM ANDAMENTO | Menu inicial, pausa, derrota, conclusão; Novo Jogo/Continuar em PR #168; overlay de loading/falha/retry em PR #169 | Menu completo, configurações, acessibilidade e safe areas |
 | Inimigos e IA | EM ANDAMENTO | Patrulha e três arquétipos provisórios com telegraph/disparo em W1-L2 | Arquitetura reutilizável, variedade canônica, tuning e chefes |
 | Narrativa | EM ANDAMENTO | Abertura de Cybercore e mensagens de NEXO em W1-L1/W1-L2 | Roteiro completo, flags globais, NPCs e cutscenes |
 | Áudio | NÃO INICIADO | Nenhum pacote final de áudio integrado nesta slice | Pipeline, assets licenciados/originais, mix e lifecycle |
@@ -33,6 +34,7 @@
 - **PR #167:** governança/limpeza documental HTML5; os três checks SUCCESS no HEAD `9db9774e0b558329d7951069540e87025a5b023c`. Aberta, não mesclada.
 - **PR #165:** vertical slice W1-L1/W1-L2; HEAD `0dfbbfb17acf87fdf24ab64076531222dbb62b1f`; Web CI, documentação e CodeQL SUCCESS. Aberta, não mesclada.
 - **PR #168:** persistência HTML5 empilhada sobre #165. No commit de código `a4351cf719dfa258683b80d86a24640db807a754`, Web CI SUCCESS (26 arquivos de teste/196 testes, lint e build), documentação SUCCESS e CodeQL SUCCESS. PR #168 permanece aberta e empilhada sobre #165; browser e Android físico não foram validados.
+- **PR #169:** loading HTML5 empilhado sobre #168. Branch `agent/chatgpt/html5-loading-overlay`; HEAD documental `2c2be493d3550f4a2523b0479e03e125a529c760`; o último commit de código/teste é `b7a92affc80dbd52159bee925a7f6d90bc4c55f8`. Web CI, documentação e CodeQL do HEAD final ainda precisam concluir. A execução anterior encontrou uma falha de seletor CSS no teste do overlay; o seletor foi corrigido e a nova CI está em andamento.
 - **PR #166:** variante de conteúdo W1-L1 incompatível com #165 e bloqueada por erro ESLint `no-unused-vars` em `scripts/levels/validate-level-package.js:539`. Não integrar até correção, CI completa e decisão explícita de produto.
 
 ## Regras de classificação
