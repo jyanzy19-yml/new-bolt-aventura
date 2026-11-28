@@ -274,16 +274,29 @@ class FakeElement {
   }
 
   append(...nodes) {
-    this.children.push(...nodes);
+    for (const node of nodes) {
+      node.parentNode = this;
+      this.children.push(node);
+    }
   }
 
   appendChild(node) {
+    node.parentNode = this;
     this.children.push(node);
     return node;
   }
 
+  removeChild(node) {
+    const index = this.children.indexOf(node);
+    if (index >= 0) this.children.splice(index, 1);
+    node.parentNode = null;
+    return node;
+  }
+
   replaceChildren(...nodes) {
-    this.children = [...nodes];
+    for (const child of this.children) child.parentNode = null;
+    this.children = [];
+    this.append(...nodes);
   }
 
   addEventListener(type, callback) {
@@ -355,7 +368,42 @@ describe('main application flow composition', () => {
       observe() {}
       disconnect() {}
     };
+    globalThis.requestAnimationFrame = (callback) => {
+      callback(0);
+      return 1;
+    };
     globalThis.__boltTestRoot = root;
+  });
+
+  it('shows honest loading state and can cancel before synchronous phase bootstrap', async () => {
+    const pendingFrames = [];
+    globalThis.requestAnimationFrame = (callback) => {
+      pendingFrames.push(callback);
+      return pendingFrames.length;
+    };
+
+    vi.resetModules();
+    await import('../../src/main.js');
+
+    const root = globalThis.__boltTestRoot;
+    const newGameButton = findButton(root, 'NOVO JOGO');
+    newGameButton.click();
+    newGameButton.click();
+
+    expect(pendingFrames).toHaveLength(1);
+    expect(root.children[0].className).toBe('game-screen');
+    expect(findButton(root, 'CANCELAR')).not.toBeNull();
+    expect(root.children[0].children.some((child) => child.className === 'loading-overlay')).toBe(true);
+
+    pendingFrames[0](0);
+    expect(pendingFrames).toHaveLength(2);
+    findButton(root, 'CANCELAR').click();
+    expect(root.children[0].className).toBe('start-screen');
+    expect(findButton(root, 'CANCELAR')).toBeNull();
+
+    pendingFrames[1](0);
+    await Promise.resolve();
+    expect(mocks.loops).toHaveLength(0);
   });
 
   it('replays W1-L1 and W1-L2 in place and preserves the phase transition', async () => {
@@ -365,6 +413,7 @@ describe('main application flow composition', () => {
     const root = globalThis.__boltTestRoot;
     expect(findButton(root, 'NOVO JOGO')).not.toBeNull();
     findButton(root, 'NOVO JOGO').click();
+    await Promise.resolve();
 
     expect(mocks.loops).toHaveLength(1);
     expect(mocks.l1Runtimes).toHaveLength(1);
@@ -389,6 +438,7 @@ describe('main application flow composition', () => {
     firstRuntime.state.completed = true;
     firstLoop.options.render(1);
     findButton(root, 'CONTINUAR PARA W1-L2').click();
+    await Promise.resolve();
 
     expect(mocks.loops).toHaveLength(2);
     expect(mocks.l2Runtimes).toHaveLength(1);

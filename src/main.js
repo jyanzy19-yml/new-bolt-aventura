@@ -20,11 +20,14 @@ import { W1L1CanvasRenderer } from './rendering/w1-l1-canvas-renderer.js';
 import { W1L2CanvasRenderer } from './rendering/w1-l2-canvas-renderer.js';
 import { CampaignSession } from './persistence/campaign-session.js';
 import { CampaignSaveStore } from './persistence/campaign-save-store.js';
+import { LoadingOverlay } from './ui/loading-overlay.js';
 
 const LOGICAL_WIDTH = 800;
 const LOGICAL_HEIGHT = 450;
 const root = document.querySelector('#app');
 let activeDispose = null;
+let activeLoadingOverlay = null;
+let bootInProgress = false;
 
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
 
@@ -39,6 +42,16 @@ function createCampaignSession() {
 }
 
 const campaignSession = createCampaignSession();
+
+function nextPaint() {
+  return new Promise((resolve) => {
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -61,7 +74,9 @@ function createSaveWarning(screen) {
 }
 
 
-function bootW1L2({ checkpoint = null } = {}) {
+async function bootW1L2({ checkpoint = null } = {}) {
+  if (bootInProgress) return null;
+  bootInProgress = true;
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -109,6 +124,29 @@ function bootW1L2({ checkpoint = null } = {}) {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay, defeatOverlay);
   root.replaceChildren(screen);
+  activeLoadingOverlay?.dispose();
+  const loadingOverlay = new LoadingOverlay(screen, {
+    title: 'PREPARANDO W1-L2',
+    message: 'Validando a fase e preparando os sistemas de Cybercore...',
+    onCancel: () => {
+      if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+      showStartScreen();
+    },
+  });
+  activeLoadingOverlay = loadingOverlay;
+  await nextPaint();
+  if (loadingOverlay.cancelled) {
+    bootInProgress = false;
+    return null;
+  }
+
+  const cleanup = [];
+  const runCleanup = () => {
+    while (cleanup.length > 0) {
+      try { cleanup.pop()(); } catch (cleanupError) { console.warn('Falha ao liberar recurso durante cleanup.', cleanupError); }
+    }
+  };
+  try {
   const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
@@ -123,17 +161,22 @@ function bootW1L2({ checkpoint = null } = {}) {
     }
   };
   const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resizeSurface) : null;
+  cleanup.push(() => resizeObserver?.disconnect());
   resizeObserver?.observe(canvas);
+  cleanup.push(() => window.removeEventListener('resize', resizeSurface));
   window.addEventListener('resize', resizeSurface);
 
   const inputManager = new InputManager({ keyboardBindings: W1_L2_KEYBOARD_BINDINGS });
+  cleanup.push(() => inputManager.dispose());
   const touchControls = new TouchControls({
     inputManager,
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'fire', 'weapon-next', 'interact'],
   });
+  cleanup.push(() => touchControls.dispose());
   touchControls.mount(screen);
 
   const levelRuntime = new LevelRuntime();
+  cleanup.push(() => levelRuntime.unload());
   const level = levelRuntime.load(validateW1L2Content(W1_L2));
   const collisionWorld = createLevelCollisionWorld(level);
   const combatSystem = new CombatSystem({ collisionWorld, worldBounds: level.bounds });
@@ -277,6 +320,7 @@ function bootW1L2({ checkpoint = null } = {}) {
     maxFrameDeltaMs: 250,
     maxStepsPerFrame: 5,
   });
+  cleanup.push(() => loop?.stop());
 
   const onVisibilityChange = () => {
     if (document.hidden && !paused && !defeated) pauseGame();
@@ -293,6 +337,7 @@ function bootW1L2({ checkpoint = null } = {}) {
     if (disposed) return;
     disposed = true;
     loop.stop();
+    window.removeEventListener('pagehide', dispose);
     resizeObserver?.disconnect();
     window.removeEventListener('resize', resizeSurface);
     window.removeEventListener('blur', onBlur);
@@ -305,15 +350,40 @@ function bootW1L2({ checkpoint = null } = {}) {
 
   activeDispose = dispose;
   document.addEventListener('visibilitychange', onVisibilityChange);
+  cleanup.push(() => document.removeEventListener('visibilitychange', onVisibilityChange));
   window.addEventListener('blur', onBlur);
+  cleanup.push(() => window.removeEventListener('blur', onBlur));
   window.addEventListener('focus', onFocus);
+  cleanup.push(() => window.removeEventListener('focus', onFocus));
   window.addEventListener('pagehide', dispose, { once: true });
+  cleanup.push(() => window.removeEventListener('pagehide', dispose));
   resizeSurface();
   loop.start();
+  loadingOverlay.complete();
+  if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+  bootInProgress = false;
   return dispose;
+  } catch (error) {
+    bootInProgress = false;
+    if (activeDispose) {
+      try { activeDispose(); } catch (cleanupError) { console.warn('Falha ao encerrar fase anterior.', cleanupError); }
+    } else {
+      runCleanup();
+    }
+    activeDispose = null;
+    loadingOverlay.fail(error, {
+      onRetry: () => { void bootW1L2({ checkpoint }); },
+    });
+    return null;
+  }
 }
 
 function showStartScreen() {
+  bootInProgress = false;
+  activeLoadingOverlay?.dispose();
+  activeLoadingOverlay = null;
+  activeDispose?.();
+  activeDispose = null;
   const screen = element('main', 'start-screen');
   const panel = element('section', 'start-panel');
   const eyebrow = element('p', 'start-eyebrow', 'UMA AVENTURA COMEÇA');
@@ -344,22 +414,24 @@ function showStartScreen() {
   root.replaceChildren(screen);
   start.addEventListener('click', () => {
     campaignSession.startNewGame();
-    bootLevel();
+    void bootLevel();
   });
   continueButton.addEventListener('click', () => {
     const state = campaignSession.snapshot;
     if (!state.canContinue || !state.resumeLevelId) return;
     if (state.resumeLevelId === 'w1-l2') {
       campaignSession.beginLevel('w1-l2');
-      bootW1L2({ checkpoint: state.progress.checkpoint });
+      void bootW1L2({ checkpoint: state.progress.checkpoint });
     } else {
       campaignSession.beginLevel('w1-l1');
-      bootLevel();
+      void bootLevel();
     }
   });
 }
 
-function bootLevel() {
+async function bootLevel() {
+  if (bootInProgress) return null;
+  bootInProgress = true;
   const screen = element('main', 'game-screen');
   const topbar = element('header', 'game-topbar');
   const brand = element('span', 'game-brand', 'BOLT · AVENTURA');
@@ -397,6 +469,29 @@ function bootLevel() {
   pauseOverlay.appendChild(pausePanel);
   screen.append(topbar, canvas, orientationHint, status, pauseOverlay, completionOverlay);
   root.replaceChildren(screen);
+  activeLoadingOverlay?.dispose();
+  const loadingOverlay = new LoadingOverlay(screen, {
+    title: 'PREPARANDO W1-L1',
+    message: 'Validando a fase e preparando os sistemas de Cybercore...',
+    onCancel: () => {
+      if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+      showStartScreen();
+    },
+  });
+  activeLoadingOverlay = loadingOverlay;
+  await nextPaint();
+  if (loadingOverlay.cancelled) {
+    bootInProgress = false;
+    return null;
+  }
+
+  const cleanup = [];
+  const runCleanup = () => {
+    while (cleanup.length > 0) {
+      try { cleanup.pop()(); } catch (cleanupError) { console.warn('Falha ao liberar recurso durante cleanup.', cleanupError); }
+    }
+  };
+  try {
   const refreshSaveWarning = createSaveWarning(screen);
 
   const surface = new CanvasSurface(canvas, {
@@ -412,16 +507,21 @@ function bootLevel() {
   };
   const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resizeSurface) : null;
   resizeObserver?.observe(canvas);
+  cleanup.push(() => resizeObserver?.disconnect());
   window.addEventListener('resize', resizeSurface);
+  cleanup.push(() => window.removeEventListener('resize', resizeSurface));
 
   const inputManager = new InputManager({ keyboardBindings: W1_L1_KEYBOARD_BINDINGS });
+  cleanup.push(() => inputManager.dispose());
   const touchControls = new TouchControls({
     inputManager,
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'interact'],
   });
+  cleanup.push(() => touchControls.dispose());
   touchControls.mount(screen);
 
   const levelRuntime = new LevelRuntime();
+  cleanup.push(() => levelRuntime.unload());
   const level = levelRuntime.load(validateW1L1Content(W1_L1));
   const collisionWorld = createLevelCollisionWorld(level);
   const playerMotor = new PlayerMotor({
@@ -501,7 +601,8 @@ function bootLevel() {
   continueButton.addEventListener('click', () => {
     campaignSession.beginLevel('w1-l2');
     activeDispose?.();
-    bootW1L2();
+    activeDispose = null;
+    void bootW1L2();
   });
 
   loop = new FixedStepLoop({
@@ -536,6 +637,7 @@ function bootLevel() {
     maxFrameDeltaMs: 250,
     maxStepsPerFrame: 5,
   });
+  cleanup.push(() => loop?.stop());
 
   const onVisibilityChange = () => {
     if (document.hidden) {
@@ -554,6 +656,7 @@ function bootLevel() {
     if (disposed) return;
     disposed = true;
     loop.stop();
+    window.removeEventListener('pagehide', dispose);
     resizeObserver?.disconnect();
     window.removeEventListener('resize', resizeSurface);
     window.removeEventListener('blur', onBlur);
@@ -566,13 +669,33 @@ function bootLevel() {
 
   activeDispose = dispose;
   document.addEventListener('visibilitychange', onVisibilityChange);
+  cleanup.push(() => document.removeEventListener('visibilitychange', onVisibilityChange));
   window.addEventListener('blur', onBlur);
+  cleanup.push(() => window.removeEventListener('blur', onBlur));
   window.addEventListener('focus', onFocus);
+  cleanup.push(() => window.removeEventListener('focus', onFocus));
   window.addEventListener('pagehide', dispose, { once: true });
+  cleanup.push(() => window.removeEventListener('pagehide', dispose));
   resizeSurface();
   loop.start();
+  loadingOverlay.complete();
+  if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
+  bootInProgress = false;
 
   return dispose;
+  } catch (error) {
+    bootInProgress = false;
+    if (activeDispose) {
+      try { activeDispose(); } catch (cleanupError) { console.warn('Falha ao encerrar fase anterior.', cleanupError); }
+    } else {
+      runCleanup();
+    }
+    activeDispose = null;
+    loadingOverlay.fail(error, {
+      onRetry: () => { void bootLevel(); },
+    });
+    return null;
+  }
 }
 
 showStartScreen();
