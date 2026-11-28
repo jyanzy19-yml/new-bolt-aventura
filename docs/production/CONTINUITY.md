@@ -6,14 +6,15 @@
 - **Plataforma-alvo:** Android em paisagem. Capacitor permanece candidato de empacotamento, condicionado a ADR/prova técnica; não há APK/instalação Android declarados nesta entrega.
 - **Main baseline das PRs de gameplay/documentação:** `27c34070a9ee1746076a1ca034833a577858b306`. A `main` permanece como fonte de verdade; consultar SHA atual antes de qualquer nova integração.
 - **Branch agregadora de gameplay:** `agent/chatgpt/w1-l2-combat-integration`; PR #165.
-- **HEAD verificado da PR #165:** `e954da8ef8ef1fac95233da650382e97d37bb63d`.
+- **HEAD da PR #165:** consultar `head_sha` atual da PR; o commit funcional mais recente deste registro é `5e44faecf8066679e363c90287f396b86a96f4a5`.
 - **PR #165:** integra runtime HTML5, W1-L1, fundação de combate e W1-L2. A branch acumula o trabalho-base de #162 e #163; se #165 for escolhida para integração, não mesclar #162/#163 separadamente.
 - **W1-L1:** blockout jogável com câmara de despertar, corredor, pátio, abrigo, objetivos, segredo opcional, patrulha, checkpoint/conclusão e fluxo para W1-L2.
 - **W1-L2:** blockout com avenida, estação, telhados, praça, repetidor, três arquétipos de inimigos, projéteis, armas, dano, checkpoints e respawn. Balanceamento e arte permanecem provisórios.
 - **Correção de interface:** a conclusão de W1-L1 informa que a rota para W1-L2 está liberada; W1-L2 está integrada nesta branch. W1-L3 permanece fora do escopo implementado.
-- **CI da PR #165 no HEAD `e954da8`:** Web CI SUCCESS, BOLT documentation validation SUCCESS e CodeQL SUCCESS (workflows concluídos em 2026-11-28). Isso valida lint/testes/build automatizados e análise estática conforme os respectivos workflows, não uma sessão de jogo manual.
+- **Correção de replay:** os botões REJOGAR W1-L1 e REJOGAR W1-L2 agora reinicializam runtime, jogador, câmera, overlays e input na própria fase, em vez de recarregar a página e devolver o jogador ao menu. W1-L1 recebeu método `reset()` e teste de regressão; W1-L2 reutiliza seu reset já coberto pela suíte.
+- **CI da PR #165 no commit funcional `5e44fae`:** Web CI SUCCESS (lint, testes e build), BOLT documentation validation SUCCESS; CodeQL ainda em execução na última consulta. Isso valida automação e análise estática conforme os workflows, não uma sessão de jogo manual.
 - **PR #167 — governança HTML5:** Web CI, validação documental e CodeQL SUCCESS no HEAD `9db9774e0b558329d7951069540e87025a5b023c`. Continua aberta; não integrada.
-- **PR #164 — Bíblia Mestre HTML5 e plano de 32 etapas:** Web CI, validação documental e CodeQL SUCCESS no HEAD `3ca9147854f84e98ada086e3847a74819da78bac`. A branch remove instruções operacionais Godot do plano ativo e marca o workflow de 26 etapas como histórico. Continua aberta; não integrada.
+- **PR #164 — Bíblia Mestre HTML5 e plano de 32 etapas:** Web CI, validação documental e CodeQL SUCCESS no HEAD `fdc15d0efd0634ea51640c23d79a2593b4a6e5f7`. Além da reconciliação do plano, a antiga diretiva operacional Godot foi substituída por um mandato HTML5/Canvas 2D e a tabela de fontes técnicas foi corrigida. Continua aberta; não integrada.
 - **PR #166 — pacote alternativo W1-L1:** continua incompatível com a variante acumulada em #165. Web CI falhou no HEAD `82eb6e9c2c41950c297e61c212caa8bfe1b207be`, no ESLint: `scripts/levels/validate-level-package.js:539:9`, variável `events` atribuída e nunca utilizada (`no-unused-vars`). Testes e build não foram executados após a falha de lint; documentação e CodeQL passaram. O comentário de revisão já identifica a remoção da declaração como correção mínima. Não integrar até nova execução completa verde e decisão explícita sobre qual variante W1-L1 será mantida.
 - **Ordem documental sugerida, ainda sujeita à autorização do proprietário:** #167 → #164 → #165. A ordem evita que a integração da gameplay reverta os pontos de entrada e os padrões de governança. Não mesclar automaticamente.
 - **Conflitos de produto:** a variante #166 não deve ser combinada com W1-L1/#162/#165 sem decisão explícita sobre layout, dimensões e tutorialização.
@@ -22,7 +23,7 @@
 
 ## Próximas ações verificáveis
 
-1. **Gate manual da vertical slice:** executar no navegador a jornada menu → W1-L1 → transição → W1-L2; validar rota principal, interação com objetivos, combate, troca de armas, dano, checkpoint, respawn, derrota e conclusão. Registrar ambiente, passos, resultados e defeitos reproduzíveis.
+1. **Gate manual da vertical slice:** executar no navegador a jornada menu → W1-L1 → transição → W1-L2; validar rota principal, interação com objetivos, combate, troca de armas, dano, checkpoint, respawn, derrota, conclusão e replay de ambas as fases. Registrar ambiente, passos, resultados e defeitos reproduzíveis.
 2. **Gate mobile separado:** validar controles multitouch, hit targets, pausa, blur, visibilitychange, resize, orientação e disposal em navegador Android/WebView; medir FPS, frame time, memória e comportamento térmico em dispositivos-alvo.
 3. **Revisão técnica final da PR #165:** conferir os contratos entre input, motor do jogador, colisão, combate, runtime de fase, renderer e ciclo de vida; corrigir somente findings reproduzíveis e cobertos por testes.
 4. **Resolver PR #166:** aguardar a correção do autor na branch Claude, exigir CI completa verde e obter decisão de produto sobre a variante W1-L1. Não editar a branch do outro escritor nem combinar os dois layouts por conveniência.
