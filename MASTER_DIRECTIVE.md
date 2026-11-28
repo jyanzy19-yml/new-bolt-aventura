@@ -146,7 +146,7 @@ Leia `docs/README.md` para o índice completo. Para cada tarefa, consulte os doc
 | WORLD_AND_LEVEL_DESIGN | `docs/game-design/02-world-bible.md`, `05-level-design-standard.md` e prompt mestre | Mundos, fases, ritmo, desafios, chefes e critérios de fase |
 | GAMEPLAY_SPECIFICATION | `docs/game-design/04-gameplay-systems.md` e `03-character-bible.md` | Movimento, combate, inimigos, chefes, habilidades e progressão |
 | UI_UX_SPECIFICATION | `docs/game-design/06-ui-ux.md` | Menus, HUD, navegação, touch e acessibilidade |
-| TECHNICAL_SPECIFICATION | `docs/technical/` | Godot, arquitetura, Android, input, loading, recursos e contratos |
+| TECHNICAL_SPECIFICATION | `docs/PROJECT_CONTEXT_HTML5.md`, `docs/production/from-zero-implementation-directive.md`, ADRs aceitos e contratos/testes em `src/` e `tests/` | Arquitetura HTML5/Canvas 2D, runtime, input, Android, loading, assets, áudio, persistência e contratos |
 | PRODUCTION_ROADMAP | `docs/production/roadmap.md`, `stage-status.md` e `change-management.md` | Gates, sequência, estado e controle de mudanças |
 | QA_AND_ACCEPTANCE | `docs/qa/test-matrix.md`, `docs/production/definition-of-done.md` | Testes, evidências, severidade e critérios de conclusão |
 
