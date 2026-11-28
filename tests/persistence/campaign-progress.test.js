@@ -91,6 +91,12 @@ describe('CampaignProgress', () => {
     expect(progress.snapshot.flags).toEqual([]);
   });
 
+  it('rejects non-boolean narrative flag transitions', () => {
+    const progress = new CampaignProgress();
+    expect(() => progress.setFlag('nexo-introduced', 'false')).toThrow(TypeError);
+    expect(progress.snapshot.flags).toEqual([]);
+  });
+
   it('round-trips campaign progress through the versioned save store', () => {
     const storage = createStorage();
     const store = new CampaignSaveStore({
