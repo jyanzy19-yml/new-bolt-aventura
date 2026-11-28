@@ -183,3 +183,54 @@ button { font: inherit; }
   .touch-control-group { gap: 5px; }
   .touch-control-group--actions { gap: 4px; grid-template-columns: repeat(3, 48px); }
 }
+
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgb(2 8 15 / 92%);
+  place-items: center;
+}
+.loading-panel {
+  display: grid;
+  width: min(100%, 380px);
+  gap: 16px;
+  justify-items: center;
+  padding: 30px;
+  border: 1px solid rgb(120 222 216 / 72%);
+  border-radius: 16px;
+  background: #10283a;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 48%);
+  text-align: center;
+}
+.loading-title {
+  margin: 0;
+  color: #a8f0e5;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+.loading-message {
+  margin: 0;
+  color: #d2e5e6;
+  line-height: 1.5;
+}
+.loading-progress {
+  width: min(100%, 270px);
+  height: 9px;
+  accent-color: #79ddd7;
+}
+.loading-overlay .primary-button,
+.loading-overlay .secondary-button {
+  min-width: 190px;
+}
+.loading-retry[hidden],
+.loading-cancel[hidden] { display: none; }
+@media (max-width: 520px) {
+  .loading-panel { padding: 22px; }
+  .loading-title { font-size: 0.78rem; }
+  .loading-message { font-size: 0.82rem; }
+}
