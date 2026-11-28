@@ -134,6 +134,12 @@ async function bootW1L2({ checkpoint = null } = {}) {
   await nextPaint();
   if (loadingOverlay.cancelled) return null;
 
+  const cleanup = [];
+  const runCleanup = () => {
+    while (cleanup.length > 0) {
+      try { cleanup.pop()(); } catch {}
+    }
+  };
   try {
   const refreshSaveWarning = createSaveWarning(screen);
 
@@ -150,16 +156,23 @@ async function bootW1L2({ checkpoint = null } = {}) {
   };
   const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resizeSurface) : null;
   resizeObserver?.observe(canvas);
+  cleanup.push(() => resizeObserver?.disconnect());
   window.addEventListener('resize', resizeSurface);
+  cleanup.push(() => window.removeEventListener('resize', resizeSurface));
 
   const inputManager = new InputManager({ keyboardBindings: W1_L2_KEYBOARD_BINDINGS });
+  cleanup.push(() => inputManager.dispose());
   const touchControls = new TouchControls({
     inputManager,
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'fire', 'weapon-next', 'interact'],
   });
   touchControls.mount(screen);
+  cleanup.push(() => touchControls.dispose());
+  cleanup.push(() => touchControls.dispose());
 
   const levelRuntime = new LevelRuntime();
+  cleanup.push(() => levelRuntime.unload());
+  cleanup.push(() => levelRuntime.unload());
   const level = levelRuntime.load(validateW1L2Content(W1_L2));
   const collisionWorld = createLevelCollisionWorld(level);
   const combatSystem = new CombatSystem({ collisionWorld, worldBounds: level.bounds });
@@ -303,6 +316,7 @@ async function bootW1L2({ checkpoint = null } = {}) {
     maxFrameDeltaMs: 250,
     maxStepsPerFrame: 5,
   });
+  cleanup.push(() => loop?.stop());
 
   const onVisibilityChange = () => {
     if (document.hidden && !paused && !defeated) pauseGame();
@@ -331,16 +345,24 @@ async function bootW1L2({ checkpoint = null } = {}) {
 
   activeDispose = dispose;
   document.addEventListener('visibilitychange', onVisibilityChange);
+  cleanup.push(() => document.removeEventListener('visibilitychange', onVisibilityChange));
   window.addEventListener('blur', onBlur);
+  cleanup.push(() => window.removeEventListener('blur', onBlur));
   window.addEventListener('focus', onFocus);
+  cleanup.push(() => window.removeEventListener('focus', onFocus));
   window.addEventListener('pagehide', dispose, { once: true });
+  cleanup.push(() => window.removeEventListener('pagehide', dispose));
   resizeSurface();
   loop.start();
   loadingOverlay.complete();
   if (activeLoadingOverlay === loadingOverlay) activeLoadingOverlay = null;
   return dispose;
   } catch (error) {
-    try { activeDispose?.(); } catch {}
+    if (activeDispose) {
+      try { activeDispose(); } catch {}
+    } else {
+      runCleanup();
+    }
     activeDispose = null;
     loadingOverlay.fail(error, {
       onRetry: () => { void bootW1L2({ checkpoint }); },
@@ -450,6 +472,12 @@ async function bootLevel() {
   await nextPaint();
   if (loadingOverlay.cancelled) return null;
 
+  const cleanup = [];
+  const runCleanup = () => {
+    while (cleanup.length > 0) {
+      try { cleanup.pop()(); } catch {}
+    }
+  };
   try {
   const refreshSaveWarning = createSaveWarning(screen);
 
@@ -466,9 +494,12 @@ async function bootLevel() {
   };
   const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resizeSurface) : null;
   resizeObserver?.observe(canvas);
+  cleanup.push(() => resizeObserver?.disconnect());
   window.addEventListener('resize', resizeSurface);
+  cleanup.push(() => window.removeEventListener('resize', resizeSurface));
 
   const inputManager = new InputManager({ keyboardBindings: W1_L1_KEYBOARD_BINDINGS });
+  cleanup.push(() => inputManager.dispose());
   const touchControls = new TouchControls({
     inputManager,
     enabledActions: ['move-left', 'move-right', 'jump', 'dash', 'interact'],
@@ -591,6 +622,7 @@ async function bootLevel() {
     maxFrameDeltaMs: 250,
     maxStepsPerFrame: 5,
   });
+  cleanup.push(() => loop?.stop());
 
   const onVisibilityChange = () => {
     if (document.hidden) {
@@ -621,9 +653,13 @@ async function bootLevel() {
 
   activeDispose = dispose;
   document.addEventListener('visibilitychange', onVisibilityChange);
+  cleanup.push(() => document.removeEventListener('visibilitychange', onVisibilityChange));
   window.addEventListener('blur', onBlur);
+  cleanup.push(() => window.removeEventListener('blur', onBlur));
   window.addEventListener('focus', onFocus);
+  cleanup.push(() => window.removeEventListener('focus', onFocus));
   window.addEventListener('pagehide', dispose, { once: true });
+  cleanup.push(() => window.removeEventListener('pagehide', dispose));
   resizeSurface();
   loop.start();
   loadingOverlay.complete();
@@ -631,7 +667,11 @@ async function bootLevel() {
 
   return dispose;
   } catch (error) {
-    try { activeDispose?.(); } catch {}
+    if (activeDispose) {
+      try { activeDispose(); } catch {}
+    } else {
+      runCleanup();
+    }
     activeDispose = null;
     loadingOverlay.fail(error, {
       onRetry: () => { void bootLevel(); },
