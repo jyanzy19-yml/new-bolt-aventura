@@ -123,8 +123,11 @@ describe('PhaseManager', () => {
       disposePhase: async (resources) => disposed.push(resources.phaseId),
     });
     const firstPending = phases.transitionTo('W1-L1');
+    await Promise.resolve();
+    expect(resolvers.has('W1-L1')).toBe(true);
     const secondPending = phases.transitionTo('W1-L2');
     await Promise.resolve();
+    expect(resolvers.has('W1-L2')).toBe(true);
     resolvers.get('W1-L2')({ phaseId: 'W1-L2' });
     const secondResult = await secondPending;
     resolvers.get('W1-L1')({ phaseId: 'W1-L1' });
