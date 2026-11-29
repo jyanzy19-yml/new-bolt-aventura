@@ -1,0 +1,51 @@
+const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const isFiniteNumber = (value) => typeof value === 'number' && Number.isFinite(value);
+
+export function validatePhaseDefinition(definition) {
+  const errors = [];
+  if (!isRecord(definition)) return { valid: false, errors: ['phase must be an object'] };
+  if (typeof definition.id !== 'string' || !definition.id.trim()) errors.push('id must be a non-empty string');
+  if (typeof definition.worldId !== 'string' || !definition.worldId.trim()) errors.push('worldId must be a non-empty string');
+  if (!['prototype', 'campaign'].includes(definition.type)) errors.push('type must be prototype or campaign');
+  if (!isRecord(definition.bounds) || !isFiniteNumber(definition.bounds.width) || definition.bounds.width <= 0
+    || !isFiniteNumber(definition.bounds.height) || definition.bounds.height <= 0) {
+    errors.push('bounds must contain positive finite width and height');
+  }
+  if (!isRecord(definition.playerSpawn) || !isFiniteNumber(definition.playerSpawn.x)
+    || !isFiniteNumber(definition.playerSpawn.y)) errors.push('playerSpawn must contain finite x and y');
+  if (!Array.isArray(definition.platforms)) errors.push('platforms must be an array');
+  if (!Array.isArray(definition.enemySpawns)) errors.push('enemySpawns must be an array');
+
+  const platformIds = new Set();
+  for (const [index, platform] of (definition.platforms ?? []).entries()) {
+    if (!isRecord(platform)) { errors.push(`platforms[${index}] must be an object`); continue; }
+    if (typeof platform.id !== 'string' || !platform.id.trim()) errors.push(`platforms[${index}].id is required`);
+    else if (platformIds.has(platform.id)) errors.push(`duplicate platform id: ${platform.id}`);
+    else platformIds.add(platform.id);
+    if (![platform.x, platform.y].every(isFiniteNumber)
+      || !isFiniteNumber(platform.width) || platform.width <= 0
+      || !isFiniteNumber(platform.height) || platform.height <= 0) {
+      errors.push(`platforms[${index}] has invalid geometry`);
+    }
+    if (platform.oneWay !== undefined && typeof platform.oneWay !== 'boolean') {
+      errors.push(`platforms[${index}].oneWay must be boolean when provided`);
+    }
+  }
+
+  const enemyIds = new Set();
+  for (const [index, spawn] of (definition.enemySpawns ?? []).entries()) {
+    if (!isRecord(spawn)) { errors.push(`enemySpawns[${index}] must be an object`); continue; }
+    if (typeof spawn.id !== 'string' || !spawn.id.trim()) errors.push(`enemySpawns[${index}].id is required`);
+    else if (enemyIds.has(spawn.id)) errors.push(`duplicate enemy spawn id: ${spawn.id}`);
+    else enemyIds.add(spawn.id);
+    if (typeof spawn.type !== 'string' || !spawn.type.trim()) errors.push(`enemySpawns[${index}].type is required`);
+    if (![spawn.x, spawn.y].every(isFiniteNumber)) errors.push(`enemySpawns[${index}] has invalid coordinates`);
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+export function assertPhaseDefinition(definition) {
+  const result = validatePhaseDefinition(definition);
+  if (!result.valid) throw new TypeError(`Invalid phase definition: ${result.errors.join('; ')}`);
+  return definition;
+}

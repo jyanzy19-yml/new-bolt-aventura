@@ -7,6 +7,8 @@ import { createChronoPistol, updateChronoPistol } from './combat/chrono-pistol.j
 import { updateChronoProjectile } from './combat/chrono-projectile.js';
 import { createPatrolEnemy, updatePatrolEnemy } from './entities/patrol-enemy.js';
 import { intersectsAabb } from './physics/aabb.js';
+import { createPhaseRegistry } from './campaign/phase-registry.js';
+import { CYBERCORE_PROTOTYPE_PHASE } from './campaign/phases/cybercore-prototype.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -61,19 +63,19 @@ const status = root.querySelector('.runtime-status');
 const inputState = new InputState();
 const input = new BrowserInput(root, inputState);
 const renderer = new CanvasRenderer(canvas);
-const world = {
-  width: 1370,
-  platforms: [
-    { x: 0, y: 420, width: 760, height: 80, kind: 'ground' },
-    { x: 850, y: 420, width: 520, height: 80, kind: 'ground' },
-    { x: 280, y: 330, width: 130, height: 18, oneWay: true },
-    { x: 520, y: 270, width: 150, height: 18, oneWay: true },
-    { x: 760, y: 350, width: 100, height: 18, oneWay: true },
-    { x: 1030, y: 300, width: 160, height: 18, oneWay: true },
-  ],
-};
-let player = createPlayer(80, 374);
-let enemies = [createPatrolEnemy(470, 380)];
+const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE]);
+const activePhase = phaseRegistry.get('cybercore-prototype');
+const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
+function createEnemyRoster() {
+  return activePhase.enemySpawns.map((spawn) => {
+    if (spawn.type !== 'cybercore-patrol-prototype') {
+      throw new Error(`Unsupported prototype enemy type: ${spawn.type}`);
+    }
+    return createPatrolEnemy(spawn.x, spawn.y, { id: spawn.id });
+  });
+}
+let player = createPlayer(activePhase.playerSpawn.x, activePhase.playerSpawn.y);
+let enemies = createEnemyRoster();
 let projectiles = [];
 let pistol = createChronoPistol();
 let paused = true;
@@ -84,8 +86,8 @@ const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
 
 function resetSession() {
-  player = createPlayer(80, 374);
-  enemies = [createPatrolEnemy(470, 380)];
+  player = createPlayer(activePhase.playerSpawn.x, activePhase.playerSpawn.y);
+  enemies = createEnemyRoster();
   projectiles = [];
   pistol = createChronoPistol();
   defeatShown = false;
