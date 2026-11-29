@@ -1,3 +1,7 @@
+> **PLANO HISTÓRICO — NÃO EXECUTAR COMO ROADMAP ATIVO.** Estrutura aprovada em 27/11/2026 sob a stack Godot. Em 29/11/2026, a instrução operacional vigente passou a ser o plano de 26 etapas em `26-stage-execution-plan.md`, sob HTML5/Canvas 2D. Este documento permanece apenas como histórico de decisões e não pode sobrepor a stack nem o plano atual.
+
+---
+
 # Plano Mestre de Produção — BOLT · AVENTURA
 ## Estrutura operacional aprovada em 32 etapas
 
