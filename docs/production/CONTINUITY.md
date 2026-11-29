@@ -1,3 +1,15 @@
+## Snapshot — 2026-11-29 (atualização)
+
+- Branch: `agent/chatgpt/html5-runtime-foundation`; latest code/test commit: `5a3234f9a0732b539f0526fb0ec7ea926019dd3d`.
+- PR #171 permanece draft, aberta e não integrada.
+- Física: resolução AABB por eixo para paredes, teto, chão e plataformas one-way; Dash interrompido em parede sólida.
+- Movimento: jump buffer e coyote time cobertos por testes de regressão.
+- Renderer: viewport lógico 960×540 com DPR limitado.
+- Web CI e documentação no commit anterior de física passaram; CI do commit de testes em execução no momento deste registro.
+- Documentos técnicos Godot foram marcados como históricos; índice ADR corrigido para mostrar HTML5 como decisão ativa e identificar referências ausentes.
+
+---
+
 ## Snapshot — 2026-11-29
 
 - Main baseline auditado: `27c34070a9ee1746076a1ca034833a577858b306`.

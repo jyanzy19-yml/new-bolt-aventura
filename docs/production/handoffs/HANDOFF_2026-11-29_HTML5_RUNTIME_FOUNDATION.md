@@ -5,6 +5,7 @@
 **Reviewer / next owner:** Claude Code (revisão read-only inicial); ChatGPT retoma integração após revisão  
 **Base commit:** 27c34070a9ee1746076a1ca034833a577858b306  
 **Branch:** agent/chatgpt/html5-runtime-foundation
+**Latest code/test commit:** 5a3234f9a0732b539f0526fb0ec7ea926019dd3d
 
 ## Entrega
 - Clock fixo com catch-up limitado e contabilização de tempo descartado.
@@ -53,3 +54,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Adicionados testes de regressão para colisão lateral, teto, aterrissagem, passagem ascendente em one-way e interrupção do Dash em parede.
 - Canvas atualizado para viewport lógico 960×540, evitando que coordenadas de mundo ultrapassem o viewport em tamanhos móveis comuns.
 - CI Web e validação documental no commit de física: SUCCESS; CodeQL pendente no momento deste registro.
+
+
+## Incremento subsequente — física e movimentação
+- Commit `f8b9371e759e8389d4c0fc7c6b09c60531dc6fb6`: `src/physics/aabb.js`, player atualizado, testes de colisão e Canvas com viewport lógico 960×540.
+- Commit `5a3234f9a0732b539f0526fb0ec7ea926019dd3d`: regressões de coyote time e jump buffer ao aterrissar.
+- Smoke tests locais para parede, teto, chão, one-way, Dash, coyote e buffer: PASS.
+- Web CI e documentação no commit `d0fab68761bb0f0cc01da09f64b3d5a02d14582c`: SUCCESS. CI do commit de testes mais recente deve ser confirmado.
