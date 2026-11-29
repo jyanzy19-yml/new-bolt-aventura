@@ -7,7 +7,7 @@ Primeira fatia executável Canvas 2D com movimento, combate básico e inimigo de
 FixedStepClock usa passo 1/60 s, delta máximo 100 ms e até cinco updates por frame. GameLoop separa update/render. InputState mantém held actions e press edges por ação; Player consome jump/Dash e a Pistola Crono consome attack, impedindo que um subsistema apague o evento de outro. BrowserInput suporta teclado, Pointer Events, multitouch e cleanup de lifecycle.
 
 ## Física e player
-AABB swept axis-separated resolve paredes, teto, chão e one-way; testes cobrem deslocamento rápido contra paredes finas e projéteis substepados. Player usa aceleração/desaceleração, controle aéreo, gravidade ascendente/descendente, jump cut, jump buffer, coyote time e Dash com cooldown. Valores numéricos recuperados do protótipo anterior são provisórios. Pulo duplo não foi ativado sem aprovação inequívoca para a versão HTML5.
+AABB swept axis-separated resolve paredes, teto, chão e one-way; testes cobrem deslocamento rápido contra paredes finas e projéteis substepados. Player usa aceleração/desaceleração, controle aéreo, gravidade ascendente/descendente, jump cut, jump buffer, coyote time e Dash com cooldown. Valores numéricos recuperados do protótipo anterior são provisórios. Um pulo aéreo adicional está implementado conforme o blueprint aprovado W1-L1 — Despertar entre Ruínas. Não foram adicionados wall-jump nem saltos aéreos adicionais.
 
 ## Saúde e combate
 HealthComponent não conhece UI ou origem do dano. Player possui três pontos de vida provisórios, invulnerabilidade temporária, knockback e estado de derrota. Pistola Crono usa cooldown 0,30 s, buffer de ataque 0,16 s, dano 1, velocidade 720 px/s e lifetime 1,4 s; todos são valores históricos provisórios. Projéteis atingem inimigos e são bloqueados por terreno sólido.
@@ -35,3 +35,7 @@ A definição da área de teste inclui um checkpoint de protótipo. CheckpointMa
 
 ## Double jump
 O blueprint aprovado W1-L1 especifica explicitamente pulo duplo. O controlador implementa exatamente um salto aéreo adicional, preservado após o salto do chão e restaurado ao aterrissar. Não foram inferidos wall-jump ou saltos aéreos adicionais. Tuning permanece provisório.
+
+
+## W1-L1 blockout e morte por queda
+O runtime carrega `W1-L1` a partir de `w1-l1-blockout.js`, com quatro segmentos, pequenas lacunas, seção vertical curta, um inimigo patrulheiro genérico em posição opcional e checkpoint no abrigo. Geometria, IDs de checkpoint e parâmetros do inimigo são provisórios. Queda abaixo de `deathY` força derrota; retry usa o último checkpoint em memória. NEXO, interação, segredo diagnóstico e conclusão narrativa permanecem pendentes. Este estado é blockout, não validação final da fase.

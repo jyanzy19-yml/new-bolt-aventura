@@ -4,27 +4,28 @@
 **Baseline main:** 27c34070a9ee1746076a1ca034833a577858b306.  
 **Branch:** agent/chatgpt/html5-runtime-foundation.  
 **Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Capacitor ainda não integrado.  
-**Estado:** protótipo interativo de gameplay e combate; não é vertical slice de produção nem release.
+**Estado:** W1-L1 está em blockout HTML5 jogável; ainda não é vertical slice validada, build Android ou release.
 
 ## Baseline observado
-- Shell inicial sem gameplay; package.json usa Node >=22, Vite 6, Vitest 3, ESLint 9 e Prettier 3.
+- Runtime HTML5/Canvas 2D e blockout W1-L1 ativos; package.json usa Node >=22, Vite 6, Vitest 3, ESLint 9 e Prettier 3.
 - Documentação técnica antiga Godot foi marcada como histórica e não orienta implementação ativa.
 - CI do repositório executa lint, testes e build em branches agent/** e PRs para main.
 
 ## Implementado na branch
 - Fixed-step clock, GameLoop e input por ações com edges independentes por sistema.
 - Teclado e Pointer Events com multitouch e cleanup de lifecycle.
-- Player com aceleração/desaceleração, controle aéreo, salto variável, jump buffer, coyote time, Dash com cooldown e colisões AABB.
+- Player com aceleração/desaceleração, controle aéreo, salto variável, um pulo aéreo adicional, jump buffer, coyote time, Dash com cooldown e colisões AABB swept.
 - Saúde do player, invulnerabilidade provisória, knockback, derrota e retry da área de teste.
 - Pistola Crono com cooldown, attack buffer e projéteis com dano/lifetime.
 - Inimigo patrulheiro provisório de Cybercore com vida, patrulha e dano de contato.
 - Projéteis colidem com inimigos e terreno sólido; Dash é interrompido por parede.
 - Input consome press edges por ação, evitando perda de ataque quando movimento e combate atualizam no mesmo tick.
 - Canvas 2D com viewport lógico 960×540, DPR limitado, câmera horizontal, HUD e placeholders.
-- Menu, pausa, retry e controles touch para mover, pular, Dash e atacar.
+- Menu, pausa, retry por checkpoint, morte por queda e controles touch para mover, pular, Dash e atacar.
+- W1-L1 blockout com quatro segmentos, seção vertical curta, encontro opcional placeholder, checkpoint de abrigo e limite de queda.
 
 ## Proveniência e status de balanceamento
-Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, movimento e inimigo foram recuperados do protótipo histórico e continuam **PROVISÓRIOS**, não balanceamento final. Tríplice Prisma e Laser Nexo permanecem propostas; a bíblia expandida determina não implementá-las antes de justificativa de progressão e contrato de balanceamento. Pulo duplo não foi incluído por ausência de aprovação inequívoca para o build HTML5 atual.
+Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, movimento e inimigo foram recuperados do protótipo histórico e continuam **PROVISÓRIOS**, não balanceamento final. Tríplice Prisma e Laser Nexo permanecem propostas; a bíblia expandida determina não implementá-las antes de justificativa de progressão e contrato de balanceamento. Um pulo aéreo adicional está implementado conforme exigência explícita do blueprint aprovado W1-L1; wall-jump não foi inferido.
 
 ## Evidências e limites
 - GitHub Actions Web CI #46275299580: SUCCESS — lint, 37 testes Vitest em 8 arquivos, build de produção e upload do artefato no commit 8b6731f0e439dfeae95f581144b8be508f17e3be.
@@ -46,3 +47,6 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 
 - GitHub Actions Web CI #46276076411: SUCCESS — lint, 43/43 testes em 9 arquivos, build de produção e upload do artefato no commit `27c7beb3223e940b7a371f5bf5b7fe56202326ff`.
 - Documentação #46276076430: SUCCESS. CodeQL #46276076406 ainda em execução.
+
+- CodeQL #46276583838 estava em execução no momento do registro; validar a cabeça mais recente antes de merge.
+- O blockout W1-L1 ainda não passou por browser automation, playtest visual ou validação de controles físicos Android.

@@ -49,3 +49,22 @@ Código presente = IMPLEMENTADA; testes nomeados executados = TESTADA; comportam
 
 ## Estado inicial
 Etapa 01: auditoria documental/estrutural executada sobre main em 27c34070a9ee1746076a1ca034833a577858b306. Etapas 02–06 parcialmente iniciadas pela fundação Canvas descrita no handoff. Demais etapas permanecem backlog.
+
+
+## Estado de execução verificado — 2026-11-29
+| Etapa | Estado real | Evidência/limite |
+|---:|---|---|
+| 01 | Baseline auditado | Inventário e reconciliação GitHub/HTML5 documentados; auditoria do conteúdo total continua. |
+| 02 | Parcial | PhaseRegistry, schema, ownership e mapa; arquitetura completa pendente. |
+| 03 | Protótipo implementado | Fixed-step clock/GameLoop; falta integração global de estados/recursos. |
+| 04 | Protótipo implementado | Canvas, viewport lógico, DPR, câmera; camadas/assets finais pendentes. |
+| 05 | Protótipo implementado | AABB swept e one-way; slopes/moving platforms/hazards pendentes. |
+| 06 | Protótipo implementado | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote e Dash. |
+| 07 | Parcial | Pistola Crono apenas; demais armas aguardam contratos de design/progressão. |
+| 08 | Parcial | Um patrulheiro genérico; arquétipos finais e IA ainda pendentes. |
+| 11 | Parcial | Registry, definição de W1-L1 e checkpoint in-memory. |
+| 12 | Blockout parcial | W1-L1 jogável como blockout; 41 fases restantes e validação final pendentes. |
+| 16–17 | Protótipo | Menu, HUD básico e controles touch; UI final/editor de controles pendentes. |
+| Demais | Pendente | Ver status técnico e handoff; não inferir conclusão pela ausência de linhas nesta tabela. |
+
+Nenhuma etapa está declarada concluída em qualidade de produção. A aprovação CI do protótipo não substitui playtest visual, Android físico ou validação de conteúdo.

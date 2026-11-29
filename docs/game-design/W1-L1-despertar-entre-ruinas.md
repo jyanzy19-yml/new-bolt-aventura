@@ -4,7 +4,7 @@
 **Mundo:** W1 — Cybercore  
 **Fragmento do mundo:** Origem  
 **Tipo:** fase de campanha  
-**Estado:** ESPECIFICAÇÃO DE DESIGN CONSOLIDADA · BLOCKOUT HTML5 PENDENTE  
+**Estado:** DESIGN CONSOLIDADO · BLOCKOUT HTML5 IMPLEMENTADO · VALIDAÇÃO VISUAL PENDENTE  
 **Fonte primária:** `EXPANDED-42-LEVEL-CAMPAIGN-BLUEPRINT.md`  
 **Normas complementares:** `05-level-design-standard.md`, `01-narrative-bible.md`, `02-world-bible.md`, `04-gameplay-systems.md`
 
@@ -95,3 +95,12 @@ O primeiro ponto de sincronização fica no abrigo de manutenção. O ID persist
 7. Orçamento de encontros/objetos e critérios de desempenho medidos.
 
 **Regra de status:** esta ficha consolida a intenção de design; não declara W1-L1 implementada. O blockout HTML5, a integração narrativa, o checkpoint persistente e a validação visual ainda são entregas futuras.
+
+
+## 11. Estado de implementação HTML5 — 2026-11-29
+- Dados em `src/campaign/phases/w1-l1-blockout.js`; o runtime carrega este blockout como W1-L1.
+- Quatro segmentos e a seção vertical curta estão representados por geometria AABB provisória; medidas não são canon nem foram calibradas por playtest.
+- Um patrulheiro genérico aparece em rota superior opcional com parâmetros reduzidos de protótipo. Não é ainda a unidade de manutenção defeituosa final.
+- O checkpoint no abrigo tem ID técnico provisório e respawn in-memory; SaveSystem ainda não persiste o progresso.
+- Limite de queda leva à derrota e o retry retorna ao checkpoint ativo.
+- **Pendentes:** sinal/diálogo de NEXO, interação, compartimento diagnóstico, contrato final do inimigo, conclusão de fase, assets e validação visual/touch Android.

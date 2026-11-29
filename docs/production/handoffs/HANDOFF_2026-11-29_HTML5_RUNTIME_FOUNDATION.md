@@ -108,3 +108,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - O salto do chão preserva o pulo aéreo; o pulo aéreo é consumido uma vez e restaurado ao aterrissar.
 - CI Web #46276076411: SUCCESS — lint, 43/43 testes em 9 arquivos, build de produção e upload.
 - Documentação #46276076430: SUCCESS; CodeQL #46276076406 pendente.
+
+
+## W1-L1 blockout e limite de queda — commit 6d6c574d33a608fb1ab61b72a684ffd04a3d8f8f
+- Runtime agora carrega W1-L1 com quatro segmentos, seção vertical, encontro patrulheiro opcional placeholder e checkpoint no abrigo.
+- O jogador morre ao cruzar deathY; retry usa checkpoint ativo. Reinício manual limpa checkpoint.
+- Web CI #46276583825: SUCCESS — lint, 47/47 testes em 10 arquivos, build e upload.
+- Documentação #46276583828: SUCCESS. CodeQL #46276583838 ainda estava em execução.
+- Blockout ainda sem validação visual/browser ou Android físico; triggers narrativos, interação, segredo e assets pendentes.

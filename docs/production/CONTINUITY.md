@@ -1,3 +1,14 @@
+## Snapshot — 2026-11-29 (W1-L1 blockout)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `6d6c574d33a608fb1ab61b72a684ffd04a3d8f8f`.
+- W1-L1 blockout carregado pelo runtime: quatro segmentos, seção vertical, patrulheiro opcional placeholder, checkpoint no abrigo e limite de queda.
+- Retry usa checkpoint in-memory; reinício manual limpa. SaveSystem ainda não existe.
+- Web CI #46276583825: SUCCESS — lint, 47/47 testes em 10 arquivos, build e artifact upload.
+- Documentação #46276583828: SUCCESS; CodeQL #46276583838 aguardando.
+- Sem validação visual/browser ou Android físico; NEXO, interação, segredo e assets ainda pendentes.
+
+---
+
 ## Snapshot — 2026-11-29 (double jump)
 
 - Latest code/test commit `27c7beb3223e940b7a371f5bf5b7fe56202326ff`, branch `agent/chatgpt/html5-runtime-foundation`.

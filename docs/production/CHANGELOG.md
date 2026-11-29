@@ -37,3 +37,9 @@
 - Implementado um pulo aéreo adicional, preservado após o salto do chão e restaurado no pouso.
 - Testes cobrem salto do chão → pulo aéreo → bloqueio do terceiro salto e reset no pouso.
 - A decisão segue o blueprint aprovado W1-L1; wall-jump e outros saltos não foram inferidos.
+
+## 2026-11-29 — W1-L1 blockout ativo
+- Adicionado blockout declarativo W1-L1 com quatro segmentos, seção vertical curta, encontro opcional placeholder e checkpoint no abrigo.
+- Runtime passa a carregar W1-L1 em vez da sala de teste genérica.
+- Adicionado limite de queda e derrota forçada; retry reaparece no checkpoint ativo.
+- Geometria, inimigo e ID do checkpoint permanecem provisórios; NEXO, interação, segredo e narrativa final pendentes.

@@ -25,14 +25,15 @@ flowchart TD
 ## Módulos
 | Módulo | Arquivo | Responsabilidade |
 |---|---|---|
-| Bootstrap | src/main.js | Menu, canvas, área de teste, pausa, retry e coordenação |
+| Bootstrap | src/main.js | Menu, canvas, W1-L1 blockout, pausa, retry e coordenação |
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
 | Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
 | Campaign | src/campaign/phase-schema.js + phase-registry.js | Validação de dados e registro imutável de fases |
 | Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn in-memory |
-| Phase data | src/campaign/phases/cybercore-prototype.js | Dados isolados da área de teste (não é W1-P1) |
-| Player | src/gameplay/player.js | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote, Dash, saúde e dano |
+| Phase data | src/campaign/phases/w1-l1-blockout.js | W1-L1 blockout declarativo; geometria provisória |
+| Prototype data | src/campaign/phases/cybercore-prototype.js | Área de QA isolada, não é W1-P1 |
+| Player | src/gameplay/player.js | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote, Dash, saúde, dano e morte por queda |
 | Physics | src/physics/aabb.js | Resolução por eixo, paredes, teto, chão e one-way |
 | Health | src/combat/health.js | Saúde reutilizável sem dependência de UI |
 | Weapon | src/combat/chrono-pistol.js | Cadência, buffer de ataque e spawn da Pistola Crono |
