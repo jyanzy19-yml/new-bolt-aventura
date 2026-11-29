@@ -65,3 +65,9 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Gravações concorrentes do SaveSystem agora são serializadas; backup representa o estado imediatamente anterior confirmado.
 - Testes no commit anterior à serialização: 67/67; lint, build, CodeQL e validação documental aprovados. A serialização acrescentou teste de concorrência e aguarda CI da nova cabeça.
 - Não foi executado browser automation, teste real de IndexedDB em WebView, APK, aparelho físico, medição de FPS ou memória.
+
+
+## Progressão de fases — complemento de persistência
+- `CampaignProgress.completeLevel()` agora recusa IDs ausentes do registro, evita desbloqueio de si mesmo ao concluir a última fase e desbloqueia somente a próxima fase registrada.
+- `resetNewGame()` foi coberto por teste de preservação de configurações e outros domínios do root state.
+- Os testes correspondentes foram adicionados; resultado da CI da nova cabeça será registrado após execução.

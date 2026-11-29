@@ -64,3 +64,11 @@
 - Serializadas gravações concorrentes para que snapshots e backups mantenham a ordem de confirmação.
 - Testes cobrem round-trip, migração, backup, fallback, ausência de backend, concorrência e compatibilidade de campanha.
 - Limite: testes unitários e CI não substituem validação real de IndexedDB em browser/WebView nem teste Android físico.
+
+
+## 2026-11-29 — Progressão transacional de fases
+- CampaignProgress agora valida o ID contra a ordem de fases registrada antes de concluir uma fase.
+- A conclusão desbloqueia apenas a próxima fase realmente registrada; a última fase não é desbloqueada como sucessora de si mesma.
+- IDs desconhecidos são recusados sem mutar o progresso.
+- Novo Jogo redefine apenas o domínio da campanha e preserva configurações e outros domínios do estado raiz.
+- Adicionados testes de progressão, idempotência, última fase, IDs desconhecidos e preservação de configurações.

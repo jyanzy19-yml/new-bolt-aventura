@@ -145,14 +145,18 @@ export class CampaignProgress {
   setTutorialCompleted(value = true) { this.state.tutorial_completed = Boolean(value); }
 
   completeLevel(levelId) {
-    if (!this.state.completed_level_ids.includes(levelId)) this.state.completed_level_ids.push(levelId);
     const order = this.getLevelOrder();
     const index = order.indexOf(levelId);
-    const nextLevelId = index >= 0 && index + 1 < order.length ? order[index + 1] : levelId;
-    if (!this.state.unlocked_level_ids.includes(nextLevelId)) this.state.unlocked_level_ids.push(nextLevelId);
-    this.state.current_level_id = nextLevelId;
+    if (index < 0) return { completed: false, nextLevelId: null, reason: 'unknown_level' };
+
+    if (!this.state.completed_level_ids.includes(levelId)) this.state.completed_level_ids.push(levelId);
+    const nextLevelId = order[index + 1] ?? null;
+    if (nextLevelId && !this.state.unlocked_level_ids.includes(nextLevelId)) {
+      this.state.unlocked_level_ids.push(nextLevelId);
+    }
+    this.state.current_level_id = nextLevelId ?? levelId;
     this.state.active_checkpoint_id = null;
-    return { nextLevelId };
+    return { completed: true, nextLevelId };
   }
 
   sanitize(raw) {

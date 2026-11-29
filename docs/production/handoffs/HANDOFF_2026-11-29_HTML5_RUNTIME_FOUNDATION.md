@@ -142,3 +142,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Último commit validado antes do teste de concorrência: `30cc371845ec7e71f4428f60b867887383de2b7e`; Web CI, CodeQL e validação documental SUCCESS; Web CI reportou 67 testes.
 - Commit atual deste incremento adiciona serialização de saves e teste correspondente; confirmar CI da nova cabeça antes de considerar a unidade concluída.
 - Sem browser automation, teste IndexedDB real em WebView, APK, aparelho Android físico, FPS ou memória.
+
+
+## Complemento — integridade da progressão (29/11/2026)
+- Corrigido `CampaignProgress.completeLevel()`: ID fora da ordem registrada não altera o estado; fase final não é marcada como sua própria próxima fase; a próxima fase só é desbloqueada quando existe no registry.
+- Coberta idempotência de conclusão e preservação de configurações/estado não relacionado durante Novo Jogo.
+- Testes de regressão adicionados em `tests/persistence/campaign-progress.test.js`.
+- Aguardar Web CI, CodeQL e validação documental da cabeça resultante.
