@@ -97,3 +97,5 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 | 18 | Parcial | Catálogo de nove paletas, condições de desbloqueio por fragmento/pós-jogo, seleção persistida e tint no CanvasRenderer; sprites finais, preview animado e integração com coleta de fragmentos pendentes. |
 
 | 20 | Parcial | AudioSystem Web Audio com lazy unlock, SFX procedurais, master/SFX volume, mute, persistência local e integração com eventos W1-L1; música, assets finais, mixagem e opções avançadas pendentes. |
+
+| 23 | Spike em validação | Capacitor 8.6.3 candidato: config JSON, geração efêmera Android, sync de dist, orientação paisagem e build APK debug via CI. Dependências permanentes, projeto android versionado, assinatura e teste físico dependem do resultado do spike. |

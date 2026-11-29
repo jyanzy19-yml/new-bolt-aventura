@@ -64,3 +64,5 @@ flowchart TD
 
 ## Não implementado nesta unidade
 Chefes, NPCs, cutscenes completas, pickups de fragmentos, progressão de 42 fases, inventário de itens, carregamento real de assets, trilha musical/áudio final, APK e validação física.
+
+| Android packaging (candidate) | capacitor.config.json + .github/workflows/android-capacitor-validation.yml | Spike Capacitor 8.6.3 com geração efêmera de projeto Android e APK debug; ainda não integrado ao package.json/native project |

@@ -30,3 +30,5 @@ Registre decisões que afetam canon, escopo, tecnologia, arquitetura, plataforma
 - [ADR-0009 — Catálogo de cosméticos e persistência](ADR-0009-cosmetic-catalog.md)
 
 - [ADR-0010 — Audio HTML5 e efeitos sintetizados](ADR-0010-html5-audio-system.md)
+
+- [ADR-0011 — Spike de validação Capacitor Android](ADR-0011-capacitor-android-validation-spike.md)

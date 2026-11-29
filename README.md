@@ -25,7 +25,7 @@ A fundação contém um protótipo Canvas 2D interativo: menu de início, pausa,
 
 Além do blockout, o runtime já contém SaveSystem/CampaignProgress versionados, checkpoint persistente, diálogo inicial de NEXO, editor de controles touch com joystick virtual, nove paletas cosméticas provisórias e efeitos sonoros procedurais Web Audio. Esses sistemas ainda não substituem conteúdo/arte final e alguns dependem da futura integração real de fragmentos.
 
-Este protótipo **não** é ainda uma vertical slice de produção, campanha completa, APK Android, integração Capacitor validada ou teste físico. Capacitor permanece apenas candidato até uma prova técnica documentada. Consulte o relatório de estado para evidência exata.
+Este protótipo **não** é ainda uma vertical slice de produção, campanha completa ou APK Android validado. Há um spike de validação Capacitor 8.6.3 em CI, sem dependências permanentes ou projeto nativo versionado; a adoção depende do resultado e de teste físico. Consulte o relatório de estado para evidência exata.
 
 ## Desenvolvimento
 Requisitos: Node.js 22 e npm 10 ou superior.

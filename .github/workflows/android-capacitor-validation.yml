@@ -1,0 +1,80 @@
+name: Capacitor Android validation spike
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'capacitor.config.json'
+      - 'tools/android/**'
+      - '.github/workflows/android-capacitor-validation.yml'
+      - 'index.html'
+      - 'vite.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capacitor-android-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-debug-apk:
+    name: Generate Capacitor Android project and build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android API 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Install web dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install temporary Capacitor 8.6.3 toolchain
+        run: npm install --no-save --package-lock=false @capacitor/core@8.6.3 @capacitor/cli@8.6.3 @capacitor/android@8.6.3
+
+      - name: Build web application
+        run: npm run build
+
+      - name: Generate native Android project
+        run: npx cap add android
+
+      - name: Sync web bundle to Android
+        run: npx cap sync android
+
+      - name: Enforce landscape orientation
+        run: python tools/android/patch-capacitor-manifest.py
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bolt-aventura-capacitor-debug-${{ github.sha }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

@@ -161,3 +161,11 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Menu de áudio oferece volume geral, volume de efeitos e ativar/desativar; preferências são armazenadas fora do progresso de campanha.
 - Contexto suspenso quando o app/documento fica oculto; próxima interação tenta reativar.
 - Trilha musical, assets gravados, mixagem e validação auditiva em Android continuam pendentes.
+
+
+## Capacitor Android — validação candidata
+- Repositório não tinha dependências Capacitor, `capacitor.config` nem diretório `android/`.
+- Stack candidata verificada na documentação oficial: Capacitor 8; Node 22+; Android Studio 2025.2.1+; SDK API 24+; Android 16/API36 é a plataforma estável atual documentada.
+- NPM mostra `@capacitor/core`, `@capacitor/cli` e `@capacitor/android` 8.6.3 como versões estáveis latest em 29/11/2026.
+- Adicionado spike de CI com instalação temporária, geração nativa, sync, patch de orientação paisagem e build debug. Não adotar dependências permanentes nem commitar `android/` antes do resultado.
+- App ID candidato `com.boltaventura.game` reaproveita o baseline RC27, mas precisa de confirmação antes de publicação.

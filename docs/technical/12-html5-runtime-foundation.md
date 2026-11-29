@@ -74,3 +74,7 @@ O catálogo contém nove IDs estáveis: uma paleta padrão, sete paletas associa
 
 ## Áudio HTML5
 `AudioSystem` cria AudioContext somente após gesto do usuário, conecta oscilador/envelope a ganhos master e SFX, aplica presets procedurais para UI, salto, dash, disparo, dano, derrota, checkpoint, diálogo e conclusão. Preferências de áudio usam chave LocalStorage própria, separadas do save de campanha. Ao ocultar o documento, o contexto é suspenso; o próximo gesto tenta desbloqueá-lo novamente. Não há trilha musical, samples gravados ou assets de áudio nesta etapa; os tons são placeholders de gameplay e precisam de direção sonora final.
+
+
+## Capacitor — spike de validação, não adoção
+O repositório ainda não declara Capacitor em `package.json` nem mantém `android/`. Foi adicionado um `capacitor.config.json` candidato e um workflow isolado que instala temporariamente `@capacitor/core`, `@capacitor/cli` e `@capacitor/android` 8.6.3, gera o projeto Android em CI, sincroniza `dist`, aplica orientação paisagem e tenta compilar APK debug. O workflow não altera package.json/package-lock nem commita o projeto nativo. Só após build verde, revisão do appId e teste em aparelho real deve-se adotar a integração e versionar `android/`.

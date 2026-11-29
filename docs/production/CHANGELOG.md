@@ -151,3 +151,9 @@
 - Menu ganhou tela de áudio com volume geral, volume de efeitos e mute; preferências persistem em chave LocalStorage própria.
 - Contexto é suspenso quando o documento fica oculto e tenta retomar no próximo gesto.
 - Sem trilha musical, samples gravados ou mixagem final; os tons são placeholders.
+
+
+## 2026-11-29 — Spike de validação Capacitor Android
+- Adicionado `capacitor.config.json` candidato com `webDir=dist`, scheme HTTPS, cleartext/mixed content desabilitados e appId reaproveitado do baseline RC27, ainda provisório.
+- Workflow isolado instala temporariamente Capacitor 8.6.3, gera o projeto Android, sincroniza o bundle, força orientação paisagem e compila APK debug.
+- O spike não modifica package.json/package-lock nem versiona `android/`; a adoção permanente depende do resultado do CI e de teste em aparelho físico.

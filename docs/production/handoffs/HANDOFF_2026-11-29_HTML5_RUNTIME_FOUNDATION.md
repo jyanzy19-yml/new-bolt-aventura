@@ -240,3 +240,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Menu de áudio permite master volume, SFX volume e mute; preferências persistem em `bolt_aventura_audio_settings_v1`.
 - AudioContext suspenso em visibilitychange hidden; próxima interação chama unlock/resume.
 - Limites: sem música, samples, áudio espacial, mixagem, ducking ou teste auditivo Android; presets atuais são placeholders.
+
+
+## Capacitor Android — spike de validação (29/11/2026)
+- Confirmado no repositório: ausência de `@capacitor/*`, `capacitor.config` e `android/`; Vite usa `base: './'`, build em `dist` e `index.html` contém `head`.
+- Criado `capacitor.config.json` candidato com appId `com.boltaventura.game` (baseline RC27, provisório), appName, webDir, scheme HTTPS e mixed/cleartext desabilitados.
+- Criado workflow isolado para instalar temporariamente Capacitor 8.6.3, gerar projeto Android, sincronizar, aplicar orientação paisagem e compilar APK debug.
+- O spike não salva dependências em package.json/package-lock e não comita o diretório android gerado; resultado do CI e teste em aparelho real ainda necessários.

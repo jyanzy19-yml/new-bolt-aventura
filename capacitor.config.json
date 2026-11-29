@@ -1,0 +1,18 @@
+{
+  "appId": "com.boltaventura.game",
+  "appName": "BOLT · AVENTURA",
+  "webDir": "dist",
+  "backgroundColor": "#080d18",
+  "zoomEnabled": false,
+  "loggingBehavior": "debug",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#080d18",
+    "allowMixedContent": false,
+    "zoomEnabled": false,
+    "loggingBehavior": "debug"
+  }
+}
