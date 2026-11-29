@@ -27,6 +27,7 @@ describe('CanvasRenderer cosmetic palette', () => {
       DEFAULT_BOLT_PALETTE.eye,
       DEFAULT_BOLT_PALETTE.core,
       DEFAULT_BOLT_PALETTE.feet,
+      DEFAULT_BOLT_PALETTE.feet,
     ]);
   });
 
@@ -35,7 +36,7 @@ describe('CanvasRenderer cosmetic palette', () => {
     const ctx = contextRecorder();
     CanvasRenderer.prototype.drawBolt.call({}, ctx, { ...player, cosmeticPalette: palette }, 0);
     expect(ctx.fills.map((item) => item.color)).toEqual([
-      palette.body, palette.head, palette.eye, palette.core, palette.feet,
+      palette.body, palette.head, palette.eye, palette.core, palette.feet, palette.feet,
     ]);
   });
 });
