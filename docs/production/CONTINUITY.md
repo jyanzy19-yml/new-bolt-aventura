@@ -1,3 +1,14 @@
+## Snapshot — 2026-11-29 (combate)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`, latest implementation commit `d16cf9ae698f4141cb7134688df9709a45ac4532`, draft PR #171.
+- Implementados movimento com aceleração, jump cut, jump buffer, coyote, Dash cooldown, AABB, health, Pistola Crono e patrulheiro Cybercore provisório.
+- Web CI #46275000400: SUCCESS — lint, 35 testes Vitest, build e artifact upload.
+- Documentação #46275000466: SUCCESS; CodeQL #46275000439 aguardando conclusão.
+- Um teste anterior de patrulha tinha duração insuficiente para alcançar o limite oposto; corrigido no commit d16 e CI passou.
+- Próximo: robustez contra tunneling de colisão/projétil, depois checkpoint/respawn e vertical slice Cybercore.
+
+---
+
 ## Snapshot — 2026-11-29 (atualização)
 
 - Branch: `agent/chatgpt/html5-runtime-foundation`; latest code/test commit: `5a3234f9a0732b539f0526fb0ec7ea926019dd3d`.

@@ -19,6 +19,7 @@
 - Pistola Crono com cooldown, attack buffer e projéteis com dano/lifetime.
 - Inimigo patrulheiro provisório de Cybercore com vida, patrulha e dano de contato.
 - Projéteis colidem com inimigos e terreno sólido; Dash é interrompido por parede.
+- Input consome press edges por ação, evitando perda de ataque quando movimento e combate atualizam no mesmo tick.
 - Canvas 2D com viewport lógico 960×540, DPR limitado, câmera horizontal, HUD e placeholders.
 - Menu, pausa, retry e controles touch para mover, pular, Dash e atacar.
 
@@ -26,8 +27,8 @@
 Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, movimento e inimigo foram recuperados do protótipo histórico e continuam **PROVISÓRIOS**, não balanceamento final. Tríplice Prisma e Laser Nexo permanecem propostas; a bíblia expandida determina não implementá-las antes de justificativa de progressão e contrato de balanceamento. Pulo duplo não foi incluído por ausência de aprovação inequívoca para o build HTML5 atual.
 
 ## Evidências e limites
-- Node.js v22.16.0: sintaxe e smoke tests locais de física/movimento anteriores PASS; novos módulos devem ser verificados no CI.
-- GitHub Actions Web CI, documentação e CodeQL no commit anterior de governança passaram; CI desta entrega deve ser confirmado após push.
+- GitHub Actions Web CI #46275000400: SUCCESS — lint, 35 testes Vitest em 8 arquivos, build de produção e upload do artefato.
+- Validação documental #46275000466: SUCCESS. CodeQL #46275000439 ainda estava em execução no momento do registro.
 - Sem browser automation/playtest visual, Android WebView, APK, toque físico, FPS sustentado ou medição de memória.
 - Inimigo é protótipo de teste, não arquétipo canônico.
 - Sem campanha integrada, SaveSystem HTML5, áudio ou Capacitor.

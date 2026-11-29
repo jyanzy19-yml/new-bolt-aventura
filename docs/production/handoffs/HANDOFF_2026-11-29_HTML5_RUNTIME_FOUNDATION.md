@@ -70,3 +70,12 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Integrados HUD, ATIRAR touch, derrota e retry; projéteis colidem com inimigos e terreno sólido.
 - Tríplice Prisma/Laser Nexo permanecem propostas conforme a bíblia expandida; pulo duplo não foi ativado sem aprovação inequívoca no build HTML5.
 - Testes Vitest adicionados para saúde, arma, projéteis, patrulha e regressões de movimento.
+
+
+## Entrega de combate e revisão CI — commit d16cf9ae698f4141cb7134688df9709a45ac4532
+- Pistola Crono, projéteis, HealthComponent, patrulheiro provisório e integração touch/teclado adicionados.
+- Player atualizado com aceleração, salto variável, buffer/coyote, Dash cooldown, vida e dano.
+- CI Web #46275000400: SUCCESS — lint, 35/35 testes Vitest, build de produção e upload de artefato.
+- Validação documental #46275000466: SUCCESS.
+- Uma execução anterior falhou por expectativa incorreta no teste de patrulha (tempo de deslocamento insuficiente); teste corrigido para atravessar o intervalo completo e nova execução passou. Nenhuma falha de produto permaneceu nessa execução.
+- CodeQL #46275000439 estava em execução; confirmar antes de integrar.
