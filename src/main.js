@@ -147,7 +147,10 @@ window.addEventListener('keydown', (event) => {
     event.preventDefault(); showPause(!paused);
   }
 });
-renderer.render(player, world.platforms, 0, { enemies, projectiles, worldWidth: world.width });
+renderer.render(player, world.platforms, 0, {
+  enemies, projectiles, worldWidth: world.width,
+  checkpoints: activePhase.checkpoints, activeCheckpointId: checkpointManager.activeCheckpointId,
+});
 window.addEventListener('pagehide', () => {
   loop.stop(); input.dispose(); renderer.dispose();
 }, { once: true });

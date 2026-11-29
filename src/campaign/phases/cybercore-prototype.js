@@ -17,4 +17,7 @@ export const CYBERCORE_PROTOTYPE_PHASE = Object.freeze({
   enemySpawns: [
     { id: 'patrol-target-01', type: 'cybercore-patrol-prototype', x: 470, y: 380 },
   ],
+  checkpoints: [
+    { id: 'checkpoint-prototype-01', x: 690, y: 380, width: 24, height: 40, respawn: { x: 660, y: 374 } },
+  ],
 });

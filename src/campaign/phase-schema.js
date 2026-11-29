@@ -15,6 +15,7 @@ export function validatePhaseDefinition(definition) {
     || !isFiniteNumber(definition.playerSpawn.y)) errors.push('playerSpawn must contain finite x and y');
   if (!Array.isArray(definition.platforms)) errors.push('platforms must be an array');
   if (!Array.isArray(definition.enemySpawns)) errors.push('enemySpawns must be an array');
+  if (!Array.isArray(definition.checkpoints)) errors.push('checkpoints must be an array');
 
   const platformIds = new Set();
   for (const [index, platform] of (definition.platforms ?? []).entries()) {
@@ -24,12 +25,8 @@ export function validatePhaseDefinition(definition) {
     else platformIds.add(platform.id);
     if (![platform.x, platform.y].every(isFiniteNumber)
       || !isFiniteNumber(platform.width) || platform.width <= 0
-      || !isFiniteNumber(platform.height) || platform.height <= 0) {
-      errors.push(`platforms[${index}] has invalid geometry`);
-    }
-    if (platform.oneWay !== undefined && typeof platform.oneWay !== 'boolean') {
-      errors.push(`platforms[${index}].oneWay must be boolean when provided`);
-    }
+      || !isFiniteNumber(platform.height) || platform.height <= 0) errors.push(`platforms[${index}] has invalid geometry`);
+    if (platform.oneWay !== undefined && typeof platform.oneWay !== 'boolean') errors.push(`platforms[${index}].oneWay must be boolean`);
   }
 
   const enemyIds = new Set();
@@ -40,6 +37,21 @@ export function validatePhaseDefinition(definition) {
     else enemyIds.add(spawn.id);
     if (typeof spawn.type !== 'string' || !spawn.type.trim()) errors.push(`enemySpawns[${index}].type is required`);
     if (![spawn.x, spawn.y].every(isFiniteNumber)) errors.push(`enemySpawns[${index}] has invalid coordinates`);
+  }
+
+  const checkpointIds = new Set();
+  for (const [index, checkpoint] of (definition.checkpoints ?? []).entries()) {
+    if (!isRecord(checkpoint)) { errors.push(`checkpoints[${index}] must be an object`); continue; }
+    if (typeof checkpoint.id !== 'string' || !checkpoint.id.trim()) errors.push(`checkpoints[${index}].id is required`);
+    else if (checkpointIds.has(checkpoint.id)) errors.push(`duplicate checkpoint id: ${checkpoint.id}`);
+    else checkpointIds.add(checkpoint.id);
+    if (![checkpoint.x, checkpoint.y].every(isFiniteNumber)
+      || !isFiniteNumber(checkpoint.width) || checkpoint.width <= 0
+      || !isFiniteNumber(checkpoint.height) || checkpoint.height <= 0
+      || !isRecord(checkpoint.respawn)
+      || ![checkpoint.respawn.x, checkpoint.respawn.y].every(isFiniteNumber)) {
+      errors.push(`checkpoints[${index}] has invalid geometry or respawn`);
+    }
   }
   return { valid: errors.length === 0, errors };
 }

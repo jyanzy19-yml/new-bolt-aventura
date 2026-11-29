@@ -36,6 +36,13 @@ export class CanvasRenderer {
       ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
       ctx.fillStyle = '#75baff'; ctx.fillRect(platform.x, platform.y, platform.width, 4);
     }
+    for (const checkpoint of actors.checkpoints ?? []) {
+      ctx.fillStyle = checkpoint.id === actors.activeCheckpointId ? '#72e6b5' : '#4b86b5';
+      ctx.fillRect(checkpoint.x + 10, checkpoint.y + 8, 4, checkpoint.height - 8);
+      ctx.beginPath();
+      ctx.arc(checkpoint.x + 12, checkpoint.y + 8, 8, 0, Math.PI * 2);
+      ctx.fill();
+    }
     for (const enemy of actors.enemies ?? []) {
       if (!enemy.active) continue;
       ctx.fillStyle = '#a65b50'; ctx.fillRect(enemy.x, enemy.y, enemy.width, enemy.height);
