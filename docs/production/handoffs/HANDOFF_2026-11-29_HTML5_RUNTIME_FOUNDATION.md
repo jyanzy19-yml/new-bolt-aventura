@@ -194,3 +194,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Suite no commit anterior #283018c: 86/86 testes, lint e build SUCCESS.
 - CodeQL #46294679464 e Web CI PR #46294679445 estavam em andamento na última consulta; confirmar antes de integração.
 - Documentação de runtime reconciliada para refletir persistência de checkpoint, flag de sinal, flag de interação e conclusão de W1-L1. Diálogo/cutscene e validação visual/Android permanecem pendentes.
+
+
+## Narrativa W1-L1 — diálogo inicial de NEXO (29/11/2026)
+- Implementado `DialogueSystem` com validação de diálogos/linhas, IDs estáveis, avanço, skip, cancelamento e consumo da ação INTERAGIR.
+- Criado `W1_L1_NEXO_SIGNAL_DIALOGUE` com a linha aprovada “Finalmente encontrei você. Ainda existe uma possibilidade de restaurar tudo.”
+- Trigger inicia overlay e pausa gameplay; botão INTERAGIR touch, CONTINUAR e PULAR funcionam como entradas de diálogo.
+- A flag de sinal só é persistida ao concluir/pular, permitindo repetição se a sessão for encerrada antes da conclusão.
+- Testes adicionados; browser playtest, retrato, voz e cutscene permanecem pendentes.

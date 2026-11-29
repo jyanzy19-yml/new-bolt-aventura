@@ -116,3 +116,10 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - W1-L1: blockout, interação/tutorial placeholder, sinal persistido, checkpoint persistente e gate de conclusão/replay implementados. Diálogo/cutscene e segredo diagnóstico continuam pendentes.
 - SaveSystem: envelope v2, IndexedDB/localStorage reconciliados, fila de gravação, backup, migração e importação legada não destrutiva; validação em WebView/Android ainda pendente.
 - PhaseManager: ativação e API de transição transacional assíncrona com callbacks de preparação/liberação; o bootstrap usa ativação imediata, sem AssetLoader ou fade conectado.
+
+
+## Narrativa W1-L1 — diálogo de NEXO
+- DialogueSystem e overlay integrados ao trigger de sinal fragmentado.
+- Linha aprovada de NEXO registrada com IDs estáveis; avanço por INTERAGIR/CONTINUAR e skip funcional.
+- A simulação é pausada durante o diálogo; a flag de sinal é persistida ao concluir/pular, não ao iniciar.
+- Testes unitários do sequenciador adicionados; validação visual/browser e assets de retrato/voz continuam pendentes.

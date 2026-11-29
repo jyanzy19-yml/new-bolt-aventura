@@ -87,3 +87,5 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 - Etapa 11 avançou: PhaseManager agora oferece transição transacional assíncrona com preparação, cancelamento lógico, descarte de resultados superados e liberação de recursos anteriores; testes determinísticos cobrem falha e concorrência. O runtime ainda usa ativação imediata do blockout W1-L1, sem AssetLoader ou fade.
 
 - Etapa 13 avançou: saves concluídos são reconciliados com o catálogo de fases da versão atual; sucessoras recém-registradas podem ser desbloqueadas sem apagar progresso antigo, e IDs desconhecidos são preservados.
+
+- Etapa 15 avançou: DialogueSystem de W1-L1 apresenta a fala aprovada de NEXO com IDs estáveis, avanço, skip e persistência da flag após conclusão; cutscene, voz, retrato e sequenciamento completo ainda pendentes.

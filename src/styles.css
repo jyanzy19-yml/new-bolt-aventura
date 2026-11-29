@@ -63,3 +63,21 @@ h1 span { color: #78b9ff; }
   letter-spacing: .02em;
   pointer-events: none;
 }
+
+
+/* Dialogue overlay: keep only the interaction control available on touch. */
+.screen-overlay { z-index: 20; }
+.touch-controls { z-index: 5; }
+.game-stage.dialogue-active .touch-controls { z-index: 30; }
+.dialogue-panel { width: min(100%, 560px); text-align: left; }
+.dialogue-panel .eyebrow { margin: 0 0 12px; }
+.dialogue-panel .dialogue-line { min-height: 3.2em; margin: 0; font-size: clamp(1rem, 2.6vw, 1.3rem); line-height: 1.6; }
+.game-stage.dialogue-active .movement-pad,
+.game-stage.dialogue-active .action-pad button:not([data-action="interact"]) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.game-stage.dialogue-active .action-pad [data-action="interact"] {
+  border-color: #8bcfff;
+  background: #17436f;
+}

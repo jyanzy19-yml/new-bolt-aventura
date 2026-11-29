@@ -108,7 +108,7 @@ O primeiro ponto de sincronização fica no abrigo de manutenção. O blockout H
 
 
 ## 12. Gatilho de NEXO
-O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOLT atravessa a zona de sinal. A implementação apenas registra o evento e apresenta um indicador/status; não contém fala final nem cutscene. O texto canônico, a orientação completa e a sequência de diálogo continuam pendentes.
+O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOLT atravessa a zona de sinal. O evento inicia a linha aprovada de NEXO: “Finalmente encontrei você. Ainda existe uma possibilidade de restaurar tudo.” O diálogo usa IDs estáveis e pode ser avançado por INTERAGIR ou pelos botões de interface; pular o diálogo aplica a mesma flag de conclusão. Retrato, voz, cutscene e orientação completa continuam pendentes.
 
 
 ## 13. Tutorial e interação placeholder
@@ -126,3 +126,13 @@ O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOL
 - O ID de checkpoint atual ainda é técnico/provisório; renomeação futura exige migração de save.
 
 - Se o jogador reabrir o jogo após concluir W1-L1, o save mantém o status concluído e a UI oferece rejogar a fase; a tela não é perdida no reinício do app.
+
+
+## 15. Diálogo inicial de NEXO — implementação HTML5
+- ID do diálogo: `dialogue-w1-l1-nexo-signal`.
+- ID da linha: `nexo-w1-l1-signal-001`.
+- Falante: NEXO.
+- Texto aprovado: “Finalmente encontrei você. Ainda existe uma possibilidade de restaurar tudo.”
+- O DialogueSystem apresenta a linha em overlay, pausa a simulação, permite avançar por INTERAGIR/CONTINUAR e permite pular.
+- A flag `w1_l1_nexo_signal_seen` é persistida somente após concluir ou pular; se o app for encerrado antes, o trigger pode ser apresentado novamente.
+- Retrato, voz, animação, cutscene e sequência de tutorial por robô mensageiro ainda não estão implementados.

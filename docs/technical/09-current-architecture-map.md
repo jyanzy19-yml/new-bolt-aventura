@@ -31,7 +31,8 @@ flowchart TD
 | Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
 | Campaign | src/campaign/phase-schema.js + phase-registry.js + phase-manager.js | Validação, registry imutável, ativação protegida, transição transacional com prepare/dispose injetáveis e ordem sem fases QA |
-| Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot de narrativa por overlap; sem diálogo/cutscene |
+| Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot por overlap com flags persistentes |
+| Dialogue | src/narrative/dialogue-system.js + src/narrative/dialogues/w1-l1-nexo-signal.js | Sequenciamento de linhas estáveis, avanço, skip e pausa do gameplay |
 | Interactions | src/gameplay/interaction-system.js | Interação one-shot por overlap, conteúdo placeholder |
 | Tutorial | src/gameplay/tutorial-system.js | Prompts progressivos ordenados por progresso horizontal |
 | Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn; checkpoint integrado ao progresso persistente |

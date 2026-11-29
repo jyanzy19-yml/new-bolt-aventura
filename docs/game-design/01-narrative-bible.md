@@ -77,3 +77,15 @@ Não tratar os sete mundos, a ordem dos fragmentos, o Grande Colapso, o Núcleo 
 
 ## 9. Controle de canon
 Use os rótulos **CANON APROVADO**, **PROPOSTA**, **RASCUNHO** e **DESCARTADO**. Uma proposta só vira canon após aprovação explícita. Ao alterar canon, registre a decisão em docs/decisions e atualize os documentos dependentes.
+
+
+## 10. Linha de abertura de NEXO — W1-L1
+
+**CANON APROVADO — fala inicial após o sinal fragmentado:**
+
+> “Finalmente encontrei você. Ainda existe uma possibilidade de restaurar tudo.”
+
+- Dialogue ID: `dialogue-w1-l1-nexo-signal`.
+- Line ID: `nexo-w1-l1-signal-001`.
+- A fala deve ser apresentada sem antecipar revelações sobre a origem de BOLT, a causa do Grande Colapso ou a história completa de NEXO.
+- Retrato, voz, entonação, duração, animação e cutscene continuam como decisões de produção pendentes.

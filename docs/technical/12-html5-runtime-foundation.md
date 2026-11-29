@@ -51,3 +51,7 @@ TutorialSystem exibe cinco prompts progressivos a partir de triggerX: movimento,
 
 ## Gerenciamento de fase
 PhaseRegistry valida e congela definições. PhaseManager seleciona fase registrada, aplica gate de desbloqueio e expõe a ordem de campanha sem fases de QA. Para transições com recursos, `transitionTo()` prepara o destino antes de substituir a fase ativa, preserva a fase anterior se a preparação falhar, descarta recursos de pedidos cancelados/superados e libera recursos anteriores após commit. `preparePhase` e `disposePhase` são injetados; o manager não depende de APIs de imagem/áudio. O bootstrap atual usa `activate('W1-L1')`; loader de assets e transição visual ainda não estão conectados.
+
+
+## Diálogo inicial de NEXO
+O trigger de sinal de W1-L1 inicia `DialogueSystem` com a fala aprovada de NEXO. O overlay pausa o gameplay; o avanço ocorre por ação lógica `interact` (incluindo botão touch) ou botão CONTINUAR. PULAR conclui o mesmo evento e grava a mesma flag narrativa. A flag só é persistida após concluir/pular, permitindo replay se o app fechar antes. Retrato, voz, cutscene e o tutorial de robô mensageiro permanecem pendentes.

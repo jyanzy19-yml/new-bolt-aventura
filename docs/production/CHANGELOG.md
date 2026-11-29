@@ -113,3 +113,11 @@
 ## 2026-11-29 — Reconciliação documental W1-L1
 - Atualizados contratos técnicos e ficha de fase para distinguir o que já persiste (checkpoint ativo, evento de sinal, interação one-shot e conclusão do tutorial) do que permanece pendente (histórico individual de prompts, diálogo/cutscene e segredo diagnóstico).
 - Removidas afirmações antigas de que o SaveSystem ou a persistência de checkpoint ainda não existiam, mantendo-as apenas como histórico quando aplicável.
+
+
+## 2026-11-29 — Diálogo inicial de NEXO
+- Criado DialogueSystem com IDs estáveis de diálogo/linha, avanço, skip, validação de conteúdo e consumo de press edge.
+- O trigger de sinal em W1-L1 abre overlay de NEXO, pausa a simulação e aceita teclado/touch ou controles de interface.
+- A linha aprovada “Finalmente encontrei você. Ainda existe uma possibilidade de restaurar tudo.” foi registrada na bíblia narrativa e integrada.
+- A flag de sinal é persistida somente após concluir ou pular o diálogo; encerramento prematuro não marca a fala como vista.
+- Retrato, voz, animação e cutscene continuam pendentes.

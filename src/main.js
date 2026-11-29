@@ -17,6 +17,8 @@ import { InteractionSystem } from './gameplay/interaction-system.js';
 import { TutorialSystem } from './gameplay/tutorial-system.js';
 import { SaveSystem } from './persistence/save-system.js';
 import { CampaignProgress } from './persistence/campaign-progress.js';
+import { DialogueSystem } from './narrative/dialogue-system.js';
+import { W1_L1_NEXO_SIGNAL_DIALOGUE } from './narrative/dialogues/w1-l1-nexo-signal.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -35,6 +37,14 @@ root.innerHTML = `
         </div>
       </div>
       <div class="tutorial-hint is-hidden" data-tutorial-hint role="status" aria-live="polite"></div>
+      <div class="screen-overlay is-hidden" data-screen="dialogue">
+        <div class="menu-panel compact-panel dialogue-panel" role="dialog" aria-modal="true" aria-labelledby="dialogue-speaker">
+          <p class="eyebrow" data-dialogue-speaker id="dialogue-speaker">NEXO</p>
+          <p class="dialogue-line" data-dialogue-line aria-live="polite" aria-atomic="true"></p>
+          <button class="primary-button" data-command="dialogue-advance">CONTINUAR</button>
+          <button class="secondary-button" data-command="dialogue-skip">PULAR DIÁLOGO</button>
+        </div>
+      </div>
       <div class="game-topbar">
         <span class="game-label">CYBERCORE / W1-L1 — DESPERTAR ENTRE RUÍNAS</span>
         <button class="pause-button" data-command="pause" aria-label="Pausar jogo">Ⅱ</button>
@@ -90,6 +100,7 @@ if (!initialPhaseActivation.ok) throw new Error(`Unable to activate initial phas
 const activePhase = initialPhaseActivation.phase;
 const checkpointManager = new CheckpointManager(activePhase);
 const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
+const dialogueSystem = new DialogueSystem([W1_L1_NEXO_SIGNAL_DIALOGUE]);
 const interactionSystem = new InteractionSystem(activePhase.interactables);
 const tutorialSystem = new TutorialSystem(activePhase.tutorialPrompts);
 const campaignProgress = new CampaignProgress(new SaveSystem(), () => phaseManager.getPhaseOrder());
@@ -119,6 +130,9 @@ const menu = root.querySelector('[data-screen="menu"]');
 const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
 const completeScreen = root.querySelector('[data-screen="complete"]');
+const dialogueScreen = root.querySelector('[data-screen="dialogue"]');
+const dialogueSpeaker = root.querySelector('[data-dialogue-speaker]');
+const dialogueLine = root.querySelector('[data-dialogue-line]');
 
 let progressWritable = false;
 
@@ -183,12 +197,54 @@ async function persistCampaignProgress() {
   }
 }
 
+function updateDialoguePresentation() {
+  const line = dialogueSystem.getCurrentLine();
+  if (line) dialogueLine.textContent = line.text;
+}
+
+function beginDialogue(dialogueId) {
+  const result = dialogueSystem.start(dialogueId);
+  if (!result.ok) return false;
+  dialogueSpeaker.textContent = result.dialogue.speakerName;
+  updateDialoguePresentation();
+  dialogueScreen.classList.remove('is-hidden');
+  paused = true;
+  input.clear();
+  status.textContent = `${result.dialogue.speakerName} está tentando se comunicar.`;
+  return true;
+}
+
+async function finishDialogue(result) {
+  dialogueScreen.classList.add('is-hidden');
+  if (progressWritable) {
+    campaignProgress.setFlag('w1_l1_nexo_signal_seen', true);
+  }
+  const saved = await persistCampaignProgress();
+  paused = false;
+  input.clear();
+  status.textContent = saved
+    ? (result.skipped ? 'Comunicação de NEXO registrada.' : 'Mensagem de NEXO recebida.')
+    : 'Mensagem recebida nesta sessão; o save não está disponível.';
+}
+
+function advanceDialogue() {
+  const result = dialogueSystem.advance();
+  if (!result) return;
+  if (result.completed) {
+    void finishDialogue(result);
+    return;
+  }
+  updateDialoguePresentation();
+}
+
 function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) {
   if (resetCheckpoint) {
     checkpointManager.reset();
     if (progressWritable) campaignProgress.setActiveCheckpoint(activePhase.id, null);
   }
   if (resetNarrative) {
+    dialogueSystem.cancel();
+    dialogueScreen.classList.add('is-hidden');
     narrativeTriggerSystem.reset();
     interactionSystem.reset();
     tutorialSystem.reset();
@@ -230,7 +286,7 @@ async function completeActivePhase() {
 }
 
 function showPause(value) {
-  if (phaseCompleted || defeatShown) return;
+  if (phaseCompleted || defeatShown || dialogueSystem.isActive()) return;
   paused = value;
   pauseScreen.classList.toggle('is-hidden', !value);
   status.textContent = value ? 'Jogo pausado.' : 'Explorando Cybercore.';
@@ -239,6 +295,12 @@ function showPause(value) {
 
 const loop = new GameLoop({
   update: (delta) => {
+    if (dialogueSystem.isActive()) {
+      const dialogueResult = dialogueSystem.update(inputState);
+      if (dialogueResult?.completed) void finishDialogue(dialogueResult);
+      else if (dialogueResult) updateDialoguePresentation();
+      return;
+    }
     if (paused) return;
     updatePlayer(player, delta, inputState, world.platforms);
     const tutorialPrompt = tutorialSystem.update(player);
@@ -253,8 +315,7 @@ const loop = new GameLoop({
     if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
     const narrativeEvent = narrativeTriggerSystem.update(player);
     if (narrativeEvent?.event === 'nexo-fragmented-signal') {
-      status.textContent = 'Sinal fragmentado de NEXO detectado.';
-      if (progressWritable) { campaignProgress.setFlag('w1_l1_nexo_signal_seen', true); void persistCampaignProgress(); }
+      beginDialogue('dialogue-w1-l1-nexo-signal');
     }
     const interactionEvent = interactionSystem.update(player, inputState);
     if (interactionEvent) {
@@ -329,6 +390,11 @@ root.addEventListener('click', async (event) => {
   const command = event.target.closest('[data-command]')?.dataset.command;
   if (!command) return;
   if (command === 'continue') await startGame();
+  if (command === 'dialogue-advance' && dialogueSystem.isActive()) advanceDialogue();
+  if (command === 'dialogue-skip' && dialogueSystem.isActive()) {
+    const result = dialogueSystem.skip();
+    if (result) void finishDialogue(result);
+  }
   if (command === 'new-game') {
     await saveLoadPromise;
     try {
@@ -362,7 +428,7 @@ root.addEventListener('click', async (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
-  if ((event.code === 'Escape' || event.code === 'KeyP') && started && !defeatShown && !phaseCompleted) {
+  if ((event.code === 'Escape' || event.code === 'KeyP') && started && !defeatShown && !phaseCompleted && !dialogueSystem.isActive()) {
     event.preventDefault();
     showPause(!paused);
   }
