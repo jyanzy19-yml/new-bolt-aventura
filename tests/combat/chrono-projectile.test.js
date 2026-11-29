@@ -4,7 +4,7 @@ import { createPatrolEnemy } from '../../src/entities/patrol-enemy.js';
 
 describe('ChronoProjectile', () => {
   it('damages an enemy once and deactivates on impact', () => {
-    const enemy = createPatrolEnemy(60, 0);
+    const enemy = createPatrolEnemy(10, 0);
     const projectile = createChronoProjectile({ x: 0, y: 10, direction: 1, speed: 120, damage: 1, lifetime: 1 });
     expect(updateChronoProjectile(projectile, 0.1, [enemy], 1000)).toBe(true);
     expect(enemy.health.currentHealth).toBe(2);
@@ -25,7 +25,7 @@ describe('ChronoProjectile', () => {
     expect(outside.active).toBe(false);
   });
   it('is blocked by solid terrain but ignores one-way platform undersides', () => {
-    const enemy = createPatrolEnemy(10, 0);
+    const enemy = createPatrolEnemy(60, 0);
     const projectile = createChronoProjectile({ x: 0, y: 10, direction: 1, speed: 120 });
     updateChronoProjectile(projectile, 0.1, [enemy], 1000, [{ x: 20, y: 0, width: 20, height: 30 }]);
     expect(projectile.active).toBe(false);
