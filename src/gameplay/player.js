@@ -5,7 +5,7 @@ export const DEFAULT_TUNING = Object.freeze({
   runSpeed: 220, groundAcceleration: 1600, groundDeceleration: 2000,
   airControl: 0.85, airDeceleration: 900, gravity: 1400,
   fallGravityMultiplier: 1.5, maxFallSpeed: 720, jumpVelocity: -560,
-  jumpCutMultiplier: 0.45, jumpBuffer: 0.12, coyoteTime: 0.1,
+  jumpCutMultiplier: 0.45, jumpBuffer: 0.12, coyoteTime: 0.1, airJumps: 1,
   dashSpeed: 520, dashDuration: 0.16, dashCooldown: 0.45, dashBuffer: 0.12,
   maxHealth: 3, damageInvulnerability: 0.9, damageKnockback: 300,
 });
@@ -25,7 +25,7 @@ export function createPlayer(x = 80, y = 0) {
     grounded: false, facing: 1, state: 'FALLING',
     coyoteRemaining: 0, jumpBufferRemaining: 0, jumpCutApplied: false,
     dashRemaining: 0, dashBufferRemaining: 0, dashCooldownRemaining: 0,
-    airDashAvailable: true, invulnerabilityRemaining: 0,
+    airDashAvailable: true, airJumpsRemaining: DEFAULT_TUNING.airJumps, invulnerabilityRemaining: 0,
     health: new HealthComponent(DEFAULT_TUNING.maxHealth), defeated: false,
   };
 }
@@ -55,6 +55,7 @@ export function updatePlayer(player, deltaSeconds, input, platforms, tuning = DE
   if (player.grounded) {
     player.coyoteRemaining = tuning.coyoteTime;
     player.airDashAvailable = true;
+    player.airJumpsRemaining = tuning.airJumps;
   } else player.coyoteRemaining = Math.max(0, player.coyoteRemaining - deltaSeconds);
 
   if (input.wasPressed('jump')) player.jumpBufferRemaining = tuning.jumpBuffer;
@@ -86,7 +87,10 @@ export function updatePlayer(player, deltaSeconds, input, platforms, tuning = DE
     return player;
   }
 
-  if (player.jumpBufferRemaining > 0 && player.coyoteRemaining > 0) {
+  const canGroundJump = player.coyoteRemaining > 0;
+  const canAirJump = player.airJumpsRemaining > 0;
+  if (player.jumpBufferRemaining > 0 && (canGroundJump || canAirJump)) {
+    if (!canGroundJump) player.airJumpsRemaining -= 1;
     player.vy = tuning.jumpVelocity;
     player.grounded = false;
     player.coyoteRemaining = 0;

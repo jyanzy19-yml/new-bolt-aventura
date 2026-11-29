@@ -31,6 +31,24 @@ describe('player movement and damage', () => {
     updatePlayer(released, 1 / 60, input({ pressed: ['jump'] }), floor);
     expect(Math.abs(released.vy)).toBeLessThan(Math.abs(held.vy));
   });
+
+  it('allows exactly one additional air jump and rejects a third jump', () => {
+    const player = createPlayer(10, 0);
+    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), []);
+    expect(player.airJumpsRemaining).toBe(0);
+    const velocityAfterAirJump = player.vy;
+    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), []);
+    expect(player.airJumpsRemaining).toBe(0);
+    expect(player.vy).toBeGreaterThan(velocityAfterAirJump);
+  });
+  it('restores the air jump after landing', () => {
+    const player = createPlayer(10, 54);
+    player.grounded = true;
+    player.airJumpsRemaining = 0;
+    updatePlayer(player, 1 / 60, input(), floor);
+    expect(player.grounded).toBe(true);
+    expect(player.airJumpsRemaining).toBe(1);
+  });
   it('allows a jump during the coyote-time window after leaving an edge', () => {
     const player = createPlayer(500, 54); player.grounded = true;
     updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), floor);
