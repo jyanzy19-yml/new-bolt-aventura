@@ -22,7 +22,7 @@ describe('VirtualJoystick math and action mapping', () => {
 
   it('releases both directions inside the deadzone', () => {
     const input = new InputState();
-    input.press('left');
+    input.press('left', 'virtual-joystick');
     applyJoystickDirection(input, 0.05);
     expect(input.isHeld('left')).toBe(false);
     expect(input.isHeld('right')).toBe(false);
