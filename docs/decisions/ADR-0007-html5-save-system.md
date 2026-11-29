@@ -27,6 +27,7 @@ A direção Godot foi descartada. O contrato de domínio aprovado em ADR-0004 co
 14. **Migrações incompatíveis:** incrementar a versão correspondente e adicionar teste determinístico.
 15. **Concorrência de escrita:** serializar operações de save em uma fila por instância; o backup deve representar o último estado válido confirmado antes da gravação atual.
 16. **Reconciliação de backends:** ler IndexedDB e localStorage; selecionar o envelope válido de maior schema e, dentro da mesma versão, o timestamp mais recente. Uma cópia futura não pode ser escondida por uma cópia antiga.
+17. **Evolução do catálogo:** ao carregar saves antigos, reconciliar níveis concluídos com o PhaseRegistry atual; desbloquear somente sucessores registrados e avançar automaticamente apenas quando o nível atual estiver concluído e sem checkpoint ativo. Preservar IDs desconhecidos.
 
 ## Consequências
 

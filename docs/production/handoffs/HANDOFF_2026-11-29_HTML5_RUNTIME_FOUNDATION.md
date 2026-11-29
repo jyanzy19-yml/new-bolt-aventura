@@ -179,3 +179,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Pedidos concorrentes são protegidos por token; destino desconhecido invalida pedido pendente anterior.
 - Testes adicionados para sucesso, falha, cancelamento, corrida concorrente, bloqueio e descarte.
 - Limite: o bootstrap atual ainda chama `activate('W1-L1')`; AssetLoader, progress overlay e transição visual permanecem pendentes.
+
+
+## Migração de progressão para expansão futura da campanha (29/11/2026)
+- `CampaignProgress.reconcileProgression()` cruza fases concluídas com a ordem fornecida pelo PhaseManager.
+- Quando uma sucessora passa a existir em uma versão posterior, desbloqueia-a e avança o nível atual se a fase atual já estava concluída e não há checkpoint ativo.
+- IDs desconhecidos não são removidos nem usados para inferir progressão.
+- Testes adicionados para migração de save concluído e proteção contra IDs não registrados.

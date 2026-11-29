@@ -103,6 +103,31 @@ describe('CampaignProgress', () => {
     expect(root.campaign_progress.completed_level_ids).toEqual([]);
   });
 
+  it('advances a previously completed current phase when a real successor is later registered', async () => {
+    const storage = memoryStorage();
+    const save = new SaveSystem({ storageAdapter: storage });
+    await save.save('game_state', {
+      campaign_progress: {
+        ...createDefaultCampaignProgress(),
+        current_level_id: 'W1-L1',
+        completed_level_ids: ['W1-L1'],
+      },
+    });
+    const progress = new CampaignProgress(save, () => ['W1-L1', 'W1-L2']);
+    await progress.load();
+    expect(progress.state.current_level_id).toBe('W1-L2');
+    expect(progress.state.unlocked_level_ids).toContain('W1-L2');
+    expect(JSON.parse(storage.getItem('game_state')).data.campaign_progress.current_level_id).toBe('W1-L2');
+  });
+
+  it('does not infer successors for unknown completed phase IDs', () => {
+    const progress = new CampaignProgress(new SaveSystem({ storageAdapter: memoryStorage() }), () => ['W1-L1', 'W1-L2']);
+    progress.state.completed_level_ids = ['W9-L9'];
+    expect(progress.reconcileProgression()).toBe(false);
+    expect(progress.state.unlocked_level_ids).toEqual(['W1-L1']);
+    expect(progress.state.current_level_id).toBe('W1-L1');
+  });
+
   it('does not validate malformed campaign payloads', () => {
     expect(validateCampaignProgress({ campaign_id: 'wrong' })).toBe(false);
   });

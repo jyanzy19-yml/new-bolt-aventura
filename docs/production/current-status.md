@@ -100,3 +100,10 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - A fase ativa só é substituída após preparação bem-sucedida; falhas mantêm a fase anterior.
 - O bootstrap W1-L1 ainda usa ativação imediata; o pipeline de assets e a apresentação visual da transição continuam pendentes.
 - Testes e CI desta unidade serão registrados no handoff após validação.
+
+
+## Compatibilidade de saves com expansão da campanha
+- CampaignProgress reconcilia `completed_level_ids` com o PhaseRegistry atual durante o load.
+- Uma fase concluída pode avançar para a sucessora quando ela for adicionada em versão futura; a operação é persistida e não requer Novo Jogo.
+- IDs de fase desconhecidos continuam preservados e não geram sucessores fictícios.
+- Testes de reconciliação adicionados; CI da cabeça atual pendente.

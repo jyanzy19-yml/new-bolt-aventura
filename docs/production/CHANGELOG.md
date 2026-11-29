@@ -101,3 +101,10 @@
 - Adicionados cancelamento lógico, invalidação de destinos desconhecidos, descarte de resultados superados, preservação da fase ativa em falha e descarte de recursos anteriores após commit.
 - Testes cobrem falha de preparação, cancelamento, concorrência e limpeza de recursos.
 - Limite: o runtime W1-L1 ainda usa ativação imediata; AssetLoader e transição visual não estão conectados.
+
+
+## 2026-11-29 — Reconciliação de progresso com fases adicionadas
+- CampaignProgress agora compara níveis concluídos com a ordem atual do PhaseRegistry ao carregar um save.
+- Quando uma fase concluída passa a ter uma sucessora real registrada em uma versão futura do jogo, a sucessora é desbloqueada e o progresso avança sem exigir reset do save.
+- IDs desconhecidos permanecem preservados e não geram desbloqueios inferidos.
+- Testes cobrem save legado concluído, sucessora adicionada e IDs não registrados.

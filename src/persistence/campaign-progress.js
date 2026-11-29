@@ -87,7 +87,11 @@ export class CampaignProgress {
     if (rootResult.source !== 'default') {
       this.rootState = rootResult.data;
       this.state = this.sanitize(rootResult.data.campaign_progress);
-      this.lastLoadMeta = { source: rootResult.source, recovered: rootResult.recovered, warnings: rootResult.warnings };
+      const warnings = [...rootResult.warnings];
+      if (this.reconcileProgression()) {
+        try { await this.persist(); } catch (error) { warnings.push(`progression_reconcile_save_failed:${error.message}`); }
+      }
+      this.lastLoadMeta = { source: rootResult.source, recovered: rootResult.recovered, warnings };
       return this.state;
     }
 
@@ -100,6 +104,7 @@ export class CampaignProgress {
     if (legacy.source !== 'default') {
       this.state = this.sanitize(legacy.data);
       this.rootState = { campaign_progress: this.state };
+      this.reconcileProgression();
       const warnings = [...rootResult.warnings, ...legacy.warnings];
       try { await this.persist(); } catch (error) { warnings.push(`legacy_import_save_failed:${error.message}`); }
       this.lastLoadMeta = { source: `legacy-${legacy.source}`, recovered: legacy.recovered, warnings };
@@ -124,6 +129,33 @@ export class CampaignProgress {
     this.state = createDefaultCampaignProgress();
     await this.persist();
     return this.state;
+  }
+
+  reconcileProgression() {
+    const order = this.getLevelOrder();
+    if (!Array.isArray(order) || order.length === 0) return false;
+    let changed = false;
+
+    for (const completedLevelId of this.state.completed_level_ids) {
+      const index = order.indexOf(completedLevelId);
+      const nextLevelId = index >= 0 ? order[index + 1] : null;
+      if (nextLevelId && !this.state.unlocked_level_ids.includes(nextLevelId)) {
+        this.state.unlocked_level_ids.push(nextLevelId);
+        changed = true;
+      }
+    }
+
+    const currentIndex = order.indexOf(this.state.current_level_id);
+    const currentIsComplete = this.state.completed_level_ids.includes(this.state.current_level_id);
+    const nextLevelId = currentIndex >= 0 ? order[currentIndex + 1] : null;
+    if (currentIsComplete && this.state.active_checkpoint_id === null && nextLevelId) {
+      if (!this.state.unlocked_level_ids.includes(nextLevelId)) {
+        this.state.unlocked_level_ids.push(nextLevelId);
+      }
+      this.state.current_level_id = nextLevelId;
+      changed = true;
+    }
+    return changed;
   }
 
   hasSavedCampaign() {
