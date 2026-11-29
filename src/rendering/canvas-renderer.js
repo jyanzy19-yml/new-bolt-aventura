@@ -36,6 +36,13 @@ export class CanvasRenderer {
       ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
       ctx.fillStyle = '#75baff'; ctx.fillRect(platform.x, platform.y, platform.width, 4);
     }
+    for (const item of actors.interactables ?? []) {
+      if (actors.usedInteractableIds?.has(item.id)) continue;
+      ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 2;
+      ctx.strokeRect(item.x, item.y, item.width, item.height);
+      ctx.fillStyle = '#ffe6ad'; ctx.font = '700 10px system-ui, sans-serif';
+      ctx.fillText('E', item.x + 9, item.y - 5);
+    }
     for (const trigger of actors.narrativeTriggers ?? []) {
       if (actors.firedNarrativeTriggerIds?.has(trigger.id)) continue;
       ctx.strokeStyle = '#7ce9ff'; ctx.lineWidth = 2;

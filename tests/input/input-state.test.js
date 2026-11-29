@@ -16,6 +16,12 @@ describe('InputState', () => {
     const input = new InputState(); input.press('dash'); input.consumePressed('dash'); input.press('dash');
     expect(input.wasPressed('dash')).toBe(false);
   });
+  it('recognizes the interact action independently from movement and combat', () => {
+    const input = new InputState(); input.press('interact');
+    expect(input.wasPressed('interact')).toBe(true);
+    input.consumePressed('interact');
+    expect(input.wasPressed('interact')).toBe(false);
+  });
   it('clears held and pressed actions on lifecycle loss', () => {
     const input = new InputState(); input.press('left'); input.clear();
     expect(input.isHeld('left')).toBe(false); expect(input.wasPressed('left')).toBe(false);

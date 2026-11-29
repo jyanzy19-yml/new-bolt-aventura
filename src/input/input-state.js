@@ -1,4 +1,4 @@
-const ACTIONS = new Set(['left', 'right', 'jump', 'dash', 'attack']);
+const ACTIONS = new Set(['left', 'right', 'jump', 'dash', 'attack', 'interact']);
 export class InputState {
   constructor() { this.held = new Set(); this.pressed = new Set(); }
   press(action) {
@@ -19,7 +19,7 @@ const KEY_ACTIONS = new Map([
   ['ArrowLeft', 'left'], ['KeyA', 'left'], ['ArrowRight', 'right'], ['KeyD', 'right'],
   ['Space', 'jump'], ['ArrowUp', 'jump'], ['KeyW', 'jump'],
   ['ShiftLeft', 'dash'], ['ShiftRight', 'dash'], ['KeyK', 'dash'],
-  ['KeyJ', 'attack'], ['KeyF', 'attack'], ['Enter', 'attack'],
+  ['KeyJ', 'attack'], ['KeyF', 'attack'], ['Enter', 'attack'], ['KeyE', 'interact'],
 ]);
 export class BrowserInput {
   constructor(root, state = new InputState()) {

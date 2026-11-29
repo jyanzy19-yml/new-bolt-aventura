@@ -16,6 +16,7 @@ export function validatePhaseDefinition(definition) {
   if (!Array.isArray(definition.enemySpawns)) errors.push('enemySpawns must be an array');
   if (!Array.isArray(definition.checkpoints)) errors.push('checkpoints must be an array');
   if (definition.narrativeTriggers !== undefined && !Array.isArray(definition.narrativeTriggers)) errors.push('narrativeTriggers must be an array when provided');
+  if (definition.interactables !== undefined && !Array.isArray(definition.interactables)) errors.push('interactables must be an array when provided');
 
   const platformIds = new Set();
   for (const [index, platform] of (definition.platforms ?? []).entries()) {
@@ -40,6 +41,18 @@ export function validatePhaseDefinition(definition) {
     for (const field of ['speed', 'patrolDistance', 'contactDamage', 'maxHealth']) {
       if (spawn[field] !== undefined && (!isFiniteNumber(spawn[field]) || spawn[field] <= 0)) errors.push(`enemySpawns[${index}].${field} must be positive and finite`);
     }
+  }
+
+  const interactableIds = new Set();
+  for (const [index, item] of (definition.interactables ?? []).entries()) {
+    if (!isRecord(item)) { errors.push(`interactables[${index}] must be an object`); continue; }
+    if (typeof item.id !== 'string' || !item.id.trim()) errors.push(`interactables[${index}].id is required`);
+    else if (interactableIds.has(item.id)) errors.push(`duplicate interactable id: ${item.id}`);
+    else interactableIds.add(item.id);
+    if (typeof item.action !== 'string' || !item.action.trim()) errors.push(`interactables[${index}].action is required`);
+    if (![item.x, item.y].every(isFiniteNumber) || !isFiniteNumber(item.width) || item.width <= 0
+      || !isFiniteNumber(item.height) || item.height <= 0) errors.push(`interactables[${index}] has invalid geometry`);
+    if (item.once !== undefined && typeof item.once !== 'boolean') errors.push(`interactables[${index}].once must be boolean`);
   }
 
   const triggerIds = new Set();

@@ -12,6 +12,7 @@ import { CYBERCORE_PROTOTYPE_PHASE } from './campaign/phases/cybercore-prototype
 import { W1_L1_BLOCKOUT } from './campaign/phases/w1-l1-blockout.js';
 import { CheckpointManager } from './campaign/checkpoint-manager.js';
 import { NarrativeTriggerSystem } from './narrative/narrative-trigger-system.js';
+import { InteractionSystem } from './gameplay/interaction-system.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -53,6 +54,7 @@ root.innerHTML = `
         </div>
         <div class="action-pad">
           <button data-action="attack" aria-label="Atacar">ATIRAR</button>
+          <button data-action="interact" aria-label="Interagir">INTERAGIR</button>
           <button data-action="dash" aria-label="Dash">DASH</button>
           <button data-action="jump" aria-label="Pular">PULAR</button>
         </div>
@@ -71,6 +73,7 @@ const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE, W1_L1_BLOC
 const activePhase = phaseRegistry.get('W1-L1');
 const checkpointManager = new CheckpointManager(activePhase);
 const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
+const interactionSystem = new InteractionSystem(activePhase.interactables);
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
 
 function createEnemyRoster() {
@@ -98,7 +101,10 @@ const defeatScreen = root.querySelector('[data-screen="defeat"]');
 
 function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) {
   if (resetCheckpoint) checkpointManager.reset();
-  if (resetNarrative) narrativeTriggerSystem.reset();
+  if (resetNarrative) {
+    narrativeTriggerSystem.reset();
+    interactionSystem.reset();
+  }
   const spawn = checkpointManager.getRespawnPoint();
   player = createPlayer(spawn.x, spawn.y);
   enemies = createEnemyRoster();
@@ -122,6 +128,8 @@ const loop = new GameLoop({
     if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
     const narrativeEvent = narrativeTriggerSystem.update(player);
     if (narrativeEvent?.event === 'nexo-fragmented-signal') status.textContent = 'Sinal fragmentado de NEXO detectado.';
+    const interactionEvent = interactionSystem.update(player, inputState);
+    if (interactionEvent) status.textContent = 'Interação registrada. Conteúdo deste ponto ainda é provisório.';
     const activatedCheckpoint = checkpointManager.update(player);
     if (activatedCheckpoint) {
       status.textContent = 'Checkpoint ativado. O respawn está disponível nesta sessão.';
@@ -154,6 +162,8 @@ const loop = new GameLoop({
     activeCheckpointId: checkpointManager.activeCheckpointId,
     narrativeTriggers: activePhase.narrativeTriggers,
     firedNarrativeTriggerIds: narrativeTriggerSystem.firedIds,
+    interactables: activePhase.interactables,
+    usedInteractableIds: interactionSystem.usedIds,
   }),
 });
 
