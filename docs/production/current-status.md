@@ -153,3 +153,11 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Menu de aparência permite selecionar cosméticos desbloqueados; seleção é persistida no CampaignProgress.
 - CanvasRenderer aplica a paleta ao Bolt em runtime; nomes e cores continuam provisórios e não representam arte final.
 - Desbloqueios são atualizados ao carregar progresso; a integração com eventos reais de coleta de fragmentos ainda depende do sistema de fragmentos.
+
+
+## Áudio — incremento HTML5
+- AudioSystem implementado com Web Audio API, inicialização por gesto do usuário, ganhos master/SFX e efeitos procedurais.
+- Efeitos integrados a salto, dash, tiro, dano, derrota, checkpoint, diálogo, conclusão e UI.
+- Menu de áudio oferece volume geral, volume de efeitos e ativar/desativar; preferências são armazenadas fora do progresso de campanha.
+- Contexto suspenso quando o app/documento fica oculto; próxima interação tenta reativar.
+- Trilha musical, assets gravados, mixagem e validação auditiva em Android continuam pendentes.

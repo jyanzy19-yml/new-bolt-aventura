@@ -10,6 +10,7 @@ flowchart TD
   MAIN --> PHASE[PhaseManager / PhaseRegistry]
   MAIN --> INPUT[BrowserInput / InputState]
   INPUT --> JOYSTICK[VirtualJoystick / TouchControlLayout]
+  MAIN --> AUDIO[AudioSystem / Web Audio]
   MAIN --> COSMETIC[CosmeticSystem]
   COSMETIC --> CAMPAIGN[CampaignProgress / SaveSystem]
   COSMETIC --> PALETTE[Bolt palette]
@@ -50,6 +51,7 @@ flowchart TD
 | Projectile | src/combat/chrono-projectile.js | Movimento, lifetime, colisão com terreno e dano |
 | Enemy | src/entities/patrol-enemy.js | Patrulha provisória, vida e contato |
 | Cosmetics | src/progression/cosmetic-catalog.js + cosmetic-system.js | Nove paletas, desbloqueio por fragmentos/Arquiteto e seleção persistida |
+| Audio | src/audio/audio-system.js | Web Audio lazy unlock, SFX procedurais, volumes, mute e suspensão por visibilidade |
 | Renderer | src/rendering/canvas-renderer.js + bolt-palette.js | Canvas, viewport lógico 960×540, DPR, câmera, HUD e paleta cosmética de Bolt |
 | Styles | src/styles.css | Shell responsivo, safe areas CSS e controles touch |
 
@@ -61,4 +63,4 @@ flowchart TD
 - Uma área de teste, não as 42 fases.
 
 ## Não implementado nesta unidade
-Chefes, NPCs, cutscenes completas, pickups de fragmentos, progressão de 42 fases, inventário de itens, carregamento real de assets, Web Audio, APK e validação física.
+Chefes, NPCs, cutscenes completas, pickups de fragmentos, progressão de 42 fases, inventário de itens, carregamento real de assets, trilha musical/áudio final, APK e validação física.

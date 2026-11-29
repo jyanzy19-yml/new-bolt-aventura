@@ -143,3 +143,11 @@
 - CanvasRenderer aplica paleta selecionada ao corpo, cabeça, olho, núcleo e pés de Bolt.
 - Menu ganhou tela de aparência com nove cards, requisitos de desbloqueio e seleção.
 - Nomes e cores são provisórios; arte/sprites finais e integração com pickups de fragmento permanecem pendentes.
+
+
+## 2026-11-29 — Fundação de áudio Web Audio
+- Criado AudioSystem com AudioContext lazy/unlock por gesto do usuário, ganhos master/SFX e presets procedurais.
+- Efeitos ligados a salto, dash, disparo, dano, derrota, checkpoint, diálogo, conclusão e UI.
+- Menu ganhou tela de áudio com volume geral, volume de efeitos e mute; preferências persistem em chave LocalStorage própria.
+- Contexto é suspenso quando o documento fica oculto e tenta retomar no próximo gesto.
+- Sem trilha musical, samples gravados ou mixagem final; os tons são placeholders.

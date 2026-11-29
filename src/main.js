@@ -22,7 +22,9 @@ import { W1_L1_NEXO_SIGNAL_DIALOGUE } from './narrative/dialogues/w1-l1-nexo-sig
 import { clampNormalizedControlCenter, TouchControlLayout } from './input/touch-control-layout.js';
 import { VirtualJoystick } from './input/virtual-joystick.js';
 import { CosmeticSystem } from './progression/cosmetic-system.js';
+import { AudioSystem } from './audio/audio-system.js';
 
+const audioSystem = new AudioSystem();
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
 root.innerHTML = `
@@ -38,6 +40,7 @@ root.innerHTML = `
           <button class="secondary-button" data-command="new-game">NOVO JOGO</button>
           <button class="secondary-button" data-command="controls">PERSONALIZAR CONTROLES</button>
           <button class="secondary-button" data-command="cosmetics">APARÊNCIA</button>
+          <button class="secondary-button" data-command="audio">ÁUDIO</button>
           <small>W1-L1 blockout · geometria e balanceamento provisórios</small>
         </div>
       </div>
@@ -71,6 +74,20 @@ root.innerHTML = `
           <p>Paletas provisórias. As artes finais das skins serão integradas posteriormente.</p>
           <div class="cosmetics-grid" data-cosmetics-grid></div>
           <button class="secondary-button" data-command="cosmetics-back">VOLTAR</button>
+        </div>
+      </div>
+      <div class="screen-overlay is-hidden" data-screen="audio">
+        <div class="menu-panel audio-panel">
+          <h2>ÁUDIO</h2>
+          <label class="audio-setting">Volume geral
+            <input type="range" data-audio-master min="0" max="1" step="0.05" value="0.8">
+          </label>
+          <label class="audio-setting">Efeitos sonoros
+            <input type="range" data-audio-sfx min="0" max="1" step="0.05" value="0.8">
+          </label>
+          <button class="secondary-button" data-command="audio-toggle">DESATIVAR ÁUDIO</button>
+          <button class="secondary-button" data-command="audio-back">VOLTAR</button>
+          <small>Os efeitos atuais são sintetizados pelo Web Audio API; trilha musical ainda não integrada.</small>
         </div>
       </div>
       <div class="game-topbar">
@@ -170,6 +187,10 @@ const controlSizeInput = root.querySelector('[data-control-size]');
 const controlOpacityInput = root.querySelector('[data-control-opacity]');
 const cosmeticsScreen = root.querySelector('[data-screen="cosmetics"]');
 const cosmeticsGrid = root.querySelector('[data-cosmetics-grid]');
+const audioScreen = root.querySelector('[data-screen="audio"]');
+const audioMasterInput = root.querySelector('[data-audio-master]');
+const audioSfxInput = root.querySelector('[data-audio-sfx]');
+const audioToggleButton = root.querySelector('[data-command="audio-toggle"]');
 const dialogueSpeaker = root.querySelector('[data-dialogue-speaker]');
 const dialogueLine = root.querySelector('[data-dialogue-line]');
 
@@ -345,6 +366,41 @@ async function persistCampaignProgress() {
   }
 }
 
+function syncAudioSettings() {
+  const settings = audioSystem.getSettings();
+  audioMasterInput.value = String(settings.masterVolume);
+  audioSfxInput.value = String(settings.sfxVolume);
+  audioToggleButton.textContent = settings.enabled ? 'DESATIVAR ÁUDIO' : 'ATIVAR ÁUDIO';
+}
+
+function openAudioSettings() {
+  menu.classList.add('is-hidden');
+  audioScreen.classList.remove('is-hidden');
+  syncAudioSettings();
+}
+
+function closeAudioSettings() {
+  audioScreen.classList.add('is-hidden');
+  menu.classList.remove('is-hidden');
+}
+
+audioMasterInput.addEventListener('input', () => {
+  audioSystem.setMasterVolume(Number(audioMasterInput.value));
+  status.textContent = audioSystem.lastSettingsSaved ? 'Volume geral salvo.' : 'Volume alterado nesta sessão; armazenamento indisponível.';
+  audioSystem.playSfx('ui');
+});
+audioSfxInput.addEventListener('input', () => {
+  audioSystem.setSfxVolume(Number(audioSfxInput.value));
+  status.textContent = audioSystem.lastSettingsSaved ? 'Volume de efeitos salvo.' : 'Volume alterado nesta sessão; armazenamento indisponível.';
+  audioSystem.playSfx('ui');
+});
+
+root.addEventListener('pointerdown', () => { void audioSystem.unlock(); }, { passive: true });
+window.addEventListener('keydown', () => { void audioSystem.unlock(); }, { passive: true });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) void audioSystem.suspend();
+});
+
 function applySelectedCosmetic() {
   if (player) player.cosmeticPalette = cosmeticSystem.getSelectedPalette();
 }
@@ -391,9 +447,11 @@ function updateDialoguePresentation() {
 function beginDialogue(dialogueId) {
   const result = dialogueSystem.start(dialogueId);
   if (!result.ok) return false;
+  audioSystem.playSfx('dialogue');
   dialogueSpeaker.textContent = result.dialogue.speakerName;
   updateDialoguePresentation();
   dialogueScreen.classList.remove('is-hidden');
+  stage.classList.add('dialogue-active');
   paused = true;
   joystick.cancel();
   input.clear();
@@ -403,6 +461,7 @@ function beginDialogue(dialogueId) {
 
 async function finishDialogue(result) {
   dialogueScreen.classList.add('is-hidden');
+  stage.classList.remove('dialogue-active');
   if (progressWritable) {
     campaignProgress.setFlag('w1_l1_nexo_signal_seen', true);
   }
@@ -435,6 +494,7 @@ function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) 
     dialogueSystem.cancel();
     joystick.cancel();
     dialogueScreen.classList.add('is-hidden');
+    stage.classList.remove('dialogue-active');
     narrativeTriggerSystem.reset();
     interactionSystem.reset();
     tutorialSystem.reset();
@@ -471,6 +531,7 @@ async function completeActivePhase() {
     nextLevelId = result.nextLevelId;
   }
   const saved = await persistCampaignProgress();
+  audioSystem.playSfx('complete');
   completeScreen.classList.remove('is-hidden');
   status.textContent = saved
     ? (nextLevelId ? `W1-L1 concluída. Próxima fase desbloqueada: ${nextLevelId}.` : 'W1-L1 concluída e progresso salvo. A próxima fase ainda não está disponível neste protótipo.')
@@ -495,7 +556,11 @@ const loop = new GameLoop({
       return;
     }
     if (paused) return;
-    updatePlayer(player, delta, inputState, world.platforms);
+    const jumpWasPressed = inputState.wasPressed('jump');
+  const dashWasActive = player.dashRemaining > 0;
+  updatePlayer(player, delta, inputState, world.platforms);
+  if (jumpWasPressed && player.vy < 0 && player.jumpBufferRemaining === 0 && player.state === 'RISING') audioSystem.playSfx('jump');
+  if (!dashWasActive && player.dashRemaining > 0) audioSystem.playSfx('dash');
     const tutorialPrompt = tutorialSystem.update(player);
     if (tutorialPrompt) {
       tutorialHint.textContent = tutorialPrompt.text;
@@ -505,18 +570,20 @@ const loop = new GameLoop({
         void persistCampaignProgress();
       }
     }
-    if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
+    if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100) && defeatPlayer(player)) audioSystem.playSfx('defeat');
     const narrativeEvent = narrativeTriggerSystem.update(player);
     if (narrativeEvent?.event === 'nexo-fragmented-signal') {
       beginDialogue('dialogue-w1-l1-nexo-signal');
     }
     const interactionEvent = interactionSystem.update(player, inputState);
     if (interactionEvent) {
+      audioSystem.playSfx('ui');
       status.textContent = 'Interação registrada. Conteúdo deste ponto ainda é provisório.';
       if (progressWritable) { campaignProgress.setFlag('w1_l1_interaction_anchor_used', true); void persistCampaignProgress(); }
     }
     const activatedCheckpoint = checkpointManager.update(player);
     if (activatedCheckpoint) {
+      audioSystem.playSfx('checkpoint');
       if (progressWritable) {
         campaignProgress.setActiveCheckpoint(activePhase.id, activatedCheckpoint.id);
         void persistCampaignProgress().then((saved) => {
@@ -531,10 +598,13 @@ const loop = new GameLoop({
     for (const enemy of enemies) {
       if (enemy.active && intersectsAabb(player, enemy)) {
         const direction = player.x + player.width / 2 < enemy.x + enemy.width / 2 ? -1 : 1;
-        takePlayerDamage(player, enemy.contactDamage, direction);
+        if (takePlayerDamage(player, enemy.contactDamage, direction)) {
+          audioSystem.playSfx('hit');
+          if (player.defeated) audioSystem.playSfx('defeat');
+        }
       }
     }
-    updateChronoPistol(pistol, delta, inputState, player, projectiles);
+    if (updateChronoPistol(pistol, delta, inputState, player, projectiles)) audioSystem.playSfx('shoot');
     for (const projectile of projectiles) {
       updateChronoProjectile(projectile, delta, enemies, world.width, world.platforms);
     }
@@ -562,11 +632,14 @@ const loop = new GameLoop({
 });
 
 async function startGame() {
+  const audioUnlock = audioSystem.unlock();
   await saveLoadPromise;
+  await audioUnlock;
   started = true;
   paused = false;
   menu.classList.add('is-hidden');
   pauseScreen.classList.add('is-hidden');
+  audioSystem.playSfx('ui');
   if (phaseCompleted) {
     paused = true;
     completeScreen.classList.remove('is-hidden');
@@ -599,6 +672,14 @@ root.addEventListener('click', async (event) => {
     openCosmeticsScreen();
   }
   if (command === 'cosmetics-back') closeCosmeticsScreen();
+  if (command === 'audio') openAudioSettings();
+  if (command === 'audio-back') closeAudioSettings();
+  if (command === 'audio-toggle') {
+    audioSystem.setEnabled(!audioSystem.getSettings().enabled);
+    syncAudioSettings();
+    status.textContent = audioSystem.lastSettingsSaved ? 'Preferência de áudio atualizada.' : 'Preferência aplicada nesta sessão; armazenamento indisponível.';
+    audioSystem.playSfx('ui');
+  }
   if (command === 'select-cosmetic') {
     const card = event.target.closest('[data-cosmetic-id]');
     const cosmeticId = card?.dataset.cosmeticId;
@@ -671,5 +752,6 @@ window.addEventListener('pagehide', () => {
   loop.stop();
   joystick.dispose();
   input.dispose();
+  void audioSystem.dispose();
   renderer.dispose();
 }, { once: true });

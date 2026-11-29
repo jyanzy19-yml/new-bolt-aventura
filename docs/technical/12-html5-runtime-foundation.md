@@ -70,3 +70,7 @@ O editor também calcula limites dinâmicos a partir do tamanho real de cada con
 
 ## Cosméticos e paletas de Bolt
 O catálogo contém nove IDs estáveis: uma paleta padrão, sete paletas associadas aos fragmentos dos mundos e uma paleta pós-jogo condicionada à derrota do Arquiteto. `CosmeticSystem` lê e atualiza `unlocked_cosmetics`/`selected_cosmetic` dentro de CampaignProgress; seleção é persistida no mesmo root state da campanha. O CanvasRenderer consome a paleta selecionada ao desenhar o player. Os nomes e cores são placeholders de produção; não substituem sprites/skins finais. Os IDs de fragmento são chaves técnicas estáveis e devem ser alinhados ao sistema definitivo de coleta.
+
+
+## Áudio HTML5
+`AudioSystem` cria AudioContext somente após gesto do usuário, conecta oscilador/envelope a ganhos master e SFX, aplica presets procedurais para UI, salto, dash, disparo, dano, derrota, checkpoint, diálogo e conclusão. Preferências de áudio usam chave LocalStorage própria, separadas do save de campanha. Ao ocultar o documento, o contexto é suspenso; o próximo gesto tenta desbloqueá-lo novamente. Não há trilha musical, samples gravados ou assets de áudio nesta etapa; os tons são placeholders de gameplay e precisam de direção sonora final.

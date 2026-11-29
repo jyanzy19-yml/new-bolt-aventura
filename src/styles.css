@@ -26,7 +26,7 @@ button { font: inherit; }
 .pause-button { pointer-events: auto; width: 38px; height: 38px; border: 1px solid #83b7e4; border-radius: 50%; background: #12263cdd; color: white; font-size: 1rem; }
 .screen-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(4 9 18 / 72%); backdrop-filter: blur(5px); }
 .is-hidden { display: none !important; }
-.menu-panel { width: min(100%, 440px); max-height: 88%; overflow-y: auto; padding: clamp(22px, 5vw, 42px); border: 1px solid rgb(132 178 232 / 32%); border-radius: 18px; background: linear-gradient(145deg, #142941f2, #091321f5); box-shadow: 0 20px 70px #0008; text-align: center; }
+.menu-panel { width: min(100%, 440px); padding: clamp(22px, 5vw, 42px); border: 1px solid rgb(132 178 232 / 32%); border-radius: 18px; background: linear-gradient(145deg, #142941f2, #091321f5); box-shadow: 0 20px 70px #0008; text-align: center; }
 .eyebrow { color: #78b9ff; font-size: .64rem; font-weight: 800; letter-spacing: .2em; }
 h1 { margin: 14px 0; font-size: clamp(1.7rem, 6vw, 3.2rem); letter-spacing: .03em; }
 h1 span { color: #78b9ff; }
@@ -170,3 +170,57 @@ h1 span { color: #78b9ff; }
 }
 .controls-editor-active .virtual-joystick { cursor: grab; }
 .controls-editor-active .virtual-joystick:active { cursor: grabbing; }
+
+
+.cosmetics-panel {
+  width: min(92%, 760px);
+  max-height: 88%;
+  overflow: auto;
+  text-align: left;
+}
+.cosmetics-panel h2 { margin: 0 0 8px; }
+.cosmetics-panel > p { margin: 0 0 14px; color: #9fb6cf; font-size: .8rem; }
+.cosmetics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.cosmetic-card {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #35516d;
+  border-radius: 12px;
+  background: #101f32;
+  color: #dcecff;
+  text-align: left;
+}
+.cosmetic-card.is-selected { border-color: #79caff; box-shadow: 0 0 0 1px #79caff55; }
+.cosmetic-card:disabled { opacity: .48; }
+.cosmetic-swatch {
+  display: block;
+  width: 100%;
+  height: 46px;
+  border: 1px solid #ffffff2b;
+  border-radius: 8px;
+  background: linear-gradient(125deg, var(--skin-head), var(--skin-body) 56%, var(--skin-core));
+}
+.cosmetic-card strong { font-size: .78rem; }
+.cosmetic-card small { color: #9fb6cf; font-size: .65rem; line-height: 1.35; }
+
+
+.audio-panel { width: min(92%, 440px); text-align: left; }
+.audio-panel h2 { margin: 0 0 14px; }
+.audio-setting {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #c3d5e9;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.audio-setting input { width: 100%; accent-color: #78b9ff; }

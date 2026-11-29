@@ -232,3 +232,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Seleção atualiza `selected_cosmetic` em CampaignProgress e persiste no root state; desbloqueios são reconciliados no load.
 - CanvasRenderer desenha Bolt usando palette body/head/eye/core/feet.
 - Limites: paletas e nomes provisórios, sem spritesheets/arte final; coleta de fragmentos ainda não conectada ao desbloqueio.
+
+
+## Áudio Web Audio — fundação (29/11/2026)
+- Criado `AudioSystem` com lazy unlock, fallback sem Web Audio, master gain, SFX gain, envelopes e presets de tons procedurais.
+- Eventos W1-L1 conectados: jump, dash, shoot, hit, defeat, checkpoint, diálogo, complete e UI.
+- Menu de áudio permite master volume, SFX volume e mute; preferências persistem em `bolt_aventura_audio_settings_v1`.
+- AudioContext suspenso em visibilitychange hidden; próxima interação chama unlock/resume.
+- Limites: sem música, samples, áudio espacial, mixagem, ducking ou teste auditivo Android; presets atuais são placeholders.

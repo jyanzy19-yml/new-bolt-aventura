@@ -28,3 +28,5 @@ Registre decisões que afetam canon, escopo, tecnologia, arquitetura, plataforma
 - [ADR-0008 — Layout touch HTML5](ADR-0008-html5-touch-layout.md)
 
 - [ADR-0009 — Catálogo de cosméticos e persistência](ADR-0009-cosmetic-catalog.md)
+
+- [ADR-0010 — Audio HTML5 e efeitos sintetizados](ADR-0010-html5-audio-system.md)

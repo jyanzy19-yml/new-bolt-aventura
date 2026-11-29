@@ -95,3 +95,5 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 - Etapa 17 avançou: joystick virtual com knob móvel, deadzone horizontal, cancelamento seguro e posição editável; o eixo Y/velocidade analógica contínua e ergonomia em dispositivo físico continuam pendentes.
 
 | 18 | Parcial | Catálogo de nove paletas, condições de desbloqueio por fragmento/pós-jogo, seleção persistida e tint no CanvasRenderer; sprites finais, preview animado e integração com coleta de fragmentos pendentes. |
+
+| 20 | Parcial | AudioSystem Web Audio com lazy unlock, SFX procedurais, master/SFX volume, mute, persistência local e integração com eventos W1-L1; música, assets finais, mixagem e opções avançadas pendentes. |
