@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createPlayer, updatePlayer, takePlayerDamage } from '../../src/gameplay/player.js';
+import { createPlayer, updatePlayer, takePlayerDamage, defeatPlayer } from '../../src/gameplay/player.js';
 import { moveAndCollide } from '../../src/physics/aabb.js';
 
 function input({ held = [], pressed = [] } = {}) {
@@ -83,6 +83,13 @@ describe('player movement and damage', () => {
     expect(player.invulnerabilityRemaining).toBeGreaterThan(0);
     expect(takePlayerDamage(player, 1, -1)).toBe(false);
     expect(player.health.currentHealth).toBe(2);
+  });
+  it('forces defeat when the player falls below the phase death boundary', () => {
+    const player = createPlayer();
+    expect(defeatPlayer(player)).toBe(true);
+    expect(player.health.currentHealth).toBe(0);
+    expect(player.defeated).toBe(true);
+    expect(defeatPlayer(player)).toBe(false);
   });
   it('enters defeated state at zero health', () => {
     const player = createPlayer();

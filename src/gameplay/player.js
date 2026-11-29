@@ -30,6 +30,16 @@ export function createPlayer(x = 80, y = 0) {
   };
 }
 
+export function defeatPlayer(player) {
+  if (player.defeated) return false;
+  if (player.health.currentHealth > 0) player.health.applyDamage(player.health.currentHealth);
+  player.defeated = true;
+  player.state = 'DEAD';
+  player.vx = 0;
+  player.vy = 0;
+  return true;
+}
+
 export function takePlayerDamage(player, amount, knockbackDirection = 0, tuning = DEFAULT_TUNING) {
   if (player.defeated || player.invulnerabilityRemaining > 0 || !player.health.applyDamage(amount)) return false;
   if (player.health.depleted) {

@@ -9,6 +9,7 @@ export function validatePhaseDefinition(definition) {
   if (!['prototype', 'blockout', 'campaign'].includes(definition.type)) errors.push('type must be prototype, blockout or campaign');
   if (!isRecord(definition.bounds) || !isFiniteNumber(definition.bounds.width) || definition.bounds.width <= 0
     || !isFiniteNumber(definition.bounds.height) || definition.bounds.height <= 0) errors.push('bounds must contain positive finite width and height');
+  if (definition.bounds?.deathY !== undefined && (!isFiniteNumber(definition.bounds.deathY) || definition.bounds.deathY <= definition.bounds.height)) errors.push('bounds.deathY must be finite and below the playable height');
   if (!isRecord(definition.playerSpawn) || !isFiniteNumber(definition.playerSpawn.x)
     || !isFiniteNumber(definition.playerSpawn.y)) errors.push('playerSpawn must contain finite x and y');
   if (!Array.isArray(definition.platforms)) errors.push('platforms must be an array');

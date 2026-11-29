@@ -2,7 +2,7 @@ import './styles.css';
 import { BrowserInput, InputState } from './input/input-state.js';
 import { GameLoop } from './engine/game-loop.js';
 import { CanvasRenderer } from './rendering/canvas-renderer.js';
-import { createPlayer, updatePlayer, takePlayerDamage } from './gameplay/player.js';
+import { createPlayer, updatePlayer, takePlayerDamage, defeatPlayer } from './gameplay/player.js';
 import { createChronoPistol, updateChronoPistol } from './combat/chrono-pistol.js';
 import { updateChronoProjectile } from './combat/chrono-projectile.js';
 import { createPatrolEnemy, updatePatrolEnemy } from './entities/patrol-enemy.js';
@@ -112,6 +112,7 @@ const loop = new GameLoop({
   update: (delta) => {
     if (paused) return;
     updatePlayer(player, delta, inputState, world.platforms);
+    if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
     const activatedCheckpoint = checkpointManager.update(player);
     if (activatedCheckpoint) {
       status.textContent = 'Checkpoint ativado. O respawn está disponível nesta sessão.';

@@ -1,7 +1,7 @@
 /** W1-L1 geometry blockout derived from the approved level blueprint; dimensions are provisional. */
 export const W1_L1_BLOCKOUT = Object.freeze({
   id: 'W1-L1', worldId: 'cybercore', type: 'blockout', title: 'Despertar entre Ruínas',
-  bounds: { width: 1900, height: 540 }, playerSpawn: { x: 80, y: 374 },
+  bounds: { width: 1900, height: 540, deathY: 650 }, playerSpawn: { x: 80, y: 374 },
   sections: [
     { id: 'awakening-chamber', startX: 0, endX: 380, designRole: 'safe movement introduction' },
     { id: 'collapsed-corridor', startX: 380, endX: 800, designRole: 'moderate gaps and jump practice' },
