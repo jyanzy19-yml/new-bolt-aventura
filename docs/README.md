@@ -29,3 +29,7 @@ Os documentos em `game-design/` são a referência para canon, personagens, mund
 
 ## Regra de evidência
 A documentação não comprova que uma funcionalidade existe. Diferenciar planejado, implementado, testado e validado. APK exportado não equivale a instalação nem a teste em aparelho físico.
+
+
+## Fase W1-L1
+- [W1-L1 — Despertar entre Ruínas](game-design/W1-L1-despertar-entre-ruinas.md): especificação de design consolidada; blockout HTML5 ainda pendente.
