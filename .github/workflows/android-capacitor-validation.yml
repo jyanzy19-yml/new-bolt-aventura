@@ -1,6 +1,17 @@
 name: Capacitor Android validation spike
 
 on:
+  push:
+    branches: ['agent/**']
+    paths:
+      - 'capacitor.config.json'
+      - 'tools/android/**'
+      - '.github/workflows/android-capacitor-validation.yml'
+      - 'index.html'
+      - 'vite.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/**'
   workflow_dispatch:
   pull_request:
     branches: [main]
