@@ -169,3 +169,5 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Na ativação: CampaignProgress conclui W1-L1, limpa checkpoint ativo, tenta persistir e apresenta overlay de conclusão.
 - A tela oferece replay. Não há CTA para W1-L2 porque ela não está registrada nesta unidade; PhaseManager/CampaignProgress não inventam fases.
 - Testes de CampaignProgress cobrem progressão e última fase. A interação visual do overlay ainda depende de browser playtest.
+
+- A inicialização também restaura o estado de conclusão de W1-L1 a partir de `completed_level_ids`; o menu identifica o replay e o runtime reabre o overlay de conclusão após reinicialização.

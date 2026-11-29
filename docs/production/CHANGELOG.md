@@ -92,3 +92,5 @@
 - Adicionada tela de conclusão com opção de rejogar W1-L1; a UI não oferece W1-L2 enquanto essa fase não estiver registrada.
 - O fluxo limpa o checkpoint ativo ao concluir e preserva o estado salvo anterior por backup.
 - Critério baseado na ficha de design W1-L1; validação visual e Android ainda pendentes.
+
+- Ao reabrir um save cuja fase atual já foi concluída, o runtime restaura a tela de conclusão e oferece replay em vez de iniciar silenciosamente a fase como se estivesse incompleta.

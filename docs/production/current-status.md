@@ -91,3 +91,5 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - A tela de conclusão permite rejogar W1-L1. Próxima fase só será apresentada quando registrada no PhaseRegistry; atualmente W1-L2 não está presente nesta branch.
 - Testes de domínio CampaignProgress cobrem desbloqueio, última fase, IDs desconhecidos e preservação de root state; CI de runtime da cabeça resultante será registrada.
 - Não há validação visual/browser ou Android físico.
+
+- A inicialização reconhece W1-L1 já concluída no save e restaura a tela de conclusão com opção de replay; evita apresentar uma sessão concluída como progresso novo.

@@ -129,6 +129,7 @@ async function initializeCampaignProgress() {
     const loadMeta = campaignProgress.lastLoadMeta;
     const hasStoredSave = loadMeta.source !== 'default';
     const phaseAvailable = state.current_level_id === activePhase.id;
+    phaseCompleted = phaseAvailable && state.completed_level_ids.includes(activePhase.id);
     progressWritable = phaseAvailable && !(loadMeta.source === 'default' && loadMeta.warnings.length > 0);
 
     if (phaseAvailable) {
@@ -149,7 +150,8 @@ async function initializeCampaignProgress() {
     }
 
     const continueButton = root.querySelector('[data-command="continue"]');
-    if (hasStoredSave && phaseAvailable) continueButton.textContent = 'CONTINUAR';
+    if (hasStoredSave && phaseAvailable && phaseCompleted) continueButton.textContent = 'REJOGAR W1-L1';
+    else if (hasStoredSave && phaseAvailable) continueButton.textContent = 'CONTINUAR';
     else if (hasStoredSave) continueButton.textContent = `ABRIR W1-L1 (SAVE ${state.current_level_id} PRESERVADO)`;
     else continueButton.textContent = loadMeta.warnings.length ? 'INICIAR W1-L1 (SEM SAVE)' : 'INICIAR W1-L1';
 
@@ -310,9 +312,15 @@ async function startGame() {
   paused = false;
   menu.classList.add('is-hidden');
   pauseScreen.classList.add('is-hidden');
-  status.textContent = progressWritable
-    ? 'W1-L1: mova-se, interaja, pule e experimente o pulo duplo.'
-    : 'W1-L1 em modo de teste; save de outra fase permanece preservado.';
+  if (phaseCompleted) {
+    paused = true;
+    completeScreen.classList.remove('is-hidden');
+    status.textContent = 'W1-L1 já foi concluída neste save. Você pode rejogar a fase.';
+  } else {
+    status.textContent = progressWritable
+      ? 'W1-L1: mova-se, interaja, pule e experimente o pulo duplo.'
+      : 'W1-L1 em modo de teste; save de outra fase permanece preservado.';
+  }
   input.clear();
   loop.start();
 }

@@ -124,3 +124,5 @@ O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOL
 - Como W1-L2 não está registrada no PhaseRegistry desta unidade, a UI informa que a próxima fase ainda não está disponível e oferece rejogar W1-L1.
 - A tela de conclusão e o fluxo de replay estão implementados no runtime; validação visual/browser/Android continua pendente.
 - O ID de checkpoint atual ainda é técnico/provisório; renomeação futura exige migração de save.
+
+- Se o jogador reabrir o jogo após concluir W1-L1, o save mantém o status concluído e a UI oferece rejogar a fase; a tela não é perdida no reinício do app.
