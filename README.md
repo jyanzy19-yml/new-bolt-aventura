@@ -23,7 +23,9 @@ Godot/GDScript não fazem parte da implementação ativa. O jogo é uma reconstr
 ## Estado executável
 A fundação contém um protótipo Canvas 2D interativo: menu de início, pausa, renderização adaptativa por DPR limitado, game loop com simulação em passo fixo, movimentação lateral, salto com buffer/coyote time, Dash básico, plataformas de teste, teclado e botões touch. Os elementos visuais são placeholders procedurais e não representam arte final aprovada.
 
-Este protótipo **não** é ainda uma vertical slice de produção, campanha, APK Android, integração Capacitor ou validação física. Consulte o relatório de estado para evidência exata.
+Além do blockout, o runtime já contém SaveSystem/CampaignProgress versionados, checkpoint persistente, diálogo inicial de NEXO, editor de controles touch com joystick virtual, nove paletas cosméticas provisórias e efeitos sonoros procedurais Web Audio. Esses sistemas ainda não substituem conteúdo/arte final e alguns dependem da futura integração real de fragmentos.
+
+Este protótipo **não** é ainda uma vertical slice de produção, campanha completa, APK Android, integração Capacitor validada ou teste físico. Capacitor permanece apenas candidato até uma prova técnica documentada. Consulte o relatório de estado para evidência exata.
 
 ## Desenvolvimento
 Requisitos: Node.js 22 e npm 10 ou superior.
