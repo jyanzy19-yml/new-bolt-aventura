@@ -130,7 +130,7 @@ export class CampaignProgress {
     return this.state.intro_seen || this.state.tutorial_completed
       || this.state.completed_level_ids.length > 0 || this.state.active_checkpoint_id !== null
       || this.state.fragments.length > 0 || this.state.collected_secrets.length > 0
-      || this.state.chrono_crystals > 0 || Object.keys(this.state.narrative_flags).length > 0;
+      || this.state.chrono_crystals > 0 || Object.values(this.state.narrative_flags).some(Boolean);
   }
 
   setActiveCheckpoint(levelId, checkpointId) {

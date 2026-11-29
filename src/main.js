@@ -14,6 +14,8 @@ import { CheckpointManager } from './campaign/checkpoint-manager.js';
 import { NarrativeTriggerSystem } from './narrative/narrative-trigger-system.js';
 import { InteractionSystem } from './gameplay/interaction-system.js';
 import { TutorialSystem } from './gameplay/tutorial-system.js';
+import { SaveSystem } from './persistence/save-system.js';
+import { CampaignProgress } from './persistence/campaign-progress.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -26,13 +28,14 @@ root.innerHTML = `
           <p class="eyebrow">UMA AVENTURA TEMPORAL</p>
           <h1>BOLT <span>·</span> AVENTURA</h1>
           <p>O sinal despertou. Sua jornada começa em Cybercore.</p>
-          <button class="primary-button" data-command="start">INICIAR PROTÓTIPO</button>
+          <button class="primary-button" data-command="continue">INICIAR W1-L1</button>
+          <button class="secondary-button" data-command="new-game">NOVO JOGO</button>
           <small>W1-L1 blockout · geometria e balanceamento provisórios</small>
         </div>
       </div>
       <div class="tutorial-hint is-hidden" data-tutorial-hint role="status" aria-live="polite"></div>
       <div class="game-topbar">
-        <span class="game-label">CYBERCORE / ÁREA DE TESTE</span>
+        <span class="game-label">CYBERCORE / W1-L1 — DESPERTAR ENTRE RUÍNAS</span>
         <button class="pause-button" data-command="pause" aria-label="Pausar jogo">Ⅱ</button>
       </div>
       <div class="screen-overlay is-hidden" data-screen="pause">
@@ -78,6 +81,8 @@ const checkpointManager = new CheckpointManager(activePhase);
 const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
 const interactionSystem = new InteractionSystem(activePhase.interactables);
 const tutorialSystem = new TutorialSystem(activePhase.tutorialPrompts);
+const campaignProgress = new CampaignProgress(new SaveSystem(), () => phaseRegistry.list()
+  .filter((phase) => phase.type !== 'prototype').map((phase) => phase.id));
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
 
 function createEnemyRoster() {
@@ -103,12 +108,81 @@ const menu = root.querySelector('[data-screen="menu"]');
 const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
 
+let progressWritable = false;
+
+async function initializeCampaignProgress() {
+  try {
+    await campaignProgress.load();
+    const state = campaignProgress.state;
+    const loadMeta = campaignProgress.lastLoadMeta;
+    const hasStoredSave = loadMeta.source !== 'default';
+    const phaseAvailable = state.current_level_id === activePhase.id;
+    progressWritable = phaseAvailable && !(loadMeta.source === 'default' && loadMeta.warnings.length > 0);
+
+    if (phaseAvailable) {
+      if (state.active_checkpoint_id && checkpointManager.restoreCheckpoint(state.active_checkpoint_id)) {
+        const spawn = checkpointManager.getRespawnPoint();
+        player = createPlayer(spawn.x, spawn.y);
+      }
+      if (state.narrative_flags.w1_l1_nexo_signal_seen) {
+        narrativeTriggerSystem.markFired('w1-l1-nexo-fragmented-signal-01');
+      }
+      if (state.narrative_flags.w1_l1_interaction_anchor_used) {
+        interactionSystem.markUsed('w1-l1-interaction-anchor-01');
+      }
+      if (state.tutorial_completed) {
+        tutorialSystem.markAllSeen();
+        tutorialHint.classList.add('is-hidden');
+      }
+    }
+
+    const continueButton = root.querySelector('[data-command="continue"]');
+    if (hasStoredSave && phaseAvailable) continueButton.textContent = 'CONTINUAR';
+    else if (hasStoredSave) continueButton.textContent = `ABRIR W1-L1 (SAVE ${state.current_level_id} PRESERVADO)`;
+    else continueButton.textContent = loadMeta.warnings.length ? 'INICIAR W1-L1 (SEM SAVE)' : 'INICIAR W1-L1';
+
+    if (loadMeta.recovered) status.textContent = 'Progresso recuperado do backup.';
+    else if (hasStoredSave && !phaseAvailable) {
+      status.textContent = `Save de ${state.current_level_id} detectado. W1-L1 será aberto sem sobrescrever esse progresso.`;
+    } else if (loadMeta.warnings.length) {
+      status.textContent = 'Aviso: não foi possível validar o save anterior. A sessão pode continuar sem sobrescrever dados legados.';
+    }
+  } catch (error) {
+    progressWritable = false;
+    status.textContent = 'Não foi possível carregar o progresso. A sessão pode iniciar sem persistência.';
+    const continueButton = root.querySelector('[data-command="continue"]');
+    continueButton.textContent = 'INICIAR W1-L1 (SEM SAVE)';
+  }
+}
+
+const saveLoadPromise = initializeCampaignProgress();
+
+async function persistCampaignProgress() {
+  if (!progressWritable) return false;
+  try {
+    await campaignProgress.persist();
+    return true;
+  } catch {
+    progressWritable = false;
+    status.textContent = 'Não foi possível salvar neste dispositivo. O gameplay continuará sem persistência.';
+    return false;
+  }
+}
+
 function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) {
-  if (resetCheckpoint) checkpointManager.reset();
+  if (resetCheckpoint) {
+    checkpointManager.reset();
+    if (progressWritable) campaignProgress.setActiveCheckpoint(activePhase.id, null);
+  }
   if (resetNarrative) {
     narrativeTriggerSystem.reset();
     interactionSystem.reset();
     tutorialSystem.reset();
+    if (progressWritable) {
+      campaignProgress.setFlag('w1_l1_nexo_signal_seen', false);
+      campaignProgress.setFlag('w1_l1_interaction_anchor_used', false);
+      campaignProgress.setTutorialCompleted(false);
+    }
     tutorialHint.classList.add('is-hidden');
     tutorialHint.textContent = '';
   }
@@ -119,6 +193,7 @@ function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) 
   pistol = createChronoPistol();
   defeatShown = false;
   defeatScreen.classList.add('is-hidden');
+  if (progressWritable && (resetCheckpoint || resetNarrative)) void persistCampaignProgress();
 }
 
 function showPause(value) {
@@ -136,15 +211,30 @@ const loop = new GameLoop({
     if (tutorialPrompt) {
       tutorialHint.textContent = tutorialPrompt.text;
       tutorialHint.classList.remove('is-hidden');
+      if (tutorialPrompt.id === 'tutorial-double-jump' && progressWritable) {
+        campaignProgress.setTutorialCompleted(true);
+        void persistCampaignProgress();
+      }
     }
     if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
     const narrativeEvent = narrativeTriggerSystem.update(player);
-    if (narrativeEvent?.event === 'nexo-fragmented-signal') status.textContent = 'Sinal fragmentado de NEXO detectado.';
+    if (narrativeEvent?.event === 'nexo-fragmented-signal') {
+      status.textContent = 'Sinal fragmentado de NEXO detectado.';
+      if (progressWritable) { campaignProgress.setFlag('w1_l1_nexo_signal_seen', true); void persistCampaignProgress(); }
+    }
     const interactionEvent = interactionSystem.update(player, inputState);
-    if (interactionEvent) status.textContent = 'Interação registrada. Conteúdo deste ponto ainda é provisório.';
+    if (interactionEvent) {
+      status.textContent = 'Interação registrada. Conteúdo deste ponto ainda é provisório.';
+      if (progressWritable) { campaignProgress.setFlag('w1_l1_interaction_anchor_used', true); void persistCampaignProgress(); }
+    }
     const activatedCheckpoint = checkpointManager.update(player);
     if (activatedCheckpoint) {
-      status.textContent = 'Checkpoint ativado. O respawn está disponível nesta sessão.';
+      if (progressWritable) {
+        campaignProgress.setActiveCheckpoint(activePhase.id, activatedCheckpoint.id);
+        void persistCampaignProgress().then((saved) => {
+          if (saved) status.textContent = 'Checkpoint ativado e progresso salvo.';
+        });
+      } else status.textContent = 'Checkpoint ativado nesta sessão; save anterior foi preservado sem alterações.';
     }
     for (const enemy of enemies) updatePatrolEnemy(enemy, delta);
     for (const enemy of enemies) {
@@ -179,20 +269,35 @@ const loop = new GameLoop({
   }),
 });
 
-function startGame() {
+async function startGame() {
+  await saveLoadPromise;
   started = true;
   paused = false;
   menu.classList.add('is-hidden');
   pauseScreen.classList.add('is-hidden');
-  status.textContent = 'Explore Cybercore: mova, pule, use Dash e teste a Pistola Crono.';
+  status.textContent = progressWritable
+    ? 'W1-L1: mova-se, interaja, pule e experimente o pulo duplo.'
+    : 'W1-L1 em modo de teste; save de outra fase permanece preservado.';
   input.clear();
   loop.start();
 }
 
-root.addEventListener('click', (event) => {
+root.addEventListener('click', async (event) => {
   const command = event.target.closest('[data-command]')?.dataset.command;
   if (!command) return;
-  if (command === 'start') startGame();
+  if (command === 'continue') await startGame();
+  if (command === 'new-game') {
+    await saveLoadPromise;
+    try {
+      await campaignProgress.resetNewGame();
+      progressWritable = true;
+    } catch {
+      progressWritable = false;
+      status.textContent = 'Novo jogo iniciado em memória; armazenamento indisponível.';
+    }
+    resetSession({ resetCheckpoint: true, resetNarrative: true });
+    await startGame();
+  }
   if (command === 'pause' && started && !defeatShown) showPause(true);
   if (command === 'resume' && started) showPause(false);
   if (command === 'restart' && started) {
