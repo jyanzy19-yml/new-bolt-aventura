@@ -9,6 +9,7 @@ import { createPatrolEnemy, updatePatrolEnemy } from './entities/patrol-enemy.js
 import { intersectsAabb } from './physics/aabb.js';
 import { createPhaseRegistry } from './campaign/phase-registry.js';
 import { CYBERCORE_PROTOTYPE_PHASE } from './campaign/phases/cybercore-prototype.js';
+import { CheckpointManager } from './campaign/checkpoint-manager.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -58,6 +59,7 @@ root.innerHTML = `
     <p class="runtime-status" role="status" aria-live="polite">Aguardando início.</p>
   </main>
 `;
+
 const canvas = root.querySelector('.game-canvas');
 const status = root.querySelector('.runtime-status');
 const inputState = new InputState();
@@ -65,7 +67,9 @@ const input = new BrowserInput(root, inputState);
 const renderer = new CanvasRenderer(canvas);
 const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE]);
 const activePhase = phaseRegistry.get('cybercore-prototype');
+const checkpointManager = new CheckpointManager(activePhase);
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
+
 function createEnemyRoster() {
   return activePhase.enemySpawns.map((spawn) => {
     if (spawn.type !== 'cybercore-patrol-prototype') {
@@ -74,6 +78,7 @@ function createEnemyRoster() {
     return createPatrolEnemy(spawn.x, spawn.y, { id: spawn.id });
   });
 }
+
 let player = createPlayer(activePhase.playerSpawn.x, activePhase.playerSpawn.y);
 let enemies = createEnemyRoster();
 let projectiles = [];
@@ -85,24 +90,32 @@ const menu = root.querySelector('[data-screen="menu"]');
 const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
 
-function resetSession() {
-  player = createPlayer(activePhase.playerSpawn.x, activePhase.playerSpawn.y);
+function resetSession({ resetCheckpoint = false } = {}) {
+  if (resetCheckpoint) checkpointManager.reset();
+  const spawn = checkpointManager.getRespawnPoint();
+  player = createPlayer(spawn.x, spawn.y);
   enemies = createEnemyRoster();
   projectiles = [];
   pistol = createChronoPistol();
   defeatShown = false;
   defeatScreen.classList.add('is-hidden');
 }
+
 function showPause(value) {
   paused = value;
   pauseScreen.classList.toggle('is-hidden', !value);
   status.textContent = value ? 'Jogo pausado.' : 'Explorando Cybercore.';
   if (value) input.clear();
 }
+
 const loop = new GameLoop({
   update: (delta) => {
     if (paused) return;
     updatePlayer(player, delta, inputState, world.platforms);
+    const activatedCheckpoint = checkpointManager.update(player);
+    if (activatedCheckpoint) {
+      status.textContent = 'Checkpoint ativado. O respawn está disponível nesta sessão.';
+    }
     for (const enemy of enemies) updatePatrolEnemy(enemy, delta);
     for (const enemy of enemies) {
       if (enemy.active && intersectsAabb(player, enemy)) {
@@ -116,41 +129,65 @@ const loop = new GameLoop({
     }
     projectiles = projectiles.filter((projectile) => projectile.active);
     if (player.defeated && !defeatShown) {
-      defeatShown = true; paused = true; input.clear();
+      defeatShown = true;
+      paused = true;
+      input.clear();
       defeatScreen.classList.remove('is-hidden');
-      status.textContent = 'BOLT foi derrotado. A área de teste está pausada.';
+      status.textContent = 'BOLT foi derrotado. Tente novamente no último checkpoint.';
     }
   },
   render: (_alpha, elapsed) => renderer.render(player, world.platforms, elapsed, {
-    enemies, projectiles, worldWidth: world.width,
+    enemies,
+    projectiles,
+    worldWidth: world.width,
+    checkpoints: activePhase.checkpoints,
+    activeCheckpointId: checkpointManager.activeCheckpointId,
   }),
 });
+
 function startGame() {
-  started = true; paused = false;
-  menu.classList.add('is-hidden'); pauseScreen.classList.add('is-hidden');
+  started = true;
+  paused = false;
+  menu.classList.add('is-hidden');
+  pauseScreen.classList.add('is-hidden');
   status.textContent = 'Explore Cybercore: mova, pule, use Dash e teste a Pistola Crono.';
-  input.clear(); loop.start();
+  input.clear();
+  loop.start();
 }
+
 root.addEventListener('click', (event) => {
   const command = event.target.closest('[data-command]')?.dataset.command;
   if (!command) return;
   if (command === 'start') startGame();
   if (command === 'pause' && started && !defeatShown) showPause(true);
   if (command === 'resume' && started) showPause(false);
-  if (command === 'restart' && started) { resetSession(); showPause(false); }
+  if (command === 'restart' && started) {
+    resetSession({ resetCheckpoint: true });
+    showPause(false);
+  }
   if (command === 'retry' && started) {
-    resetSession(); paused = false; status.textContent = 'Tentando novamente em Cybercore.';
+    resetSession();
+    paused = false;
+    status.textContent = 'Tentando novamente no último checkpoint.';
   }
 });
+
 window.addEventListener('keydown', (event) => {
   if ((event.code === 'Escape' || event.code === 'KeyP') && started && !defeatShown) {
-    event.preventDefault(); showPause(!paused);
+    event.preventDefault();
+    showPause(!paused);
   }
 });
+
 renderer.render(player, world.platforms, 0, {
-  enemies, projectiles, worldWidth: world.width,
-  checkpoints: activePhase.checkpoints, activeCheckpointId: checkpointManager.activeCheckpointId,
+  enemies,
+  projectiles,
+  worldWidth: world.width,
+  checkpoints: activePhase.checkpoints,
+  activeCheckpointId: checkpointManager.activeCheckpointId,
 });
 window.addEventListener('pagehide', () => {
-  loop.stop(); input.dispose(); renderer.dispose();
+  loop.stop();
+  input.dispose();
+  renderer.dispose();
 }, { once: true });
