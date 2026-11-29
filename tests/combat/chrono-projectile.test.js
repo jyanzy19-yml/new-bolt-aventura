@@ -10,6 +10,12 @@ describe('ChronoProjectile', () => {
     expect(enemy.health.currentHealth).toBe(2);
     expect(projectile.active).toBe(false);
   });
+  it('does not tunnel through a thin solid wall at high speed', () => {
+    const projectile = createChronoProjectile({ x: 0, y: 10, direction: 1, speed: 720 });
+    updateChronoProjectile(projectile, 0.1, [], 1000, [{ x: 30, y: 0, width: 2, height: 30 }]);
+    expect(projectile.active).toBe(false);
+    expect(projectile.x).toBeLessThan(30);
+  });
   it('expires at lifetime and is removed beyond world bounds', () => {
     const expired = createChronoProjectile({ x: 0, y: 0, direction: 1, lifetime: 0.05 });
     updateChronoProjectile(expired, 0.1, [], 1000);

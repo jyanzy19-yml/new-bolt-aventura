@@ -71,6 +71,12 @@ describe('player movement and damage', () => {
 });
 
 describe('AABB platform collision', () => {
+  it('prevents tunneling through a thin wall at high displacement', () => {
+    const body = { x: 0, y: 0, width: 10, height: 10 };
+    const result = moveAndCollide(body, 40, 0, [{ x: 20, y: 0, width: 2, height: 20 }]);
+    expect(body.x).toBe(10);
+    expect(result.hitWall).toBe(true);
+  });
   it('resolves horizontal movement against a solid wall', () => {
     const body = { x: 0, y: 0, width: 10, height: 10 };
     const result = moveAndCollide(body, 15, 0, [{ x: 20, y: 0, width: 10, height: 30 }]);
