@@ -1,16 +1,17 @@
 import { HealthComponent } from '../combat/health.js';
 
-/** Provisional Cybercore patrol target, not a canon enemy archetype. */
-export function createPatrolEnemy(x, y, { id = 'patrol-prototype' } = {}) {
+/** Generic patrol implementation used only as a provisional enemy placeholder. */
+export function createPatrolEnemy(x, y, {
+  id = 'patrol-prototype',
+  speed = 70,
+  patrolDistance = 120,
+  contactDamage = 1,
+  maxHealth = 3,
+} = {}) {
   return {
-    id,
-    x, y, width: 32, height: 40,
-    originX: x,
-    direction: 1,
-    speed: 70,
-    patrolDistance: 120,
-    contactDamage: 1,
-    health: new HealthComponent(3),
+    id, x, y, width: 32, height: 40, originX: x, direction: 1,
+    speed, patrolDistance, contactDamage,
+    health: new HealthComponent(maxHealth),
     active: true,
   };
 }

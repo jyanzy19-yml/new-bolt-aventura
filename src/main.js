@@ -23,7 +23,7 @@ root.innerHTML = `
           <h1>BOLT <span>·</span> AVENTURA</h1>
           <p>O sinal despertou. Sua jornada começa em Cybercore.</p>
           <button class="primary-button" data-command="start">INICIAR PROTÓTIPO</button>
-          <small>Movimento e combate experimentais · valores provisórios</small>
+          <small>W1-L1 blockout · geometria e balanceamento provisórios</small>
         </div>
       </div>
       <div class="game-topbar">

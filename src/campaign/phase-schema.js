@@ -6,11 +6,9 @@ export function validatePhaseDefinition(definition) {
   if (!isRecord(definition)) return { valid: false, errors: ['phase must be an object'] };
   if (typeof definition.id !== 'string' || !definition.id.trim()) errors.push('id must be a non-empty string');
   if (typeof definition.worldId !== 'string' || !definition.worldId.trim()) errors.push('worldId must be a non-empty string');
-  if (!['prototype', 'campaign'].includes(definition.type)) errors.push('type must be prototype or campaign');
+  if (!['prototype', 'blockout', 'campaign'].includes(definition.type)) errors.push('type must be prototype, blockout or campaign');
   if (!isRecord(definition.bounds) || !isFiniteNumber(definition.bounds.width) || definition.bounds.width <= 0
-    || !isFiniteNumber(definition.bounds.height) || definition.bounds.height <= 0) {
-    errors.push('bounds must contain positive finite width and height');
-  }
+    || !isFiniteNumber(definition.bounds.height) || definition.bounds.height <= 0) errors.push('bounds must contain positive finite width and height');
   if (!isRecord(definition.playerSpawn) || !isFiniteNumber(definition.playerSpawn.x)
     || !isFiniteNumber(definition.playerSpawn.y)) errors.push('playerSpawn must contain finite x and y');
   if (!Array.isArray(definition.platforms)) errors.push('platforms must be an array');
@@ -37,6 +35,9 @@ export function validatePhaseDefinition(definition) {
     else enemyIds.add(spawn.id);
     if (typeof spawn.type !== 'string' || !spawn.type.trim()) errors.push(`enemySpawns[${index}].type is required`);
     if (![spawn.x, spawn.y].every(isFiniteNumber)) errors.push(`enemySpawns[${index}] has invalid coordinates`);
+    for (const field of ['speed', 'patrolDistance', 'contactDamage', 'maxHealth']) {
+      if (spawn[field] !== undefined && (!isFiniteNumber(spawn[field]) || spawn[field] <= 0)) errors.push(`enemySpawns[${index}].${field} must be positive and finite`);
+    }
   }
 
   const checkpointIds = new Set();
@@ -49,9 +50,7 @@ export function validatePhaseDefinition(definition) {
       || !isFiniteNumber(checkpoint.width) || checkpoint.width <= 0
       || !isFiniteNumber(checkpoint.height) || checkpoint.height <= 0
       || !isRecord(checkpoint.respawn)
-      || ![checkpoint.respawn.x, checkpoint.respawn.y].every(isFiniteNumber)) {
-      errors.push(`checkpoints[${index}] has invalid geometry or respawn`);
-    }
+      || ![checkpoint.respawn.x, checkpoint.respawn.y].every(isFiniteNumber)) errors.push(`checkpoints[${index}] has invalid geometry or respawn`);
   }
   return { valid: errors.length === 0, errors };
 }
