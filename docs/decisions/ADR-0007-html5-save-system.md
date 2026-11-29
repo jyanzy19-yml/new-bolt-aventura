@@ -26,6 +26,7 @@ A direção Godot foi descartada. O contrato de domínio aprovado em ADR-0004 co
 13. **Recuperação:** se o primário estiver corrompido, validar backup antes de restaurar; não sobrescrever backup válido com conteúdo inválido.
 14. **Migrações incompatíveis:** incrementar a versão correspondente e adicionar teste determinístico.
 15. **Concorrência de escrita:** serializar operações de save em uma fila por instância; o backup deve representar o último estado válido confirmado antes da gravação atual.
+16. **Reconciliação de backends:** ler IndexedDB e localStorage; selecionar o envelope válido de maior schema e, dentro da mesma versão, o timestamp mais recente. Uma cópia futura não pode ser escondida por uma cópia antiga.
 
 ## Consequências
 

@@ -169,8 +169,9 @@ export class SaveSystem {
   async readRaw(key) {
     if (this.memory) return this.memory.getItem(key) || null;
     const db = await this.openDatabase();
+    let indexedDbValue = null;
     if (db) {
-      const value = await new Promise((resolve) => {
+      indexedDbValue = await new Promise((resolve) => {
         try {
           const transaction = db.transaction(STORE_NAME, 'readonly');
           const request = transaction.objectStore(STORE_NAME).get(key);
@@ -178,9 +179,42 @@ export class SaveSystem {
           request.onerror = () => resolve(null);
         } catch { resolve(null); }
       });
-      if (value !== null) return value;
     }
-    try { return this.localStorageAdapter?.getItem(LS_PREFIX + key) ?? null; } catch { return null; }
+    let localStorageValue = null;
+    try { localStorageValue = this.localStorageAdapter?.getItem(LS_PREFIX + key) ?? null; } catch { /* use IndexedDB if available */ }
+    return this.selectNewestEnvelope(indexedDbValue, localStorageValue);
+  }
+
+  selectNewestEnvelope(indexedDbValue, localStorageValue) {
+    if (indexedDbValue === null) return localStorageValue;
+    if (localStorageValue === null) return indexedDbValue;
+    const indexedMeta = this.getEnvelopeMeta(indexedDbValue);
+    const localMeta = this.getEnvelopeMeta(localStorageValue);
+    if (!indexedMeta && localMeta) return localStorageValue;
+    if (indexedMeta && !localMeta) return indexedDbValue;
+    if (!indexedMeta && !localMeta) return indexedDbValue;
+    if (localMeta.schemaVersion !== indexedMeta.schemaVersion) {
+      return localMeta.schemaVersion > indexedMeta.schemaVersion ? localStorageValue : indexedDbValue;
+    }
+    if (localMeta.savedAt !== null && indexedMeta.savedAt !== null
+      && localMeta.savedAt > indexedMeta.savedAt) return localStorageValue;
+    return indexedDbValue;
+  }
+
+  getEnvelopeMeta(raw) {
+    if (typeof raw !== 'string' || !raw) return null;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !Number.isInteger(parsed.schemaVersion)
+        || parsed.schemaVersion < 1 || !Object.prototype.hasOwnProperty.call(parsed, 'data')) return null;
+      const timestamp = Date.parse(parsed.savedAt);
+      return {
+        schemaVersion: parsed.schemaVersion,
+        savedAt: Number.isFinite(timestamp) ? timestamp : null,
+      };
+    } catch {
+      return null;
+    }
   }
 
   async deleteRaw(key) {

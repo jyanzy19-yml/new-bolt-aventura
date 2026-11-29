@@ -79,3 +79,9 @@
 - Integrado ao bootstrap W1-L1 e à fonte de ordem usada pelo CampaignProgress.
 - Adicionados testes para ativação, bloqueio, fallback sem mutação, ordem de campanha e desativação.
 - Limite: ainda não executa carregamento assíncrono de assets, transição visual ou descarte de bundles.
+
+
+## 2026-11-29 — Reconciliação dos backends de save
+- SaveSystem agora compara as cópias em IndexedDB e localStorage, selecionando o envelope válido mais recente em vez de aceitar cegamente a primeira leitura.
+- Versões futuras têm precedência sobre cópias antigas para evitar downgrade silencioso de dados.
+- Testes cobrem divergência de timestamps, fallback válido após corrupção e preservação de schema futuro.

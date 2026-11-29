@@ -35,7 +35,7 @@ flowchart TD
 | Interactions | src/gameplay/interaction-system.js | Interação one-shot por overlap, conteúdo placeholder |
 | Tutorial | src/gameplay/tutorial-system.js | Prompts progressivos ordenados por progresso horizontal |
 | Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn; checkpoint integrado ao progresso persistente |
-| Persistence | src/persistence/save-system.js + campaign-progress.js | Envelope versionado, IndexedDB/localStorage, backup, migração e estado de campanha |
+| Persistence | src/persistence/save-system.js + campaign-progress.js | Envelope versionado, reconciliação IndexedDB/localStorage, backup, migração e estado de campanha |
 | Phase data | src/campaign/phases/w1-l1-blockout.js | W1-L1 blockout declarativo ativo; geometria provisória |
 | Prototype data | src/campaign/phases/cybercore-prototype.js | Área de QA isolada, não é W1-P1 |
 | Player | src/gameplay/player.js | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote, Dash, saúde, dano e morte por queda |

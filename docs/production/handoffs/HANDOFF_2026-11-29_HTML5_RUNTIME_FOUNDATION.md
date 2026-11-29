@@ -156,3 +156,9 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - CampaignProgress agora obtém ordem de campanha do PhaseManager, excluindo definições `type=prototype` por padrão.
 - Testes cobrem fase válida, ID desconhecido, fase bloqueada, ordem sem QA e desativação.
 - Limite deliberado: este incremento não declara concluído o loading assíncrono de assets nem a transição de cenas; essas dependem do pipeline de recursos e serão implementadas em etapa subsequente.
+
+
+## Integridade de leitura entre backends — 29/11/2026
+- `readRaw()` agora consulta IndexedDB e localStorage e reconcilia as duas cópias por versão do envelope e timestamp.
+- Cópia válida prevalece sobre cópia corrompida; versão futura prevalece sobre envelope antigo para evitar downgrade silencioso.
+- Testes adicionados para divergência, corrupção e schema futuro.

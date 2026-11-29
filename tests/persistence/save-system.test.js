@@ -68,6 +68,27 @@ describe('SaveSystem', () => {
     expect(backup.data.score).toBe(2);
   });
 
+  it('selects the newest valid envelope when IndexedDB and localStorage diverge', () => {
+    const system = new SaveSystem({ indexedDBFactory: null, localStorageAdapter: null });
+    const older = JSON.stringify({ schemaVersion: 2, savedAt: '2026-11-28T10:00:00.000Z', data: { score: 1 } });
+    const newer = JSON.stringify({ schemaVersion: 2, savedAt: '2026-11-28T11:00:00.000Z', data: { score: 2 } });
+    expect(JSON.parse(system.selectNewestEnvelope(older, newer)).data.score).toBe(2);
+  });
+
+  it('prefers a valid fallback envelope over a corrupted IndexedDB value', () => {
+    const system = new SaveSystem({ indexedDBFactory: null, localStorageAdapter: null });
+    const valid = JSON.stringify({ schemaVersion: 2, savedAt: '2026-11-28T10:00:00.000Z', data: { score: 9 } });
+    expect(JSON.parse(system.selectNewestEnvelope('{corrupt', valid)).data.score).toBe(9);
+  });
+
+  it('does not hide a future schema envelope behind an older backend copy', async () => {
+    const system = new SaveSystem({ indexedDBFactory: null, localStorageAdapter: null });
+    const future = JSON.stringify({ schemaVersion: 99, savedAt: '2026-11-28T12:00:00.000Z', data: { score: 99 } });
+    const current = JSON.stringify({ schemaVersion: 2, savedAt: '2026-11-28T11:00:00.000Z', data: { score: 2 } });
+    const selected = system.selectNewestEnvelope(future, current);
+    expect(JSON.parse(selected).schemaVersion).toBe(99);
+  });
+
   it('uses localStorage fallback when IndexedDB is unavailable', async () => {
     const storage = memoryStorage();
     const system = new SaveSystem({ indexedDBFactory: null, localStorageAdapter: storage });

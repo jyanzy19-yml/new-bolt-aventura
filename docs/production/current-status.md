@@ -78,3 +78,9 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Ativação pode receber política `isUnlocked`; IDs inexistentes ou bloqueados não substituem a fase ativa.
 - Testes específicos adicionados; CI da cabeça com este incremento será a evidência final.
 - Ainda pendente: carregamento assíncrono de assets, transição visual, rollback de recursos e troca de fase em runtime.
+
+
+## Integridade entre backends
+- A leitura do SaveSystem compara IndexedDB e localStorage; envelopes válidos são ordenados por versão de schema e timestamp, evitando leitura de cópia obsoleta quando um backend falha parcialmente.
+- Um envelope de versão futura não é mascarado por cópia antiga do outro backend.
+- Testes unitários adicionados; a execução CI da cabeça atual determinará a validação de código.
