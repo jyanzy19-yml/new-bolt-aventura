@@ -1,0 +1,41 @@
+# Handoff — Fundação interativa HTML5
+
+**Task ID:** BOLT-HTML5-RUNTIME-001  
+**Primary writer:** ChatGPT  
+**Reviewer / next owner:** Claude Code (revisão read-only inicial); ChatGPT retoma integração após revisão  
+**Base commit:** 27c34070a9ee1746076a1ca034833a577858b306  
+**Branch:** agent/chatgpt/html5-runtime-foundation
+
+## Entrega
+- Clock fixo com catch-up limitado e contabilização de tempo descartado.
+- Game loop com update/render separados e start/stop idempotentes.
+- Input com held actions, press edges persistentes, teclado, Pointer Events, multitouch e cleanup.
+- Player placeholder com movimento, jump buffer, coyote time, Dash e pouso básico.
+- Renderer Canvas 2D com backing store responsivo, DPR cap, câmera horizontal e placeholders.
+- Menu, pausa, retomada, reinício e controles touch.
+- Testes Vitest para clock, input e player.
+- Documentação técnica, plano de 26 etapas, estado e changelog atualizados.
+
+## Arquivos alterados
+README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js; src/input/input-state.js; src/engine/game-loop.js; src/gameplay/player.js; src/rendering/canvas-renderer.js; tests/core/fixed-step-clock.test.js; tests/gameplay/player.test.js; tests/input/input-state.test.js; docs/production/26-stage-execution-plan.md; docs/production/current-status.md; docs/production/CHANGELOG.md; docs/production/handoffs/HANDOFF_2026-11-29_HTML5_RUNTIME_FOUNDATION.md; docs/technical/00-architecture-principles.md; docs/technical/09-current-architecture-map.md; docs/technical/12-html5-runtime-foundation.md.
+
+## Validação realmente executada
+- Node.js v22.16.0.
+- node --check em todos os módulos JS criados: PASS.
+- Smoke tests nativos Node para timestep/catch-up e salto do player: PASS.
+- npm test, npm run lint e npm run build: NÃO EXECUTADOS localmente. Dependências não instaladas e DNS indisponível para clonar o repo; CI GitHub deve executar a validação completa após push.
+
+## Riscos e limites
+- Colisão cobre somente pouso vertical em plataformas horizontais.
+- Sem browser automation ou playtest visual.
+- Sem Android/WebView, Capacitor, APK, toque físico, FPS, memória ou lifecycle físico.
+- Player/cenário são placeholders procedurais; nenhum asset final foi integrado.
+- Campanha, armas, inimigos, chefes, NPCs, narrativa, persistência e áudio ainda não estão implementados nesta unidade.
+
+## Próximas ações
+1. Revisar diff e resultado CI.
+2. Corrigir regressões de lint/test/build.
+3. Implementar colisões laterais, teto e one-way com testes determinísticos.
+4. Adicionar camera bounds, morte/respawn e checkpoints.
+5. Continuar a sequência de 26 etapas sem marcar etapas completas apenas por existência de arquivos.
+6. Não integrar arte final antes da aprovação explícita da versão exata.
