@@ -15,6 +15,8 @@ describe('W1-L1 blockout data', () => {
     ]);
     expect(W1_L1_BLOCKOUT.checkpoints[0].id).toBe('cybercore_w1_l1_sync_checkpoint');
     expect(W1_L1_BLOCKOUT.narrativeTriggers[0].event).toBe('nexo-fragmented-signal');
+    expect(W1_L1_BLOCKOUT.tutorialPrompts).toHaveLength(5);
+    expect(W1_L1_BLOCKOUT.tutorialPrompts.at(-1).id).toBe('tutorial-double-jump');
     expect(W1_L1_BLOCKOUT.interactables[0].canonical).toBe(false);
     expect(W1_L1_BLOCKOUT.interactables[0].contentStatus).toBe('placeholder');
     expect(W1_L1_BLOCKOUT.pendingSystems).toContain('nexo-dialogue');

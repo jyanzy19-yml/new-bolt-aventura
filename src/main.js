@@ -13,6 +13,7 @@ import { W1_L1_BLOCKOUT } from './campaign/phases/w1-l1-blockout.js';
 import { CheckpointManager } from './campaign/checkpoint-manager.js';
 import { NarrativeTriggerSystem } from './narrative/narrative-trigger-system.js';
 import { InteractionSystem } from './gameplay/interaction-system.js';
+import { TutorialSystem } from './gameplay/tutorial-system.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -29,6 +30,7 @@ root.innerHTML = `
           <small>W1-L1 blockout · geometria e balanceamento provisórios</small>
         </div>
       </div>
+      <div class="tutorial-hint is-hidden" data-tutorial-hint role="status" aria-live="polite"></div>
       <div class="game-topbar">
         <span class="game-label">CYBERCORE / ÁREA DE TESTE</span>
         <button class="pause-button" data-command="pause" aria-label="Pausar jogo">Ⅱ</button>
@@ -66,6 +68,7 @@ root.innerHTML = `
 
 const canvas = root.querySelector('.game-canvas');
 const status = root.querySelector('.runtime-status');
+const tutorialHint = root.querySelector('[data-tutorial-hint]');
 const inputState = new InputState();
 const input = new BrowserInput(root, inputState);
 const renderer = new CanvasRenderer(canvas);
@@ -74,6 +77,7 @@ const activePhase = phaseRegistry.get('W1-L1');
 const checkpointManager = new CheckpointManager(activePhase);
 const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
 const interactionSystem = new InteractionSystem(activePhase.interactables);
+const tutorialSystem = new TutorialSystem(activePhase.tutorialPrompts);
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
 
 function createEnemyRoster() {
@@ -104,6 +108,9 @@ function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) 
   if (resetNarrative) {
     narrativeTriggerSystem.reset();
     interactionSystem.reset();
+    tutorialSystem.reset();
+    tutorialHint.classList.add('is-hidden');
+    tutorialHint.textContent = '';
   }
   const spawn = checkpointManager.getRespawnPoint();
   player = createPlayer(spawn.x, spawn.y);
@@ -125,6 +132,11 @@ const loop = new GameLoop({
   update: (delta) => {
     if (paused) return;
     updatePlayer(player, delta, inputState, world.platforms);
+    const tutorialPrompt = tutorialSystem.update(player);
+    if (tutorialPrompt) {
+      tutorialHint.textContent = tutorialPrompt.text;
+      tutorialHint.classList.remove('is-hidden');
+    }
     if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
     const narrativeEvent = narrativeTriggerSystem.update(player);
     if (narrativeEvent?.event === 'nexo-fragmented-signal') status.textContent = 'Sinal fragmentado de NEXO detectado.';

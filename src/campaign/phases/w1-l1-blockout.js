@@ -24,6 +24,13 @@ export const W1_L1_BLOCKOUT = Object.freeze({
       x: 940, y: 300, speed: 40, patrolDistance: 30, contactDamage: 1, maxHealth: 2,
       role: 'optional-low-introduction', canonicalArchetype: false },
   ],
+  tutorialPrompts: [
+    { id: 'tutorial-move', triggerX: 0, text: 'MOVA-SE COM A/D OU ◀/▶' },
+    { id: 'tutorial-interact', triggerX: 260, text: 'INTERAGIR: APROXIME-SE E PRESSIONE E OU INTERAGIR' },
+    { id: 'tutorial-jump', triggerX: 390, text: 'PULAR: USE ESPAÇO OU O BOTÃO PULAR' },
+    { id: 'tutorial-variable-jump', triggerX: 600, text: 'ALTURA VARIÁVEL: SOLTE O BOTÃO PARA UM SALTO MAIS CURTO' },
+    { id: 'tutorial-double-jump', triggerX: 850, text: 'PULO DUPLO: PRESSIONE PULAR NOVAMENTE NO AR' },
+  ],
   interactables: [
     { id: 'w1-l1-interaction-anchor-01', x: 300, y: 380, width: 28, height: 40,
       action: 'interact', once: true, contentStatus: 'placeholder', canonical: false },

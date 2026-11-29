@@ -17,6 +17,7 @@ export function validatePhaseDefinition(definition) {
   if (!Array.isArray(definition.checkpoints)) errors.push('checkpoints must be an array');
   if (definition.narrativeTriggers !== undefined && !Array.isArray(definition.narrativeTriggers)) errors.push('narrativeTriggers must be an array when provided');
   if (definition.interactables !== undefined && !Array.isArray(definition.interactables)) errors.push('interactables must be an array when provided');
+  if (definition.tutorialPrompts !== undefined && !Array.isArray(definition.tutorialPrompts)) errors.push('tutorialPrompts must be an array when provided');
 
   const platformIds = new Set();
   for (const [index, platform] of (definition.platforms ?? []).entries()) {
@@ -41,6 +42,15 @@ export function validatePhaseDefinition(definition) {
     for (const field of ['speed', 'patrolDistance', 'contactDamage', 'maxHealth']) {
       if (spawn[field] !== undefined && (!isFiniteNumber(spawn[field]) || spawn[field] <= 0)) errors.push(`enemySpawns[${index}].${field} must be positive and finite`);
     }
+  }
+
+  const tutorialIds = new Set();
+  for (const [index, prompt] of (definition.tutorialPrompts ?? []).entries()) {
+    if (!isRecord(prompt)) { errors.push(`tutorialPrompts[${index}] must be an object`); continue; }
+    if (typeof prompt.id !== 'string' || !prompt.id.trim()) errors.push(`tutorialPrompts[${index}].id is required`);
+    else if (tutorialIds.has(prompt.id)) errors.push(`duplicate tutorial prompt id: ${prompt.id}`);
+    else tutorialIds.add(prompt.id);
+    if (!isFiniteNumber(prompt.triggerX) || typeof prompt.text !== 'string' || !prompt.text.trim()) errors.push(`tutorialPrompts[${index}] has invalid trigger or text`);
   }
 
   const interactableIds = new Set();
