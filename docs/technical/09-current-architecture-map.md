@@ -33,7 +33,8 @@ flowchart TD
 | Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot de narrativa por overlap; sem diálogo/cutscene |
 | Interactions | src/gameplay/interaction-system.js | Interação one-shot por overlap, conteúdo placeholder |
 | Tutorial | src/gameplay/tutorial-system.js | Prompts progressivos ordenados por progresso horizontal |
-| Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn in-memory |
+| Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn; checkpoint integrado ao progresso persistente |
+| Persistence | src/persistence/save-system.js + campaign-progress.js | Envelope versionado, IndexedDB/localStorage, backup, migração e estado de campanha |
 | Phase data | src/campaign/phases/w1-l1-blockout.js | W1-L1 blockout declarativo ativo; geometria provisória |
 | Prototype data | src/campaign/phases/cybercore-prototype.js | Área de QA isolada, não é W1-P1 |
 | Player | src/gameplay/player.js | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote, Dash, saúde, dano e morte por queda |
@@ -49,7 +50,7 @@ flowchart TD
 - AABB cobre retângulos axis-aligned; slopes, moving platforms, hazards e broadphase pendentes.
 - Inimigo patrulheiro é protótipo, não arquétipo canônico.
 - Apenas Pistola Crono está no protótipo. Tríplice Prisma e Laser Nexo seguem propostas de design, não implementadas.
-- Não há seleção de fases, HUD de campanha, inventário, áudio, SaveSystem ou Capacitor.
+- Não há seleção de fases, HUD de campanha, inventário, áudio ou Capacitor. Persistência HTML5 está integrada ao protótipo W1-L1, mas aguarda validação em browser/WebView/Android.
 - Uma área de teste, não as 42 fases.
 
 ## Não implementado nesta unidade

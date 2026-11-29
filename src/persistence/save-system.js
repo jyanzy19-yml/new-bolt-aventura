@@ -21,10 +21,17 @@ export class SaveSystem {
     this.indexedDBFactory = indexedDBFactory === undefined ? safeBrowserStorage('indexedDB') : indexedDBFactory;
     this.localStorageAdapter = localStorageAdapter === undefined ? safeBrowserStorage('localStorage') : localStorageAdapter;
     this.databasePromise = null;
+    this.saveQueue = Promise.resolve();
     this.lastBackend = 'unavailable';
   }
 
-  async save(key, payload, validateFn = null) {
+  save(key, payload, validateFn = null) {
+    const operation = this.saveQueue.then(() => this.writeSave(key, payload, validateFn));
+    this.saveQueue = operation.catch(() => {});
+    return operation;
+  }
+
+  async writeSave(key, payload, validateFn = null) {
     if (validateFn && !validateFn(payload)) throw new Error('SaveSystem: payload falhou na validação antes da gravação.');
     const envelope = { schemaVersion: SAVE_SCHEMA_VERSION, savedAt: new Date().toISOString(), data: payload };
     const serialized = JSON.stringify(envelope);

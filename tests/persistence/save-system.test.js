@@ -53,6 +53,21 @@ describe('SaveSystem', () => {
     expect(JSON.parse(storage.getItem('campaign')).data.score).toBe(10);
   });
 
+  it('serializes concurrent saves so the backup captures the immediately previous committed state', async () => {
+    const storage = memoryStorage();
+    const system = new SaveSystem({ storageAdapter: storage });
+    const validate = (value) => Number.isFinite(value.score);
+    await Promise.all([
+      system.save('campaign', { score: 1 }, validate),
+      system.save('campaign', { score: 2 }, validate),
+      system.save('campaign', { score: 3 }, validate),
+    ]);
+    const current = await system.load('campaign', { validateFn: validate, defaultFactory: () => ({ score: 0 }) });
+    const backup = JSON.parse(storage.getItem('campaign_backup'));
+    expect(current.data.score).toBe(3);
+    expect(backup.data.score).toBe(2);
+  });
+
   it('uses localStorage fallback when IndexedDB is unavailable', async () => {
     const storage = memoryStorage();
     const system = new SaveSystem({ indexedDBFactory: null, localStorageAdapter: storage });

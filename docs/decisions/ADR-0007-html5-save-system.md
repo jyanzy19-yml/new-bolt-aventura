@@ -25,6 +25,7 @@ A direção Godot foi descartada. O contrato de domínio aprovado em ADR-0004 co
 12. **Novo jogo:** só pode resetar CampaignProgress após ação explícita do jogador; outros domínios do root state devem ser preservados.
 13. **Recuperação:** se o primário estiver corrompido, validar backup antes de restaurar; não sobrescrever backup válido com conteúdo inválido.
 14. **Migrações incompatíveis:** incrementar a versão correspondente e adicionar teste determinístico.
+15. **Concorrência de escrita:** serializar operações de save em uma fila por instância; o backup deve representar o último estado válido confirmado antes da gravação atual.
 
 ## Consequências
 

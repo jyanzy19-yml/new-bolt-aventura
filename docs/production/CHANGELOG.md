@@ -54,3 +54,13 @@
 - Adicionado InteractionSystem one-shot, ação E e botão touch INTERAGIR.
 - Âncora de interação marcada como placeholder não canônico; conteúdo final continua pendente.
 - Testes ampliados para tutorial, interação e isolamento de press edges.
+
+
+## 2026-11-29 — Persistência de campanha HTML5
+- Adicionado SaveSystem com envelope versionado, IndexedDB, fallback localStorage, recuperação por backup e adapter in-memory para testes.
+- Adicionado CampaignProgress com schema de domínio, sanitização, preservação de campos de outros domínios e importação não destrutiva da chave legada RC27.
+- Integrados Continue/Novo Jogo, checkpoint persistente, sinal narrativo, interação one-shot e conclusão do tutorial ao runtime W1-L1.
+- Adicionada restauração de checkpoint, flags de eventos e estado do tutorial na inicialização.
+- Serializadas gravações concorrentes para que snapshots e backups mantenham a ordem de confirmação.
+- Testes cobrem round-trip, migração, backup, fallback, ausência de backend, concorrência e compatibilidade de campanha.
+- Limite: testes unitários e CI não substituem validação real de IndexedDB em browser/WebView nem teste Android físico.

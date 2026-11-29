@@ -1,5 +1,8 @@
 # Estado técnico atual — BOLT · AVENTURA
 
+> **Snapshot autoritativo — 29/11/2026, PR #171, head em evolução:** a persistência HTML5 já foi implementada e integrada ao protótipo W1-L1. As afirmações históricas abaixo que dizem “sem SaveSystem”, “checkpoint in-memory” ou “sem persistência” descrevem snapshots anteriores e não o estado mais recente. Evidência mais recente: consulte o handoff incremental e os checks da cabeça atual da PR.
+
+
 **Data:** 2026-11-29  
 **Baseline main:** 27c34070a9ee1746076a1ca034833a577858b306.  
 **Branch:** agent/chatgpt/html5-runtime-foundation.  
@@ -52,3 +55,13 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 
 - CodeQL #46276583838 estava em execução no momento do registro; validar a cabeça mais recente antes de merge.
 - O blockout W1-L1 ainda não passou por browser automation, playtest visual ou validação de controles físicos Android.
+
+
+## Incremento de persistência — PR #171
+- SaveSystem HTML5 implementado com envelope v2, IndexedDB primário, localStorage fallback, backup validado, migração e proteção para ambientes sem storage global.
+- CampaignProgress implementado com schema de domínio v1 e root state `game_state`; importação da chave RC27 `campaign_progress` sem apagar a origem.
+- Runtime W1-L1 integrado a Continue/Novo Jogo, checkpoint persistente, flags de trigger/interação e conclusão dos prompts de tutorial.
+- Restauração do checkpoint e dos eventos one-shot ao carregar o save; saves de fases ainda não disponíveis são preservados sem gravação pelo blockout W1-L1.
+- Gravações concorrentes do SaveSystem agora são serializadas; backup representa o estado imediatamente anterior confirmado.
+- Testes no commit anterior à serialização: 67/67; lint, build, CodeQL e validação documental aprovados. A serialização acrescentou teste de concorrência e aguarda CI da nova cabeça.
+- Não foi executado browser automation, teste real de IndexedDB em WebView, APK, aparelho físico, medição de FPS ou memória.

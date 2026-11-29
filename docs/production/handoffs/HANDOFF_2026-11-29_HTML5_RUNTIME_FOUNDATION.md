@@ -131,3 +131,14 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - InteractionSystem aciona uma âncora genérica one-shot por E/touch; o objeto/conteúdo é placeholder não canônico.
 - Web CI #46277379535: SUCCESS — lint, 55/55 testes em 13 arquivos, build e upload.
 - Documentação #46277379544: SUCCESS; CodeQL #46277379518 em execução.
+
+
+## Persistência HTML5 — incremento ChatGPT (29/11/2026)
+- SaveSystem em `src/persistence/save-system.js`: envelope v2, IndexedDB `bolt_aventura_db/saves`, fallback localStorage prefixado, backup, validação, migração e guarda de acesso global em contextos restritos.
+- Gravações `save()` serializadas por fila para evitar que eventos próximos concorram e sobrescrevam a cadeia de backup.
+- CampaignProgress em `src/persistence/campaign-progress.js`: schema v1, root state `game_state`, preservação de campos desconhecidos, migração da chave RC27 `campaign_progress` sem remoção da fonte.
+- Runtime integra carregar/continuar, Novo Jogo, persistência de checkpoint, flags de narrativa/interação e tutorial W1-L1. Saves com nível ainda não executável são mantidos intactos e não recebem escrita do blockout.
+- Testes adicionados para round-trip, migração, backup, fallback, storage indisponível, concorrência e compatibilidade.
+- Último commit validado antes do teste de concorrência: `30cc371845ec7e71f4428f60b867887383de2b7e`; Web CI, CodeQL e validação documental SUCCESS; Web CI reportou 67 testes.
+- Commit atual deste incremento adiciona serialização de saves e teste correspondente; confirmar CI da nova cabeça antes de considerar a unidade concluída.
+- Sem browser automation, teste IndexedDB real em WebView, APK, aparelho Android físico, FPS ou memória.
