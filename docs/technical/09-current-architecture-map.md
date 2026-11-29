@@ -1,6 +1,6 @@
 # Mapa atual de arquitetura — runtime HTML5
 
-**Snapshot:** 2026-11-29, baseline main 27c34070a9ee1746076a1ca034833a577858b306 e unidade de trabalho registrada no handoff.  
+**Snapshot:** 2026-11-29, commit de trabalho f8b9371e759e8389d4c0fc7c6b09c60531dc6fb6.  
 **Stack:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Android paisagem/touch-first; Capacitor não integrado.
 
 ## Fluxo implementado
@@ -11,6 +11,7 @@ flowchart TD
   MAIN --> LOOP[GameLoop]
   LOOP --> CLOCK[FixedStepClock]
   LOOP --> SIM[updatePlayer]
+  SIM --> COLLISION[moveAndCollide / AABB]
   LOOP --> DRAW[CanvasRenderer]
   SIM --> PLAYER[Player state]
   PLAYER --> DRAW
@@ -20,19 +21,20 @@ flowchart TD
 ## Módulos
 | Módulo | Arquivo | Responsabilidade |
 |---|---|---|
-| Bootstrap | src/main.js | Monta menu, canvas, pausa, mundo de teste |
+| Bootstrap | src/main.js | Menu, canvas, pausa, mundo de teste |
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
-| Input | src/input/input-state.js | Ações, press edges, teclado, Pointer Events e cleanup |
-| Loop | src/engine/game-loop.js | Atualização em ticks e renderização |
-| Player | src/gameplay/player.js | Movimento, salto buffer/coyote, Dash e pouso básico |
-| Renderer | src/rendering/canvas-renderer.js | Canvas, DPR limitado, resize, câmera e placeholders |
+| Input | src/input/input-state.js | Press edges, teclado, Pointer Events e cleanup |
+| Loop | src/engine/game-loop.js | Updates em ticks e render |
+| Player | src/gameplay/player.js | Movimento, salto buffer/coyote, Dash e estados de colisão |
+| Physics | src/physics/aabb.js | AABB, resolução por eixo, paredes, teto, chão e one-way |
+| Renderer | src/rendering/canvas-renderer.js | Canvas, viewport lógico 960×540, DPR limitado, câmera e placeholders |
 | Styles | src/styles.css | Shell responsivo, safe areas CSS e controles touch |
 
 ## Limites
-- Colisão cobre somente pouso vertical em superfícies horizontais.
-- Câmera simples, sem bounds de fase.
-- Player e cenário são placeholders, não arte final.
-- Menu/pausa funcionam no protótipo; não há seleção de fases, HUD de campanha, inventário, áudio ou save.
+- AABB ainda é um primeiro resolvedor para retângulos axis-aligned; slopes, moving platforms, hazards e broadphase não estão implementados.
+- Câmera horizontal simples, sem bounds de fase.
+- Player/cenário são placeholders, não arte final.
+- Não há seleção de fases, HUD de campanha, inventário, áudio ou save.
 - Há somente uma área de teste; as 42 fases continuam planejadas.
 
 ## Não implementado nesta unidade

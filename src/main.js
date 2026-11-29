@@ -52,10 +52,10 @@ const renderer = new CanvasRenderer(canvas);
 const world = { platforms: [
   { x: 0, y: 420, width: 760, height: 80, kind: 'ground' },
   { x: 850, y: 420, width: 520, height: 80, kind: 'ground' },
-  { x: 280, y: 330, width: 130, height: 18 },
-  { x: 520, y: 270, width: 150, height: 18 },
-  { x: 760, y: 350, width: 100, height: 18 },
-  { x: 1030, y: 300, width: 160, height: 18 },
+  { x: 280, y: 330, width: 130, height: 18, oneWay: true },
+  { x: 520, y: 270, width: 150, height: 18, oneWay: true },
+  { x: 760, y: 350, width: 100, height: 18, oneWay: true },
+  { x: 1030, y: 300, width: 160, height: 18, oneWay: true },
 ] };
 let player = createPlayer(80, 374);
 let paused = true;

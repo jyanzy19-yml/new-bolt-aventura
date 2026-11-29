@@ -1,61 +1,104 @@
+const VIRTUAL_WIDTH = 960;
+const VIRTUAL_HEIGHT = 540;
+
 export class CanvasRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.context = canvas.getContext('2d', { alpha: false, desynchronized: true });
     if (!this.context) throw new Error('Canvas 2D indisponível neste navegador.');
-    this.width = 0; this.height = 0; this.dpr = 1;
+    this.width = VIRTUAL_WIDTH;
+    this.height = VIRTUAL_HEIGHT;
+    this.scale = 1;
+    this.dpr = 1;
     this.resizeObserver = new ResizeObserver(() => this.resize());
-    this.resizeObserver.observe(canvas); this.resize();
+    this.resizeObserver.observe(canvas);
+    this.resize();
   }
+
   resize() {
     const bounds = this.canvas.getBoundingClientRect();
-    this.width = Math.max(1, bounds.width); this.height = Math.max(1, bounds.height);
+    const cssWidth = Math.max(1, bounds.width);
+    const cssHeight = Math.max(1, bounds.height);
+    this.scale = Math.min(cssWidth / VIRTUAL_WIDTH, cssHeight / VIRTUAL_HEIGHT);
+    this.width = cssWidth / this.scale;
+    this.height = cssHeight / this.scale;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const pixelWidth = Math.round(this.width * this.dpr);
-    const pixelHeight = Math.round(this.height * this.dpr);
+
+    const pixelWidth = Math.round(cssWidth * this.dpr);
+    const pixelHeight = Math.round(cssHeight * this.dpr);
     if (this.canvas.width !== pixelWidth || this.canvas.height !== pixelHeight) {
-      this.canvas.width = pixelWidth; this.canvas.height = pixelHeight;
+      this.canvas.width = pixelWidth;
+      this.canvas.height = pixelHeight;
     }
-    this.context.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.context.setTransform(this.dpr * this.scale, 0, 0, this.dpr * this.scale, 0, 0);
   }
+
   render(player, platforms, elapsedSeconds) {
-    const ctx = this.context; const width = this.width; const height = this.height;
+    const ctx = this.context;
+    const width = this.width;
+    const height = this.height;
     const cameraX = Math.max(0, player.x - width * 0.32);
+
     const sky = ctx.createLinearGradient(0, 0, 0, height);
-    sky.addColorStop(0, '#101f38'); sky.addColorStop(1, '#080d18');
-    ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
-    ctx.save(); ctx.translate(-cameraX, 0);
+    sky.addColorStop(0, '#101f38');
+    sky.addColorStop(1, '#080d18');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.translate(-cameraX, 0);
     this.drawBackdrop(ctx, cameraX, width, height);
     for (const platform of platforms) {
       ctx.fillStyle = platform.kind === 'ground' ? '#253b56' : '#345a7d';
       ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
-      ctx.fillStyle = '#75baff'; ctx.fillRect(platform.x, platform.y, platform.width, 4);
+      ctx.fillStyle = '#75baff';
+      ctx.fillRect(platform.x, platform.y, platform.width, 4);
     }
-    this.drawBolt(ctx, player, elapsedSeconds); ctx.restore();
-    ctx.fillStyle = 'rgba(5, 10, 20, 0.7)'; ctx.fillRect(16, 16, 180, 34);
-    ctx.fillStyle = '#dcecff'; ctx.font = '600 12px system-ui, sans-serif';
+    this.drawBolt(ctx, player, elapsedSeconds);
+    ctx.restore();
+
+    ctx.fillStyle = 'rgba(5, 10, 20, 0.7)';
+    ctx.fillRect(16, 16, 180, 34);
+    ctx.fillStyle = '#dcecff';
+    ctx.font = '600 12px system-ui, sans-serif';
     ctx.fillText('CYBERCORE  ·  PROTÓTIPO', 28, 37);
   }
+
   drawBackdrop(ctx, cameraX, width, height) {
     ctx.fillStyle = 'rgba(68, 112, 159, 0.12)';
     for (let i = 0; i < 12; i += 1) {
       const x = Math.floor((cameraX * 0.2 + i * 150) / 150) * 150;
       ctx.fillRect(x, height * 0.22 + (i % 3) * 24, 42, height * 0.58);
     }
-    ctx.strokeStyle = 'rgba(119, 174, 226, 0.08)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(119, 174, 226, 0.08)';
+    ctx.lineWidth = 1;
     const start = Math.floor(cameraX / 64) * 64;
     for (let x = start; x < cameraX + width + 64; x += 64) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+      ctx.stroke();
     }
   }
+
   drawBolt(ctx, player, elapsedSeconds) {
     const bob = player.grounded ? Math.sin(elapsedSeconds * 12) * 1.2 : 0;
-    const x = player.x; const y = player.y + bob;
-    ctx.fillStyle = '#a9c6df'; ctx.fillRect(x + 4, y + 12, 26, 28);
-    ctx.fillStyle = '#d8e8f5'; ctx.fillRect(x + 7, y + 2, 22, 18);
-    ctx.fillStyle = '#102b48'; ctx.fillRect(x + (player.facing > 0 ? 20 : 9), y + 8, 5, 5);
-    ctx.fillStyle = '#61c9ff'; ctx.fillRect(x + (player.facing > 0 ? 22 : 7), y + 24, 5, 5);
-    ctx.fillStyle = '#7698b7'; ctx.fillRect(x + 5, y + 39, 9, 7); ctx.fillRect(x + 21, y + 39, 9, 7);
+    const x = player.x;
+    const y = player.y + bob;
+    ctx.fillStyle = '#a9c6df';
+    ctx.fillRect(x + 4, y + 12, 26, 28);
+    ctx.fillStyle = '#d8e8f5';
+    ctx.fillRect(x + 7, y + 2, 22, 18);
+    ctx.fillStyle = '#102b48';
+    ctx.fillRect(x + (player.facing > 0 ? 20 : 9), y + 8, 5, 5);
+    ctx.fillStyle = '#61c9ff';
+    ctx.fillRect(x + (player.facing > 0 ? 22 : 7), y + 24, 5, 5);
+    ctx.fillStyle = '#7698b7';
+    ctx.fillRect(x + 5, y + 39, 9, 7);
+    ctx.fillRect(x + 21, y + 39, 9, 7);
   }
-  dispose() { this.resizeObserver.disconnect(); }
+
+  dispose() {
+    this.resizeObserver.disconnect();
+  }
 }

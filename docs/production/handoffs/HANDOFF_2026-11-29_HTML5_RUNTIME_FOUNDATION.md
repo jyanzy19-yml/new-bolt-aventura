@@ -46,3 +46,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Draft PR: [#171](https://github.com/jyanzy19-yml/new-bolt-aventura/pull/171), base `main`, head `agent/chatgpt/html5-runtime-foundation`.
 - GitHub Actions Web CI run [#46273761359](https://github.com/jyanzy19-yml/new-bolt-aventura/actions/runs/46273761359): SUCCESS; lint, unit tests, production build and artifact upload all successful.
 - PR remains open and unmerged; review required before integration.
+
+
+## Incremento de física — commit f8b9371e759e8389d4c0fc7c6b09c60531dc6fb6
+- Implementada resolução AABB por eixo, incluindo paredes, teto, chão e one-way.
+- Adicionados testes de regressão para colisão lateral, teto, aterrissagem, passagem ascendente em one-way e interrupção do Dash em parede.
+- Canvas atualizado para viewport lógico 960×540, evitando que coordenadas de mundo ultrapassem o viewport em tamanhos móveis comuns.
+- CI Web e validação documental no commit de física: SUCCESS; CodeQL pendente no momento deste registro.
