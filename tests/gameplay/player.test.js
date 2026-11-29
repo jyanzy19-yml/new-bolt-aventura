@@ -32,12 +32,17 @@ describe('player movement and damage', () => {
     expect(Math.abs(released.vy)).toBeLessThan(Math.abs(held.vy));
   });
 
-  it('allows exactly one additional air jump and rejects a third jump', () => {
-    const player = createPlayer(10, 0);
-    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), []);
+  it('allows one additional air jump after the ground jump and rejects a third', () => {
+    const player = createPlayer(10, 54);
+    player.grounded = true;
+    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), floor);
+    expect(player.airJumpsRemaining).toBe(1);
+    for (let tick = 0; tick < 7; tick += 1) updatePlayer(player, 1 / 60, input(), floor);
+    expect(player.coyoteRemaining).toBe(0);
+    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), floor);
     expect(player.airJumpsRemaining).toBe(0);
     const velocityAfterAirJump = player.vy;
-    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), []);
+    updatePlayer(player, 1 / 60, input({ held: ['jump'], pressed: ['jump'] }), floor);
     expect(player.airJumpsRemaining).toBe(0);
     expect(player.vy).toBeGreaterThan(velocityAfterAirJump);
   });
