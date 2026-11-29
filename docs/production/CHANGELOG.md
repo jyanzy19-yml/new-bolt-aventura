@@ -26,3 +26,9 @@
 - Implementada colisão AABB swept por eixo para evitar tunneling em paredes finas.
 - Projéteis usam substeps e verificam terreno/alvos ao longo do trajeto.
 - Testes ampliados para colisões rápidas e registro de fases.
+
+## 2026-11-29 — Checkpoint e respawn
+- Adicionado checkpoint de teste em dados declarativos da área Cybercore.
+- Implementado CheckpointManager com ativação automática, respawn e reset para início.
+- Retry após derrota reaparece no checkpoint ativo; reinício manual limpa checkpoint.
+- Estado ainda não persistido; SaveSystem HTML5 permanece etapa separada.

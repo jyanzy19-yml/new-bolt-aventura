@@ -1,3 +1,14 @@
+## Snapshot — 2026-11-29 (checkpoint)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `1ab6db109171c6a80fb8be986a9dfecbd0243937`.
+- Fase de teste Cybercore é declarativa e validada por schema/registry; não é W1-P1.
+- AABB swept e projéteis substepados previnem tunneling em geometria fina.
+- CheckpointManager in-memory: ativa por overlap, respawn no retry e reset no reinício; sem persistência.
+- Último CI verde conhecido: commit `8b6731f0e439dfeae95f581144b8be508f17e3be`, 37/37 testes, lint, build, docs e CodeQL SUCCESS.
+- CI do commit 1ab6db1 deve ser confirmado.
+
+---
+
 ## Snapshot — 2026-11-29 (fase declarativa e colisão robusta)
 
 - Branch `agent/chatgpt/html5-runtime-foundation`; commit atual de código `67082a543fc0c084451580d921a637690054a9c2`.

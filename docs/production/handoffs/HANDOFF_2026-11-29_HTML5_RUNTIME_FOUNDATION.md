@@ -86,3 +86,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Área de teste extraída para `CYBERCORE_PROTOTYPE_PHASE`, schema validator e registry imutável; explicitamente não é a fase canônica W1-P1.
 - Testes de colisão de alta velocidade e registry adicionados.
 - Último CI comprovadamente verde antes deste incremento: commit `8b6731f0e439dfeae95f581144b8be508f17e3be`, 37/37 testes, lint, build, docs validation e CodeQL SUCCESS. CI do commit 67082 ainda pendente.
+
+
+## Checkpoint e respawn — commit 1ab6db109171c6a80fb8be986a9dfecbd0243937
+- Área de teste extraída para dados declarativos com schema/registry e um checkpoint explicitamente provisório.
+- CheckpointManager ativa por overlap, define spawn de retry e limpa estado quando a área é reiniciada.
+- Retry após derrota usa checkpoint ativo; reinício manual volta ao spawn inicial.
+- Checkpoint permanece somente em memória; SaveSystem e persistência continuam pendentes.
+- Último CI verde antes deste commit: 8b6731f0e439dfeae95f581144b8be508f17e3be, 37/37 testes, lint, build, docs e CodeQL SUCCESS. CI do commit 1ab ainda pendente.

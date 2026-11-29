@@ -27,3 +27,7 @@ Vitest cobre clock, input, player, AABB, saúde, Pistola Crono, projéteis e pat
 
 ## Dados de fase
 A área de teste é definida em `cybercore-prototype.js`, validada por `phase-schema.js` e registrada por `phase-registry.js`. O ID e o tipo `prototype` impedem confundi-la com a fase canônica W1-P1. O registry retorna definições congeladas e rejeita IDs duplicados.
+
+
+## Checkpoints e respawn
+A definição da área de teste inclui um checkpoint de protótipo. CheckpointManager ativa o ponto ao detectar overlap com BOLT, fornece spawn de respawn para a ação de retry e pode ser reiniciado ao reiniciar a área. O estado existe apenas em memória; não substitui SaveSystem e não sobrevive ao fechamento do app.
