@@ -56,3 +56,5 @@ Controles essenciais funcionam consistentemente em multitouch; layout respeita s
 - Joystick e botões podem ser reposicionados pelo editor; o tamanho/opacidade são configuráveis.
 
 - A posição normalizada é limitada dinamicamente pela dimensão real de cada alvo, impedindo que joystick ou botões sejam arrastados para fora da área útil em telas estreitas.
+
+- O layout é reaplicado em resize e cada controle é novamente limitado por sua dimensão real e pela área útil do stage.

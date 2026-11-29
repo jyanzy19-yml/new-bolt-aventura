@@ -25,3 +25,5 @@ O produto é Android paisagem e touch-first. O usuário precisa adaptar controle
 - Alterações futuras de schema exigem migração ou fallback compatível e testes.
 
 10. A posição aplicada é limitada dinamicamente pelas dimensões reais do controle e do stage, mantendo o alvo dentro da área visível em telas estreitas e após mudanças de tamanho.
+
+11. O layout é reaplicado em eventos de resize; coordenadas normalizadas são novamente limitadas conforme as dimensões reais do stage e dos alvos.

@@ -135,3 +135,5 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - InputState agora mantém referências de fontes independentes; joystick, teclado e múltiplos ponteiros podem coexistir sem liberar ações uns dos outros.
 
 - Editor calcula limites dinâmicos de posição com base no tamanho real do controle e do stage; os controles permanecem dentro da área visível mesmo em telas estreitas e com escala aumentada.
+
+- Layout touch é recalculado em resize, mantendo joystick e botões dentro do stage após mudanças de viewport.

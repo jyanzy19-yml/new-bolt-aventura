@@ -133,3 +133,5 @@
 - InputState passou a rastrear fontes independentes por ação; multitouch, teclado e joystick não liberam uns aos outros por engano.
 
 - Posições do joystick e botões agora são limitadas pelas dimensões reais do alvo e do stage, evitando que controles grandes sejam parcialmente arrastados para fora de telas estreitas.
+
+- Reaplicação automática do layout em resize, com novo clamp para viewport e dimensões dos controles.

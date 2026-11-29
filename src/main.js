@@ -263,6 +263,7 @@ touchControls.addEventListener('pointerup', finishControlDrag);
 touchControls.addEventListener('pointercancel', finishControlDrag);
 touchControls.addEventListener('lostpointercapture', finishControlDrag);
 applyTouchLayout();
+window.addEventListener('resize', applyTouchLayout);
 
 let progressWritable = false;
 
