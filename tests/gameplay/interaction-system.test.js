@@ -19,6 +19,11 @@ describe('InteractionSystem', () => {
     expect(system.update({ x: 25, y: 15, width: 10, height: 10 }, input(['interact']))).toEqual(item);
     expect(system.update({ x: 25, y: 15, width: 10, height: 10 }, input(['interact']))).toBeNull();
   });
+  it('can restore a previously used interaction from saved campaign flags', () => {
+    const system = new InteractionSystem([item]);
+    system.markUsed('anchor-01');
+    expect(system.update({ x: 25, y: 15, width: 10, height: 10 }, input(['interact']))).toBeNull();
+  });
   it('resets used interactions for a full phase restart', () => {
     const system = new InteractionSystem([item]);
     const actor = { x: 25, y: 15, width: 10, height: 10 };

@@ -22,3 +22,5 @@ Registre decisões que afetam canon, escopo, tecnologia, arquitetura, plataforma
 2. Descrever contexto, opções, decisão, consequências e status.
 3. Só marcar como aprovada após confirmação explícita do usuário ou autoridade de projeto.
 4. Não reescrever decisões históricas; criar nova ADR para substituição.
+
+- [ADR-0007 — SaveSystem HTML5 e compatibilidade](ADR-0007-html5-save-system.md)

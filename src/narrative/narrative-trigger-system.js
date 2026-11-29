@@ -14,5 +14,6 @@ export class NarrativeTriggerSystem {
     }
     return null;
   }
+  markFired(id) { if (this.triggers.some((trigger) => trigger.id === id)) this.firedIds.add(id); }
   reset() { this.firedIds.clear(); }
 }

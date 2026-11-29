@@ -16,5 +16,6 @@ export class InteractionSystem {
     }
     return null;
   }
+  markUsed(id) { if (this.interactables.some((item) => item.id === id)) this.usedIds.add(id); }
   reset() { this.usedIds.clear(); }
 }

@@ -20,6 +20,14 @@ export class CheckpointManager {
     return null;
   }
 
+  restoreCheckpoint(checkpointId) {
+    const checkpoint = this.checkpoints.find((item) => item.id === checkpointId);
+    if (!checkpoint) return false;
+    this.activeCheckpointId = checkpoint.id;
+    this.respawnPoint = { ...checkpoint.respawn };
+    return true;
+  }
+
   getRespawnPoint() {
     return { ...this.respawnPoint };
   }

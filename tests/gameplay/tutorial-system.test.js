@@ -14,6 +14,11 @@ describe('TutorialSystem', () => {
     expect(system.update(player).id).toBe('jump');
     expect(system.update(player)).toBeNull();
   });
+  it('restores completed tutorial prompts from campaign progress', () => {
+    const system = new TutorialSystem(prompts);
+    system.markAllSeen();
+    expect(system.update({ x: 100, width: 20 })).toBeNull();
+  });
   it('resets prompt history for a full phase restart', () => {
     const system = new TutorialSystem(prompts);
     const player = { x: 0, width: 20 };

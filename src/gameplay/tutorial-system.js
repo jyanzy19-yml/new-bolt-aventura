@@ -15,6 +15,10 @@ export class TutorialSystem {
     }
     return null;
   }
+  markAllSeen() {
+    for (const prompt of this.prompts) this.seenIds.add(prompt.id);
+    this.currentPrompt = null;
+  }
   reset() {
     this.seenIds.clear();
     this.currentPrompt = null;

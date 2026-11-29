@@ -10,6 +10,11 @@ describe('NarrativeTriggerSystem', () => {
     expect(system.update(actor)).toBeNull();
     expect(system.firedIds.has(trigger.id)).toBe(true);
   });
+  it('restores a previously fired narrative event from campaign flags', () => {
+    const system = new NarrativeTriggerSystem([trigger]);
+    system.markFired('signal-01');
+    expect(system.update({ x: 25, y: 15, width: 10, height: 10 })).toBeNull();
+  });
   it('does not fire outside the trigger and can reset for a full phase restart', () => {
     const system = new NarrativeTriggerSystem([trigger]);
     expect(system.update({ x: 0, y: 0, width: 10, height: 10 })).toBeNull();

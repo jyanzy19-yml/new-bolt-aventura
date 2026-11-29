@@ -34,6 +34,10 @@ describe('phase definition and registry', () => {
     expect(manager.update(player)).toBeNull();
     expect(manager.getRespawnPoint()).toEqual({ x: 660, y: 374 });
     manager.reset();
+    expect(manager.restoreCheckpoint('checkpoint-prototype-01')).toBe(true);
+    expect(manager.restoreCheckpoint('missing-checkpoint')).toBe(false);
+    expect(manager.getRespawnPoint()).toEqual({ x: 660, y: 374 });
+    manager.reset();
     expect(manager.getRespawnPoint()).toEqual(CYBERCORE_PROTOTYPE_PHASE.playerSpawn);
   });
 });
