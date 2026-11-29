@@ -209,6 +209,8 @@ renderer.render(player, world.platforms, 0, {
   activeCheckpointId: checkpointManager.activeCheckpointId,
   narrativeTriggers: activePhase.narrativeTriggers,
   firedNarrativeTriggerIds: narrativeTriggerSystem.firedIds,
+  interactables: activePhase.interactables,
+  usedInteractableIds: interactionSystem.usedIds,
 });
 window.addEventListener('pagehide', () => {
   loop.stop();
