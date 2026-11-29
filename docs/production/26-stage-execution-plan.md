@@ -68,3 +68,5 @@ Etapa 01: auditoria documental/estrutural executada sobre main em 27c34070a9ee17
 | Demais | Pendente | Ver status técnico e handoff; não inferir conclusão pela ausência de linhas nesta tabela. |
 
 Nenhuma etapa está declarada concluída em qualidade de produção. A aprovação CI do protótipo não substitui playtest visual, Android físico ou validação de conteúdo.
+
+| 15 | Narrativa e cutscenes | Parcial: trigger de sinal fragmentado de NEXO em W1-L1; diálogo, cutscene e sistema narrativo completo pendentes. |

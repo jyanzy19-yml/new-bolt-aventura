@@ -1,3 +1,14 @@
+## Snapshot — 2026-11-29 (W1-L1 + NEXO signal)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `06baeb7c60cf288039d03b76095edc4c63345ecd`.
+- Runtime carrega W1-L1 blockout, não a sala técnica cybercore-prototype.
+- Quatro segmentos, seção vertical, patrulheiro placeholder opcional, checkpoint in-memory, limite de queda e trigger one-shot de sinal fragmentado de NEXO.
+- Web CI #46276930580: SUCCESS — lint, 49/49 testes em 11 arquivos, build e artifact upload.
+- Documentação #46276930582: SUCCESS; CodeQL #46276930572 aguardando.
+- Diálogo/cutscene, interação, segredo diagnóstico, SaveSystem e Android físico pendentes.
+
+---
+
 ## Snapshot — 2026-11-29 (W1-L1 blockout)
 
 - Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `6d6c574d33a608fb1ab61b72a684ffd04a3d8f8f`.

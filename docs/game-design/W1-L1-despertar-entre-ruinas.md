@@ -4,7 +4,7 @@
 **Mundo:** W1 — Cybercore  
 **Fragmento do mundo:** Origem  
 **Tipo:** fase de campanha  
-**Estado:** DESIGN CONSOLIDADO · BLOCKOUT HTML5 IMPLEMENTADO · VALIDAÇÃO VISUAL PENDENTE  
+**Estado:** DESIGN CONSOLIDADO · BLOCKOUT HTML5 + GATILHO DE SINAL IMPLEMENTADOS · VALIDAÇÃO VISUAL PENDENTE  
 **Fonte primária:** `EXPANDED-42-LEVEL-CAMPAIGN-BLUEPRINT.md`  
 **Normas complementares:** `05-level-design-standard.md`, `01-narrative-bible.md`, `02-world-bible.md`, `04-gameplay-systems.md`
 
@@ -104,3 +104,7 @@ O primeiro ponto de sincronização fica no abrigo de manutenção. O ID persist
 - O checkpoint no abrigo tem ID técnico provisório e respawn in-memory; SaveSystem ainda não persiste o progresso.
 - Limite de queda leva à derrota e o retry retorna ao checkpoint ativo.
 - **Pendentes:** sinal/diálogo de NEXO, interação, compartimento diagnóstico, contrato final do inimigo, conclusão de fase, assets e validação visual/touch Android.
+
+
+## 12. Gatilho de NEXO
+O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOLT atravessa a zona de sinal. A implementação apenas registra o evento e apresenta um indicador/status; não contém fala final nem cutscene. O texto canônico, a orientação completa e a sequência de diálogo continuam pendentes.

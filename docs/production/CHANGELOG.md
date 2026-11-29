@@ -43,3 +43,8 @@
 - Runtime passa a carregar W1-L1 em vez da sala de teste genérica.
 - Adicionado limite de queda e derrota forçada; retry reaparece no checkpoint ativo.
 - Geometria, inimigo e ID do checkpoint permanecem provisórios; NEXO, interação, segredo e narrativa final pendentes.
+
+## 2026-11-29 — Trigger narrativo de NEXO
+- Implementado NarrativeTriggerSystem one-shot e zona de sinal fragmentado em W1-L1.
+- Renderer indica a zona antes da ativação; status anuncia o sinal após overlap.
+- Diálogo, cutscene, voz e orientação narrativa completa permanecem pendentes.

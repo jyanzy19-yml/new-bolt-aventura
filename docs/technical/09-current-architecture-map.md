@@ -30,8 +30,9 @@ flowchart TD
 | Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
 | Campaign | src/campaign/phase-schema.js + phase-registry.js | Validação de dados e registro imutável de fases |
+| Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot de narrativa por overlap; sem diálogo/cutscene |
 | Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn in-memory |
-| Phase data | src/campaign/phases/w1-l1-blockout.js | W1-L1 blockout declarativo; geometria provisória |
+| Phase data | src/campaign/phases/w1-l1-blockout.js | W1-L1 blockout declarativo ativo; geometria provisória |
 | Prototype data | src/campaign/phases/cybercore-prototype.js | Área de QA isolada, não é W1-P1 |
 | Player | src/gameplay/player.js | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote, Dash, saúde, dano e morte por queda |
 | Physics | src/physics/aabb.js | Resolução por eixo, paredes, teto, chão e one-way |

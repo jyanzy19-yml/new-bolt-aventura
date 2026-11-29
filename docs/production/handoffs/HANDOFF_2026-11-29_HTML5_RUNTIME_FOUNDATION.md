@@ -116,3 +116,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Web CI #46276583825: SUCCESS — lint, 47/47 testes em 10 arquivos, build e upload.
 - Documentação #46276583828: SUCCESS. CodeQL #46276583838 ainda estava em execução.
 - Blockout ainda sem validação visual/browser ou Android físico; triggers narrativos, interação, segredo e assets pendentes.
+
+
+## Trigger de NEXO e W1-L1 ativo — commit 06baeb7c60cf288039d03b76095edc4c63345ecd
+- Corrigido o bootstrap para registrar o blockout W1-L1 e selecioná-lo como fase ativa; a sala cybercore-prototype permanece apenas como fixture de engenharia.
+- Patrulheiro opcional usa parâmetros de blockout sem ser canonizado como arquétipo final.
+- NarrativeTriggerSystem dispara uma vez o evento nexo-fragmented-signal, com marcador visual e status; diálogo/cutscene continuam pendentes.
+- Web CI #46276930580: SUCCESS — lint, 49/49 testes em 11 arquivos, build e upload.
+- Documentação #46276930582: SUCCESS; CodeQL #46276930572 em execução.

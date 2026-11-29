@@ -22,7 +22,7 @@
 - Input consome press edges por ação, evitando perda de ataque quando movimento e combate atualizam no mesmo tick.
 - Canvas 2D com viewport lógico 960×540, DPR limitado, câmera horizontal, HUD e placeholders.
 - Menu, pausa, retry por checkpoint, morte por queda e controles touch para mover, pular, Dash e atacar.
-- W1-L1 blockout com quatro segmentos, seção vertical curta, encontro opcional placeholder, checkpoint de abrigo e limite de queda.
+- W1-L1 blockout ativo no runtime com quatro segmentos, seção vertical curta, encontro opcional placeholder, checkpoint de abrigo, limite de queda e gatilho one-shot do sinal fragmentado de NEXO.
 
 ## Proveniência e status de balanceamento
 Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, movimento e inimigo foram recuperados do protótipo histórico e continuam **PROVISÓRIOS**, não balanceamento final. Tríplice Prisma e Laser Nexo permanecem propostas; a bíblia expandida determina não implementá-las antes de justificativa de progressão e contrato de balanceamento. Um pulo aéreo adicional está implementado conforme exigência explícita do blueprint aprovado W1-L1; wall-jump não foi inferido.

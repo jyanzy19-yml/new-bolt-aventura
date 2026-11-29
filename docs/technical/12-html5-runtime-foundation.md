@@ -39,3 +39,7 @@ O blueprint aprovado W1-L1 especifica explicitamente pulo duplo. O controlador i
 
 ## W1-L1 blockout e morte por queda
 O runtime carrega `W1-L1` a partir de `w1-l1-blockout.js`, com quatro segmentos, pequenas lacunas, seção vertical curta, um inimigo patrulheiro genérico em posição opcional e checkpoint no abrigo. Geometria, IDs de checkpoint e parâmetros do inimigo são provisórios. Queda abaixo de `deathY` força derrota; retry usa o último checkpoint em memória. NEXO, interação, segredo diagnóstico e conclusão narrativa permanecem pendentes. Este estado é blockout, não validação final da fase.
+
+
+## Gatilho narrativo de NEXO
+W1-L1 contém um trigger one-shot para o evento `nexo-fragmented-signal`. O NarrativeTriggerSystem detecta overlap, registra o ID como disparado e atualiza o status com “Sinal fragmentado de NEXO detectado.” O renderer indica visualmente o trigger antes do disparo. Isso implementa apenas o evento de sinal: diálogo, retrato, voz, cutscene, sequência de orientação e persistência do evento ainda não existem.
