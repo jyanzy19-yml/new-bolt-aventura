@@ -31,6 +31,23 @@ describe('player movement', () => {
     expect(player.dashRemaining).toBe(0);
     expect(player.dashAvailable).toBe(false);
   });
+  it('allows a jump during the coyote-time window after leaving an edge', () => {
+    const player = createPlayer(500, 54);
+    player.grounded = true;
+    updatePlayer(player, 1 / 60, input({ pressed: ['jump'] }), floor);
+    expect(player.vy).toBeLessThan(0);
+  });
+  it('buffers a jump shortly before landing and executes it on the next tick', () => {
+    const player = createPlayer(10, 50);
+    player.vy = 200;
+    updatePlayer(player, 1 / 60, input({ pressed: ['jump'] }), floor);
+    expect(player.jumpBufferRemaining).toBeGreaterThan(0);
+    updatePlayer(player, 1 / 60, input(), floor);
+    expect(player.grounded).toBe(true);
+    updatePlayer(player, 1 / 60, input(), floor);
+    expect(player.vy).toBeLessThan(0);
+  });
+
 });
 
 describe('AABB platform collision', () => {
