@@ -1,3 +1,7 @@
+> **ADENDO DE IMPLEMENTAÇÃO — 2026-11-29:** a intenção de design desta fase continua como referência; todo estado “IMPLEMENTADO”, coordenadas em unidades Godot, componentes, APIs, cenas, testes e evidências descritos abaixo pertencem ao blockout Godot histórico e não comprovam implementação HTML5. Não portar código. A fase deve ser reconstruída e revalidada sob HTML5/Canvas 2D quando chegar sua etapa de produção.
+
+---
+
 # W1-L4 — Laboratório de Memórias
 
 **ID persistente:** `W1-L4`  

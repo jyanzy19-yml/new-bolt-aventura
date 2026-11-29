@@ -1,3 +1,17 @@
+# ACTIVE EXECUTION OVERRIDE — 2026-11-29
+
+**This is the latest operational instruction. It supersedes every older conflicting engine, implementation, stage-plan and repository-state statement retained below.**
+
+- **Exclusive active stack:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D, Vite, Web Audio API and Pointer Events. Capacitor is the Android packaging candidate only after validation.
+- **Godot/GDScript:** completely discarded for active development. Do not use, restore, migrate, port, branch or plan implementation work around Godot. Godot-specific material retained in Git is historical evidence only.
+- **Active work breakdown:** [Plano de execução em 26 etapas](docs/production/26-stage-execution-plan.md). The former 32-stage plan is historical and must not direct current implementation.
+- **Current technical evidence:** [Estado técnico atual](docs/production/current-status.md), [mapa de arquitetura](docs/technical/09-current-architecture-map.md) and [handoff](docs/production/handoffs/HANDOFF_2026-11-29_HTML5_RUNTIME_FOUNDATION.md).
+- **Design-source rule:** old gameplay/master prompts may supply approved product canon and design constraints, but their engine, APIs, file paths, build steps and claims about implementation are obsolete unless independently revalidated for HTML5.
+- **Execution protocol:** inspect repository and current HEAD; implement directly in GitHub on an isolated branch; add tests; run CI; fix regressions; update changelog, status, continuity and handoff; commit; advance to the next 26-stage task when gates pass. Do not merge to main without review.
+- **Evidence discipline:** distinguish planned, implemented, tested and verified. No claim of Android APK, physical touch, FPS, memory or release without actual evidence.
+
+---
+
 # COLLABORATION OVERRIDE — CHATGPT + CLAUDE CODE (2026-11-27)
 
 **This is the current operational collaboration decision. It supersedes every older statement in the retained prompt or historical documentation that describes Claude as inactive, ChatGPT as the sole writer, or collaboration as awaiting reactivation.**

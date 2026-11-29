@@ -1,3 +1,7 @@
+> **FONTE HISTÓRICA DE DESIGN — NÃO É DIRETIVA TÉCNICA ATIVA.** A stack Godot/GDScript, os paths, APIs, comandos e estados de implementação descritos neste documento foram superados pela decisão clean-start HTML5. Preserve o conteúdo de canon e requisitos de gameplay que não conflite com as decisões atuais, mas siga `MASTER_DIRECTIVE.md`, `docs/PROJECT_CONTEXT_HTML5.md` e o plano de 26 etapas para qualquer execução. Não use instruções Godot.
+
+---
+
 # BOLT · AVENTURA — DIRETRIZ MESTRA DE CRIAÇÃO, PRODUÇÃO E EXECUÇÃO
 
 **Edição expandida:** 2.0  

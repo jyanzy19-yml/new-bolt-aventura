@@ -1,3 +1,7 @@
+> **DOCUMENTO HISTÓRICO — IMPLEMENTAÇÃO GODOT.** A implementação ativa foi reconstruída do zero em HTML5/Canvas 2D. Este arquivo preserva requisitos, decisões e evidências do projeto anterior; não use APIs, classes, paths ou comandos Godot como instruções de implementação. Consulte `ADR-0001-HTML5-CLEAN-START.md`, `docs/PROJECT_CONTEXT_HTML5.md`, `docs/technical/00-architecture-principles.md`, `docs/technical/09-current-architecture-map.md` e `docs/technical/12-html5-runtime-foundation.md` para o estado ativo. Requisitos de produto que não dependem da engine podem ser recuperados após validação.
+
+---
+
 # Especificação Android — input touch, tela e áreas seguras
 
 ## 1. Input abstrato
@@ -34,3 +38,23 @@ Testar chamada/notificação, troca de app, bloqueio/desbloqueio, pausa, retomad
 
 ## 6. Critério de aprovação
 Controles essenciais funcionam consistentemente em multitouch; layout respeita safe areas; barras e recortes são tratados conforme decisão aprovada; interrupções não causam input fantasma, softlock ou perda de progresso.
+
+
+## 7. Implementação HTML5 — editor de layout touch
+- O runtime atual usa ações lógicas e Pointer Events; os botões discretos podem ser reposicionados por coordenadas normalizadas relativas ao `.game-stage`.
+- O editor ajusta tamanho e opacidade, restaura defaults, salva explicitamente e permite voltar descartando mudanças.
+- O layout fica em LocalStorage separado do progresso de campanha, sob schema v1.
+- Durante a edição, BrowserInput é desativado e limpo; arrastar botões não dispara ações de gameplay.
+- Ações continuam com alvos touch mínimos e safe-area do shell; ergonomia real precisa de playtest em Android físico.
+- **Limite:** joystick analógico/knob, perfis múltiplos, remapeamento e validação de multitouch em dispositivo físico ainda não fazem parte desta entrega.
+
+
+### Joystick virtual de movimento
+- A zona esquerda usa joystick virtual de base fixa; o knob acompanha o ponteiro dentro de um raio limitado.
+- O eixo horizontal aplica ações digitais esquerda/direita por deadzone; o eixo vertical não afeta movimento.
+- Pointer capture, pointerup/cancel/lostpointercapture, blur e visibilitychange liberam ações e recentralizam o knob.
+- Joystick e botões podem ser reposicionados pelo editor; o tamanho/opacidade são configuráveis.
+
+- A posição normalizada é limitada dinamicamente pela dimensão real de cada alvo, impedindo que joystick ou botões sejam arrastados para fora da área útil em telas estreitas.
+
+- O layout é reaplicado em resize e cada controle é novamente limitado por sua dimensão real e pela área útil do stage.

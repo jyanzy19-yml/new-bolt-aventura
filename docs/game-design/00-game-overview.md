@@ -1,3 +1,7 @@
+> **ADENDO DE STACK — 2026-11-29:** a direção de produto e o canon deste documento permanecem referências de design quando não conflitarem com decisões aprovadas mais recentes. Toda menção a Godot/GDScript, estado executável antigo, APIs, cenas, paths e validação de engine é histórica e não descreve a implementação atual. A stack ativa é HTML5/CSS3/JavaScript ES Modules/Canvas 2D/Vite; consulte `MASTER_DIRECTIVE.md` e `docs/PROJECT_CONTEXT_HTML5.md`.
+
+---
+
 # BOLT · AVENTURA — Visão geral e pilares de design
 
 ## 1. Identidade do produto

@@ -1,3 +1,7 @@
+> **ATUALIZAÇÃO DE AUTORIDADE — 2026-11-29:** as referências abaixo ao plano de 32 etapas e à implementação Godot são históricas. A execução ativa segue [26-stage-execution-plan.md](26-stage-execution-plan.md), a stack HTML5 e o [current-status.md](current-status.md). Os Gates de qualidade permanecem como critérios de aceitação, desde que interpretados sob a arquitetura HTML5.
+
+---
+
 # Roadmap de produção — BOLT · AVENTURA
 
 Este roadmap define gates de qualidade, não datas. A ordem pode ser ajustada após auditoria do projeto real, mas nenhuma etapa deve ser declarada concluída sem evidência e aprovação exigida.

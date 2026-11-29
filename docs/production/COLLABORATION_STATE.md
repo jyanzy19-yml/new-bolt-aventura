@@ -6,7 +6,7 @@
 **Integration owner:** user.
 
 ## Current assignment
-No implementation task is assigned by this governance update. Do not infer a task or begin overlapping code changes. The next task must name a primary writer, reviewer, baseline commit, branch, allowed/forbidden paths and acceptance criteria.
+**Active task:** BOLT-HTML5-RUNTIME-001 — ChatGPT is primary writer; Claude Code is requested as read-only reviewer. Baseline `27c34070a9ee1746076a1ca034833a577858b306`; branch `agent/chatgpt/html5-runtime-foundation`; PR #171; latest implementation/test commit `7fabc07c8dfef5a4d333924e08572ae9f1d4eb36`. GitHub Web CI completed successfully (lint, unit tests and production build). Physics AABB, one-way platforms, coyote/jump-buffer regressions, player health, provisional Chrono Pistol, projectile collision and a provisional patrol target are implemented. Web CI and documentation validation passed; CodeQL remains to confirm. Swept collision, data-driven prototype phase registry and in-memory checkpoint/respawn are now added. Web CI and documentation validation passed with 41 tests; CodeQL remains pending. Next: continue Cybercore vertical slice, then persistence contracts. No merge is authorized by this handoff.
 
 ## Default responsibility map
 | Area | Default lead | Notes |

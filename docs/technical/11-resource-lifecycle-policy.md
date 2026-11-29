@@ -1,3 +1,7 @@
+> **DOCUMENTO HISTÓRICO — IMPLEMENTAÇÃO GODOT.** A implementação ativa foi reconstruída do zero em HTML5/Canvas 2D. Este arquivo preserva requisitos, decisões e evidências do projeto anterior; não use APIs, classes, paths ou comandos Godot como instruções de implementação. Consulte `ADR-0001-HTML5-CLEAN-START.md`, `docs/PROJECT_CONTEXT_HTML5.md`, `docs/technical/00-architecture-principles.md`, `docs/technical/09-current-architecture-map.md` e `docs/technical/12-html5-runtime-foundation.md` para o estado ativo. Requisitos de produto que não dependem da engine podem ser recuperados após validação.
+
+---
+
 # Política de ciclo de vida de recursos — Etapa 05
 
 **Baseline auditada:** main após PR #69 e PR #70, commit `5e55fa1693d8ecf6d8a1d79bfffa1999824ad1ea`.  
