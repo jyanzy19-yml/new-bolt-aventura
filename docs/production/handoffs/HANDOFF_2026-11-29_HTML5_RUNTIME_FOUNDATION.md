@@ -79,3 +79,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Validação documental #46275000466: SUCCESS.
 - Uma execução anterior falhou por expectativa incorreta no teste de patrulha (tempo de deslocamento insuficiente); teste corrigido para atravessar o intervalo completo e nova execução passou. Nenhuma falha de produto permaneceu nessa execução.
 - CodeQL #46275000439 estava em execução; confirmar antes de integrar.
+
+
+## Incremento de robustez e dados de fase — commit `67082a543fc0c084451580d921a637690054a9c2`
+- AABB agora usa detecção de cruzamento por eixo para impedir tunneling em paredes/ceilings/floors finos; projéteis usam substeps de até 4 px.
+- Área de teste extraída para `CYBERCORE_PROTOTYPE_PHASE`, schema validator e registry imutável; explicitamente não é a fase canônica W1-P1.
+- Testes de colisão de alta velocidade e registry adicionados.
+- Último CI comprovadamente verde antes deste incremento: commit `8b6731f0e439dfeae95f581144b8be508f17e3be`, 37/37 testes, lint, build, docs validation e CodeQL SUCCESS. CI do commit 67082 ainda pendente.

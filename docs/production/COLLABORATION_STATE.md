@@ -6,7 +6,7 @@
 **Integration owner:** user.
 
 ## Current assignment
-**Active task:** BOLT-HTML5-RUNTIME-001 — ChatGPT is primary writer; Claude Code is requested as read-only reviewer. Baseline `27c34070a9ee1746076a1ca034833a577858b306`; branch `agent/chatgpt/html5-runtime-foundation`; PR #171; latest implementation/test commit `d16cf9ae698f4141cb7134688df9709a45ac4532`. GitHub Web CI completed successfully (lint, unit tests and production build). Physics AABB, one-way platforms, coyote/jump-buffer regressions, player health, provisional Chrono Pistol, projectile collision and a provisional patrol target are implemented. Web CI and documentation validation passed; CodeQL remains to confirm. Next: harden swept collision/tunneling and continue the first Cybercore vertical slice. No merge is authorized by this handoff.
+**Active task:** BOLT-HTML5-RUNTIME-001 — ChatGPT is primary writer; Claude Code is requested as read-only reviewer. Baseline `27c34070a9ee1746076a1ca034833a577858b306`; branch `agent/chatgpt/html5-runtime-foundation`; PR #171; latest implementation/test commit `67082a543fc0c084451580d921a637690054a9c2`. GitHub Web CI completed successfully (lint, unit tests and production build). Physics AABB, one-way platforms, coyote/jump-buffer regressions, player health, provisional Chrono Pistol, projectile collision and a provisional patrol target are implemented. Web CI and documentation validation passed; CodeQL remains to confirm. Swept collision and data-driven prototype phase registry are now added. Next: complete CI review, then continue the Cybercore vertical slice (camera/world bounds, death/respawn/checkpoints). No merge is authorized by this handoff.
 
 ## Default responsibility map
 | Area | Default lead | Notes |

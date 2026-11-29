@@ -7,7 +7,7 @@ Primeira fatia executável Canvas 2D com movimento, combate básico e inimigo de
 FixedStepClock usa passo 1/60 s, delta máximo 100 ms e até cinco updates por frame. GameLoop separa update/render. InputState mantém held actions e press edges por ação; Player consome jump/Dash e a Pistola Crono consome attack, impedindo que um subsistema apague o evento de outro. BrowserInput suporta teclado, Pointer Events, multitouch e cleanup de lifecycle.
 
 ## Física e player
-AABB axis-separated resolve paredes, teto, chão e plataformas one-way. Player usa aceleração/desaceleração, controle aéreo, gravidade ascendente/descendente, jump cut, jump buffer, coyote time e Dash com cooldown. Valores numéricos recuperados do protótipo anterior são provisórios. Pulo duplo não foi ativado sem aprovação inequívoca para a versão HTML5.
+AABB swept axis-separated resolve paredes, teto, chão e one-way; testes cobrem deslocamento rápido contra paredes finas e projéteis substepados. Player usa aceleração/desaceleração, controle aéreo, gravidade ascendente/descendente, jump cut, jump buffer, coyote time e Dash com cooldown. Valores numéricos recuperados do protótipo anterior são provisórios. Pulo duplo não foi ativado sem aprovação inequívoca para a versão HTML5.
 
 ## Saúde e combate
 HealthComponent não conhece UI ou origem do dano. Player possui três pontos de vida provisórios, invulnerabilidade temporária, knockback e estado de derrota. Pistola Crono usa cooldown 0,30 s, buffer de ataque 0,16 s, dano 1, velocidade 720 px/s e lifetime 1,4 s; todos são valores históricos provisórios. Projéteis atingem inimigos e são bloqueados por terreno sólido.
@@ -23,3 +23,7 @@ Apenas Pistola Crono foi prototipada. A bíblia expandida define Tríplice Prism
 
 ## Testes
 Vitest cobre clock, input, player, AABB, saúde, Pistola Crono, projéteis e patrulheiro. Teste visual/browser e Android físico permanecem gates separados.
+
+
+## Dados de fase
+A área de teste é definida em `cybercore-prototype.js`, validada por `phase-schema.js` e registrada por `phase-registry.js`. O ID e o tipo `prototype` impedem confundi-la com a fase canônica W1-P1. O registry retorna definições congeladas e rejeita IDs duplicados.

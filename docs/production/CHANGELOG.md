@@ -20,3 +20,9 @@
 - Adicionado patrulheiro de Cybercore como protótipo de teste, sem canonizar o arquétipo.
 - Adicionado overlay de derrota/retry e HUD provisória de vida/arma.
 - Tríplice Prisma e Laser Nexo continuam propostas; sem implementação antes de contrato e justificativa de progressão.
+
+## 2026-11-29 — Dados de fase e colisão swept
+- Extraída a área de teste Cybercore para definição declarativa, schema validator e PhaseRegistry imutável.
+- Implementada colisão AABB swept por eixo para evitar tunneling em paredes finas.
+- Projéteis usam substeps e verificam terreno/alvos ao longo do trajeto.
+- Testes ampliados para colisões rápidas e registro de fases.

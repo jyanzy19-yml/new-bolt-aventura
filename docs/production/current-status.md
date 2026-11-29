@@ -27,8 +27,9 @@
 Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, movimento e inimigo foram recuperados do protótipo histórico e continuam **PROVISÓRIOS**, não balanceamento final. Tríplice Prisma e Laser Nexo permanecem propostas; a bíblia expandida determina não implementá-las antes de justificativa de progressão e contrato de balanceamento. Pulo duplo não foi incluído por ausência de aprovação inequívoca para o build HTML5 atual.
 
 ## Evidências e limites
-- GitHub Actions Web CI #46275000400: SUCCESS — lint, 35 testes Vitest em 8 arquivos, build de produção e upload do artefato.
-- Validação documental #46275000466: SUCCESS. CodeQL #46275000439 ainda estava em execução no momento do registro.
+- GitHub Actions Web CI #46275299580: SUCCESS — lint, 37 testes Vitest em 8 arquivos, build de produção e upload do artefato no commit 8b6731f0e439dfeae95f581144b8be508f17e3be.
+- Validação documental #46275305915: SUCCESS; CodeQL #46275305872: SUCCESS no mesmo commit.
+- Commit 67082a543fc0c084451580d921a637690054a9c2 adiciona PhaseRegistry e extração de dados; CI desse commit precisa ser confirmado.
 - Sem browser automation/playtest visual, Android WebView, APK, toque físico, FPS sustentado ou medição de memória.
 - Inimigo é protótipo de teste, não arquétipo canônico.
 - Sem campanha integrada, SaveSystem HTML5, áudio ou Capacitor.

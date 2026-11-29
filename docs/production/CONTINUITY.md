@@ -1,3 +1,13 @@
+## Snapshot — 2026-11-29 (fase declarativa e colisão robusta)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`; commit atual de código `67082a543fc0c084451580d921a637690054a9c2`.
+- AABB swept por eixo e projéteis com substeps para prevenir tunneling em geometrias finas.
+- Cybercore test room extraída para PhaseRegistry e schema; explicitamente protótipo, não W1-P1.
+- Último CI verde antes deste commit: `8b6731f0e439dfeae95f581144b8be508f17e3be` — 37/37 testes, lint, build, docs e CodeQL SUCCESS.
+- CI do commit 67082 ainda precisa ser verificado.
+
+---
+
 ## Snapshot — 2026-11-29 (combate)
 
 - Branch `agent/chatgpt/html5-runtime-foundation`, latest implementation commit `d16cf9ae698f4141cb7134688df9709a45ac4532`, draft PR #171.

@@ -29,6 +29,8 @@ flowchart TD
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
 | Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
+| Campaign | src/campaign/phase-schema.js + phase-registry.js | Validação de dados e registro imutável de fases |
+| Phase data | src/campaign/phases/cybercore-prototype.js | Dados isolados da área de teste (não é W1-P1) |
 | Player | src/gameplay/player.js | Aceleração, salto variável, buffer/coyote, Dash, saúde e dano |
 | Physics | src/physics/aabb.js | Resolução por eixo, paredes, teto, chão e one-way |
 | Health | src/combat/health.js | Saúde reutilizável sem dependência de UI |
