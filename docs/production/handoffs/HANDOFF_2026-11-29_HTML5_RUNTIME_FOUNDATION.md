@@ -61,3 +61,12 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Commit `5a3234f9a0732b539f0526fb0ec7ea926019dd3d`: regressões de coyote time e jump buffer ao aterrissar.
 - Smoke tests locais para parede, teto, chão, one-way, Dash, coyote e buffer: PASS.
 - Web CI e documentação no commit `d0fab68761bb0f0cc01da09f64b3d5a02d14582c`: SUCCESS. CI do commit de testes mais recente deve ser confirmado.
+
+
+## Incremento de combate — branch agent/chatgpt/html5-runtime-foundation
+- Adicionados HealthComponent, Pistola Crono, ChronoProjectile e patrulheiro Cybercore de teste.
+- Player atualizado com parâmetros provisórios históricos: aceleração, controle aéreo, jump cut, Dash cooldown, vida, invulnerabilidade e knockback.
+- InputState agora consome press edges por ação, permitindo movimento + ataque no mesmo tick.
+- Integrados HUD, ATIRAR touch, derrota e retry; projéteis colidem com inimigos e terreno sólido.
+- Tríplice Prisma/Laser Nexo permanecem propostas conforme a bíblia expandida; pulo duplo não foi ativado sem aprovação inequívoca no build HTML5.
+- Testes Vitest adicionados para saúde, arma, projéteis, patrulha e regressões de movimento.

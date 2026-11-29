@@ -3,37 +3,38 @@
 **Data:** 2026-11-29  
 **Baseline main:** 27c34070a9ee1746076a1ca034833a577858b306.  
 **Branch:** agent/chatgpt/html5-runtime-foundation.  
-**Último commit de runtime:** 5a3234f9a0732b539f0526fb0ec7ea926019dd3d.  
-**PR:** #171, draft, aberta e não integrada.  
-**Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Capacitor ainda não integrado.
+**Stack ativa:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Capacitor ainda não integrado.  
+**Estado:** protótipo interativo de gameplay e combate; não é vertical slice de produção nem release.
 
 ## Baseline observado
 - Shell inicial sem gameplay; package.json usa Node >=22, Vite 6, Vitest 3, ESLint 9 e Prettier 3.
-- Árvore contém documentação histórica Godot, que não orienta a implementação ativa.
+- Documentação técnica antiga Godot foi marcada como histórica e não orienta implementação ativa.
 - CI do repositório executa lint, testes e build em branches agent/** e PRs para main.
 
 ## Implementado na branch
-- Fixed-step clock e GameLoop separados de renderização.
-- InputState com press edges persistentes; teclado e Pointer Events com tracking de múltiplos ponteiros e cleanup de lifecycle.
-- Player protótipo com movimento, jump buffer, coyote time e Dash.
-- AABB axis-separated: colisão lateral, teto, chão e plataformas one-way.
-- Dash interrompido por parede sólida.
-- Canvas usa viewport lógico 960×540 para preservar coordenadas do mundo em telas móveis.
-- Canvas 2D com viewport lógico 960×540, DPR limitado a 2 e câmera horizontal.
-- Menu, pausa, reinício e controles touch.
-- Placeholders vetoriais; nenhum asset final integrado.
+- Fixed-step clock, GameLoop e input por ações com edges independentes por sistema.
+- Teclado e Pointer Events com multitouch e cleanup de lifecycle.
+- Player com aceleração/desaceleração, controle aéreo, salto variável, jump buffer, coyote time, Dash com cooldown e colisões AABB.
+- Saúde do player, invulnerabilidade provisória, knockback, derrota e retry da área de teste.
+- Pistola Crono com cooldown, attack buffer e projéteis com dano/lifetime.
+- Inimigo patrulheiro provisório de Cybercore com vida, patrulha e dano de contato.
+- Projéteis colidem com inimigos e terreno sólido; Dash é interrompido por parede.
+- Canvas 2D com viewport lógico 960×540, DPR limitado, câmera horizontal, HUD e placeholders.
+- Menu, pausa, retry e controles touch para mover, pular, Dash e atacar.
+
+## Proveniência e status de balanceamento
+Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, movimento e inimigo foram recuperados do protótipo histórico e continuam **PROVISÓRIOS**, não balanceamento final. Tríplice Prisma e Laser Nexo permanecem propostas; a bíblia expandida determina não implementá-las antes de justificativa de progressão e contrato de balanceamento. Pulo duplo não foi incluído por ausência de aprovação inequívoca para o build HTML5 atual.
 
 ## Evidências e limites
-- Node.js v22.16.0: node --check e smoke tests de clock/input/jump/Dash/AABB, coyote time e jump buffer: PASS.
-- GitHub Actions Web CI, validação documental e CodeQL no commit d0fab68761bb0f0cc01da09f64b3d5a02d14582c: SUCCESS.
-- O commit 5a3234f9a0732b539f0526fb0ec7ea926019dd3d adiciona testes de coyote time e jump buffer; CI desse commit está em execução.
-- npm test/lint/build não executados localmente; CI executou esses comandos com dependências instaladas.
+- Node.js v22.16.0: sintaxe e smoke tests locais de física/movimento anteriores PASS; novos módulos devem ser verificados no CI.
+- GitHub Actions Web CI, documentação e CodeQL no commit anterior de governança passaram; CI desta entrega deve ser confirmado após push.
 - Sem browser automation/playtest visual, Android WebView, APK, toque físico, FPS sustentado ou medição de memória.
+- Inimigo é protótipo de teste, não arquétipo canônico.
+- Sem campanha integrada, SaveSystem HTML5, áudio ou Capacitor.
 
 ## Próximos riscos
-1. Confirmar CodeQL e revisar o diff.
-2. Adicionar testes para corner cases de colisão, coyote time e jump buffer em aterrissagem.
-3. Implementar camera bounds, queda/morte e respawn/checkpoints.
-4. Separar dados de fase do bootstrap e iniciar a primeira vertical slice.
+1. Confirmar CI e corrigir regressões.
+2. Testar colisão de projéteis em cantos, múltiplos alvos, pausa e limites de instâncias.
+3. Completar dano/respawn e checkpoints persistentes.
+4. Criar vertical slice Cybercore e separar dados da fase do bootstrap.
 5. Integrar assets somente após aprovação visual.
-6. Capacitor, barras Android e lifecycle nativo exigem implementação e validação em aparelho.

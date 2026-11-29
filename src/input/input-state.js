@@ -1,5 +1,4 @@
-const ACTIONS = new Set(['left', 'right', 'jump', 'dash']);
-/** Frame-independent action state; press edges survive until consumed by simulation. */
+const ACTIONS = new Set(['left', 'right', 'jump', 'dash', 'attack']);
 export class InputState {
   constructor() { this.held = new Set(); this.pressed = new Set(); }
   press(action) {
@@ -10,15 +9,18 @@ export class InputState {
   release(action) { if (ACTIONS.has(action)) this.held.delete(action); }
   isHeld(action) { return this.held.has(action); }
   wasPressed(action) { return this.pressed.has(action); }
-  consumePressed() { this.pressed.clear(); }
+  consumePressed(action = null) {
+    if (action) this.pressed.delete(action);
+    else this.pressed.clear();
+  }
   clear() { this.held.clear(); this.pressed.clear(); }
 }
 const KEY_ACTIONS = new Map([
   ['ArrowLeft', 'left'], ['KeyA', 'left'], ['ArrowRight', 'right'], ['KeyD', 'right'],
   ['Space', 'jump'], ['ArrowUp', 'jump'], ['KeyW', 'jump'],
   ['ShiftLeft', 'dash'], ['ShiftRight', 'dash'], ['KeyK', 'dash'],
+  ['KeyJ', 'attack'], ['KeyF', 'attack'], ['Enter', 'attack'],
 ]);
-/** Binds keyboard and pointer controls and owns all listener cleanup. */
 export class BrowserInput {
   constructor(root, state = new InputState()) {
     this.root = root; this.state = state; this.pointerActions = new Map();

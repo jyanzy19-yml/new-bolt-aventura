@@ -1,23 +1,25 @@
 # Fundação de runtime HTML5 — especificação implementada
 
 ## Escopo
-Primeira fatia executável Canvas 2D. Não declara vertical slice completa nem substitui a diretiva mestra.
+Primeira fatia executável Canvas 2D com movimento, combate básico e inimigo de teste. Não declara vertical slice completa.
 
-## Clock e loop
-FixedStepClock usa timestamp de requestAnimationFrame, passo de 1/60 s, delta máximo de 100 ms e até cinco updates por frame. Excesso de tempo é contabilizado e descartado. GameLoop separa update/render e possui start/stop idempotentes.
-
-## Input
-InputState separa ações held de press edges. O edge persiste até ser consumido por um tick. BrowserInput mapeia teclado e Pointer Events, acompanha pointerId para multitouch e limpa ações em blur, visibilitychange, pointercancel, lostpointercapture e dispose.
+## Clock, loop e input
+FixedStepClock usa passo 1/60 s, delta máximo 100 ms e até cinco updates por frame. GameLoop separa update/render. InputState mantém held actions e press edges por ação; Player consome jump/Dash e a Pistola Crono consome attack, impedindo que um subsistema apague o evento de outro. BrowserInput suporta teclado, Pointer Events, multitouch e cleanup de lifecycle.
 
 ## Física e player
-AABB axis-separated resolve deslocamento horizontal e vertical contra plataformas sólidas. Paredes bloqueiam deslocamento lateral; teto interrompe subida; superfícies superiores recebem aterrissagem. Plataformas marcadas `oneWay` só colidem quando o player cruza sua face superior em movimento descendente, permitindo passagem ascendente e lateral.
-Player possui movimento horizontal, gravidade, jump buffer, coyote time e Dash. Dash é interrompido ao encontrar uma parede sólida.
+AABB axis-separated resolve paredes, teto, chão e plataformas one-way. Player usa aceleração/desaceleração, controle aéreo, gravidade ascendente/descendente, jump cut, jump buffer, coyote time e Dash com cooldown. Valores numéricos recuperados do protótipo anterior são provisórios. Pulo duplo não foi ativado sem aprovação inequívoca para a versão HTML5.
 
-## Renderização
-Canvas usa viewport lógico 960×540, escala de ajuste ao container e devicePixelRatio limitado a 2. Possui câmera horizontal simples e placeholders procedurais. O limite de DPR reduz o backing store em aparelhos com densidade alta; a escala lógica preserva proporções do mundo de teste.
+## Saúde e combate
+HealthComponent não conhece UI ou origem do dano. Player possui três pontos de vida provisórios, invulnerabilidade temporária, knockback e estado de derrota. Pistola Crono usa cooldown 0,30 s, buffer de ataque 0,16 s, dano 1, velocidade 720 px/s e lifetime 1,4 s; todos são valores históricos provisórios. Projéteis atingem inimigos e são bloqueados por terreno sólido.
 
-## Controles
-Teclado: A/← e D/→; Espaço/W/↑ para pulo; Shift/K para Dash. Touch: botões direcionais, PULAR e DASH. Pausa: botão superior ou Esc/P. Não há remapeamento, editor ou configurações persistentes.
+## Inimigo de teste
+Patrulheiro Cybercore provisório: velocidade 70 px/s, faixa de patrulha 120 px, dano de contato 1 e vida 3. Não representa arquétipo final nem design canônico.
+
+## Renderização e controles
+Canvas usa viewport lógico 960×540, DPR limitado a 2, câmera horizontal, HUD de vida/arma e placeholders. Teclado: A/←, D/→, Espaço/W/↑, Shift/K, J/F/Enter. Touch: esquerda, direita, PULAR, DASH e ATIRAR.
+
+## Restrições de design
+Apenas Pistola Crono foi prototipada. A bíblia expandida define Tríplice Prisma e Laser Nexo como propostas e exige justificativa de progressão/contrato antes da implementação. Nenhum valor é balanceamento final.
 
 ## Testes
-Vitest cobre clock, input, movimento, parede, teto, aterrissagem e plataformas one-way. Lint/test/build são executados pelo CI Node 22. Teste físico Android permanece pendente.
+Vitest cobre clock, input, player, AABB, saúde, Pistola Crono, projéteis e patrulheiro. Teste visual/browser e Android físico permanecem gates separados.

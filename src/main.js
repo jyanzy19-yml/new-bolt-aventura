@@ -2,21 +2,25 @@ import './styles.css';
 import { BrowserInput, InputState } from './input/input-state.js';
 import { GameLoop } from './engine/game-loop.js';
 import { CanvasRenderer } from './rendering/canvas-renderer.js';
-import { createPlayer, updatePlayer } from './gameplay/player.js';
+import { createPlayer, updatePlayer, takePlayerDamage } from './gameplay/player.js';
+import { createChronoPistol, updateChronoPistol } from './combat/chrono-pistol.js';
+import { updateChronoProjectile } from './combat/chrono-projectile.js';
+import { createPatrolEnemy, updatePatrolEnemy } from './entities/patrol-enemy.js';
+import { intersectsAabb } from './physics/aabb.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
 root.innerHTML = `
   <main class="game-shell" aria-label="BOLT · AVENTURA">
     <section class="game-stage" aria-label="Área de jogo">
-      <canvas class="game-canvas" aria-label="Protótipo jogável de plataforma"></canvas>
+      <canvas class="game-canvas" aria-label="Protótipo jogável de plataforma e combate"></canvas>
       <div class="screen-overlay" data-screen="menu">
         <div class="menu-panel">
           <p class="eyebrow">UMA AVENTURA TEMPORAL</p>
           <h1>BOLT <span>·</span> AVENTURA</h1>
           <p>O sinal despertou. Sua jornada começa em Cybercore.</p>
           <button class="primary-button" data-command="start">INICIAR PROTÓTIPO</button>
-          <small>Fundação de gameplay · versão experimental</small>
+          <small>Movimento e combate experimentais · valores provisórios</small>
         </div>
       </div>
       <div class="game-topbar">
@@ -30,12 +34,20 @@ root.innerHTML = `
           <button class="secondary-button" data-command="restart">REINICIAR TESTE</button>
         </div>
       </div>
+      <div class="screen-overlay is-hidden" data-screen="defeat">
+        <div class="menu-panel compact-panel">
+          <h2>BOLT DERROTADO</h2>
+          <p>Reinicie a área de teste para tentar novamente.</p>
+          <button class="primary-button" data-command="retry">TENTAR NOVAMENTE</button>
+        </div>
+      </div>
       <div class="touch-controls" aria-label="Controles de toque">
         <div class="movement-pad">
           <button data-action="left" aria-label="Mover para esquerda">◀</button>
           <button data-action="right" aria-label="Mover para direita">▶</button>
         </div>
         <div class="action-pad">
+          <button data-action="attack" aria-label="Atacar">ATIRAR</button>
           <button data-action="dash" aria-label="Dash">DASH</button>
           <button data-action="jump" aria-label="Pular">PULAR</button>
         </div>
@@ -49,20 +61,36 @@ const status = root.querySelector('.runtime-status');
 const inputState = new InputState();
 const input = new BrowserInput(root, inputState);
 const renderer = new CanvasRenderer(canvas);
-const world = { platforms: [
-  { x: 0, y: 420, width: 760, height: 80, kind: 'ground' },
-  { x: 850, y: 420, width: 520, height: 80, kind: 'ground' },
-  { x: 280, y: 330, width: 130, height: 18, oneWay: true },
-  { x: 520, y: 270, width: 150, height: 18, oneWay: true },
-  { x: 760, y: 350, width: 100, height: 18, oneWay: true },
-  { x: 1030, y: 300, width: 160, height: 18, oneWay: true },
-] };
+const world = {
+  width: 1370,
+  platforms: [
+    { x: 0, y: 420, width: 760, height: 80, kind: 'ground' },
+    { x: 850, y: 420, width: 520, height: 80, kind: 'ground' },
+    { x: 280, y: 330, width: 130, height: 18, oneWay: true },
+    { x: 520, y: 270, width: 150, height: 18, oneWay: true },
+    { x: 760, y: 350, width: 100, height: 18, oneWay: true },
+    { x: 1030, y: 300, width: 160, height: 18, oneWay: true },
+  ],
+};
 let player = createPlayer(80, 374);
+let enemies = [createPatrolEnemy(470, 380)];
+let projectiles = [];
+let pistol = createChronoPistol();
 let paused = true;
 let started = false;
+let defeatShown = false;
 const menu = root.querySelector('[data-screen="menu"]');
 const pauseScreen = root.querySelector('[data-screen="pause"]');
-function resetPlayer() { player = createPlayer(80, 374); }
+const defeatScreen = root.querySelector('[data-screen="defeat"]');
+
+function resetSession() {
+  player = createPlayer(80, 374);
+  enemies = [createPatrolEnemy(470, 380)];
+  projectiles = [];
+  pistol = createChronoPistol();
+  defeatShown = false;
+  defeatScreen.classList.add('is-hidden');
+}
 function showPause(value) {
   paused = value;
   pauseScreen.classList.toggle('is-hidden', !value);
@@ -70,29 +98,54 @@ function showPause(value) {
   if (value) input.clear();
 }
 const loop = new GameLoop({
-  update: (delta) => { if (!paused) updatePlayer(player, delta, inputState, world.platforms); },
-  render: (_alpha, elapsed) => renderer.render(player, world.platforms, elapsed),
+  update: (delta) => {
+    if (paused) return;
+    updatePlayer(player, delta, inputState, world.platforms);
+    for (const enemy of enemies) updatePatrolEnemy(enemy, delta);
+    for (const enemy of enemies) {
+      if (enemy.active && intersectsAabb(player, enemy)) {
+        const direction = player.x + player.width / 2 < enemy.x + enemy.width / 2 ? -1 : 1;
+        takePlayerDamage(player, enemy.contactDamage, direction);
+      }
+    }
+    updateChronoPistol(pistol, delta, inputState, player, projectiles);
+    for (const projectile of projectiles) {
+      updateChronoProjectile(projectile, delta, enemies, world.width, world.platforms);
+    }
+    projectiles = projectiles.filter((projectile) => projectile.active);
+    if (player.defeated && !defeatShown) {
+      defeatShown = true; paused = true; input.clear();
+      defeatScreen.classList.remove('is-hidden');
+      status.textContent = 'BOLT foi derrotado. A área de teste está pausada.';
+    }
+  },
+  render: (_alpha, elapsed) => renderer.render(player, world.platforms, elapsed, {
+    enemies, projectiles, worldWidth: world.width,
+  }),
 });
 function startGame() {
   started = true; paused = false;
   menu.classList.add('is-hidden'); pauseScreen.classList.add('is-hidden');
-  status.textContent = 'Explorando Cybercore. Use as setas ou os controles na tela.';
+  status.textContent = 'Explore Cybercore: mova, pule, use Dash e teste a Pistola Crono.';
   input.clear(); loop.start();
 }
 root.addEventListener('click', (event) => {
   const command = event.target.closest('[data-command]')?.dataset.command;
   if (!command) return;
   if (command === 'start') startGame();
-  if (command === 'pause' && started) showPause(true);
+  if (command === 'pause' && started && !defeatShown) showPause(true);
   if (command === 'resume' && started) showPause(false);
-  if (command === 'restart' && started) { resetPlayer(); showPause(false); }
+  if (command === 'restart' && started) { resetSession(); showPause(false); }
+  if (command === 'retry' && started) {
+    resetSession(); paused = false; status.textContent = 'Tentando novamente em Cybercore.';
+  }
 });
 window.addEventListener('keydown', (event) => {
-  if ((event.code === 'Escape' || event.code === 'KeyP') && started) {
+  if ((event.code === 'Escape' || event.code === 'KeyP') && started && !defeatShown) {
     event.preventDefault(); showPause(!paused);
   }
 });
-renderer.render(player, world.platforms, 0);
+renderer.render(player, world.platforms, 0, { enemies, projectiles, worldWidth: world.width });
 window.addEventListener('pagehide', () => {
   loop.stop(); input.dispose(); renderer.dispose();
 }, { once: true });

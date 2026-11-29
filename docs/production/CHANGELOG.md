@@ -11,3 +11,12 @@
 - Adicionados testes Vitest para clock, input, movimento e colisões.
 - Atualizados README, contrato de agentes, plano de 26 etapas, status, handoff e mapas técnicos.
 - Limites: sem campanha, save, combate, áudio, Capacitor, APK ou validação física.
+
+
+## 2026-11-29 — Combate básico e vida
+- Implementado HealthComponent reutilizável e saúde provisória de BOLT.
+- Recuperados parâmetros provisórios históricos para aceleração, salto, Dash, vida, dano e Pistola Crono; nenhum foi declarado balanceamento final.
+- Implementada Pistola Crono com attack buffer, cooldown, projétil, colisão com inimigos e bloqueio por terreno sólido.
+- Adicionado patrulheiro de Cybercore como protótipo de teste, sem canonizar o arquétipo.
+- Adicionado overlay de derrota/retry e HUD provisória de vida/arma.
+- Tríplice Prisma e Laser Nexo continuam propostas; sem implementação antes de contrato e justificativa de progressão.

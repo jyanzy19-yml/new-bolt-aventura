@@ -1,6 +1,6 @@
 # Mapa atual de arquitetura — runtime HTML5
 
-**Snapshot:** 2026-11-29, commit de trabalho f8b9371e759e8389d4c0fc7c6b09c60531dc6fb6.  
+**Snapshot:** 2026-11-29, branch agent/chatgpt/html5-runtime-foundation.  
 **Stack:** HTML5, CSS3, JavaScript ES Modules, Canvas 2D e Vite. Android paisagem/touch-first; Capacitor não integrado.
 
 ## Fluxo implementado
@@ -12,6 +12,10 @@ flowchart TD
   LOOP --> CLOCK[FixedStepClock]
   LOOP --> SIM[updatePlayer]
   SIM --> COLLISION[moveAndCollide / AABB]
+  SIM --> HEALTH[HealthComponent]
+  MAIN --> WEAPON[ChronoPistol]
+  WEAPON --> PROJECTILE[ChronoProjectile]
+  PROJECTILE --> ENEMY[PatrolEnemy / HealthComponent]
   LOOP --> DRAW[CanvasRenderer]
   SIM --> PLAYER[Player state]
   PLAYER --> DRAW
@@ -21,24 +25,25 @@ flowchart TD
 ## Módulos
 | Módulo | Arquivo | Responsabilidade |
 |---|---|---|
-| Bootstrap | src/main.js | Menu, canvas, pausa, mundo de teste |
+| Bootstrap | src/main.js | Menu, canvas, área de teste, pausa, retry e coordenação |
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
-| Input | src/input/input-state.js | Press edges, teclado, Pointer Events e cleanup |
+| Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
-| Player | src/gameplay/player.js | Movimento, salto buffer/coyote, Dash e estados de colisão |
-| Physics | src/physics/aabb.js | AABB, resolução por eixo, paredes, teto, chão e one-way |
-| Renderer | src/rendering/canvas-renderer.js | Canvas, viewport lógico 960×540, DPR limitado, câmera e placeholders |
+| Player | src/gameplay/player.js | Aceleração, salto variável, buffer/coyote, Dash, saúde e dano |
+| Physics | src/physics/aabb.js | Resolução por eixo, paredes, teto, chão e one-way |
+| Health | src/combat/health.js | Saúde reutilizável sem dependência de UI |
+| Weapon | src/combat/chrono-pistol.js | Cadência, buffer de ataque e spawn da Pistola Crono |
+| Projectile | src/combat/chrono-projectile.js | Movimento, lifetime, colisão com terreno e dano |
+| Enemy | src/entities/patrol-enemy.js | Patrulha provisória, vida e contato |
+| Renderer | src/rendering/canvas-renderer.js | Canvas, viewport lógico 960×540, DPR, câmera, HUD e placeholders |
 | Styles | src/styles.css | Shell responsivo, safe areas CSS e controles touch |
 
 ## Limites
-- AABB ainda é um primeiro resolvedor para retângulos axis-aligned; slopes, moving platforms, hazards e broadphase não estão implementados.
-- Câmera horizontal simples, sem bounds de fase.
-- Player/cenário são placeholders, não arte final.
-- Não há seleção de fases, HUD de campanha, inventário, áudio ou save.
-- Há somente uma área de teste; as 42 fases continuam planejadas.
+- AABB cobre retângulos axis-aligned; slopes, moving platforms, hazards e broadphase pendentes.
+- Inimigo patrulheiro é protótipo, não arquétipo canônico.
+- Apenas Pistola Crono está no protótipo. Tríplice Prisma e Laser Nexo seguem propostas de design, não implementadas.
+- Não há seleção de fases, HUD de campanha, inventário, áudio, SaveSystem ou Capacitor.
+- Uma área de teste, não as 42 fases.
 
 ## Não implementado nesta unidade
-Inimigos/chefes, combate/armas, NPCs, cutscenes, fragmentos, progressão, SaveSystem HTML5, carregamento de assets, Web Audio, Capacitor, APK e validação física.
-
-## Regra de evolução
-Adicionar sistemas por contrato e testes. Não mover gameplay para DOM, não acoplar regras ao Canvas, não adicionar estado persistente sem schema/migração e não integrar arte final sem aprovação explícita.
+Chefes, NPCs, cutscenes, fragmentos, progressão, checkpoints persistentes, carregamento de assets, Web Audio, APK e validação física.
