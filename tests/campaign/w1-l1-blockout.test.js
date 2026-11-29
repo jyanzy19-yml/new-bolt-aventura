@@ -14,7 +14,8 @@ describe('W1-L1 blockout data', () => {
       'awakening-chamber', 'collapsed-corridor', 'open-courtyard', 'maintenance-shelter',
     ]);
     expect(W1_L1_BLOCKOUT.checkpoints[0].id).toBe('cybercore_w1_l1_sync_checkpoint');
-    expect(W1_L1_BLOCKOUT.pendingSystems).toContain('nexo-signal-trigger');
+    expect(W1_L1_BLOCKOUT.narrativeTriggers[0].event).toBe('nexo-fragmented-signal');
+    expect(W1_L1_BLOCKOUT.pendingSystems).toContain('nexo-dialogue');
   });
   it('keeps the first maintenance encounter optional and explicitly non-canonical', () => {
     expect(W1_L1_BLOCKOUT.enemySpawns[0].role).toBe('optional-low-introduction');

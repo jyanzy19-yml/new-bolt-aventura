@@ -24,9 +24,13 @@ export const W1_L1_BLOCKOUT = Object.freeze({
       x: 940, y: 300, speed: 40, patrolDistance: 30, contactDamage: 1, maxHealth: 2,
       role: 'optional-low-introduction', canonicalArchetype: false },
   ],
+  narrativeTriggers: [
+    { id: 'w1-l1-nexo-fragmented-signal-01', x: 190, y: 374, width: 40, height: 46,
+      event: 'nexo-fragmented-signal', contentStatus: 'dialogue-pending' },
+  ],
   checkpoints: [
     { id: 'cybercore_w1_l1_sync_checkpoint', x: 1600, y: 380, width: 24, height: 40, respawn: { x: 1560, y: 374 } },
   ],
   designStatus: 'BLOCKOUT_PROVISIONAL',
-  pendingSystems: ['nexo-signal-trigger', 'interaction-system', 'diagnostic-secret', 'narrative-completion'],
+  pendingSystems: ['nexo-dialogue', 'interaction-system', 'diagnostic-secret', 'narrative-completion'],
 });

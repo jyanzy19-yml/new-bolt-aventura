@@ -15,6 +15,7 @@ export function validatePhaseDefinition(definition) {
   if (!Array.isArray(definition.platforms)) errors.push('platforms must be an array');
   if (!Array.isArray(definition.enemySpawns)) errors.push('enemySpawns must be an array');
   if (!Array.isArray(definition.checkpoints)) errors.push('checkpoints must be an array');
+  if (definition.narrativeTriggers !== undefined && !Array.isArray(definition.narrativeTriggers)) errors.push('narrativeTriggers must be an array when provided');
 
   const platformIds = new Set();
   for (const [index, platform] of (definition.platforms ?? []).entries()) {
@@ -39,6 +40,17 @@ export function validatePhaseDefinition(definition) {
     for (const field of ['speed', 'patrolDistance', 'contactDamage', 'maxHealth']) {
       if (spawn[field] !== undefined && (!isFiniteNumber(spawn[field]) || spawn[field] <= 0)) errors.push(`enemySpawns[${index}].${field} must be positive and finite`);
     }
+  }
+
+  const triggerIds = new Set();
+  for (const [index, trigger] of (definition.narrativeTriggers ?? []).entries()) {
+    if (!isRecord(trigger)) { errors.push(`narrativeTriggers[${index}] must be an object`); continue; }
+    if (typeof trigger.id !== 'string' || !trigger.id.trim()) errors.push(`narrativeTriggers[${index}].id is required`);
+    else if (triggerIds.has(trigger.id)) errors.push(`duplicate narrative trigger id: ${trigger.id}`);
+    else triggerIds.add(trigger.id);
+    if (typeof trigger.event !== 'string' || !trigger.event.trim()) errors.push(`narrativeTriggers[${index}].event is required`);
+    if (![trigger.x, trigger.y].every(isFiniteNumber) || !isFiniteNumber(trigger.width) || trigger.width <= 0
+      || !isFiniteNumber(trigger.height) || trigger.height <= 0) errors.push(`narrativeTriggers[${index}] has invalid geometry`);
   }
 
   const checkpointIds = new Set();

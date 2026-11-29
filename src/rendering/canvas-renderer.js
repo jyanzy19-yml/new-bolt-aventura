@@ -36,6 +36,12 @@ export class CanvasRenderer {
       ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
       ctx.fillStyle = '#75baff'; ctx.fillRect(platform.x, platform.y, platform.width, 4);
     }
+    for (const trigger of actors.narrativeTriggers ?? []) {
+      if (actors.firedNarrativeTriggerIds?.has(trigger.id)) continue;
+      ctx.strokeStyle = '#7ce9ff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(trigger.x + trigger.width / 2, trigger.y + trigger.height / 2, 12, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(124, 233, 255, 0.2)'; ctx.fill();
+    }
     for (const checkpoint of actors.checkpoints ?? []) {
       ctx.fillStyle = checkpoint.id === actors.activeCheckpointId ? '#72e6b5' : '#4b86b5';
       ctx.fillRect(checkpoint.x + 10, checkpoint.y + 8, 4, checkpoint.height - 8);

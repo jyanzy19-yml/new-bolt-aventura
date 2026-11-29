@@ -10,6 +10,7 @@ import { intersectsAabb } from './physics/aabb.js';
 import { createPhaseRegistry } from './campaign/phase-registry.js';
 import { CYBERCORE_PROTOTYPE_PHASE } from './campaign/phases/cybercore-prototype.js';
 import { CheckpointManager } from './campaign/checkpoint-manager.js';
+import { NarrativeTriggerSystem } from './narrative/narrative-trigger-system.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -68,6 +69,7 @@ const renderer = new CanvasRenderer(canvas);
 const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE]);
 const activePhase = phaseRegistry.get('cybercore-prototype');
 const checkpointManager = new CheckpointManager(activePhase);
+const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
 
 function createEnemyRoster() {
@@ -90,8 +92,9 @@ const menu = root.querySelector('[data-screen="menu"]');
 const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
 
-function resetSession({ resetCheckpoint = false } = {}) {
+function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) {
   if (resetCheckpoint) checkpointManager.reset();
+  if (resetNarrative) narrativeTriggerSystem.reset();
   const spawn = checkpointManager.getRespawnPoint();
   player = createPlayer(spawn.x, spawn.y);
   enemies = createEnemyRoster();
@@ -113,6 +116,8 @@ const loop = new GameLoop({
     if (paused) return;
     updatePlayer(player, delta, inputState, world.platforms);
     if (player.y > (activePhase.bounds.deathY ?? activePhase.bounds.height + 100)) defeatPlayer(player);
+    const narrativeEvent = narrativeTriggerSystem.update(player);
+    if (narrativeEvent?.event === 'nexo-fragmented-signal') status.textContent = 'Sinal fragmentado de NEXO detectado.';
     const activatedCheckpoint = checkpointManager.update(player);
     if (activatedCheckpoint) {
       status.textContent = 'Checkpoint ativado. O respawn está disponível nesta sessão.';
@@ -143,6 +148,8 @@ const loop = new GameLoop({
     worldWidth: world.width,
     checkpoints: activePhase.checkpoints,
     activeCheckpointId: checkpointManager.activeCheckpointId,
+    narrativeTriggers: activePhase.narrativeTriggers,
+    firedNarrativeTriggerIds: narrativeTriggerSystem.firedIds,
   }),
 });
 
@@ -163,7 +170,7 @@ root.addEventListener('click', (event) => {
   if (command === 'pause' && started && !defeatShown) showPause(true);
   if (command === 'resume' && started) showPause(false);
   if (command === 'restart' && started) {
-    resetSession({ resetCheckpoint: true });
+    resetSession({ resetCheckpoint: true, resetNarrative: true });
     showPause(false);
   }
   if (command === 'retry' && started) {
@@ -186,6 +193,8 @@ renderer.render(player, world.platforms, 0, {
   worldWidth: world.width,
   checkpoints: activePhase.checkpoints,
   activeCheckpointId: checkpointManager.activeCheckpointId,
+  narrativeTriggers: activePhase.narrativeTriggers,
+  firedNarrativeTriggerIds: narrativeTriggerSystem.firedIds,
 });
 window.addEventListener('pagehide', () => {
   loop.stop();
