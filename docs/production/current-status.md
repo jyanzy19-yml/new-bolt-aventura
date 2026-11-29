@@ -133,3 +133,5 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Joystick analógico/knob, configurações gerais e validação física continuam pendentes.
 
 - InputState agora mantém referências de fontes independentes; joystick, teclado e múltiplos ponteiros podem coexistir sem liberar ações uns dos outros.
+
+- Editor calcula limites dinâmicos de posição com base no tamanho real do controle e do stage; os controles permanecem dentro da área visível mesmo em telas estreitas e com escala aumentada.

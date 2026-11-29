@@ -63,3 +63,6 @@ O trigger de sinal de W1-L1 inicia `DialogueSystem` com a fala aprovada de NEXO.
 
 ## Input multi-origem
 InputState mantém referências por origem (tecla física, ponteiro e joystick) para cada ação. Uma ação só deixa de estar held quando todas as origens que a pressionaram liberarem. Isso evita que soltar o joystick cancele uma tecla ainda pressionada, ou que um pointerup libere outro dedo ainda segurando o mesmo botão. Press edge é emitido apenas na transição global de não pressionado para pressionado.
+
+
+O editor também calcula limites dinâmicos a partir do tamanho real de cada controle e do viewport lógico do stage; o centro do alvo é limitado para manter o controle dentro da área visível ao redimensionar ou arrastar em telas pequenas.

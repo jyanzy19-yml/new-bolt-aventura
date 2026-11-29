@@ -19,7 +19,7 @@ import { SaveSystem } from './persistence/save-system.js';
 import { CampaignProgress } from './persistence/campaign-progress.js';
 import { DialogueSystem } from './narrative/dialogue-system.js';
 import { W1_L1_NEXO_SIGNAL_DIALOGUE } from './narrative/dialogues/w1-l1-nexo-signal.js';
-import { TouchControlLayout } from './input/touch-control-layout.js';
+import { clampNormalizedControlCenter, TouchControlLayout } from './input/touch-control-layout.js';
 import { VirtualJoystick } from './input/virtual-joystick.js';
 
 const root = document.querySelector('#app');
@@ -168,11 +168,19 @@ function applyTouchLayout() {
   const snapshot = touchLayout.getSnapshot();
   stage.style.setProperty('--control-size', String(snapshot.size));
   stage.style.setProperty('--control-opacity', String(snapshot.opacity));
+  const stageBounds = stage.getBoundingClientRect();
   for (const control of touchControls.querySelectorAll('[data-layout-control]')) {
-    const position = snapshot.positions[control.dataset.layoutControl];
+    const action = control.dataset.layoutControl;
+    const position = snapshot.positions[action];
     if (!position) continue;
-    control.style.setProperty('--control-x', `${position.x * 100}%`);
-    control.style.setProperty('--control-y', `${position.y * 100}%`);
+    const controlBounds = control.getBoundingClientRect();
+    const center = clampNormalizedControlCenter(
+      position.x, position.y, controlBounds.width, controlBounds.height,
+      stageBounds.width, stageBounds.height,
+    );
+    touchLayout.setPosition(action, center.x, center.y);
+    control.style.setProperty('--control-x', `${center.x * 100}%`);
+    control.style.setProperty('--control-y', `${center.y * 100}%`);
   }
 }
 
@@ -235,12 +243,15 @@ touchControls.addEventListener('pointerdown', (event) => {
 touchControls.addEventListener('pointermove', (event) => {
   if (!controlsEditorActive || draggingPointerId !== event.pointerId || !draggingControl) return;
   const bounds = stage.getBoundingClientRect();
-  if (bounds.width <= 0 || bounds.height <= 0) return;
-  touchLayout.setPosition(
-    draggingControl,
+  const control = touchControls.querySelector(`[data-layout-control="${draggingControl}"]`);
+  if (!control || bounds.width <= 0 || bounds.height <= 0) return;
+  const controlBounds = control.getBoundingClientRect();
+  const center = clampNormalizedControlCenter(
     (event.clientX - bounds.left) / bounds.width,
     (event.clientY - bounds.top) / bounds.height,
+    controlBounds.width, controlBounds.height, bounds.width, bounds.height,
   );
+  touchLayout.setPosition(draggingControl, center.x, center.y);
   applyTouchLayout();
 });
 function finishControlDrag(event) {

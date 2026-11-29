@@ -10,7 +10,7 @@ export const DEFAULT_TOUCH_LAYOUT = Object.freeze({
     attack: Object.freeze({ x: 0.68, y: 0.82 }),
     interact: Object.freeze({ x: 0.58, y: 0.66 }),
     dash: Object.freeze({ x: 0.80, y: 0.66 }),
-    jump: Object.freeze({ x: 0.89, y: 0.82 }),
+    jump: Object.freeze({ x: 0.84, y: 0.82 }),
   }),
 });
 
@@ -28,6 +28,18 @@ function createDefaultState() {
     positions: Object.fromEntries(ACTIONS.map((action) => [action, { ...DEFAULT_TOUCH_LAYOUT.positions[action] }])),
   };
 }
+export function clampNormalizedControlCenter(x, y, controlWidth, controlHeight, stageWidth, stageHeight, margin = 4) {
+  if (stageWidth <= 0 || stageHeight <= 0) {
+    return { x: clamp(x, 0.10, 0.90), y: clamp(y, 0.15, 0.88) };
+  }
+  const minX = Math.min(0.49, (Math.max(0, controlWidth) / 2 + margin) / stageWidth);
+  const minY = Math.min(0.49, (Math.max(0, controlHeight) / 2 + margin) / stageHeight);
+  return {
+    x: clamp(x, minX, 1 - minX),
+    y: clamp(y, minY, 1 - minY),
+  };
+}
+
 function sanitizeLayout(value) {
   if (!value || typeof value !== 'object' || value.schemaVersion !== 1) return createDefaultState();
   const clean = createDefaultState();

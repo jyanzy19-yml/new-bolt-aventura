@@ -212,3 +212,5 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Limite: botões discretos são reposicionáveis; joystick analógico e knob móvel não estão implementados nesta entrega.
 
 - InputState agora rastreia fontes independentes por ação (teclas, pointer IDs e joystick); liberar uma fonte não cancela outra ainda ativa. Testes cobrem coexistência de teclado e joystick.
+
+- O clamp de posição do editor considera dimensões reais do alvo e do stage, preservando os controles dentro da área visível após aumento de escala ou em telas estreitas.

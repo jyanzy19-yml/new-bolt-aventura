@@ -54,3 +54,5 @@ Controles essenciais funcionam consistentemente em multitouch; layout respeita s
 - O eixo horizontal aplica ações digitais esquerda/direita por deadzone; o eixo vertical não afeta movimento.
 - Pointer capture, pointerup/cancel/lostpointercapture, blur e visibilitychange liberam ações e recentralizam o knob.
 - Joystick e botões podem ser reposicionados pelo editor; o tamanho/opacidade são configuráveis.
+
+- A posição normalizada é limitada dinamicamente pela dimensão real de cada alvo, impedindo que joystick ou botões sejam arrastados para fora da área útil em telas estreitas.

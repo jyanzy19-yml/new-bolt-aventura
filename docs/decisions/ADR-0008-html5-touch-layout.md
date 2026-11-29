@@ -23,3 +23,5 @@ O produto é Android paisagem e touch-first. O usuário precisa adaptar controle
 - Não prova ergonomia em aparelho físico.
 - Não inclui perfis múltiplos, gamepad, remapeamento de ações, velocidade analógica contínua, eixo vertical ou calibração por dispositivo.
 - Alterações futuras de schema exigem migração ou fallback compatível e testes.
+
+10. A posição aplicada é limitada dinamicamente pelas dimensões reais do controle e do stage, mantendo o alvo dentro da área visível em telas estreitas e após mudanças de tamanho.

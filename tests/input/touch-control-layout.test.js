@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_TOUCH_LAYOUT, TouchControlLayout } from '../../src/input/touch-control-layout.js';
+import { clampNormalizedControlCenter, DEFAULT_TOUCH_LAYOUT, TouchControlLayout } from '../../src/input/touch-control-layout.js';
 
 function storage(initial = null) {
   let value = initial;
@@ -11,6 +11,12 @@ function storage(initial = null) {
 }
 
 describe('TouchControlLayout', () => {
+  it('keeps resized controls fully inside narrow stage bounds', () => {
+    const center = clampNormalizedControlCenter(0.95, 0.95, 122, 122, 320, 260);
+    expect(center.x).toBeCloseTo(0.796875);
+    expect(center.y).toBeCloseTo(0.75);
+  });
+
   it('provides safe defaults and returns defensive snapshots', () => {
     const layout = new TouchControlLayout({ storage: null });
     const snapshot = layout.getSnapshot();
