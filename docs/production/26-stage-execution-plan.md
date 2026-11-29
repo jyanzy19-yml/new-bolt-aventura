@@ -73,3 +73,9 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 
 | 14 | NPCs e interações | Parcial: InteractionSystem genérico e âncora placeholder em W1-L1; NPCs e conteúdo canônico pendentes. |
 | 17 | HUD e controles touch | Parcial: botões mover/pular/Dash/atacar/interagir e prompts de tutorial; editor de controles pendente. |
+
+
+## Incremento de gerenciamento de fases — 29/11/2026
+- Etapa 11 avançou: PhaseManager integrado ao bootstrap W1-L1; ativa somente fases registradas e permite aplicar uma política de desbloqueio antes da troca.
+- Ordem de campanha é derivada do PhaseRegistry e exclui fases de QA/protótipo por padrão.
+- Transições assíncronas, carregamento de assets, rollback de recursos e transição visual continuam pendentes; o manager atual gerencia definições, não bundles de assets.

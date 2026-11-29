@@ -149,3 +149,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Coberta idempotência de conclusão e preservação de configurações/estado não relacionado durante Novo Jogo.
 - Testes de regressão adicionados em `tests/persistence/campaign-progress.test.js`.
 - Aguardar Web CI, CodeQL e validação documental da cabeça resultante.
+
+
+## Etapa 11 — gerenciamento inicial de fases (29/11/2026)
+- Criado `PhaseManager` e integrado ao bootstrap de W1-L1; a fase ativa vem de uma ativação validada do PhaseRegistry.
+- CampaignProgress agora obtém ordem de campanha do PhaseManager, excluindo definições `type=prototype` por padrão.
+- Testes cobrem fase válida, ID desconhecido, fase bloqueada, ordem sem QA e desativação.
+- Limite deliberado: este incremento não declara concluído o loading assíncrono de assets nem a transição de cenas; essas dependem do pipeline de recursos e serão implementadas em etapa subsequente.

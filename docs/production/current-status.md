@@ -71,3 +71,10 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - `CampaignProgress.completeLevel()` agora recusa IDs ausentes do registro, evita desbloqueio de si mesmo ao concluir a última fase e desbloqueia somente a próxima fase registrada.
 - `resetNewGame()` foi coberto por teste de preservação de configurações e outros domínios do root state.
 - Os testes correspondentes foram adicionados; resultado da CI da nova cabeça será registrado após execução.
+
+
+## Etapa 11 — gerenciamento de fases (incremento)
+- PhaseManager implementado e integrado ao bootstrap: a fase inicial precisa existir no PhaseRegistry; fases de QA são excluídas da ordem de campanha.
+- Ativação pode receber política `isUnlocked`; IDs inexistentes ou bloqueados não substituem a fase ativa.
+- Testes específicos adicionados; CI da cabeça com este incremento será a evidência final.
+- Ainda pendente: carregamento assíncrono de assets, transição visual, rollback de recursos e troca de fase em runtime.

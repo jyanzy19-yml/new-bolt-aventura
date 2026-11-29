@@ -8,6 +8,7 @@ import { updateChronoProjectile } from './combat/chrono-projectile.js';
 import { createPatrolEnemy, updatePatrolEnemy } from './entities/patrol-enemy.js';
 import { intersectsAabb } from './physics/aabb.js';
 import { createPhaseRegistry } from './campaign/phase-registry.js';
+import { PhaseManager } from './campaign/phase-manager.js';
 import { CYBERCORE_PROTOTYPE_PHASE } from './campaign/phases/cybercore-prototype.js';
 import { W1_L1_BLOCKOUT } from './campaign/phases/w1-l1-blockout.js';
 import { CheckpointManager } from './campaign/checkpoint-manager.js';
@@ -76,13 +77,15 @@ const inputState = new InputState();
 const input = new BrowserInput(root, inputState);
 const renderer = new CanvasRenderer(canvas);
 const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE, W1_L1_BLOCKOUT]);
-const activePhase = phaseRegistry.get('W1-L1');
+const phaseManager = new PhaseManager(phaseRegistry);
+const initialPhaseActivation = phaseManager.activate('W1-L1');
+if (!initialPhaseActivation.ok) throw new Error(`Unable to activate initial phase: ${initialPhaseActivation.reason}`);
+const activePhase = initialPhaseActivation.phase;
 const checkpointManager = new CheckpointManager(activePhase);
 const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
 const interactionSystem = new InteractionSystem(activePhase.interactables);
 const tutorialSystem = new TutorialSystem(activePhase.tutorialPrompts);
-const campaignProgress = new CampaignProgress(new SaveSystem(), () => phaseRegistry.list()
-  .filter((phase) => phase.type !== 'prototype').map((phase) => phase.id));
+const campaignProgress = new CampaignProgress(new SaveSystem(), () => phaseManager.getPhaseOrder());
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
 
 function createEnemyRoster() {

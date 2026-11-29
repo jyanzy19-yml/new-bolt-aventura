@@ -72,3 +72,10 @@
 - IDs desconhecidos são recusados sem mutar o progresso.
 - Novo Jogo redefine apenas o domínio da campanha e preserva configurações e outros domínios do estado raiz.
 - Adicionados testes de progressão, idempotência, última fase, IDs desconhecidos e preservação de configurações.
+
+
+## 2026-11-29 — Gerenciamento inicial de fases
+- Criado PhaseManager para ativação de fases registradas, bloqueio de IDs desconhecidos/indisponíveis e consulta da ordem de campanha sem incluir salas QA.
+- Integrado ao bootstrap W1-L1 e à fonte de ordem usada pelo CampaignProgress.
+- Adicionados testes para ativação, bloqueio, fallback sem mutação, ordem de campanha e desativação.
+- Limite: ainda não executa carregamento assíncrono de assets, transição visual ou descarte de bundles.
