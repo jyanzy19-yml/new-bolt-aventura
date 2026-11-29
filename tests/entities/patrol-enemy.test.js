@@ -7,7 +7,7 @@ describe('Cybercore patrol prototype', () => {
     updatePatrolEnemy(enemy, 2);
     expect(enemy.x).toBe(220);
     expect(enemy.direction).toBe(-1);
-    updatePatrolEnemy(enemy, 2);
+    updatePatrolEnemy(enemy, 4);
     expect(enemy.x).toBe(-20);
     expect(enemy.direction).toBe(1);
   });

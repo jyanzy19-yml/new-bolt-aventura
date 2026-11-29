@@ -24,5 +24,8 @@ describe('ChronoProjectile', () => {
     updateChronoProjectile(projectile, 0.1, [enemy], 1000, [{ x: 20, y: 0, width: 20, height: 30 }]);
     expect(projectile.active).toBe(false);
     expect(enemy.health.currentHealth).toBe(3);
+    const through = createChronoProjectile({ x: 0, y: 10, direction: 1, speed: 120 });
+    updateChronoProjectile(through, 0.1, [createPatrolEnemy(100, 0)], 1000, [{ x: 20, y: 0, width: 20, height: 30, oneWay: true }]);
+    expect(through.active).toBe(true);
   });
 });
