@@ -6,7 +6,7 @@
 **Integration owner:** user.
 
 ## Current assignment
-No implementation task is assigned by this governance update. Do not infer a task or begin overlapping code changes. The next task must name a primary writer, reviewer, baseline commit, branch, allowed/forbidden paths and acceptance criteria.
+**Active task:** BOLT-HTML5-RUNTIME-001 — ChatGPT is primary writer; Claude Code is requested as read-only reviewer. Baseline `27c34070a9ee1746076a1ca034833a577858b306`; branch `agent/chatgpt/html5-runtime-foundation`; PR #171; implementation commit `39d5576a27e3a185d6184728b08f69cb01d0fef1`. GitHub Web CI completed successfully (lint, unit tests and production build). Next: review PR, then continue collision/physics work. No merge is authorized by this handoff.
 
 ## Default responsibility map
 | Area | Default lead | Notes |

@@ -1,3 +1,17 @@
+## Snapshot — 2026-11-29
+
+- Main baseline auditado: `27c34070a9ee1746076a1ca034833a577858b306`.
+- Branch de trabalho: `agent/chatgpt/html5-runtime-foundation`.
+- Commit de implementação: `39d5576a27e3a185d6184728b08f69cb01d0fef1`.
+- PR #171 aberta como draft; não integrada ao main.
+- BOLT-HTML5-RUNTIME-001: fundação interativa Canvas 2D, fixed-step clock, input keyboard/Pointer Events, player protótipo com salto/Dash, renderer, menu/pausa e testes.
+- GitHub Actions Web CI #46273761359: SUCCESS — lint, unit tests e production build.
+- Validação local Node.js v22.16.0: sintaxe e smoke tests de clock/input/jump/Dash PASS.
+- Não há validação browser visual, Android físico, Capacitor, APK, FPS ou memória.
+- Próximo trabalho: completar colisões laterais/teto/one-way e testes de regressão; depois câmera com limites, morte/respawn e checkpoints.
+
+---
+
 # BOLT · AVENTURA — Continuity Log
 
 ## Snapshot — 2026-11-28

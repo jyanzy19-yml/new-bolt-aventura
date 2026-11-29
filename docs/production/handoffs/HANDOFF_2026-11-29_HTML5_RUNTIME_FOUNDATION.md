@@ -39,3 +39,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 4. Adicionar camera bounds, morte/respawn e checkpoints.
 5. Continuar a sequência de 26 etapas sem marcar etapas completas apenas por existência de arquivos.
 6. Não integrar arte final antes da aprovação explícita da versão exata.
+
+
+## Resultado no GitHub
+- Implementation commit: `39d5576a27e3a185d6184728b08f69cb01d0fef1`.
+- Draft PR: [#171](https://github.com/jyanzy19-yml/new-bolt-aventura/pull/171), base `main`, head `agent/chatgpt/html5-runtime-foundation`.
+- GitHub Actions Web CI run [#46273761359](https://github.com/jyanzy19-yml/new-bolt-aventura/actions/runs/46273761359): SUCCESS; lint, unit tests, production build and artifact upload all successful.
+- PR remains open and unmerged; review required before integration.

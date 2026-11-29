@@ -23,6 +23,7 @@
 - Placeholders vetoriais procedurais; nenhum asset final integrado.
 
 ## Evidências e limites
+- GitHub Actions Web CI #46273761359 no commit `39d5576a27e3a185d6184728b08f69cb01d0fef1`: SUCCESS em lint, unit tests e production build.
 - Node.js v22.16.0 disponível.
 - node --check em todos os módulos JavaScript criados: aprovado.
 - Smoke test nativo Node para timestep, limite de catch-up e salto: aprovado.
