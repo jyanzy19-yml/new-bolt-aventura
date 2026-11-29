@@ -1,3 +1,13 @@
+## Snapshot — 2026-11-29 (checkpoint integrado)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`; latest commit `7fabc07c8dfef5a4d333924e08572ae9f1d4eb36`.
+- CheckpointManager integrado no runtime: ativação por overlap, retry no último checkpoint e reinício manual no spawn inicial. Estado apenas em memória.
+- Web CI #46275763107: SUCCESS — lint, 41/41 testes em 9 arquivos, build e artifact upload.
+- Documentação #46275763192: SUCCESS; CodeQL #46275763100 aguardando.
+- Falha de lint em commit anterior por variável não declarada foi corrigida no commit atual; não declarar etapa validada antes da CI atual.
+
+---
+
 ## Snapshot — 2026-11-29 (checkpoint)
 
 - Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `1ab6db109171c6a80fb8be986a9dfecbd0243937`.

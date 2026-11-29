@@ -94,3 +94,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Retry após derrota usa checkpoint ativo; reinício manual volta ao spawn inicial.
 - Checkpoint permanece somente em memória; SaveSystem e persistência continuam pendentes.
 - Último CI verde antes deste commit: 8b6731f0e439dfeae95f581144b8be508f17e3be, 37/37 testes, lint, build, docs e CodeQL SUCCESS. CI do commit 1ab ainda pendente.
+
+
+## Correção de integração do checkpoint — commit 7fabc07c8dfef5a4d333924e08572ae9f1d4eb36
+- Corrigida a integração do CheckpointManager no bootstrap: declaração, atualização por overlap, estado visual, retry no checkpoint e reinício no spawn inicial.
+- CI Web #46275763107: SUCCESS — lint, 41/41 testes em 9 arquivos, build de produção e upload.
+- Documentação #46275763192: SUCCESS.
+- CodeQL #46275763100: em execução no momento do handoff.

@@ -30,7 +30,9 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - GitHub Actions Web CI #46275299580: SUCCESS — lint, 37 testes Vitest em 8 arquivos, build de produção e upload do artefato no commit 8b6731f0e439dfeae95f581144b8be508f17e3be.
 - Validação documental #46275305915: SUCCESS; CodeQL #46275305872: SUCCESS no mesmo commit.
 - Commit 67082a543fc0c084451580d921a637690054a9c2: Web CI e documentação SUCCESS; CodeQL estava em execução.
-- Commit 1ab6db109171c6a80fb8be986a9dfecbd0243937 adiciona checkpoint e retry por respawn; CI precisa ser confirmado.
+- Commit 1ab6db109171c6a80fb8be986a9dfecbd0243937 apresentou falha de lint por referência prematura ao CheckpointManager; integração foi corrigida no commit 7fabc07c8dfef5a4d333924e08572ae9f1d4eb36.
+- GitHub Actions Web CI #46275763107: SUCCESS — lint, 41/41 testes em 9 arquivos, build de produção e upload do artefato.
+- Documentação #46275763192: SUCCESS. CodeQL #46275763100 ainda em execução.
 - Sem browser automation/playtest visual, Android WebView, APK, toque físico, FPS sustentado ou medição de memória.
 - Inimigo é protótipo de teste, não arquétipo canônico.
 - Sem campanha integrada, SaveSystem HTML5, áudio ou Capacitor. Checkpoint é apenas in-memory e não sobrevive ao fechamento do app.
