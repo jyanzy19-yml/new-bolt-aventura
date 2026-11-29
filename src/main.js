@@ -147,7 +147,7 @@ async function initializeCampaignProgress() {
     } else if (loadMeta.warnings.length) {
       status.textContent = 'Aviso: não foi possível validar o save anterior. A sessão pode continuar sem sobrescrever dados legados.';
     }
-  } catch (error) {
+  } catch {
     progressWritable = false;
     status.textContent = 'Não foi possível carregar o progresso. A sessão pode iniciar sem persistência.';
     const continueButton = root.querySelector('[data-command="continue"]');
