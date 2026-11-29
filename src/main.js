@@ -9,6 +9,7 @@ import { createPatrolEnemy, updatePatrolEnemy } from './entities/patrol-enemy.js
 import { intersectsAabb } from './physics/aabb.js';
 import { createPhaseRegistry } from './campaign/phase-registry.js';
 import { CYBERCORE_PROTOTYPE_PHASE } from './campaign/phases/cybercore-prototype.js';
+import { W1_L1_BLOCKOUT } from './campaign/phases/w1-l1-blockout.js';
 import { CheckpointManager } from './campaign/checkpoint-manager.js';
 import { NarrativeTriggerSystem } from './narrative/narrative-trigger-system.js';
 
@@ -66,8 +67,8 @@ const status = root.querySelector('.runtime-status');
 const inputState = new InputState();
 const input = new BrowserInput(root, inputState);
 const renderer = new CanvasRenderer(canvas);
-const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE]);
-const activePhase = phaseRegistry.get('cybercore-prototype');
+const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE, W1_L1_BLOCKOUT]);
+const activePhase = phaseRegistry.get('W1-L1');
 const checkpointManager = new CheckpointManager(activePhase);
 const narrativeTriggerSystem = new NarrativeTriggerSystem(activePhase.narrativeTriggers);
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
@@ -77,7 +78,10 @@ function createEnemyRoster() {
     if (spawn.type !== 'cybercore-patrol-prototype') {
       throw new Error(`Unsupported prototype enemy type: ${spawn.type}`);
     }
-    return createPatrolEnemy(spawn.x, spawn.y, { id: spawn.id });
+    return createPatrolEnemy(spawn.x, spawn.y, {
+      id: spawn.id, speed: spawn.speed, patrolDistance: spawn.patrolDistance,
+      contactDamage: spawn.contactDamage, maxHealth: spawn.maxHealth,
+    });
   });
 }
 
