@@ -216,3 +216,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - O clamp de posição do editor considera dimensões reais do alvo e do stage, preservando os controles dentro da área visível após aumento de escala ou em telas estreitas.
 
 - O layout é reaplicado em resize e os centros são recalculados com clamp dinâmico para a dimensão atual do stage.
+
+
+## Validação consolidada — 29/11/2026
+- Head com joystick/editor touch e clamp de resize: `f477563d1f9069c04de65f292694e09cfc8d584b`.
+- Web CI #46296190551: SUCCESS — lint, 108/108 testes, build e artefato.
+- Documentação #46296190691: SUCCESS.
+- CodeQL #46296190533: em execução na última consulta.
+- O CI anterior #46296115614 também confirmou 108/108 testes e CodeQL SUCCESS para o commit b59d3ea; a cabeça f477 adicionou resize e documentação.

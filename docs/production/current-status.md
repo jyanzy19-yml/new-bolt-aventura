@@ -137,3 +137,12 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Editor calcula limites dinâmicos de posição com base no tamanho real do controle e do stage; os controles permanecem dentro da área visível mesmo em telas estreitas e com escala aumentada.
 
 - Layout touch é recalculado em resize, mantendo joystick e botões dentro do stage após mudanças de viewport.
+
+
+## Validação e input touch — snapshot 29/11/2026
+- Head: `f477563d1f9069c04de65f292694e09cfc8d584b`.
+- Web CI #46296190551: SUCCESS — lint, **108/108 testes**, build de produção e upload do artefato.
+- Validação documental #46296190691: SUCCESS.
+- CodeQL #46296190533: em execução na última consulta.
+- Editor touch com layout versionado, arraste, size/opacity, reset/save/back, joystick virtual e clamp dinâmico de área.
+- InputState rastreia fontes independentes; joystick, teclado e multitouch não liberam ações de outras fontes.
