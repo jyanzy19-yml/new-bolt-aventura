@@ -171,3 +171,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Testes de CampaignProgress cobrem progressão e última fase. A interação visual do overlay ainda depende de browser playtest.
 
 - A inicialização também restaura o estado de conclusão de W1-L1 a partir de `completed_level_ids`; o menu identifica o replay e o runtime reabre o overlay de conclusão após reinicialização.
+
+
+## PhaseManager — transição transacional (29/11/2026)
+- `PhaseManager.transitionTo()` prepara o destino via callback injetável antes de trocar a fase ativa.
+- Falha de preparação mantém fase anterior; cancelamento/destino superado descarta o recurso preparado; troca concluída libera recursos anteriores.
+- Pedidos concorrentes são protegidos por token; destino desconhecido invalida pedido pendente anterior.
+- Testes adicionados para sucesso, falha, cancelamento, corrida concorrente, bloqueio e descarte.
+- Limite: o bootstrap atual ainda chama `activate('W1-L1')`; AssetLoader, progress overlay e transição visual permanecem pendentes.

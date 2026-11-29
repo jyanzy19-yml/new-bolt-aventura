@@ -93,3 +93,10 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Não há validação visual/browser ou Android físico.
 
 - A inicialização reconhece W1-L1 já concluída no save e restaura a tela de conclusão com opção de replay; evita apresentar uma sessão concluída como progresso novo.
+
+
+## PhaseManager — transições transacionais
+- API `transitionTo()` implementada com preparação de destino, gate de desbloqueio, cancelamento lógico, proteção contra corridas e descarte de recursos antigos/superados.
+- A fase ativa só é substituída após preparação bem-sucedida; falhas mantêm a fase anterior.
+- O bootstrap W1-L1 ainda usa ativação imediata; o pipeline de assets e a apresentação visual da transição continuam pendentes.
+- Testes e CI desta unidade serão registrados no handoff após validação.

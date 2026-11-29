@@ -83,3 +83,5 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 
 | 11 | Parcial ampliada | PhaseManager integrado ao bootstrap; ativa definição registrada e aplica gate de desbloqueio. Loading assíncrono de assets, transição visual e rollback ainda pendentes. |
 | 13 | Parcial | CampaignProgress persiste conclusão de W1-L1 e desbloqueia somente a próxima fase registrada; não existe ainda catálogo de fragmentos/recompensas completo. |
+
+- Etapa 11 avançou: PhaseManager agora oferece transição transacional assíncrona com preparação, cancelamento lógico, descarte de resultados superados e liberação de recursos anteriores; testes determinísticos cobrem falha e concorrência. O runtime ainda usa ativação imediata do blockout W1-L1, sem AssetLoader ou fade.

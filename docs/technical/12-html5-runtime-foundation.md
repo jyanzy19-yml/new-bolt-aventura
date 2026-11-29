@@ -47,3 +47,7 @@ W1-L1 contém um trigger one-shot para o evento `nexo-fragmented-signal`. O Narr
 
 ## Tutorial e interação W1-L1
 TutorialSystem exibe cinco prompts progressivos a partir de triggerX: movimento, interação, salto, altura variável e pulo duplo. InteractionSystem recebe a ação `interact` (E no teclado e botão touch), detecta overlap e dispara uma vez a âncora genérica marcada `canonical:false`. A geometria e a mecânica de interação existem, mas objeto, resultado, texto narrativo e recompensa continuam placeholders pendentes.
+
+
+## Gerenciamento de fase
+PhaseRegistry valida e congela definições. PhaseManager seleciona fase registrada, aplica gate de desbloqueio e expõe a ordem de campanha sem fases de QA. Para transições com recursos, `transitionTo()` prepara o destino antes de substituir a fase ativa, preserva a fase anterior se a preparação falhar, descarta recursos de pedidos cancelados/superados e libera recursos anteriores após commit. `preparePhase` e `disposePhase` são injetados; o manager não depende de APIs de imagem/áudio. O bootstrap atual usa `activate('W1-L1')`; loader de assets e transição visual ainda não estão conectados.

@@ -94,3 +94,10 @@
 - Critério baseado na ficha de design W1-L1; validação visual e Android ainda pendentes.
 
 - Ao reabrir um save cuja fase atual já foi concluída, o runtime restaura a tela de conclusão e oferece replay em vez de iniciar silenciosamente a fase como se estivesse incompleta.
+
+
+## 2026-11-29 — Transição transacional de fases
+- PhaseManager recebeu API assíncrona com preparação injetável e descarte de recursos, mantendo a fase atual ativa até o destino estar pronto.
+- Adicionados cancelamento lógico, invalidação de destinos desconhecidos, descarte de resultados superados, preservação da fase ativa em falha e descarte de recursos anteriores após commit.
+- Testes cobrem falha de preparação, cancelamento, concorrência e limpeza de recursos.
+- Limite: o runtime W1-L1 ainda usa ativação imediata; AssetLoader e transição visual não estão conectados.

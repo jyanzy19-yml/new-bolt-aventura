@@ -30,7 +30,7 @@ flowchart TD
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
 | Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
-| Campaign | src/campaign/phase-schema.js + phase-registry.js + phase-manager.js | Validação, registry imutável, ativação protegida e ordem de campanha sem fases QA |
+| Campaign | src/campaign/phase-schema.js + phase-registry.js + phase-manager.js | Validação, registry imutável, ativação protegida, transição transacional com prepare/dispose injetáveis e ordem sem fases QA |
 | Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot de narrativa por overlap; sem diálogo/cutscene |
 | Interactions | src/gameplay/interaction-system.js | Interação one-shot por overlap, conteúdo placeholder |
 | Tutorial | src/gameplay/tutorial-system.js | Prompts progressivos ordenados por progresso horizontal |
