@@ -43,3 +43,7 @@ O runtime carrega `W1-L1` a partir de `w1-l1-blockout.js`, com quatro segmentos,
 
 ## Gatilho narrativo de NEXO
 W1-L1 contém um trigger one-shot para o evento `nexo-fragmented-signal`. O NarrativeTriggerSystem detecta overlap, registra o ID como disparado e atualiza o status com “Sinal fragmentado de NEXO detectado.” O renderer indica visualmente o trigger antes do disparo. Isso implementa apenas o evento de sinal: diálogo, retrato, voz, cutscene, sequência de orientação e persistência do evento ainda não existem.
+
+
+## Tutorial e interação W1-L1
+TutorialSystem exibe cinco prompts progressivos a partir de triggerX: movimento, interação, salto, altura variável e pulo duplo. InteractionSystem recebe a ação `interact` (E no teclado e botão touch), detecta overlap e dispara uma vez a âncora genérica marcada `canonical:false`. A geometria e a mecânica de interação existem, mas objeto, resultado, texto narrativo e recompensa continuam placeholders pendentes.

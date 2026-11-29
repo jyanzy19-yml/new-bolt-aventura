@@ -1,3 +1,13 @@
+## Snapshot — 2026-11-29 (tutorial e interação)
+
+- Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `3310cb8a2148cca5b966316f5a957be20b27d664`.
+- W1-L1 ativo: blockout, checkpoint, morte por queda, sinal de NEXO, cinco prompts tutorial e âncora genérica de interação.
+- Interação é placeholder não canônico; texto/objeto/recompensa final pendentes.
+- Web CI #46277379535: SUCCESS — lint, 55/55 testes em 13 arquivos, build e artifact upload.
+- Documentação #46277379544: SUCCESS; CodeQL #46277379518 aguardando.
+
+---
+
 ## Snapshot — 2026-11-29 (W1-L1 + NEXO signal)
 
 - Branch `agent/chatgpt/html5-runtime-foundation`; latest code commit `06baeb7c60cf288039d03b76095edc4c63345ecd`.

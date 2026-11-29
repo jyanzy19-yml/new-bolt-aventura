@@ -31,6 +31,8 @@ flowchart TD
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
 | Campaign | src/campaign/phase-schema.js + phase-registry.js | Validação de dados e registro imutável de fases |
 | Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot de narrativa por overlap; sem diálogo/cutscene |
+| Interactions | src/gameplay/interaction-system.js | Interação one-shot por overlap, conteúdo placeholder |
+| Tutorial | src/gameplay/tutorial-system.js | Prompts progressivos ordenados por progresso horizontal |
 | Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn in-memory |
 | Phase data | src/campaign/phases/w1-l1-blockout.js | W1-L1 blockout declarativo ativo; geometria provisória |
 | Prototype data | src/campaign/phases/cybercore-prototype.js | Área de QA isolada, não é W1-P1 |

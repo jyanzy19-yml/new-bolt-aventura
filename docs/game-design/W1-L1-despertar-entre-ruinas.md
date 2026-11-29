@@ -4,7 +4,7 @@
 **Mundo:** W1 — Cybercore  
 **Fragmento do mundo:** Origem  
 **Tipo:** fase de campanha  
-**Estado:** DESIGN CONSOLIDADO · BLOCKOUT HTML5 + GATILHO DE SINAL IMPLEMENTADOS · VALIDAÇÃO VISUAL PENDENTE  
+**Estado:** DESIGN CONSOLIDADO · BLOCKOUT, GATILHO DE SINAL, TUTORIAL E INTERAÇÃO PLACEHOLDER IMPLEMENTADOS · VALIDAÇÃO VISUAL PENDENTE  
 **Fonte primária:** `EXPANDED-42-LEVEL-CAMPAIGN-BLUEPRINT.md`  
 **Normas complementares:** `05-level-design-standard.md`, `01-narrative-bible.md`, `02-world-bible.md`, `04-gameplay-systems.md`
 
@@ -108,3 +108,10 @@ O primeiro ponto de sincronização fica no abrigo de manutenção. O ID persist
 
 ## 12. Gatilho de NEXO
 O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOLT atravessa a zona de sinal. A implementação apenas registra o evento e apresenta um indicador/status; não contém fala final nem cutscene. O texto canônico, a orientação completa e a sequência de diálogo continuam pendentes.
+
+
+## 13. Tutorial e interação placeholder
+- TutorialSystem apresenta prompts de movimento, interação, salto, altura variável e pulo duplo por zonas de progresso.
+- InteractionSystem usa uma âncora genérica de teste na câmara inicial, ativada por E ou botão INTERAGIR, uma vez por execução da fase.
+- A âncora está marcada como não canônica e seu conteúdo está pendente; ela não define ainda terminal, NPC, recompensa ou diálogo.
+- O histórico de prompts/interações não é persistido entre sessões; SaveSystem ainda pendente.

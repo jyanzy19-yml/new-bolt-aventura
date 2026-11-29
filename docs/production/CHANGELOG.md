@@ -48,3 +48,9 @@
 - Implementado NarrativeTriggerSystem one-shot e zona de sinal fragmentado em W1-L1.
 - Renderer indica a zona antes da ativação; status anuncia o sinal após overlap.
 - Diálogo, cutscene, voz e orientação narrativa completa permanecem pendentes.
+
+## 2026-11-29 — Tutorial e interação W1-L1
+- Adicionado TutorialSystem com cinco prompts progressivos para movimento, interação, salto, altura variável e pulo duplo.
+- Adicionado InteractionSystem one-shot, ação E e botão touch INTERAGIR.
+- Âncora de interação marcada como placeholder não canônico; conteúdo final continua pendente.
+- Testes ampliados para tutorial, interação e isolamento de press edges.

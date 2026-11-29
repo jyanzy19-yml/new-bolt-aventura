@@ -19,7 +19,9 @@
 - Pistola Crono com cooldown, attack buffer e projéteis com dano/lifetime.
 - Inimigo patrulheiro provisório de Cybercore com vida, patrulha e dano de contato.
 - Projéteis colidem com inimigos e terreno sólido; Dash é interrompido por parede.
-- Input consome press edges por ação, evitando perda de ataque quando movimento e combate atualizam no mesmo tick.
+- Input consome press edges por ação, evitando perda de ataque/interação no mesmo tick.
+- InteractionSystem one-shot com âncora de interação provisória em W1-L1; teclado E e botão touch.
+- TutorialSystem com cinco prompts progressivos: movimento, interação, salto, altura variável e pulo duplo.
 - Canvas 2D com viewport lógico 960×540, DPR limitado, câmera horizontal, HUD e placeholders.
 - Menu, pausa, retry por checkpoint, morte por queda e controles touch para mover, pular, Dash e atacar.
 - W1-L1 blockout ativo no runtime com quatro segmentos, seção vertical curta, encontro opcional placeholder, checkpoint de abrigo, limite de queda e gatilho one-shot do sinal fragmentado de NEXO.

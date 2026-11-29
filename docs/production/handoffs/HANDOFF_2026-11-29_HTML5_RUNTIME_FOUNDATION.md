@@ -124,3 +124,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - NarrativeTriggerSystem dispara uma vez o evento nexo-fragmented-signal, com marcador visual e status; diálogo/cutscene continuam pendentes.
 - Web CI #46276930580: SUCCESS — lint, 49/49 testes em 11 arquivos, build e upload.
 - Documentação #46276930582: SUCCESS; CodeQL #46276930572 em execução.
+
+
+## Tutorial e interação — commit 3310cb8a2148cca5b966316f5a957be20b27d664
+- TutorialSystem apresenta cinco prompts progressivos conforme o avanço horizontal em W1-L1.
+- InteractionSystem aciona uma âncora genérica one-shot por E/touch; o objeto/conteúdo é placeholder não canônico.
+- Web CI #46277379535: SUCCESS — lint, 55/55 testes em 13 arquivos, build e upload.
+- Documentação #46277379544: SUCCESS; CodeQL #46277379518 em execução.
