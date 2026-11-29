@@ -157,3 +157,5 @@
 - Adicionado `capacitor.config.json` candidato com `webDir=dist`, scheme HTTPS, cleartext/mixed content desabilitados e appId reaproveitado do baseline RC27, ainda provisório.
 - Workflow isolado instala temporariamente Capacitor 8.6.3, gera o projeto Android, sincroniza o bundle, força orientação paisagem e compila APK debug.
 - O spike não modifica package.json/package-lock nem versiona `android/`; a adoção permanente depende do resultado do CI e de teste em aparelho físico.
+
+- Spike Capacitor 8.6.3 concluiu build APK debug no CI (#46298010997); artefato temporário gerado. Integração permanente e validação física continuam pendentes.

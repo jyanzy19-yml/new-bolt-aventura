@@ -169,3 +169,11 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - NPM mostra `@capacitor/core`, `@capacitor/cli` e `@capacitor/android` 8.6.3 como versões estáveis latest em 29/11/2026.
 - Adicionado spike de CI com instalação temporária, geração nativa, sync, patch de orientação paisagem e build debug. Não adotar dependências permanentes nem commitar `android/` antes do resultado.
 - App ID candidato `com.boltaventura.game` reaproveita o baseline RC27, mas precisa de confirmação antes de publicação.
+
+
+## Validação Android — resultado do spike (29/11/2026)
+- Capacitor Android validation spike #46298010997: SUCCESS.
+- Build comprovado: npm web build → instalação temporária Capacitor 8.6.3 → cap add android → cap sync android → patch de orientação paisagem → Gradle assembleDebug → upload de APK.
+- Artifact: `bolt-aventura-capacitor-debug-bfc027ee7e1f0bed59152506955c589636bf3aed` (3.85 MB; expira em 06/12/2026).
+- Web CI #46298011022: SUCCESS; validação documental #46298011064: SUCCESS; CodeQL #46298010958: SUCCESS.
+- Ainda não é integração permanente: package.json/package-lock não declaram Capacitor e o diretório android não foi versionado. Teste em aparelho real e confirmação do appId continuam necessários.

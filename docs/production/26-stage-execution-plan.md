@@ -98,4 +98,4 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 
 | 20 | Parcial | AudioSystem Web Audio com lazy unlock, SFX procedurais, master/SFX volume, mute, persistência local e integração com eventos W1-L1; música, assets finais, mixagem e opções avançadas pendentes. |
 
-| 23 | Spike em validação | Capacitor 8.6.3 candidato: config JSON, geração efêmera Android, sync de dist, orientação paisagem e build APK debug via CI. Dependências permanentes, projeto android versionado, assinatura e teste físico dependem do resultado do spike. |
+| 23 | Spike CI aprovado; integração física pendente | Capacitor 8.6.3 gerou APK debug no CI; dependências permanentes, projeto android versionado, assinatura, confirmação do appId e teste em aparelho real ainda pendentes. |

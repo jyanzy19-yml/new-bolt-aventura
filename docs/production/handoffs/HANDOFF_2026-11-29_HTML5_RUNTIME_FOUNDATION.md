@@ -247,3 +247,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Criado `capacitor.config.json` candidato com appId `com.boltaventura.game` (baseline RC27, provisório), appName, webDir, scheme HTTPS e mixed/cleartext desabilitados.
 - Criado workflow isolado para instalar temporariamente Capacitor 8.6.3, gerar projeto Android, sincronizar, aplicar orientação paisagem e compilar APK debug.
 - O spike não salva dependências em package.json/package-lock e não comita o diretório android gerado; resultado do CI e teste em aparelho real ainda necessários.
+
+
+## Resultado do spike Android (29/11/2026)
+- Workflow #46298010997: SUCCESS — Capacitor 8.6.3 instalado temporariamente; geração do projeto, sync, orientação paisagem, Gradle assembleDebug e upload do APK concluídos.
+- Artifact debug: `bolt-aventura-capacitor-debug-bfc027ee7e1f0bed59152506955c589636bf3aed`, 3.85 MB, expira em 06/12/2026.
+- Web CI #46298011022, docs #46298011064 e CodeQL #46298010958: SUCCESS.
+- Adoção permanente permanece bloqueada até teste de WebView/armazenamento/áudio/multitouch em dispositivo real e confirmação do package ID.
