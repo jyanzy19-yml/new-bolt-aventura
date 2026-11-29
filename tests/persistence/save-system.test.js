@@ -62,6 +62,13 @@ describe('SaveSystem', () => {
     expect(result.data.value).toBe(5);
   });
 
+  it('degrades gracefully when neither browser storage backend is available', async () => {
+    const system = new SaveSystem({ indexedDBFactory: null, localStorageAdapter: null });
+    const result = await system.load('unavailable', { defaultFactory: () => ({ score: 0 }) });
+    expect(result.source).toBe('default');
+    await expect(system.save('unavailable', { score: 1 })).rejects.toThrow('nenhum backend');
+  });
+
   it('rejects invalid payloads before writing and refuses future envelope versions', async () => {
     const storage = memoryStorage();
     const system = new SaveSystem({ storageAdapter: storage });

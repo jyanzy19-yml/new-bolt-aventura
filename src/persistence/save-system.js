@@ -4,6 +4,10 @@ const DB_VERSION = 1;
 const STORE_NAME = 'saves';
 const LS_PREFIX = 'bolt_aventura_save_v1_';
 
+function safeBrowserStorage(name) {
+  try { return globalThis[name] ?? null; } catch { return null; }
+}
+
 export const SAVE_KEYS = Object.freeze({
   ROOT: 'game_state',
   LEGACY_CAMPAIGN: 'campaign_progress',
@@ -12,10 +16,10 @@ export const SAVE_KEYS = Object.freeze({
 
 /** Versioned IndexedDB store with localStorage fallback and validated backup recovery. */
 export class SaveSystem {
-  constructor({ storageAdapter = null, indexedDBFactory = globalThis.indexedDB, localStorageAdapter = globalThis.localStorage } = {}) {
+  constructor({ storageAdapter = null, indexedDBFactory = undefined, localStorageAdapter = undefined } = {}) {
     this.memory = storageAdapter;
-    this.indexedDBFactory = indexedDBFactory;
-    this.localStorageAdapter = localStorageAdapter;
+    this.indexedDBFactory = indexedDBFactory === undefined ? safeBrowserStorage('indexedDB') : indexedDBFactory;
+    this.localStorageAdapter = localStorageAdapter === undefined ? safeBrowserStorage('localStorage') : localStorageAdapter;
     this.databasePromise = null;
     this.lastBackend = 'unavailable';
   }
