@@ -186,3 +186,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Quando uma sucessora passa a existir em uma versão posterior, desbloqueia-a e avança o nível atual se a fase atual já estava concluída e não há checkpoint ativo.
 - IDs desconhecidos não são removidos nem usados para inferir progressão.
 - Testes adicionados para migração de save concluído e proteção contra IDs não registrados.
+
+
+## Snapshot de validação — cabeça 16c14c9a
+- Web CI push #46294674407: SUCCESS.
+- Validação documental #46294679470: SUCCESS.
+- Suite no commit anterior #283018c: 86/86 testes, lint e build SUCCESS.
+- CodeQL #46294679464 e Web CI PR #46294679445 estavam em andamento na última consulta; confirmar antes de integração.
+- Documentação de runtime reconciliada para refletir persistência de checkpoint, flag de sinal, flag de interação e conclusão de W1-L1. Diálogo/cutscene e validação visual/Android permanecem pendentes.

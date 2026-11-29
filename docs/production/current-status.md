@@ -107,3 +107,12 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Uma fase concluída pode avançar para a sucessora quando ela for adicionada em versão futura; a operação é persistida e não requer Novo Jogo.
 - IDs de fase desconhecidos continuam preservados e não geram sucessores fictícios.
 - Testes de reconciliação adicionados; CI da cabeça atual pendente.
+
+
+## Snapshot técnico mais recente — 29/11/2026
+- Head atual desta unidade: `16c14c9a85c9f2f4f0dbd3141cc6f4c87803b61c`.
+- Web CI de push: SUCCESS; validação documental: SUCCESS. CodeQL e Web CI da execução PR estavam em andamento na última consulta.
+- Suite reportada no commit imediatamente anterior: 86/86 testes; lint e build passaram. A cabeça atual adiciona apenas documentação de reconciliação e aguarda conclusão dos checks.
+- W1-L1: blockout, interação/tutorial placeholder, sinal persistido, checkpoint persistente e gate de conclusão/replay implementados. Diálogo/cutscene e segredo diagnóstico continuam pendentes.
+- SaveSystem: envelope v2, IndexedDB/localStorage reconciliados, fila de gravação, backup, migração e importação legada não destrutiva; validação em WebView/Android ainda pendente.
+- PhaseManager: ativação e API de transição transacional assíncrona com callbacks de preparação/liberação; o bootstrap usa ativação imediata, sem AssetLoader ou fade conectado.

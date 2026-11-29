@@ -108,3 +108,8 @@
 - Quando uma fase concluída passa a ter uma sucessora real registrada em uma versão futura do jogo, a sucessora é desbloqueada e o progresso avança sem exigir reset do save.
 - IDs desconhecidos permanecem preservados e não geram desbloqueios inferidos.
 - Testes cobrem save legado concluído, sucessora adicionada e IDs não registrados.
+
+
+## 2026-11-29 — Reconciliação documental W1-L1
+- Atualizados contratos técnicos e ficha de fase para distinguir o que já persiste (checkpoint ativo, evento de sinal, interação one-shot e conclusão do tutorial) do que permanece pendente (histórico individual de prompts, diálogo/cutscene e segredo diagnóstico).
+- Removidas afirmações antigas de que o SaveSystem ou a persistência de checkpoint ainda não existiam, mantendo-as apenas como histórico quando aplicável.

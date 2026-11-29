@@ -30,7 +30,7 @@ A área de teste é definida em `cybercore-prototype.js`, validada por `phase-sc
 
 
 ## Checkpoints e respawn
-A definição da área de teste inclui um checkpoint de protótipo. CheckpointManager ativa o ponto ao detectar overlap com BOLT, fornece spawn de respawn para a ação de retry e pode ser reiniciado ao reiniciar a área. O estado existe apenas em memória; não substitui SaveSystem e não sobrevive ao fechamento do app.
+A definição da área de teste inclui um checkpoint de protótipo. CheckpointManager ativa o ponto ao detectar overlap com BOLT, fornece spawn de respawn para a ação de retry e pode ser reiniciado ao reiniciar a área. O checkpoint ativo é integrado ao CampaignProgress/SaveSystem e pode ser restaurado no load quando o backend persiste; a conclusão da fase limpa o checkpoint ativo. A validação real em browser/WebView ainda está pendente.
 
 
 ## Double jump
@@ -38,15 +38,15 @@ O blueprint aprovado W1-L1 especifica explicitamente pulo duplo. O controlador i
 
 
 ## W1-L1 blockout e morte por queda
-O runtime carrega `W1-L1` a partir de `w1-l1-blockout.js`, com quatro segmentos, pequenas lacunas, seção vertical curta, um inimigo patrulheiro genérico em posição opcional e checkpoint no abrigo. Geometria, IDs de checkpoint e parâmetros do inimigo são provisórios. Queda abaixo de `deathY` força derrota; retry usa o último checkpoint em memória. NEXO, interação, segredo diagnóstico e conclusão narrativa permanecem pendentes. Este estado é blockout, não validação final da fase.
+O runtime carrega `W1-L1` a partir de `w1-l1-blockout.js`, com quatro segmentos, pequenas lacunas, seção vertical curta, um inimigo patrulheiro genérico em posição opcional e checkpoint no abrigo. Geometria, IDs de checkpoint e parâmetros do inimigo são provisórios. Queda abaixo de `deathY` força derrota; retry usa o último checkpoint em memória. O gatilho de sinal de NEXO e a interação one-shot placeholder estão implementados; a ativação do abrigo conclui W1-L1. Diálogo/cutscene, conteúdo final da interação, segredo diagnóstico e validação visual permanecem pendentes. Este estado é blockout, não validação final da fase.
 
 
 ## Gatilho narrativo de NEXO
-W1-L1 contém um trigger one-shot para o evento `nexo-fragmented-signal`. O NarrativeTriggerSystem detecta overlap, registra o ID como disparado e atualiza o status com “Sinal fragmentado de NEXO detectado.” O renderer indica visualmente o trigger antes do disparo. Isso implementa apenas o evento de sinal: diálogo, retrato, voz, cutscene, sequência de orientação e persistência do evento ainda não existem.
+W1-L1 contém um trigger one-shot para o evento `nexo-fragmented-signal`. O NarrativeTriggerSystem detecta overlap, registra o ID como disparado e atualiza o status com “Sinal fragmentado de NEXO detectado.” O renderer indica visualmente o trigger antes do disparo. O evento é persistido como flag de campanha e restaurado como já disparado ao carregar o save. Isso implementa somente o evento: diálogo, retrato, voz, cutscene e sequência completa de orientação continuam pendentes.
 
 
 ## Tutorial e interação W1-L1
-TutorialSystem exibe cinco prompts progressivos a partir de triggerX: movimento, interação, salto, altura variável e pulo duplo. InteractionSystem recebe a ação `interact` (E no teclado e botão touch), detecta overlap e dispara uma vez a âncora genérica marcada `canonical:false`. A geometria e a mecânica de interação existem, mas objeto, resultado, texto narrativo e recompensa continuam placeholders pendentes.
+TutorialSystem exibe cinco prompts progressivos a partir de triggerX: movimento, interação, salto, altura variável e pulo duplo. InteractionSystem recebe a ação `interact` (E no teclado e botão touch), detecta overlap e dispara uma vez a âncora genérica marcada `canonical:false`. A âncora one-shot tem flag persistente e é restaurada como usada ao carregar o save. Objeto definitivo, resultado, texto narrativo e recompensa continuam placeholders pendentes.
 
 
 ## Gerenciamento de fase

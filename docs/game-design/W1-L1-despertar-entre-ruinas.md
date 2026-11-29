@@ -115,7 +115,7 @@ O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOL
 - TutorialSystem apresenta prompts de movimento, interação, salto, altura variável e pulo duplo por zonas de progresso.
 - InteractionSystem usa uma âncora genérica de teste na câmara inicial, ativada por E ou botão INTERAGIR, uma vez por execução da fase.
 - A âncora está marcada como não canônica e seu conteúdo está pendente; ela não define ainda terminal, NPC, recompensa ou diálogo.
-- O histórico de prompts/interações não é persistido entre sessões; SaveSystem ainda pendente.
+- A conclusão global do tutorial e o uso da âncora de interação são persistidos; a lista individual de prompts antes da conclusão ainda não é armazenada.
 
 
 ## 14. Integração de conclusão e persistência — 2026-11-29
