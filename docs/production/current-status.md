@@ -123,3 +123,11 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Linha aprovada de NEXO registrada com IDs estáveis; avanço por INTERAGIR/CONTINUAR e skip funcional.
 - A simulação é pausada durante o diálogo; a flag de sinal é persistida ao concluir/pular, não ao iniciar.
 - Testes unitários do sequenciador adicionados; validação visual/browser e assets de retrato/voz continuam pendentes.
+
+
+## Menu e controles touch — incremento
+- Menu ganhou acesso ao editor de controles touch.
+- Layout versionado armazena posições normalizadas de cada botão, tamanho e opacidade em LocalStorage separado do save de campanha.
+- Editor oferece arraste, ajuste de escala/opacidade, restaurar padrão, salvar e voltar descartando alterações.
+- Input de gameplay é desativado/limpo durante edição.
+- Joystick analógico/knob, configurações gerais e validação física continuam pendentes.

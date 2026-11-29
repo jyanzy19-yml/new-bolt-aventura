@@ -19,6 +19,7 @@ import { SaveSystem } from './persistence/save-system.js';
 import { CampaignProgress } from './persistence/campaign-progress.js';
 import { DialogueSystem } from './narrative/dialogue-system.js';
 import { W1_L1_NEXO_SIGNAL_DIALOGUE } from './narrative/dialogues/w1-l1-nexo-signal.js';
+import { TouchControlLayout } from './input/touch-control-layout.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -33,6 +34,7 @@ root.innerHTML = `
           <p>O sinal despertou. Sua jornada começa em Cybercore.</p>
           <button class="primary-button" data-command="continue">INICIAR W1-L1</button>
           <button class="secondary-button" data-command="new-game">NOVO JOGO</button>
+          <button class="secondary-button" data-command="controls">PERSONALIZAR CONTROLES</button>
           <small>W1-L1 blockout · geometria e balanceamento provisórios</small>
         </div>
       </div>
@@ -43,6 +45,21 @@ root.innerHTML = `
           <p class="dialogue-line" data-dialogue-line aria-live="polite" aria-atomic="true"></p>
           <button class="primary-button" data-command="dialogue-advance">CONTINUAR</button>
           <button class="secondary-button" data-command="dialogue-skip">PULAR DIÁLOGO</button>
+        </div>
+      </div>
+      <div class="screen-overlay is-hidden" data-screen="controls">
+        <div class="menu-panel controls-editor-panel">
+          <h2>PERSONALIZAR CONTROLES</h2>
+          <p>Arraste os botões para ajustar a posição na tela.</p>
+          <label class="control-setting">Tamanho
+            <input type="range" data-control-size min="0.85" max="1.4" step="0.05" value="1">
+          </label>
+          <label class="control-setting">Opacidade
+            <input type="range" data-control-opacity min="0.35" max="1" step="0.05" value="0.82">
+          </label>
+          <button class="secondary-button" data-command="controls-reset">RESTAURAR PADRÃO</button>
+          <button class="primary-button" data-command="controls-save">SALVAR CONTROLES</button>
+          <button class="secondary-button" data-command="controls-back">VOLTAR</button>
         </div>
       </div>
       <div class="game-topbar">
@@ -87,11 +104,13 @@ root.innerHTML = `
   </main>
 `;
 
+const stage = root.querySelector('.game-stage');
 const canvas = root.querySelector('.game-canvas');
 const status = root.querySelector('.runtime-status');
 const tutorialHint = root.querySelector('[data-tutorial-hint]');
 const inputState = new InputState();
 const input = new BrowserInput(root, inputState);
+const touchLayout = new TouchControlLayout();
 const renderer = new CanvasRenderer(canvas);
 const phaseRegistry = createPhaseRegistry([CYBERCORE_PROTOTYPE_PHASE, W1_L1_BLOCKOUT]);
 const phaseManager = new PhaseManager(phaseRegistry);
@@ -131,8 +150,103 @@ const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
 const completeScreen = root.querySelector('[data-screen="complete"]');
 const dialogueScreen = root.querySelector('[data-screen="dialogue"]');
+const controlsScreen = root.querySelector('[data-screen="controls"]');
+const touchControls = root.querySelector('.touch-controls');
+const controlSizeInput = root.querySelector('[data-control-size]');
+const controlOpacityInput = root.querySelector('[data-control-opacity]');
 const dialogueSpeaker = root.querySelector('[data-dialogue-speaker]');
 const dialogueLine = root.querySelector('[data-dialogue-line]');
+
+let controlsEditorActive = false;
+let draggingControl = null;
+let draggingPointerId = null;
+
+function applyTouchLayout() {
+  const snapshot = touchLayout.getSnapshot();
+  stage.style.setProperty('--control-size', String(snapshot.size));
+  stage.style.setProperty('--control-opacity', String(snapshot.opacity));
+  for (const button of touchControls.querySelectorAll('[data-action]')) {
+    const position = snapshot.positions[button.dataset.action];
+    if (!position) continue;
+    button.style.setProperty('--control-x', `${position.x * 100}%`);
+    button.style.setProperty('--control-y', `${position.y * 100}%`);
+  }
+}
+
+function syncControlEditorInputs() {
+  const snapshot = touchLayout.getSnapshot();
+  controlSizeInput.value = String(snapshot.size);
+  controlOpacityInput.value = String(snapshot.opacity);
+}
+
+function openControlsEditor() {
+  controlsEditorActive = true;
+  paused = true;
+  menu.classList.add('is-hidden');
+  controlsScreen.classList.remove('is-hidden');
+  stage.classList.add('controls-editor-active');
+  input.setEnabled(false);
+  syncControlEditorInputs();
+  applyTouchLayout();
+  status.textContent = 'Arraste cada botão; salve para manter o layout neste dispositivo.';
+}
+
+function closeControlsEditor(saveChanges) {
+  if (saveChanges && !touchLayout.save()) {
+    status.textContent = 'Não foi possível salvar o layout neste dispositivo. As alterações continuam abertas para edição.';
+    return false;
+  }
+  if (!saveChanges) touchLayout.reload();
+  controlsEditorActive = false;
+  draggingControl = null;
+  draggingPointerId = null;
+  controlsScreen.classList.add('is-hidden');
+  stage.classList.remove('controls-editor-active');
+  input.setEnabled(true);
+  applyTouchLayout();
+  menu.classList.remove('is-hidden');
+  status.textContent = saveChanges ? 'Layout de controles salvo.' : 'Edição descartada.';
+  return true;
+}
+
+controlSizeInput.addEventListener('input', () => {
+  touchLayout.setSize(Number(controlSizeInput.value));
+  applyTouchLayout();
+});
+controlOpacityInput.addEventListener('input', () => {
+  touchLayout.setOpacity(Number(controlOpacityInput.value));
+  applyTouchLayout();
+});
+
+touchControls.addEventListener('pointerdown', (event) => {
+  if (!controlsEditorActive) return;
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  event.preventDefault();
+  draggingControl = button.dataset.action;
+  draggingPointerId = event.pointerId;
+  button.setPointerCapture?.(event.pointerId);
+});
+touchControls.addEventListener('pointermove', (event) => {
+  if (!controlsEditorActive || draggingPointerId !== event.pointerId || !draggingControl) return;
+  const bounds = stage.getBoundingClientRect();
+  if (bounds.width <= 0 || bounds.height <= 0) return;
+  touchLayout.setPosition(
+    draggingControl,
+    (event.clientX - bounds.left) / bounds.width,
+    (event.clientY - bounds.top) / bounds.height,
+  );
+  applyTouchLayout();
+});
+function finishControlDrag(event) {
+  if (draggingPointerId !== event.pointerId) return;
+  draggingControl = null;
+  draggingPointerId = null;
+}
+touchControls.addEventListener('pointerup', finishControlDrag);
+touchControls.addEventListener('pointercancel', finishControlDrag);
+touchControls.addEventListener('lostpointercapture', finishControlDrag);
+applyTouchLayout();
 
 let progressWritable = false;
 
@@ -390,6 +504,15 @@ root.addEventListener('click', async (event) => {
   const command = event.target.closest('[data-command]')?.dataset.command;
   if (!command) return;
   if (command === 'continue') await startGame();
+  if (command === 'controls') openControlsEditor();
+  if (command === 'controls-reset' && controlsEditorActive) {
+    touchLayout.reset();
+    syncControlEditorInputs();
+    applyTouchLayout();
+    status.textContent = 'Layout padrão restaurado; pressione SALVAR para confirmar.';
+  }
+  if (command === 'controls-save' && controlsEditorActive) closeControlsEditor(true);
+  if (command === 'controls-back' && controlsEditorActive) closeControlsEditor(false);
   if (command === 'dialogue-advance' && dialogueSystem.isActive()) advanceDialogue();
   if (command === 'dialogue-skip' && dialogueSystem.isActive()) {
     const result = dialogueSystem.skip();

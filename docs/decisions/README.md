@@ -24,3 +24,5 @@ Registre decisões que afetam canon, escopo, tecnologia, arquitetura, plataforma
 4. Não reescrever decisões históricas; criar nova ADR para substituição.
 
 - [ADR-0007 — SaveSystem HTML5 e compatibilidade](ADR-0007-html5-save-system.md)
+
+- [ADR-0008 — Layout touch HTML5](ADR-0008-html5-touch-layout.md)

@@ -202,3 +202,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Trigger inicia overlay e pausa gameplay; botão INTERAGIR touch, CONTINUAR e PULAR funcionam como entradas de diálogo.
 - A flag de sinal só é persistida ao concluir/pular, permitindo repetição se a sessão for encerrada antes da conclusão.
 - Testes adicionados; browser playtest, retrato, voz e cutscene permanecem pendentes.
+
+
+## Editor de controles touch — incremento (29/11/2026)
+- Criado `TouchControlLayout` com schema v1, coordenadas normalizadas, tamanho, opacidade, sanitização e fallback seguro.
+- Menu apresenta editor com arraste individual dos seis botões, sliders de tamanho/opacidade, reset, save e back que descarta alterações.
+- `BrowserInput.setEnabled(false)` limpa estados e bloqueia teclado/touch durante a edição; é reativado ao retornar ao menu.
+- Persistência é independente de CampaignProgress, usando chave localStorage `bolt_aventura_touch_layout_v1`.
+- Limite: botões discretos são reposicionáveis; joystick analógico e knob móvel não estão implementados nesta entrega.

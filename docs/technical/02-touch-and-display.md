@@ -38,3 +38,12 @@ Testar chamada/notificação, troca de app, bloqueio/desbloqueio, pausa, retomad
 
 ## 6. Critério de aprovação
 Controles essenciais funcionam consistentemente em multitouch; layout respeita safe areas; barras e recortes são tratados conforme decisão aprovada; interrupções não causam input fantasma, softlock ou perda de progresso.
+
+
+## 7. Implementação HTML5 — editor de layout touch
+- O runtime atual usa ações lógicas e Pointer Events; os botões discretos podem ser reposicionados por coordenadas normalizadas relativas ao `.game-stage`.
+- O editor ajusta tamanho e opacidade, restaura defaults, salva explicitamente e permite voltar descartando mudanças.
+- O layout fica em LocalStorage separado do progresso de campanha, sob schema v1.
+- Durante a edição, BrowserInput é desativado e limpo; arrastar botões não dispara ações de gameplay.
+- Ações continuam com alvos touch mínimos e safe-area do shell; ergonomia real precisa de playtest em Android físico.
+- **Limite:** joystick analógico/knob, perfis múltiplos, remapeamento e validação de multitouch em dispositivo físico ainda não fazem parte desta entrega.

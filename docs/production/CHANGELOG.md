@@ -121,3 +121,11 @@
 - A linha aprovada “Finalmente encontrei você. Ainda existe uma possibilidade de restaurar tudo.” foi registrada na bíblia narrativa e integrada.
 - A flag de sinal é persistida somente após concluir ou pular o diálogo; encerramento prematuro não marca a fala como vista.
 - Retrato, voz, animação e cutscene continuam pendentes.
+
+
+## 2026-11-29 — Editor de layout dos controles touch
+- Adicionado TouchControlLayout com schema versionado, posições normalizadas por ação, tamanho e opacidade.
+- Menu agora abre editor que permite arrastar botões, ajustar tamanho/opacidade, restaurar padrão, salvar ou descartar alterações.
+- BrowserInput é desativado durante a edição para evitar ações de gameplay fantasma.
+- Dados são salvos separadamente da campanha em LocalStorage; leitura corrompida/indisponível retorna defaults e falha de escrita é comunicada.
+- Joystick analógico/knob não faz parte deste incremento; o layout atual edita botões discretos.

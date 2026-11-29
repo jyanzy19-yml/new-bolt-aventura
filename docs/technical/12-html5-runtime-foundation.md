@@ -55,3 +55,7 @@ PhaseRegistry valida e congela definições. PhaseManager seleciona fase registr
 
 ## Diálogo inicial de NEXO
 O trigger de sinal de W1-L1 inicia `DialogueSystem` com a fala aprovada de NEXO. O overlay pausa o gameplay; o avanço ocorre por ação lógica `interact` (incluindo botão touch) ou botão CONTINUAR. PULAR conclui o mesmo evento e grava a mesma flag narrativa. A flag só é persistida após concluir/pular, permitindo replay se o app fechar antes. Retrato, voz, cutscene e o tutorial de robô mensageiro permanecem pendentes.
+
+
+## Editor de controles touch
+`TouchControlLayout` mantém posições normalizadas por ação, escala e opacidade em um schema independente da campanha. O menu oferece edição por arraste, sliders de tamanho/opacidade, restaurar padrão, salvar e voltar sem salvar. A leitura é tolerante a JSON corrompido/versão desconhecida e cai para defaults; falha de escrita é comunicada sem afirmar persistência. Durante a edição, BrowserInput é desativado e limpo para impedir input de gameplay fantasma. O layout atual reposiciona botões discretos; joystick analógico e knob não fazem parte desta entrega.

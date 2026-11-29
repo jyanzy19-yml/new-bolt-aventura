@@ -23,17 +23,20 @@ const KEY_ACTIONS = new Map([
 ]);
 export class BrowserInput {
   constructor(root, state = new InputState()) {
-    this.root = root; this.state = state; this.pointerActions = new Map();
+    this.root = root; this.state = state; this.pointerActions = new Map(); this.enabled = true;
     this.onKeyDown = (event) => {
+      if (!this.enabled) return;
       const action = KEY_ACTIONS.get(event.code);
       if (!action) return;
       event.preventDefault(); this.state.press(action);
     };
     this.onKeyUp = (event) => {
+      if (!this.enabled) return;
       const action = KEY_ACTIONS.get(event.code);
       if (action) this.state.release(action);
     };
     this.onPointerDown = (event) => {
+      if (!this.enabled) return;
       const button = event.target.closest('[data-action]');
       const action = button?.dataset.action;
       if (!ACTIONS.has(action)) return;
@@ -58,6 +61,10 @@ export class BrowserInput {
     root.addEventListener('lostpointercapture', this.onPointerEnd);
   }
   clear() { this.pointerActions.clear(); this.state.clear(); }
+  setEnabled(value) {
+    this.enabled = Boolean(value);
+    this.clear();
+  }
   dispose() {
     window.removeEventListener('keydown', this.onKeyDown); window.removeEventListener('keyup', this.onKeyUp);
     window.removeEventListener('blur', this.onBlur); document.removeEventListener('visibilitychange', this.onVisibility);

@@ -81,3 +81,60 @@ h1 span { color: #78b9ff; }
   border-color: #8bcfff;
   background: #17436f;
 }
+
+
+/* Persisted, user-editable touch layout. Positions are normalized to the game stage. */
+.touch-controls { inset: 0; display: block; }
+.movement-pad, .action-pad { display: contents; }
+.touch-controls button {
+  position: absolute;
+  left: var(--control-x, 50%);
+  top: var(--control-y, 50%);
+  transform: translate(-50%, -50%);
+  width: calc(64px * var(--control-size, 1));
+  height: calc(60px * var(--control-size, 1));
+  min-width: 56px;
+  min-height: 54px;
+  padding: 4px;
+  opacity: var(--control-opacity, .82);
+}
+.action-pad button:last-child {
+  width: calc(70px * var(--control-size, 1));
+  height: calc(66px * var(--control-size, 1));
+  min-width: 60px;
+  min-height: 58px;
+}
+@media (pointer: coarse) {
+  .touch-controls button { min-width: 64px; min-height: 60px; }
+  .action-pad button:last-child { min-width: 68px; min-height: 64px; }
+}
+.controls-editor-active .touch-controls { z-index: 30; }
+.controls-editor-active [data-screen="controls"] {
+  align-items: start;
+  padding: 10px;
+  background: rgb(4 9 18 / 30%);
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.controls-editor-active .controls-editor-panel {
+  width: min(92%, 360px);
+  max-height: 42%;
+  overflow: auto;
+  padding: 14px;
+  pointer-events: auto;
+}
+.controls-editor-panel h2 { margin: 0 0 8px; font-size: 1rem; }
+.controls-editor-panel p { margin: 0 0 8px; font-size: .76rem !important; }
+.control-setting {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: #c3d5e9;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.control-setting input { width: 100%; accent-color: #78b9ff; }
+.controls-editor-active .touch-controls button { cursor: grab; }
+.controls-editor-active .touch-controls button:active { cursor: grabbing; }

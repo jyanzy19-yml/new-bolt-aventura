@@ -28,7 +28,7 @@ flowchart TD
 |---|---|---|
 | Bootstrap | src/main.js | Menu, canvas, W1-L1 blockout, pausa, retry e coordenação |
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
-| Input | src/input/input-state.js | Press edges por ação, teclado, Pointer Events e cleanup |
+| Input | src/input/input-state.js + touch-control-layout.js | Press edges, multitouch, layout touch normalizado, editor e persistência local |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
 | Campaign | src/campaign/phase-schema.js + phase-registry.js + phase-manager.js | Validação, registry imutável, ativação protegida, transição transacional com prepare/dispose injetáveis e ordem sem fases QA |
 | Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot por overlap com flags persistentes |
