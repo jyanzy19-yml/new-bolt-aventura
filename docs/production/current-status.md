@@ -131,3 +131,5 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - Editor oferece arraste, ajuste de escala/opacidade, restaurar padrão, salvar e voltar descartando alterações.
 - Input de gameplay é desativado/limpo durante edição.
 - Joystick analógico/knob, configurações gerais e validação física continuam pendentes.
+
+- InputState agora mantém referências de fontes independentes; joystick, teclado e múltiplos ponteiros podem coexistir sem liberar ações uns dos outros.

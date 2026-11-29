@@ -20,6 +20,7 @@ import { CampaignProgress } from './persistence/campaign-progress.js';
 import { DialogueSystem } from './narrative/dialogue-system.js';
 import { W1_L1_NEXO_SIGNAL_DIALOGUE } from './narrative/dialogues/w1-l1-nexo-signal.js';
 import { TouchControlLayout } from './input/touch-control-layout.js';
+import { VirtualJoystick } from './input/virtual-joystick.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -89,14 +90,15 @@ root.innerHTML = `
       </div>
       <div class="touch-controls" aria-label="Controles de toque">
         <div class="movement-pad">
-          <button data-action="left" aria-label="Mover para esquerda">◀</button>
-          <button data-action="right" aria-label="Mover para direita">▶</button>
+          <div class="virtual-joystick" data-joystick data-layout-control="joystick" role="application" aria-label="Joystick virtual de movimento">
+            <div class="joystick-base"><div class="joystick-knob"></div></div>
+          </div>
         </div>
         <div class="action-pad">
-          <button data-action="attack" aria-label="Atacar">ATIRAR</button>
-          <button data-action="interact" aria-label="Interagir">INTERAGIR</button>
-          <button data-action="dash" aria-label="Dash">DASH</button>
-          <button data-action="jump" aria-label="Pular">PULAR</button>
+          <button data-action="attack" data-layout-control="attack" aria-label="Atacar">ATIRAR</button>
+          <button data-action="interact" data-layout-control="interact" aria-label="Interagir">INTERAGIR</button>
+          <button data-action="dash" data-layout-control="dash" aria-label="Dash">DASH</button>
+          <button data-action="jump" data-layout-control="jump" aria-label="Pular">PULAR</button>
         </div>
       </div>
     </section>
@@ -152,6 +154,7 @@ const completeScreen = root.querySelector('[data-screen="complete"]');
 const dialogueScreen = root.querySelector('[data-screen="dialogue"]');
 const controlsScreen = root.querySelector('[data-screen="controls"]');
 const touchControls = root.querySelector('.touch-controls');
+const joystick = new VirtualJoystick(touchControls.querySelector('[data-joystick]'), inputState);
 const controlSizeInput = root.querySelector('[data-control-size]');
 const controlOpacityInput = root.querySelector('[data-control-opacity]');
 const dialogueSpeaker = root.querySelector('[data-dialogue-speaker]');
@@ -165,11 +168,11 @@ function applyTouchLayout() {
   const snapshot = touchLayout.getSnapshot();
   stage.style.setProperty('--control-size', String(snapshot.size));
   stage.style.setProperty('--control-opacity', String(snapshot.opacity));
-  for (const button of touchControls.querySelectorAll('[data-action]')) {
-    const position = snapshot.positions[button.dataset.action];
+  for (const control of touchControls.querySelectorAll('[data-layout-control]')) {
+    const position = snapshot.positions[control.dataset.layoutControl];
     if (!position) continue;
-    button.style.setProperty('--control-x', `${position.x * 100}%`);
-    button.style.setProperty('--control-y', `${position.y * 100}%`);
+    control.style.setProperty('--control-x', `${position.x * 100}%`);
+    control.style.setProperty('--control-y', `${position.y * 100}%`);
   }
 }
 
@@ -186,6 +189,7 @@ function openControlsEditor() {
   controlsScreen.classList.remove('is-hidden');
   stage.classList.add('controls-editor-active');
   input.setEnabled(false);
+  joystick.setEnabled(false);
   syncControlEditorInputs();
   applyTouchLayout();
   status.textContent = 'Arraste cada botão; salve para manter o layout neste dispositivo.';
@@ -203,6 +207,7 @@ function closeControlsEditor(saveChanges) {
   controlsScreen.classList.add('is-hidden');
   stage.classList.remove('controls-editor-active');
   input.setEnabled(true);
+  joystick.setEnabled(true);
   applyTouchLayout();
   menu.classList.remove('is-hidden');
   status.textContent = saveChanges ? 'Layout de controles salvo.' : 'Edição descartada.';
@@ -220,12 +225,12 @@ controlOpacityInput.addEventListener('input', () => {
 
 touchControls.addEventListener('pointerdown', (event) => {
   if (!controlsEditorActive) return;
-  const button = event.target.closest('[data-action]');
-  if (!button) return;
+  const control = event.target.closest('[data-layout-control]');
+  if (!control) return;
   event.preventDefault();
-  draggingControl = button.dataset.action;
+  draggingControl = control.dataset.layoutControl;
   draggingPointerId = event.pointerId;
-  button.setPointerCapture?.(event.pointerId);
+  control.setPointerCapture?.(event.pointerId);
 });
 touchControls.addEventListener('pointermove', (event) => {
   if (!controlsEditorActive || draggingPointerId !== event.pointerId || !draggingControl) return;
@@ -323,6 +328,7 @@ function beginDialogue(dialogueId) {
   updateDialoguePresentation();
   dialogueScreen.classList.remove('is-hidden');
   paused = true;
+  joystick.cancel();
   input.clear();
   status.textContent = `${result.dialogue.speakerName} está tentando se comunicar.`;
   return true;
@@ -335,6 +341,7 @@ async function finishDialogue(result) {
   }
   const saved = await persistCampaignProgress();
   paused = false;
+  joystick.cancel();
   input.clear();
   status.textContent = saved
     ? (result.skipped ? 'Comunicação de NEXO registrada.' : 'Mensagem de NEXO recebida.')
@@ -352,12 +359,14 @@ function advanceDialogue() {
 }
 
 function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) {
+  joystick.cancel();
   if (resetCheckpoint) {
     checkpointManager.reset();
     if (progressWritable) campaignProgress.setActiveCheckpoint(activePhase.id, null);
   }
   if (resetNarrative) {
     dialogueSystem.cancel();
+    joystick.cancel();
     dialogueScreen.classList.add('is-hidden');
     narrativeTriggerSystem.reset();
     interactionSystem.reset();
@@ -386,6 +395,7 @@ async function completeActivePhase() {
   if (phaseCompleted) return;
   phaseCompleted = true;
   paused = true;
+  joystick.cancel();
   input.clear();
   let nextLevelId = null;
   if (progressWritable) {
@@ -402,6 +412,7 @@ async function completeActivePhase() {
 function showPause(value) {
   if (phaseCompleted || defeatShown || dialogueSystem.isActive()) return;
   paused = value;
+  if (value) joystick.cancel();
   pauseScreen.classList.toggle('is-hidden', !value);
   status.textContent = value ? 'Jogo pausado.' : 'Explorando Cybercore.';
   if (value) input.clear();
@@ -463,6 +474,7 @@ const loop = new GameLoop({
     if (player.defeated && !defeatShown) {
       defeatShown = true;
       paused = true;
+      joystick.cancel();
       input.clear();
       defeatScreen.classList.remove('is-hidden');
       status.textContent = 'BOLT foi derrotado. Tente novamente no último checkpoint.';
@@ -496,6 +508,7 @@ async function startGame() {
       ? 'W1-L1: mova-se, interaja, pule e experimente o pulo duplo.'
       : 'W1-L1 em modo de teste; save de outra fase permanece preservado.';
   }
+  joystick.cancel();
   input.clear();
   loop.start();
 }
@@ -570,6 +583,7 @@ renderer.render(player, world.platforms, 0, {
 });
 window.addEventListener('pagehide', () => {
   loop.stop();
+  joystick.dispose();
   input.dispose();
   renderer.dispose();
 }, { once: true });

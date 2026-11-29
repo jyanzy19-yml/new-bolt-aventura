@@ -47,3 +47,10 @@ Controles essenciais funcionam consistentemente em multitouch; layout respeita s
 - Durante a edição, BrowserInput é desativado e limpo; arrastar botões não dispara ações de gameplay.
 - Ações continuam com alvos touch mínimos e safe-area do shell; ergonomia real precisa de playtest em Android físico.
 - **Limite:** joystick analógico/knob, perfis múltiplos, remapeamento e validação de multitouch em dispositivo físico ainda não fazem parte desta entrega.
+
+
+### Joystick virtual de movimento
+- A zona esquerda usa joystick virtual de base fixa; o knob acompanha o ponteiro dentro de um raio limitado.
+- O eixo horizontal aplica ações digitais esquerda/direita por deadzone; o eixo vertical não afeta movimento.
+- Pointer capture, pointerup/cancel/lostpointercapture, blur e visibilitychange liberam ações e recentralizam o knob.
+- Joystick e botões podem ser reposicionados pelo editor; o tamanho/opacidade são configuráveis.

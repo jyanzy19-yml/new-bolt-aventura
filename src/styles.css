@@ -138,3 +138,35 @@ h1 span { color: #78b9ff; }
 .control-setting input { width: 100%; accent-color: #78b9ff; }
 .controls-editor-active .touch-controls button { cursor: grab; }
 .controls-editor-active .touch-controls button:active { cursor: grabbing; }
+
+
+.virtual-joystick {
+  position: absolute;
+  left: var(--control-x, 16%);
+  top: var(--control-y, 79%);
+  transform: translate(-50%, -50%);
+  width: min(calc(132px * var(--control-size, 1)), 38vw, 184px);
+  height: min(calc(132px * var(--control-size, 1)), 38vw, 184px);
+  border: 1px solid rgb(166 207 245 / 42%);
+  border-radius: 50%;
+  background: rgb(13 31 51 / 32%);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+.joystick-base { position: absolute; inset: 0; border: 1px solid rgb(166 207 245 / 35%); border-radius: 50%; }
+.joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(calc(58px * var(--control-size, 1)), 18vw, 82px);
+  height: min(calc(58px * var(--control-size, 1)), 18vw, 82px);
+  transform: translate(-50%, -50%);
+  border: 1px solid #a4d9ff;
+  border-radius: 50%;
+  background: rgb(36 99 146 / 88%);
+  box-shadow: 0 4px 14px #0008;
+  pointer-events: none;
+}
+.controls-editor-active .virtual-joystick { cursor: grab; }
+.controls-editor-active .virtual-joystick:active { cursor: grabbing; }

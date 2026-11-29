@@ -91,3 +91,5 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 - Etapa 15 avançou: DialogueSystem de W1-L1 apresenta a fala aprovada de NEXO com IDs estáveis, avanço, skip e persistência da flag após conclusão; cutscene, voz, retrato e sequenciamento completo ainda pendentes.
 
 | 16–17 | Parcial ampliada | Menu Novo Jogo/Continuar/Personalizar Controles; editor de botões touch com posição, tamanho, opacidade, salvar, reset e descarte. UI final, configurações completas e joystick analógico permanecem pendentes. |
+
+- Etapa 17 avançou: joystick virtual com knob móvel, deadzone horizontal, cancelamento seguro e posição editável; o eixo Y/velocidade analógica contínua e ergonomia em dispositivo físico continuam pendentes.

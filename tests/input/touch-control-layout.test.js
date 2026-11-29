@@ -16,8 +16,8 @@ describe('TouchControlLayout', () => {
     const snapshot = layout.getSnapshot();
     expect(snapshot.size).toBe(1);
     expect(snapshot.opacity).toBe(0.82);
-    snapshot.positions.left.x = 0.99;
-    expect(layout.getSnapshot().positions.left.x).toBe(DEFAULT_TOUCH_LAYOUT.positions.left.x);
+    snapshot.positions.joystick.x = 0.99;
+    expect(layout.getSnapshot().positions.joystick.x).toBe(DEFAULT_TOUCH_LAYOUT.positions.joystick.x);
   });
 
   it('clamps positions, size and opacity to safe editable bounds', () => {
@@ -35,12 +35,12 @@ describe('TouchControlLayout', () => {
   it('persists and reloads a customized layout', () => {
     const store = storage();
     const layout = new TouchControlLayout({ storage: store });
-    layout.setPosition('left', 0.18, 0.74);
+    layout.setPosition('joystick', 0.18, 0.74);
     layout.setSize(1.2);
     layout.setOpacity(0.6);
     expect(layout.save()).toBe(true);
     const restored = new TouchControlLayout({ storage: store });
-    expect(restored.getSnapshot().positions.left).toEqual({ x: 0.18, y: 0.74 });
+    expect(restored.getSnapshot().positions.joystick).toEqual({ x: 0.18, y: 0.74 });
     expect(restored.getSnapshot().size).toBe(1.2);
     expect(restored.getSnapshot().opacity).toBe(0.6);
   });

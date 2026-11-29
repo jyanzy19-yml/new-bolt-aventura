@@ -129,3 +129,5 @@
 - BrowserInput é desativado durante a edição para evitar ações de gameplay fantasma.
 - Dados são salvos separadamente da campanha em LocalStorage; leitura corrompida/indisponível retorna defaults e falha de escrita é comunicada.
 - Joystick analógico/knob não faz parte deste incremento; o layout atual edita botões discretos.
+
+- InputState passou a rastrear fontes independentes por ação; multitouch, teclado e joystick não liberam uns aos outros por engano.

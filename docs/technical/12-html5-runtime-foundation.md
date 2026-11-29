@@ -59,3 +59,7 @@ O trigger de sinal de W1-L1 inicia `DialogueSystem` com a fala aprovada de NEXO.
 
 ## Editor de controles touch
 `TouchControlLayout` mantém posições normalizadas por ação, escala e opacidade em um schema independente da campanha. O menu oferece edição por arraste, sliders de tamanho/opacidade, restaurar padrão, salvar e voltar sem salvar. A leitura é tolerante a JSON corrompido/versão desconhecida e cai para defaults; falha de escrita é comunicada sem afirmar persistência. Durante a edição, BrowserInput é desativado e limpo para impedir input de gameplay fantasma. O layout atual reposiciona botões discretos; joystick analógico e knob não fazem parte desta entrega.
+
+
+## Input multi-origem
+InputState mantém referências por origem (tecla física, ponteiro e joystick) para cada ação. Uma ação só deixa de estar held quando todas as origens que a pressionaram liberarem. Isso evita que soltar o joystick cancele uma tecla ainda pressionada, ou que um pointerup libere outro dedo ainda segurando o mesmo botão. Press edge é emitido apenas na transição global de não pressionado para pressionado.

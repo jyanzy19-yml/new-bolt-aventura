@@ -210,3 +210,5 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - `BrowserInput.setEnabled(false)` limpa estados e bloqueia teclado/touch durante a edição; é reativado ao retornar ao menu.
 - Persistência é independente de CampaignProgress, usando chave localStorage `bolt_aventura_touch_layout_v1`.
 - Limite: botões discretos são reposicionáveis; joystick analógico e knob móvel não estão implementados nesta entrega.
+
+- InputState agora rastreia fontes independentes por ação (teclas, pointer IDs e joystick); liberar uma fonte não cancela outra ainda ativa. Testes cobrem coexistência de teclado e joystick.

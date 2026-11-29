@@ -1,19 +1,39 @@
 const ACTIONS = new Set(['left', 'right', 'jump', 'dash', 'attack', 'interact']);
 export class InputState {
-  constructor() { this.held = new Set(); this.pressed = new Set(); }
-  press(action) {
-    if (!ACTIONS.has(action)) return;
-    if (!this.held.has(action)) this.pressed.add(action);
-    this.held.add(action);
+  constructor() {
+    this.held = new Set();
+    this.pressed = new Set();
+    this.heldSources = new Map();
   }
-  release(action) { if (ACTIONS.has(action)) this.held.delete(action); }
+  press(action, source = 'default') {
+    if (!ACTIONS.has(action)) return;
+    let sources = this.heldSources.get(action);
+    if (!sources) {
+      sources = new Set();
+      this.heldSources.set(action, sources);
+    }
+    const wasHeld = sources.size > 0;
+    sources.add(source);
+    this.held.add(action);
+    if (!wasHeld && sources.size > 0) this.pressed.add(action);
+  }
+  release(action, source = 'default') {
+    if (!ACTIONS.has(action)) return;
+    const sources = this.heldSources.get(action);
+    if (!sources) return;
+    sources.delete(source);
+    if (sources.size === 0) {
+      this.heldSources.delete(action);
+      this.held.delete(action);
+    }
+  }
   isHeld(action) { return this.held.has(action); }
   wasPressed(action) { return this.pressed.has(action); }
   consumePressed(action = null) {
     if (action) this.pressed.delete(action);
     else this.pressed.clear();
   }
-  clear() { this.held.clear(); this.pressed.clear(); }
+  clear() { this.held.clear(); this.pressed.clear(); this.heldSources.clear(); }
 }
 const KEY_ACTIONS = new Map([
   ['ArrowLeft', 'left'], ['KeyA', 'left'], ['ArrowRight', 'right'], ['KeyD', 'right'],
@@ -28,12 +48,12 @@ export class BrowserInput {
       if (!this.enabled) return;
       const action = KEY_ACTIONS.get(event.code);
       if (!action) return;
-      event.preventDefault(); this.state.press(action);
+      event.preventDefault(); this.state.press(action, `keyboard:${event.code}`);
     };
     this.onKeyUp = (event) => {
       if (!this.enabled) return;
       const action = KEY_ACTIONS.get(event.code);
-      if (action) this.state.release(action);
+      if (action) this.state.release(action, `keyboard:${event.code}`);
     };
     this.onPointerDown = (event) => {
       if (!this.enabled) return;
@@ -41,13 +61,13 @@ export class BrowserInput {
       const action = button?.dataset.action;
       if (!ACTIONS.has(action)) return;
       event.preventDefault(); button.setPointerCapture?.(event.pointerId);
-      this.pointerActions.set(event.pointerId, action); this.state.press(action);
+      this.pointerActions.set(event.pointerId, action); this.state.press(action, `pointer:${event.pointerId}`);
     };
     this.onPointerEnd = (event) => {
       const action = this.pointerActions.get(event.pointerId);
       if (!action) return;
       this.pointerActions.delete(event.pointerId);
-      if (![...this.pointerActions.values()].includes(action)) this.state.release(action);
+      this.state.release(action, `pointer:${event.pointerId}`);
     };
     this.onBlur = () => this.clear();
     this.onVisibility = () => { if (document.hidden) this.clear(); };

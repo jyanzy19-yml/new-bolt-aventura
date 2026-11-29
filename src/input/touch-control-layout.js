@@ -1,13 +1,12 @@
 const STORAGE_KEY = 'bolt_aventura_touch_layout_v1';
-const ACTIONS = Object.freeze(['left', 'right', 'attack', 'interact', 'dash', 'jump']);
+const ACTIONS = Object.freeze(['joystick', 'attack', 'interact', 'dash', 'jump']);
 
 export const DEFAULT_TOUCH_LAYOUT = Object.freeze({
   schemaVersion: 1,
   size: 1,
   opacity: 0.82,
   positions: Object.freeze({
-    left: Object.freeze({ x: 0.12, y: 0.80 }),
-    right: Object.freeze({ x: 0.23, y: 0.80 }),
+    joystick: Object.freeze({ x: 0.22, y: 0.75 }),
     attack: Object.freeze({ x: 0.68, y: 0.82 }),
     interact: Object.freeze({ x: 0.58, y: 0.66 }),
     dash: Object.freeze({ x: 0.80, y: 0.66 }),

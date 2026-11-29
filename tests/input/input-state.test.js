@@ -22,6 +22,24 @@ describe('InputState', () => {
     input.consumePressed('interact');
     expect(input.wasPressed('interact')).toBe(false);
   });
+  it('keeps an action held until every independent input source releases it', () => {
+    const input = new InputState();
+    input.press('left', 'keyboard:KeyA');
+    input.press('left', 'virtual-joystick');
+    input.release('left', 'virtual-joystick');
+    expect(input.isHeld('left')).toBe(true);
+    input.release('left', 'keyboard:KeyA');
+    expect(input.isHeld('left')).toBe(false);
+  });
+  it('does not create a second press edge when another source already holds the action', () => {
+    const input = new InputState();
+    input.press('jump', 'keyboard:Space');
+    input.consumePressed('jump');
+    input.press('jump', 'pointer:7');
+    expect(input.wasPressed('jump')).toBe(false);
+    input.release('jump', 'keyboard:Space');
+    expect(input.isHeld('jump')).toBe(true);
+  });
   it('clears held and pressed actions on lifecycle loss', () => {
     const input = new InputState(); input.press('left'); input.clear();
     expect(input.isHeld('left')).toBe(false); expect(input.wasPressed('left')).toBe(false);
