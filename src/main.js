@@ -46,6 +46,13 @@ root.innerHTML = `
           <button class="secondary-button" data-command="restart">REINICIAR TESTE</button>
         </div>
       </div>
+      <div class="screen-overlay is-hidden" data-screen="complete">
+        <div class="menu-panel compact-panel">
+          <h2>FASE CONCLUÍDA</h2>
+          <p>O primeiro ponto de sincronização de Cybercore foi ativado.</p>
+          <button class="primary-button" data-command="replay-phase">REJOGAR W1-L1</button>
+        </div>
+      </div>
       <div class="screen-overlay is-hidden" data-screen="defeat">
         <div class="menu-panel compact-panel">
           <h2>BOLT DERROTADO</h2>
@@ -107,9 +114,11 @@ let pistol = createChronoPistol();
 let paused = true;
 let started = false;
 let defeatShown = false;
+let phaseCompleted = false;
 const menu = root.querySelector('[data-screen="menu"]');
 const pauseScreen = root.querySelector('[data-screen="pause"]');
 const defeatScreen = root.querySelector('[data-screen="defeat"]');
+const completeScreen = root.querySelector('[data-screen="complete"]');
 
 let progressWritable = false;
 
@@ -195,11 +204,31 @@ function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) 
   projectiles = [];
   pistol = createChronoPistol();
   defeatShown = false;
+  phaseCompleted = false;
   defeatScreen.classList.add('is-hidden');
+  completeScreen.classList.add('is-hidden');
   if (progressWritable && (resetCheckpoint || resetNarrative)) void persistCampaignProgress();
 }
 
+async function completeActivePhase() {
+  if (phaseCompleted) return;
+  phaseCompleted = true;
+  paused = true;
+  input.clear();
+  let nextLevelId = null;
+  if (progressWritable) {
+    const result = campaignProgress.completeLevel(activePhase.id);
+    nextLevelId = result.nextLevelId;
+  }
+  const saved = await persistCampaignProgress();
+  completeScreen.classList.remove('is-hidden');
+  status.textContent = saved
+    ? (nextLevelId ? `W1-L1 concluída. Próxima fase desbloqueada: ${nextLevelId}.` : 'W1-L1 concluída e progresso salvo. A próxima fase ainda não está disponível neste protótipo.')
+    : 'W1-L1 concluída nesta sessão. O progresso não pôde ser salvo neste dispositivo.';
+}
+
 function showPause(value) {
+  if (phaseCompleted || defeatShown) return;
   paused = value;
   pauseScreen.classList.toggle('is-hidden', !value);
   status.textContent = value ? 'Jogo pausado.' : 'Explorando Cybercore.';
@@ -238,6 +267,9 @@ const loop = new GameLoop({
           if (saved) status.textContent = 'Checkpoint ativado e progresso salvo.';
         });
       } else status.textContent = 'Checkpoint ativado nesta sessão; save anterior foi preservado sem alterações.';
+
+      // The W1-L1 blueprint defines the first synchronization point as its completion gate.
+      if (!phaseCompleted) void completeActivePhase();
     }
     for (const enemy of enemies) updatePatrolEnemy(enemy, delta);
     for (const enemy of enemies) {
@@ -301,11 +333,18 @@ root.addEventListener('click', async (event) => {
     resetSession({ resetCheckpoint: true, resetNarrative: true });
     await startGame();
   }
-  if (command === 'pause' && started && !defeatShown) showPause(true);
+  if (command === 'pause' && started && !defeatShown && !phaseCompleted) showPause(true);
   if (command === 'resume' && started) showPause(false);
   if (command === 'restart' && started) {
     resetSession({ resetCheckpoint: true, resetNarrative: true });
     showPause(false);
+  }
+  if (command === 'replay-phase' && started) {
+    resetSession({ resetCheckpoint: true, resetNarrative: true });
+    phaseCompleted = false;
+    completeScreen.classList.add('is-hidden');
+    paused = false;
+    status.textContent = 'Reiniciando W1-L1.';
   }
   if (command === 'retry' && started) {
     resetSession();
@@ -315,7 +354,7 @@ root.addEventListener('click', async (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
-  if ((event.code === 'Escape' || event.code === 'KeyP') && started && !defeatShown) {
+  if ((event.code === 'Escape' || event.code === 'KeyP') && started && !defeatShown && !phaseCompleted) {
     event.preventDefault();
     showPause(!paused);
   }

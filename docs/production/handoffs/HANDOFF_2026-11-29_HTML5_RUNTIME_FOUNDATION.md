@@ -162,3 +162,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - `readRaw()` agora consulta IndexedDB e localStorage e reconcilia as duas cópias por versão do envelope e timestamp.
 - Cópia válida prevalece sobre cópia corrompida; versão futura prevalece sobre envelope antigo para evitar downgrade silencioso.
 - Testes adicionados para divergência, corrupção e schema futuro.
+
+
+## W1-L1 — gate de conclusão no abrigo (29/11/2026)
+- O checkpoint definido no abrigo agora é o gate de conclusão do blockout, conforme a ficha de design W1-L1.
+- Na ativação: CampaignProgress conclui W1-L1, limpa checkpoint ativo, tenta persistir e apresenta overlay de conclusão.
+- A tela oferece replay. Não há CTA para W1-L2 porque ela não está registrada nesta unidade; PhaseManager/CampaignProgress não inventam fases.
+- Testes de CampaignProgress cobrem progressão e última fase. A interação visual do overlay ainda depende de browser playtest.

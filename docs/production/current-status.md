@@ -84,3 +84,10 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - A leitura do SaveSystem compara IndexedDB e localStorage; envelopes válidos são ordenados por versão de schema e timestamp, evitando leitura de cópia obsoleta quando um backend falha parcialmente.
 - Um envelope de versão futura não é mascarado por cópia antiga do outro backend.
 - Testes unitários adicionados; a execução CI da cabeça atual determinará a validação de código.
+
+
+## Conclusão de W1-L1 — incremento runtime
+- A ativação do checkpoint no abrigo conclui W1-L1, atualiza `completed_level_ids`, limpa checkpoint ativo e persiste o estado.
+- A tela de conclusão permite rejogar W1-L1. Próxima fase só será apresentada quando registrada no PhaseRegistry; atualmente W1-L2 não está presente nesta branch.
+- Testes de domínio CampaignProgress cobrem desbloqueio, última fase, IDs desconhecidos e preservação de root state; CI de runtime da cabeça resultante será registrada.
+- Não há validação visual/browser ou Android físico.

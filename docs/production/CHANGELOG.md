@@ -85,3 +85,10 @@
 - SaveSystem agora compara as cópias em IndexedDB e localStorage, selecionando o envelope válido mais recente em vez de aceitar cegamente a primeira leitura.
 - Versões futuras têm precedência sobre cópias antigas para evitar downgrade silencioso de dados.
 - Testes cobrem divergência de timestamps, fallback válido após corrupção e preservação de schema futuro.
+
+
+## 2026-11-29 — Conclusão jogável de W1-L1
+- Ativar o ponto de sincronização no abrigo agora conclui a fase e persiste o nível concluído.
+- Adicionada tela de conclusão com opção de rejogar W1-L1; a UI não oferece W1-L2 enquanto essa fase não estiver registrada.
+- O fluxo limpa o checkpoint ativo ao concluir e preserva o estado salvo anterior por backup.
+- Critério baseado na ficha de design W1-L1; validação visual e Android ainda pendentes.

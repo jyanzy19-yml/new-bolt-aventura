@@ -60,7 +60,7 @@ O tipo de recompensa, conteúdo exato do registro, flag persistente e localizaç
 
 ## 7. Checkpoint e progressão
 
-O primeiro ponto de sincronização fica no abrigo de manutenção. O ID persistente deve ser definido antes de integrar CampaignProgress/SaveSystem; não reutilizar o ID do checkpoint de protótipo técnico. A conclusão de W1-L1 deve registrar o ID `W1-L1` e encaminhar para W1-L2 somente quando a fase seguinte estiver realmente disponível.
+O primeiro ponto de sincronização fica no abrigo de manutenção. O blockout HTML5 utiliza atualmente `cybercore_w1_l1_sync_checkpoint` como ID técnico persistido; ele permanece provisório até validação final, e qualquer renomeação exige migração. A ativação do ponto conclui W1-L1 e registra o ID `W1-L1`; W1-L2 só pode ser desbloqueada quando estiver registrada e executável.
 
 ## 8. Critérios de aceitação do blockout
 
@@ -101,9 +101,10 @@ O primeiro ponto de sincronização fica no abrigo de manutenção. O ID persist
 - Dados em `src/campaign/phases/w1-l1-blockout.js`; o runtime carrega este blockout como W1-L1.
 - Quatro segmentos e a seção vertical curta estão representados por geometria AABB provisória; medidas não são canon nem foram calibradas por playtest.
 - Um patrulheiro genérico aparece em rota superior opcional com parâmetros reduzidos de protótipo. Não é ainda a unidade de manutenção defeituosa final.
-- O checkpoint no abrigo tem ID técnico provisório e respawn in-memory; SaveSystem ainda não persiste o progresso.
+- O checkpoint no abrigo usa o ID técnico provisório `cybercore_w1_l1_sync_checkpoint`, com respawn restaurável via CampaignProgress/SaveSystem.
+- A ativação do checkpoint aciona a conclusão de W1-L1, grava o nível concluído e mostra a tela de fase concluída; o protótipo não anuncia W1-L2 enquanto ela não estiver registrada.
 - Limite de queda leva à derrota e o retry retorna ao checkpoint ativo.
-- **Pendentes:** sinal/diálogo de NEXO, interação, compartimento diagnóstico, contrato final do inimigo, conclusão de fase, assets e validação visual/touch Android.
+- **Pendentes:** diálogo/cutscene de NEXO, conteúdo final da interação, compartimento diagnóstico, contrato final do inimigo, assets e validação visual/touch Android.
 
 
 ## 12. Gatilho de NEXO
@@ -115,3 +116,11 @@ O blockout possui o evento one-shot `nexo-fragmented-signal`, ativado quando BOL
 - InteractionSystem usa uma âncora genérica de teste na câmara inicial, ativada por E ou botão INTERAGIR, uma vez por execução da fase.
 - A âncora está marcada como não canônica e seu conteúdo está pendente; ela não define ainda terminal, NPC, recompensa ou diálogo.
 - O histórico de prompts/interações não é persistido entre sessões; SaveSystem ainda pendente.
+
+
+## 14. Integração de conclusão e persistência — 2026-11-29
+- O abrigo de manutenção é o gate de conclusão do blockout: ao ativar o checkpoint, W1-L1 é marcada como concluída.
+- CampaignProgress grava `completed_level_ids`, limpa o checkpoint ativo e encaminha para a próxima fase somente se ela existir na ordem registrada.
+- Como W1-L2 não está registrada no PhaseRegistry desta unidade, a UI informa que a próxima fase ainda não está disponível e oferece rejogar W1-L1.
+- A tela de conclusão e o fluxo de replay estão implementados no runtime; validação visual/browser/Android continua pendente.
+- O ID de checkpoint atual ainda é técnico/provisório; renomeação futura exige migração de save.
