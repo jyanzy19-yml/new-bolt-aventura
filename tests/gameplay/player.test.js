@@ -60,7 +60,7 @@ describe('player movement and damage', () => {
     expect(player.vy).toBeLessThan(0);
   });
   it('buffers a jump shortly before landing and executes it on the next tick', () => {
-    const player = createPlayer(10, 50); player.vy = 200;
+    const player = createPlayer(10, 50); player.vy = 200; player.airJumpsRemaining = 0;
     updatePlayer(player, 1 / 60, input({ pressed: ['jump'] }), floor);
     expect(player.jumpBufferRemaining).toBeGreaterThan(0);
     updatePlayer(player, 1 / 60, input(), floor);
