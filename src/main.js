@@ -21,6 +21,7 @@ import { DialogueSystem } from './narrative/dialogue-system.js';
 import { W1_L1_NEXO_SIGNAL_DIALOGUE } from './narrative/dialogues/w1-l1-nexo-signal.js';
 import { clampNormalizedControlCenter, TouchControlLayout } from './input/touch-control-layout.js';
 import { VirtualJoystick } from './input/virtual-joystick.js';
+import { CosmeticSystem } from './progression/cosmetic-system.js';
 
 const root = document.querySelector('#app');
 if (!root) throw new Error('Elemento raiz #app não encontrado.');
@@ -36,6 +37,7 @@ root.innerHTML = `
           <button class="primary-button" data-command="continue">INICIAR W1-L1</button>
           <button class="secondary-button" data-command="new-game">NOVO JOGO</button>
           <button class="secondary-button" data-command="controls">PERSONALIZAR CONTROLES</button>
+          <button class="secondary-button" data-command="cosmetics">APARÊNCIA</button>
           <small>W1-L1 blockout · geometria e balanceamento provisórios</small>
         </div>
       </div>
@@ -61,6 +63,14 @@ root.innerHTML = `
           <button class="secondary-button" data-command="controls-reset">RESTAURAR PADRÃO</button>
           <button class="primary-button" data-command="controls-save">SALVAR CONTROLES</button>
           <button class="secondary-button" data-command="controls-back">VOLTAR</button>
+        </div>
+      </div>
+      <div class="screen-overlay is-hidden" data-screen="cosmetics">
+        <div class="menu-panel cosmetics-panel">
+          <h2>APARÊNCIA DE BOLT</h2>
+          <p>Paletas provisórias. As artes finais das skins serão integradas posteriormente.</p>
+          <div class="cosmetics-grid" data-cosmetics-grid></div>
+          <button class="secondary-button" data-command="cosmetics-back">VOLTAR</button>
         </div>
       </div>
       <div class="game-topbar">
@@ -125,6 +135,7 @@ const dialogueSystem = new DialogueSystem([W1_L1_NEXO_SIGNAL_DIALOGUE]);
 const interactionSystem = new InteractionSystem(activePhase.interactables);
 const tutorialSystem = new TutorialSystem(activePhase.tutorialPrompts);
 const campaignProgress = new CampaignProgress(new SaveSystem(), () => phaseManager.getPhaseOrder());
+const cosmeticSystem = new CosmeticSystem(campaignProgress);
 const world = { width: activePhase.bounds.width, platforms: activePhase.platforms };
 
 function createEnemyRoster() {
@@ -157,6 +168,8 @@ const touchControls = root.querySelector('.touch-controls');
 const joystick = new VirtualJoystick(touchControls.querySelector('[data-joystick]'), inputState);
 const controlSizeInput = root.querySelector('[data-control-size]');
 const controlOpacityInput = root.querySelector('[data-control-opacity]');
+const cosmeticsScreen = root.querySelector('[data-screen="cosmetics"]');
+const cosmeticsGrid = root.querySelector('[data-cosmetics-grid]');
 const dialogueSpeaker = root.querySelector('[data-dialogue-speaker]');
 const dialogueLine = root.querySelector('[data-dialogue-line]');
 
@@ -276,11 +289,15 @@ async function initializeCampaignProgress() {
     const phaseAvailable = state.current_level_id === activePhase.id;
     phaseCompleted = phaseAvailable && state.completed_level_ids.includes(activePhase.id);
     progressWritable = phaseAvailable && !(loadMeta.source === 'default' && loadMeta.warnings.length > 0);
+    const newlyUnlockedCosmetics = cosmeticSystem.refreshUnlocks();
+    applySelectedCosmetic();
+    if (newlyUnlockedCosmetics.length > 0 && progressWritable) await persistCampaignProgress();
 
     if (phaseAvailable) {
       if (state.active_checkpoint_id && checkpointManager.restoreCheckpoint(state.active_checkpoint_id)) {
         const spawn = checkpointManager.getRespawnPoint();
         player = createPlayer(spawn.x, spawn.y);
+        applySelectedCosmetic();
       }
       if (state.narrative_flags.w1_l1_nexo_signal_seen) {
         narrativeTriggerSystem.markFired('w1-l1-nexo-fragmented-signal-01');
@@ -326,6 +343,44 @@ async function persistCampaignProgress() {
     status.textContent = 'Não foi possível salvar neste dispositivo. O gameplay continuará sem persistência.';
     return false;
   }
+}
+
+function applySelectedCosmetic() {
+  if (player) player.cosmeticPalette = cosmeticSystem.getSelectedPalette();
+}
+
+function renderCosmetics() {
+  cosmeticsGrid.replaceChildren();
+  for (const item of cosmeticSystem.getCatalog()) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `cosmetic-card${item.selected ? ' is-selected' : ''}`;
+    card.dataset.command = 'select-cosmetic';
+    card.dataset.cosmeticId = item.id;
+    card.disabled = !item.unlocked;
+    const swatch = document.createElement('span');
+    swatch.className = 'cosmetic-swatch';
+    swatch.style.setProperty('--skin-body', item.palette.body);
+    swatch.style.setProperty('--skin-head', item.palette.head);
+    swatch.style.setProperty('--skin-core', item.palette.core);
+    const name = document.createElement('strong');
+    name.textContent = item.name;
+    const requirement = document.createElement('small');
+    requirement.textContent = item.unlocked ? (item.selected ? 'EQUIPADA' : 'DESBLOQUEADA') : item.unlockLabel;
+    card.append(swatch, name, requirement);
+    cosmeticsGrid.append(card);
+  }
+}
+
+function openCosmeticsScreen() {
+  menu.classList.add('is-hidden');
+  cosmeticsScreen.classList.remove('is-hidden');
+  renderCosmetics();
+}
+
+function closeCosmeticsScreen() {
+  cosmeticsScreen.classList.add('is-hidden');
+  menu.classList.remove('is-hidden');
 }
 
 function updateDialoguePresentation() {
@@ -393,6 +448,7 @@ function resetSession({ resetCheckpoint = false, resetNarrative = false } = {}) 
   }
   const spawn = checkpointManager.getRespawnPoint();
   player = createPlayer(spawn.x, spawn.y);
+  applySelectedCosmetic();
   enemies = createEnemyRoster();
   projectiles = [];
   pistol = createChronoPistol();
@@ -538,6 +594,24 @@ root.addEventListener('click', async (event) => {
   }
   if (command === 'controls-save' && controlsEditorActive) closeControlsEditor(true);
   if (command === 'controls-back' && controlsEditorActive) closeControlsEditor(false);
+  if (command === 'cosmetics') {
+    await saveLoadPromise;
+    openCosmeticsScreen();
+  }
+  if (command === 'cosmetics-back') closeCosmeticsScreen();
+  if (command === 'select-cosmetic') {
+    const card = event.target.closest('[data-cosmetic-id]');
+    const cosmeticId = card?.dataset.cosmeticId;
+    if (cosmeticSystem.select(cosmeticId)) {
+      applySelectedCosmetic();
+      renderCosmetics();
+      if (progressWritable) {
+        void persistCampaignProgress().then((saved) => {
+          status.textContent = saved ? 'Aparência selecionada e salva.' : 'Aparência aplicada nesta sessão; não foi possível salvar.';
+        });
+      } else status.textContent = 'Aparência aplicada nesta sessão; save de outra fase foi preservado.';
+    }
+  }
   if (command === 'dialogue-advance' && dialogueSystem.isActive()) advanceDialogue();
   if (command === 'dialogue-skip' && dialogueSystem.isActive()) {
     const result = dialogueSystem.skip();

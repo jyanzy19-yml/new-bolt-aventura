@@ -1,3 +1,5 @@
+import { DEFAULT_BOLT_PALETTE } from './bolt-palette.js';
+
 const VIRTUAL_WIDTH = 960;
 const VIRTUAL_HEIGHT = 540;
 
@@ -90,11 +92,12 @@ export class CanvasRenderer {
   drawBolt(ctx, player, elapsedSeconds) {
     const bob = player.grounded ? Math.sin(elapsedSeconds * 12) * 1.2 : 0;
     const x = player.x; const y = player.y + bob;
-    ctx.fillStyle = '#a9c6df'; ctx.fillRect(x + 4, y + 12, 26, 28);
-    ctx.fillStyle = '#d8e8f5'; ctx.fillRect(x + 7, y + 2, 22, 18);
-    ctx.fillStyle = '#102b48'; ctx.fillRect(x + (player.facing > 0 ? 20 : 9), y + 8, 5, 5);
-    ctx.fillStyle = '#61c9ff'; ctx.fillRect(x + (player.facing > 0 ? 22 : 7), y + 24, 5, 5);
-    ctx.fillStyle = '#7698b7'; ctx.fillRect(x + 5, y + 39, 9, 7); ctx.fillRect(x + 21, y + 39, 9, 7);
+    const palette = player.cosmeticPalette ?? DEFAULT_BOLT_PALETTE;
+    ctx.fillStyle = palette.body; ctx.fillRect(x + 4, y + 12, 26, 28);
+    ctx.fillStyle = palette.head; ctx.fillRect(x + 7, y + 2, 22, 18);
+    ctx.fillStyle = palette.eye; ctx.fillRect(x + (player.facing > 0 ? 20 : 9), y + 8, 5, 5);
+    ctx.fillStyle = palette.core; ctx.fillRect(x + (player.facing > 0 ? 22 : 7), y + 24, 5, 5);
+    ctx.fillStyle = palette.feet; ctx.fillRect(x + 5, y + 39, 9, 7); ctx.fillRect(x + 21, y + 39, 9, 7);
   }
   dispose() { this.resizeObserver.disconnect(); }
 }

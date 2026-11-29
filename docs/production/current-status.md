@@ -146,3 +146,10 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 - CodeQL #46296190533: em execução na última consulta.
 - Editor touch com layout versionado, arraste, size/opacity, reset/save/back, joystick virtual e clamp dinâmico de área.
 - InputState rastreia fontes independentes; joystick, teclado e multitouch não liberam ações de outras fontes.
+
+
+## Progressão cosmética — incremento
+- Catálogo de nove paletas implementado: uma inicial, sete vinculadas aos fragmentos e uma recompensa pós-jogo do Arquiteto.
+- Menu de aparência permite selecionar cosméticos desbloqueados; seleção é persistida no CampaignProgress.
+- CanvasRenderer aplica a paleta ao Bolt em runtime; nomes e cores continuam provisórios e não representam arte final.
+- Desbloqueios são atualizados ao carregar progresso; a integração com eventos reais de coleta de fragmentos ainda depende do sistema de fragmentos.

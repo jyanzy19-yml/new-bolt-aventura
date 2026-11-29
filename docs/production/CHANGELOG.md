@@ -135,3 +135,11 @@
 - Posições do joystick e botões agora são limitadas pelas dimensões reais do alvo e do stage, evitando que controles grandes sejam parcialmente arrastados para fora de telas estreitas.
 
 - Reaplicação automática do layout em resize, com novo clamp para viewport e dimensões dos controles.
+
+
+## 2026-11-29 — Catálogo de nove cosméticos
+- Criado catálogo com nove paletas: original, sete vinculadas aos fragmentos dos mundos e uma pós-jogo do Arquiteto.
+- CosmeticSystem valida seleção, desbloqueia paletas conforme fragments/architect_defeated e persiste seleção via CampaignProgress.
+- CanvasRenderer aplica paleta selecionada ao corpo, cabeça, olho, núcleo e pés de Bolt.
+- Menu ganhou tela de aparência com nove cards, requisitos de desbloqueio e seleção.
+- Nomes e cores são provisórios; arte/sprites finais e integração com pickups de fragmento permanecem pendentes.

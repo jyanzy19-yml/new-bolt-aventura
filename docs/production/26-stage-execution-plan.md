@@ -93,3 +93,5 @@ Nenhuma etapa está declarada concluída em qualidade de produção. A aprovaç�
 | 16–17 | Parcial ampliada | Menu Novo Jogo/Continuar/Personalizar Controles; editor de botões touch com posição, tamanho, opacidade, salvar, reset e descarte. UI final, configurações completas e joystick analógico permanecem pendentes. |
 
 - Etapa 17 avançou: joystick virtual com knob móvel, deadzone horizontal, cancelamento seguro e posição editável; o eixo Y/velocidade analógica contínua e ergonomia em dispositivo físico continuam pendentes.
+
+| 18 | Parcial | Catálogo de nove paletas, condições de desbloqueio por fragmento/pós-jogo, seleção persistida e tint no CanvasRenderer; sprites finais, preview animado e integração com coleta de fragmentos pendentes. |

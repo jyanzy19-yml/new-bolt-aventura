@@ -66,3 +66,7 @@ InputState mantém referências por origem (tecla física, ponteiro e joystick) 
 
 
 O editor também calcula limites dinâmicos a partir do tamanho real de cada controle e do viewport lógico do stage; o centro do alvo é limitado para manter o controle dentro da área visível ao redimensionar ou arrastar em telas pequenas.
+
+
+## Cosméticos e paletas de Bolt
+O catálogo contém nove IDs estáveis: uma paleta padrão, sete paletas associadas aos fragmentos dos mundos e uma paleta pós-jogo condicionada à derrota do Arquiteto. `CosmeticSystem` lê e atualiza `unlocked_cosmetics`/`selected_cosmetic` dentro de CampaignProgress; seleção é persistida no mesmo root state da campanha. O CanvasRenderer consome a paleta selecionada ao desenhar o player. Os nomes e cores são placeholders de produção; não substituem sprites/skins finais. Os IDs de fragmento são chaves técnicas estáveis e devem ser alinhados ao sistema definitivo de coleta.

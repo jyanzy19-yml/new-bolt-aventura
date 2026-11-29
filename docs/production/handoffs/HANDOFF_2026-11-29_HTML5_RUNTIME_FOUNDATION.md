@@ -224,3 +224,11 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - Documentação #46296190691: SUCCESS.
 - CodeQL #46296190533: em execução na última consulta.
 - O CI anterior #46296115614 também confirmou 108/108 testes e CodeQL SUCCESS para o commit b59d3ea; a cabeça f477 adicionou resize e documentação.
+
+
+## Cosméticos — catálogo e seleção (29/11/2026)
+- Criados `cosmetic-catalog.js` e `CosmeticSystem`, com nove IDs estáveis: padrão, sete skins vinculadas aos fragmentos e uma recompensa pós-jogo.
+- Menu ganhou tela de aparência com cards, swatches, estado bloqueado/desbloqueado/equipado e requisito de cada paleta.
+- Seleção atualiza `selected_cosmetic` em CampaignProgress e persiste no root state; desbloqueios são reconciliados no load.
+- CanvasRenderer desenha Bolt usando palette body/head/eye/core/feet.
+- Limites: paletas e nomes provisórios, sem spritesheets/arte final; coleta de fragmentos ainda não conectada ao desbloqueio.

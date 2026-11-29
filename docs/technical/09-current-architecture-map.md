@@ -9,6 +9,10 @@ flowchart TD
   HTML[index.html / #app] --> MAIN[src/main.js]
   MAIN --> PHASE[PhaseManager / PhaseRegistry]
   MAIN --> INPUT[BrowserInput / InputState]
+  INPUT --> JOYSTICK[VirtualJoystick / TouchControlLayout]
+  MAIN --> COSMETIC[CosmeticSystem]
+  COSMETIC --> CAMPAIGN[CampaignProgress / SaveSystem]
+  COSMETIC --> PALETTE[Bolt palette]
   MAIN --> LOOP[GameLoop]
   LOOP --> CLOCK[FixedStepClock]
   LOOP --> SIM[updatePlayer]
@@ -28,7 +32,7 @@ flowchart TD
 |---|---|---|
 | Bootstrap | src/main.js | Menu, canvas, W1-L1 blockout, pausa, retry e coordenação |
 | Clock | src/core/fixed-step-clock.js | Passo fixo, delta limitado e catch-up |
-| Input | src/input/input-state.js + virtual-joystick.js + touch-control-layout.js | Press edges, multitouch, layout touch normalizado, editor e persistência local |
+| Input | src/input/input-state.js + virtual-joystick.js + touch-control-layout.js | Fontes independentes, multitouch, joystick com knob, editor e layout persistente |
 | Loop | src/engine/game-loop.js | Updates em ticks e render |
 | Campaign | src/campaign/phase-schema.js + phase-registry.js + phase-manager.js | Validação, registry imutável, ativação protegida, transição transacional com prepare/dispose injetáveis e ordem sem fases QA |
 | Narrative triggers | src/narrative/narrative-trigger-system.js | Eventos one-shot por overlap com flags persistentes |
@@ -45,15 +49,16 @@ flowchart TD
 | Weapon | src/combat/chrono-pistol.js | Cadência, buffer de ataque e spawn da Pistola Crono |
 | Projectile | src/combat/chrono-projectile.js | Movimento, lifetime, colisão com terreno e dano |
 | Enemy | src/entities/patrol-enemy.js | Patrulha provisória, vida e contato |
-| Renderer | src/rendering/canvas-renderer.js | Canvas, viewport lógico 960×540, DPR, câmera, HUD e placeholders |
+| Cosmetics | src/progression/cosmetic-catalog.js + cosmetic-system.js | Nove paletas, desbloqueio por fragmentos/Arquiteto e seleção persistida |
+| Renderer | src/rendering/canvas-renderer.js + bolt-palette.js | Canvas, viewport lógico 960×540, DPR, câmera, HUD e paleta cosmética de Bolt |
 | Styles | src/styles.css | Shell responsivo, safe areas CSS e controles touch |
 
 ## Limites
 - AABB cobre retângulos axis-aligned; slopes, moving platforms, hazards e broadphase pendentes.
 - Inimigo patrulheiro é protótipo, não arquétipo canônico.
 - Apenas Pistola Crono está no protótipo. Tríplice Prisma e Laser Nexo seguem propostas de design, não implementadas.
-- Não há seleção de fases, HUD de campanha, inventário, áudio ou Capacitor. Persistência HTML5 está integrada ao protótipo W1-L1, mas aguarda validação em browser/WebView/Android.
+- Não há seleção de fases no menu, inventário de itens/equipamentos, áudio ou Capacitor. Há seleção de paletas cosméticas; a arte final das skins e a integração com coleta real de fragmentos ainda estão pendentes. Persistência HTML5 aguarda validação em WebView/Android.
 - Uma área de teste, não as 42 fases.
 
 ## Não implementado nesta unidade
-Chefes, NPCs, cutscenes, fragmentos, progressão, checkpoints persistentes, carregamento de assets, Web Audio, APK e validação física.
+Chefes, NPCs, cutscenes completas, pickups de fragmentos, progressão de 42 fases, inventário de itens, carregamento real de assets, Web Audio, APK e validação física.
