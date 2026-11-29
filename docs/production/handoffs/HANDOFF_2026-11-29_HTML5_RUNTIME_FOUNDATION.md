@@ -101,3 +101,10 @@ README.md; AGENTS.md; src/main.js; src/styles.css; src/core/fixed-step-clock.js;
 - CI Web #46275763107: SUCCESS — lint, 41/41 testes em 9 arquivos, build de produção e upload.
 - Documentação #46275763192: SUCCESS.
 - CodeQL #46275763100: em execução no momento do handoff.
+
+
+## Double jump e CI — commit 27c7beb3223e940b7a371f5bf5b7fe56202326ff
+- W1-L1 — Despertar entre Ruínas exige pulo duplo no blueprint aprovado; implementado exatamente um pulo aéreo adicional.
+- O salto do chão preserva o pulo aéreo; o pulo aéreo é consumido uma vez e restaurado ao aterrissar.
+- CI Web #46276076411: SUCCESS — lint, 43/43 testes em 9 arquivos, build de produção e upload.
+- Documentação #46276076430: SUCCESS; CodeQL #46276076406 pendente.

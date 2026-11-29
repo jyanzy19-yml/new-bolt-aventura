@@ -31,3 +31,7 @@ A área de teste é definida em `cybercore-prototype.js`, validada por `phase-sc
 
 ## Checkpoints e respawn
 A definição da área de teste inclui um checkpoint de protótipo. CheckpointManager ativa o ponto ao detectar overlap com BOLT, fornece spawn de respawn para a ação de retry e pode ser reiniciado ao reiniciar a área. O estado existe apenas em memória; não substitui SaveSystem e não sobrevive ao fechamento do app.
+
+
+## Double jump
+O blueprint aprovado W1-L1 especifica explicitamente pulo duplo. O controlador implementa exatamente um salto aéreo adicional, preservado após o salto do chão e restaurado ao aterrissar. Não foram inferidos wall-jump ou saltos aéreos adicionais. Tuning permanece provisório.

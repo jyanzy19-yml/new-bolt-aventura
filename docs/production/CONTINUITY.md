@@ -1,3 +1,12 @@
+## Snapshot — 2026-11-29 (double jump)
+
+- Latest code/test commit `27c7beb3223e940b7a371f5bf5b7fe56202326ff`, branch `agent/chatgpt/html5-runtime-foundation`.
+- Um pulo aéreo adicional implementado conforme W1-L1; ground jump preserva o air jump, o segundo salto consome e pouso restaura.
+- Web CI #46276076411: SUCCESS — lint, 43/43 testes em 9 arquivos, build e artifact upload.
+- Documentação #46276076430: SUCCESS; CodeQL #46276076406 aguardando.
+
+---
+
 ## Snapshot — 2026-11-29 (checkpoint integrado)
 
 - Branch `agent/chatgpt/html5-runtime-foundation`; latest commit `7fabc07c8dfef5a4d333924e08572ae9f1d4eb36`.

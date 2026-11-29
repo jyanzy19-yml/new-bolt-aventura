@@ -32,7 +32,7 @@ flowchart TD
 | Campaign | src/campaign/phase-schema.js + phase-registry.js | Validação de dados e registro imutável de fases |
 | Checkpoints | src/campaign/checkpoint-manager.js | Ativação por overlap e respawn in-memory |
 | Phase data | src/campaign/phases/cybercore-prototype.js | Dados isolados da área de teste (não é W1-P1) |
-| Player | src/gameplay/player.js | Aceleração, salto variável, buffer/coyote, Dash, saúde e dano |
+| Player | src/gameplay/player.js | Aceleração, salto variável, um pulo aéreo adicional, buffer/coyote, Dash, saúde e dano |
 | Physics | src/physics/aabb.js | Resolução por eixo, paredes, teto, chão e one-way |
 | Health | src/combat/health.js | Saúde reutilizável sem dependência de UI |
 | Weapon | src/combat/chrono-pistol.js | Cadência, buffer de ataque e spawn da Pistola Crono |

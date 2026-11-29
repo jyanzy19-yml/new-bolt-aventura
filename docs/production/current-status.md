@@ -43,3 +43,6 @@ Valores da Pistola Crono, vida do player, invulnerabilidade, knockback, moviment
 3. Completar dano/respawn e checkpoints persistentes.
 4. Criar vertical slice Cybercore e separar dados da fase do bootstrap.
 5. Integrar assets somente após aprovação visual.
+
+- GitHub Actions Web CI #46276076411: SUCCESS — lint, 43/43 testes em 9 arquivos, build de produção e upload do artefato no commit `27c7beb3223e940b7a371f5bf5b7fe56202326ff`.
+- Documentação #46276076430: SUCCESS. CodeQL #46276076406 ainda em execução.

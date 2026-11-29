@@ -22,7 +22,7 @@
 | 03 | GameLoop e infraestrutura | Clock monotônico, timestep fixo, catch-up limitado e lifecycle. |
 | 04 | Renderizador Canvas 2D | Canvas responsivo, DPR limitado, câmera, camadas e resize. |
 | 05 | Física e colisões | Movimento determinístico, AABB, plataformas e resolução de colisões. |
-| 06 | Movimentação do BOLT | Corrida, salto, buffer, coyote time, Dash e input mobile. |
+| 06 | Movimentação do BOLT | Corrida, salto variável, um pulo aéreo adicional (W1-L1), buffer, coyote time, Dash e input mobile. |
 | 07 | Combate e arsenal | Pistola Crono, Tríplice Prisma, Laser Nexo, projéteis, dano e feedback. |
 | 08 | Inimigos e inteligência artificial | Contratos de entidade, estados, percepção e arquétipos distintos. |
 | 09 | Chefes | Padrões, telegraphs, fases, contra-jogo, arenas e testes. |

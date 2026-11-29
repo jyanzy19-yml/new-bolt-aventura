@@ -32,3 +32,8 @@
 - Implementado CheckpointManager com ativação automática, respawn e reset para início.
 - Retry após derrota reaparece no checkpoint ativo; reinício manual limpa checkpoint.
 - Estado ainda não persistido; SaveSystem HTML5 permanece etapa separada.
+
+## 2026-11-29 — Double jump aprovado por W1-L1
+- Implementado um pulo aéreo adicional, preservado após o salto do chão e restaurado no pouso.
+- Testes cobrem salto do chão → pulo aéreo → bloqueio do terceiro salto e reset no pouso.
+- A decisão segue o blueprint aprovado W1-L1; wall-jump e outros saltos não foram inferidos.
