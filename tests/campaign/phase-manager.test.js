@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { createPhaseRegistry } from '../../src/campaign/phase-registry.js';
 import { PhaseManager } from '../../src/campaign/phase-manager.js';
 
-const prototype = { id: 'QA-ROOM', type: 'prototype', playerSpawn: { x: 0, y: 0 }, bounds: { width: 100, height: 100 }, platforms: [] };
-const first = { id: 'W1-L1', type: 'blockout', playerSpawn: { x: 0, y: 0 }, bounds: { width: 100, height: 100 }, platforms: [] };
-const second = { id: 'W1-L2', type: 'blockout', playerSpawn: { x: 0, y: 0 }, bounds: { width: 100, height: 100 }, platforms: [] };
+const prototype = { id: 'QA-ROOM', worldId: 'qa', type: 'prototype', playerSpawn: { x: 0, y: 0 }, bounds: { width: 100, height: 100 }, platforms: [], enemySpawns: [], checkpoints: [] };
+const first = { id: 'W1-L1', worldId: 'cybercore', type: 'blockout', playerSpawn: { x: 0, y: 0 }, bounds: { width: 100, height: 100 }, platforms: [], enemySpawns: [], checkpoints: [] };
+const second = { id: 'W1-L2', worldId: 'cybercore', type: 'blockout', playerSpawn: { x: 0, y: 0 }, bounds: { width: 100, height: 100 }, platforms: [], enemySpawns: [], checkpoints: [] };
 
 function manager() {
   return new PhaseManager(createPhaseRegistry([prototype, first, second]));
