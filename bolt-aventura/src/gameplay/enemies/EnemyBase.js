@@ -48,7 +48,7 @@ export class EnemyEntity {
     this.y = this.homeY;
     this.vx = 0;
     this.vy = 0;
-    this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
+    this.state = this.def.passive ? 'ambient' : (this.def.role === 'specialist_support' ? 'ambient' : 'patrol');
     this.stateTimer = 0;
     this.cooldown = 0.65;
     this.telegraphing = false;
@@ -314,7 +314,7 @@ export class EnemyEntity {
           this.vy = Math.sin(this.animTime * 3.5) * 24;
         }
         if (this.stateTimer <= 0) {
-          this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
+          this.state = this.def.passive ? 'ambient' : (this.def.role === 'specialist_support' ? 'ambient' : 'patrol');
         }
         break;
       }
@@ -358,7 +358,7 @@ export class EnemyEntity {
           this.vy = Math.max(-90, Math.min(90, (this.homeY - this.y) * 1.8));
         }
         if (this.stateTimer <= 0) {
-          this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
+          this.state = this.def.passive ? 'ambient' : (this.def.role === 'specialist_support' ? 'ambient' : 'patrol');
         }
         break;
       }

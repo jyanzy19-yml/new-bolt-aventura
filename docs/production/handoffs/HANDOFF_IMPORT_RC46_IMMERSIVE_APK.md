@@ -62,3 +62,13 @@ NEXT OWNER: usuário (instalar APK e testar em aparelho) → ChatGPT (review rea
 Não executado: instalação do APK em aparelho físico (portanto a ocultação das barras é verificada só por build, não por observação).
 
 **Congelamento (correção 2):** reproduzido em Chromium (blur isolado → `paused`) e corrigido (permanece `playing`); varredura de todas as 44 fases visitando cada tipo de inimigo/chefe: 0 erros de frame. Causa em aparelho físico não confirmada por observação direta. Observação não alterada: `Camera2D.update` zera `zoom/_focusTimer` no `else` do shake (provável resíduo de merge do Gemini; efeito visual a avaliar).
+
+## Correção 3 — congelamento real (reportado com print, W1-L1)
+
+| Arquivo | Problema | Correção |
+|---|---|---|
+| `src/gameplay/enemies/EnemyBase.js` (l. 51, 317, 361) | **Causa do congelamento.** `def.passive`/`def.role` sem `this.` → `ReferenceError: def is not defined` em `EnemyEntity.update` (estados `alert` e `recover`) e em `resetToHome()` (ao reaparecer). A exceção estoura dentro de `Game._update` **todo frame**; tudo depois do loop de inimigos deixa de rodar (câmera, HUD, interações) enquanto o jogador (atualizado antes) ainda anda: "a tela congela mas ele ainda se mexe". `GameLoop` engole o erro e segue. | `this.def` nos 3 pontos. |
+| `tests/unit/enemyStateMachineNoThrow.test.js` | Nenhum teste exercitava a máquina de estados dos inimigos. | Novo: todos os arquétipos passam por patrulha→alerta→ataque→recuperação + `resetToHome`; falha se o bug for reintroduzido (verificado). |
+| `assets/sprites/world-props.png` | **Arte.** 27,6% da área era caixa preta opaca atrás dos props (os dois objetos do print). `audit_assets.py` não pegava: layout de folha desconhecido. | `--fix-black-box` aplicado (original em backup fora do pacote; props conferidos visualmente) e auditoria agora cobre qualquer folha de sprite (fallback 1×1). **Arte alterada: confirmar versão com o usuário.** |
+
+Como foi achado: fuzz com toques reais nos botões da tela (pular/dash/tiro/NEXO/arma/INT) detectando simulação parada; o erro apareceu no console como `[GameLoop] erro no frame`. Após a correção: fuzz em W1-L1, W1-L2 (mesma semente que falhava), W2-L3, W3-L4, W4-L5 sem erro nem stall; `npm test` 97/97; smoke OK. O smoke passava com o bug porque não cobre combate prolongado.

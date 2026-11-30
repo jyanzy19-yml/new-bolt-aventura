@@ -58,7 +58,9 @@ def frame_layout(item_id, size):
         return 6, 1
     if item_id == 'world_decor_sheet' and W == 1120 and H == 48:
         return 28, 1
-    return None
+    # Qualquer outra folha de sprite: audita a imagem inteira como um único quadro (rc46: world-props.png tinha 27% de
+    # caixa preta opaca e passava despercebida por não ter layout conhecido).
+    return 1, 1
 
 
 def box_regions(rgba, cols, rows):
