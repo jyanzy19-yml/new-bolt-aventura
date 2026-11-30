@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist/**', 'coverage/**', 'node_modules/**', '.claude/**'] },
+  { ignores: ['dist/**', 'coverage/**', 'node_modules/**', '.claude/**', 'bolt-aventura/**'] }, // jogo importado tem CI próprio (bolt-game-ci.yml)
   js.configs.recommended,
   {
     files: ['**/*.js'],

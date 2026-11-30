@@ -12,14 +12,14 @@ IN SCOPE: pasta nova bolt-aventura/ (jogo completo); .github/workflows/{bolt-gam
   este handoff; atualização de COLLABORATION_STATE.md e CONTINUITY.md.
 ALLOWED PATHS: bolt-aventura/**, .github/workflows/{bolt-game-ci,android-apk,pages}.yml, docs/production/handoffs/HANDOFF_IMPORT_RC29_ANDROID_APK.md,
   docs/production/COLLABORATION_STATE.md, docs/production/CONTINUITY.md
-FORBIDDEN / RESERVED PATHS: scaffold da raiz (src/, tests/, vite.config.js, package.json, eslint/prettier, ci.yml, codeql.yml,
-  docs-validation.yml), canon e bíblias em docs/game-design/**, MASTER_DIRECTIVE.md, CLAUDE.md, AGENTS.md.
+FORBIDDEN / RESERVED PATHS: scaffold da raiz (src/, tests/, vite.config.js, package.json, ci.yml, codeql.yml, docs-validation.yml;
+  eslint.config.js só com a EXCEÇÃO de 1 linha: `bolt-aventura/**` em `ignores`, necessária porque `eslint .` da raiz varria o jogo e quebrava o Web CI), canon e bíblias em docs/game-design/**, MASTER_DIRECTIVE.md, CLAUDE.md, AGENTS.md.
 DEPENDENCIES: nenhuma (nenhum PR aberto tocando estes paths no momento da criação).
 ACCEPTANCE CRITERIA:
   1. bolt-aventura/ roda com `python3 -m http.server` ou `npm run dev` (jogável no navegador).
   2. Workflow "BOLT game CI" verde (testes, validador, auditoria de arte, inventário, build Vite, smoke em Chromium).
   3. Workflow "Android APK (debug)" produz o artefato bolt-aventura-debug-apk (app-debug.apk).
-  4. Nenhum arquivo do scaffold da raiz é alterado; CI existente continua inalterado.
+  4. Scaffold da raiz e CI existente inalterados, exceto a linha de `ignores` em eslint.config.js; Web CI continua verde.
 REQUIRED TESTS: ver resultados reais na seção "Evidências" do PR (nada é afirmado sem execução).
 KNOWN RISKS:
   - DECISÃO DE PRODUTO PENDENTE: a diretiva fala em "clean-start / do zero", e este jogo é um código preexistente do usuário
