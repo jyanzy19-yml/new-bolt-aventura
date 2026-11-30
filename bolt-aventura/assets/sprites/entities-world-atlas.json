@@ -1,0 +1,18 @@
+{
+  "image": "./assets/sprites/entities-world.png",
+  "frameWidth": 96,
+  "frameHeight": 128,
+  "frames": [
+    "npc_idle0",
+    "npc_idle1",
+    "cp_off",
+    "cp_on",
+    "portal_locked",
+    "portal_open",
+    "item_heal",
+    "item_shield",
+    "item_key",
+    "item_crystal",
+    "item_secret"
+  ]
+}

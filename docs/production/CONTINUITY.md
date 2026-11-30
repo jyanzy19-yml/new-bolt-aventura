@@ -1,5 +1,13 @@
 # BOLT · AVENTURA — Continuity Log
 
+## Snapshot — 2026-11-30 (Claude Code · IMPORT-RC29-ANDROID-APK)
+
+- Branch `agent/claude/import-rc29-android-apk` (base `27c3407`): o jogo HTML5 preexistente do usuário (**1.0.0-rc29**, 44 fases, 37 testes `node:test`, smoke em Chromium, playbot) foi importado **isolado** em `bolt-aventura/`. O scaffold da raiz e o CI existente não foram alterados.
+- Novos workflows: `bolt-game-ci.yml` (testes/validadores/build/smoke), `android-apk.yml` (APK debug via Capacitor 6 + Gradle), `pages.yml` (jogar no navegador; só na `main`/manual; exige habilitar Pages → GitHub Actions).
+- Conflito de direção registrado, NÃO resolvido por Claude: a diretiva pede "do zero"; o usuário pediu para colocar este jogo no repositório. Decisão do usuário: manter isolado em `bolt-aventura/` ou promover à raiz.
+- Estado real de validação: ver evidências no PR. Nenhum APK foi instalado/testado em aparelho físico; sem medição de FPS.
+- Pendências: `package-lock.json` (gerar com acesso ao registry), confirmação de arte alterada (13 folhas), ícone/splash próprios, assinatura release/AAB, playtest em Android real.
+
 ## Snapshot — 2026-11-28
 
 - Stack soberana: HTML5, CSS3, JavaScript ES Modules, Canvas 2D, Vite, Web Audio API e Pointer Events.

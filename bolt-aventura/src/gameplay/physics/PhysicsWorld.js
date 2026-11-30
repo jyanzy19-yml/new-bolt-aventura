@@ -1,0 +1,332 @@
+import { intersects, clamp } from './AABB.js';
+
+export class PhysicsWorld {
+  constructor(bounds = { width: 2400, height: 640 }) {
+    this.bounds = { width: bounds.width, height: bounds.height };
+    this.solids = [];
+    this.oneWayPlatforms = [];
+    this.movingPlatforms = [];
+    this.energyGates = [];
+    this.specialPlatforms = [];
+    this.lockedDoors = [];
+    this._activeSolids = [];
+    this._solidsDirty = true;
+  }
+
+  loadGeometry({
+    solids = [],
+    oneWay = [],
+    moving = [],
+    energyGates = [],
+    specialPlatforms = [],
+    lockedDoors = [],
+    bounds
+  }) {
+    if (bounds) {
+      this.bounds = { width: bounds.width, height: bounds.height };
+    }
+    this.solids = solids.map((s) => ({ ...s, type: 'solid' }));
+    this.oneWayPlatforms = oneWay.map((p) => ({ ...p, type: 'oneway' }));
+    this.movingPlatforms = moving.map((m) => ({
+      ...m,
+      type: 'moving',
+      startX: m.x,
+      startY: m.y,
+      dx: 0,
+      dy: 0,
+      phase: m.phase || 0
+    }));
+    this.energyGates = energyGates.map((g) => ({
+      ...g,
+      type: 'gate',
+      timer: g.offset || 0,
+      period: g.period || 4.0,
+      openDuration: g.openDuration || 1.8,
+      isOpen: false,
+      telegraphing: false
+    }));
+    this.specialPlatforms = specialPlatforms.map((sp, idx) => ({
+      id: sp.id || `sp_${idx}`,
+      ...sp,
+      kind: sp.kind || 'crumbling',
+      state: 'solid',
+      stateTimer: 0,
+      shakeDuration: sp.shakeDuration || 0.55,
+      respawnDuration: sp.respawnDuration || 2.6,
+      timer: sp.offset || 0,
+      period: sp.period || 3.8,
+      solidDuration: sp.solidDuration || 2.1,
+      isSolid: true,
+      telegraphing: false,
+      bounceAnim: 0
+    }));
+    this.lockedDoors = lockedDoors.map((d, idx) => ({
+      id: d.id || `door_${idx}`,
+      ...d,
+      type: 'locked_door',
+      unlocked: false
+    }));
+    this._solidsDirty = true;
+    this._rebuildActiveSolids();
+  }
+
+  resetTransientGeometry() {
+    for (const sp of this.specialPlatforms) {
+      if (sp.kind === 'crumbling') {
+        sp.state = 'solid';
+        sp.stateTimer = 0;
+        sp.isSolid = true;
+      }
+      sp.bounceAnim = 0;
+    }
+  }
+
+  unlockDoorsByKey(keyId, events = null) {
+    let unlockedCount = 0;
+    for (const door of this.lockedDoors) {
+      if (!door.unlocked && door.keyId === keyId) {
+        door.unlocked = true;
+        unlockedCount++;
+        this._solidsDirty = true;
+        events?.emit('door:unlocked', { door });
+      }
+    }
+    if (unlockedCount > 0) this._rebuildActiveSolids();
+    return unlockedCount;
+  }
+
+  update(dt, events = null) {
+    for (const m of this.movingPlatforms) {
+      const prevX = m.x;
+      const prevY = m.y;
+      m.phase += dt * (m.speed || 1.6);
+      const t = (Math.sin(m.phase) + 1) * 0.5;
+      m.x = m.startX + (m.rangeX || 0) * t;
+      m.y = m.startY + (m.rangeY || 0) * t;
+      m.dx = m.x - prevX;
+      m.dy = m.y - prevY;
+    }
+
+    for (const g of this.energyGates) {
+      const prevOpen = g.isOpen;
+      g.timer = (g.timer + dt) % g.period;
+      const closeStart = g.openDuration;
+      g.isOpen = g.timer < closeStart;
+      g.telegraphing =
+        (!g.isOpen && g.timer > g.period - 0.5) ||
+        (g.isOpen && g.timer > closeStart - 0.45);
+      if (g.isOpen !== prevOpen) this._solidsDirty = true;
+    }
+
+    for (const sp of this.specialPlatforms) {
+      if (sp.bounceAnim > 0) sp.bounceAnim = Math.max(0, sp.bounceAnim - dt * 5);
+
+      if (sp.kind === 'crumbling') {
+        if (sp.state === 'shaking') {
+          sp.stateTimer -= dt;
+          if (sp.stateTimer <= 0) {
+            sp.state = 'broken';
+            sp.isSolid = false;
+            sp.stateTimer = sp.respawnDuration;
+            events?.emit('platform:crumble', { x: sp.x + sp.w * 0.5, y: sp.y + sp.h * 0.5 });
+          }
+        } else if (sp.state === 'broken') {
+          sp.stateTimer -= dt;
+          if (sp.stateTimer <= 0) {
+            sp.state = 'solid';
+            sp.isSolid = true;
+          }
+        } else {
+          sp.isSolid = true;
+        }
+      } else if (sp.kind === 'phasing') {
+        sp.timer = (sp.timer + dt) % sp.period;
+        sp.isSolid = sp.timer < sp.solidDuration;
+        sp.telegraphing =
+          (sp.isSolid && sp.timer > sp.solidDuration - 0.6) ||
+          (!sp.isSolid && sp.timer > sp.period - 0.55);
+      } else {
+        sp.isSolid = true;
+      }
+    }
+
+    if (this._solidsDirty) {
+      this._rebuildActiveSolids();
+    }
+  }
+
+  _rebuildActiveSolids() {
+    this._activeSolids.length = 0;
+    for (let i = 0; i < this.solids.length; i++) {
+      this._activeSolids.push(this.solids[i]);
+    }
+    for (let i = 0; i < this.energyGates.length; i++) {
+      if (!this.energyGates[i].isOpen) this._activeSolids.push(this.energyGates[i]);
+    }
+    for (let i = 0; i < this.lockedDoors.length; i++) {
+      if (!this.lockedDoors[i].unlocked) this._activeSolids.push(this.lockedDoors[i]);
+    }
+    this._solidsDirty = false;
+  }
+
+  getActiveSolids() {
+    if (this._solidsDirty) this._rebuildActiveSolids();
+    return this._activeSolids;
+  }
+
+  moveAndCollide(entity, dt, events = null) {
+    if (entity.ridingPlatform) {
+      entity.x += entity.ridingPlatform.dx;
+      entity.y += entity.ridingPlatform.dy;
+    }
+
+    const totalDx = entity.vx * dt;
+    const totalDy = entity.vy * dt;
+    const maxStep = 14;
+    const steps = Math.max(1, Math.ceil(Math.max(Math.abs(totalDx), Math.abs(totalDy)) / maxStep));
+    const stepDx = totalDx / steps;
+    const stepDy = totalDy / steps;
+
+    entity.onGround = false;
+    entity.onWallLeft = false;
+    entity.onWallRight = false;
+    entity.hitCeiling = false;
+    entity.ridingPlatform = null;
+    entity.surfaceFriction = 1.0;
+    entity.surfaceConveyorVx = 0;
+    entity.triggeredBounce = 0;
+
+    const solids = this.getActiveSolids();
+
+    // Unstick guard: if a timed energy gate closes while entity overlaps it, push cleanly to nearest free side
+    for (let i = 0; i < this.energyGates.length; i++) {
+      const gate = this.energyGates[i];
+      if (!gate.isOpen && intersects(entity, gate)) {
+        const entityCenter = entity.x + entity.w * 0.5;
+        const gateCenter = gate.x + gate.w * 0.5;
+        if (entityCenter < gateCenter) {
+          entity.x = gate.x - entity.w - 1;
+        } else {
+          entity.x = gate.x + gate.w + 1;
+        }
+        entity.vx = 0;
+      }
+    }
+
+    for (let s = 0; s < steps; s++) {
+      entity.x += stepDx;
+      if (entity.x < 0) {
+        entity.x = 0;
+        entity.vx = 0;
+        entity.onWallLeft = true;
+      } else if (entity.x + entity.w > this.bounds.width) {
+        entity.x = this.bounds.width - entity.w;
+        entity.vx = 0;
+        entity.onWallRight = true;
+      }
+
+      for (let i = 0; i < solids.length; i++) {
+        const box = solids[i];
+        if (intersects(entity, box)) {
+          if (stepDx > 0) {
+            entity.x = box.x - entity.w;
+            entity.onWallRight = true;
+          } else if (stepDx < 0) {
+            entity.x = box.x + box.w;
+            entity.onWallLeft = true;
+          }
+          entity.vx = 0;
+        }
+      }
+
+      const prevBottom = entity.y + entity.h;
+      entity.y += stepDy;
+
+      for (let i = 0; i < solids.length; i++) {
+        const box = solids[i];
+        if (intersects(entity, box)) {
+          if (stepDy >= 0) {
+            entity.y = box.y - entity.h;
+            entity.vy = 0;
+            entity.onGround = true;
+          } else {
+            entity.y = box.y + box.h;
+            entity.vy = 0;
+            entity.hitCeiling = true;
+          }
+        }
+      }
+
+      if (stepDy >= 0) {
+        for (let i = 0; i < this.oneWayPlatforms.length; i++) {
+          const p = this.oneWayPlatforms[i];
+          if (
+            prevBottom <= p.y + 7 &&
+            entity.y + entity.h >= p.y &&
+            entity.x + entity.w > p.x + 2 &&
+            entity.x < p.x + p.w - 2
+          ) {
+            entity.y = p.y - entity.h;
+            entity.vy = 0;
+            entity.onGround = true;
+          }
+        }
+      }
+
+      if (stepDy >= 0) {
+        for (let i = 0; i < this.specialPlatforms.length; i++) {
+          const sp = this.specialPlatforms[i];
+          if (!sp.isSolid) continue;
+          if (
+            prevBottom <= sp.y + 8 &&
+            entity.y + entity.h >= sp.y &&
+            entity.x + entity.w > sp.x + 2 &&
+            entity.x < sp.x + sp.w - 2
+          ) {
+            entity.y = sp.y - entity.h;
+            if (sp.kind === 'bounce') {
+              const launch = sp.launchSpeed || 700;
+              entity.vy = -launch;
+              entity.onGround = false;
+              entity.triggeredBounce = launch;
+              sp.bounceAnim = 1;
+              events?.emit('platform:bounce', { x: sp.x + sp.w * 0.5, y: sp.y });
+              break;
+            } else {
+              entity.vy = 0;
+              entity.onGround = true;
+              if (sp.kind === 'crumbling' && sp.state === 'solid') {
+                sp.state = 'shaking';
+                sp.stateTimer = sp.shakeDuration;
+                events?.emit('platform:crumbleStart', { x: sp.x + sp.w * 0.5, y: sp.y });
+              } else if (sp.kind === 'conveyor') {
+                entity.surfaceConveyorVx = sp.surfaceSpeed || 125;
+              } else if (sp.kind === 'ice') {
+                entity.surfaceFriction = sp.frictionScale || 0.22;
+              }
+            }
+          }
+        }
+      }
+
+      if (stepDy >= 0 && !entity.triggeredBounce) {
+        for (let i = 0; i < this.movingPlatforms.length; i++) {
+          const m = this.movingPlatforms[i];
+          if (
+            prevBottom <= m.y + 10 + Math.abs(m.dy) &&
+            entity.y + entity.h >= m.y &&
+            entity.x + entity.w > m.x + 2 &&
+            entity.x < m.x + m.w - 2
+          ) {
+            entity.y = m.y - entity.h;
+            entity.vy = 0;
+            entity.onGround = true;
+            entity.ridingPlatform = m;
+          }
+        }
+      }
+    }
+
+    entity.x = clamp(entity.x, 0, Math.max(0, this.bounds.width - entity.w));
+  }
+}

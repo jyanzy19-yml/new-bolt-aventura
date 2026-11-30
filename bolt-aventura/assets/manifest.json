@@ -1,0 +1,661 @@
+{
+  "version": "1.0.0-rc27",
+  "core": [
+    {
+      "id": "icon_192",
+      "type": "image",
+      "src": "./icons/icon-192.png",
+      "width": 192,
+      "height": 192,
+      "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+    },
+    {
+      "id": "bolt_sheet",
+      "type": "image",
+      "src": "./assets/sprites/bolt-sheet.png",
+      "width": 1056,
+      "height": 1152,
+      "license": "Approved Project Spritesheet (9 Skins x 11 Frames, 528x576 RGBA, no extra pixel filter)"
+    },
+    {
+      "id": "bolt_atlas",
+      "type": "json",
+      "src": "./assets/sprites/bolt-atlas.json",
+      "license": "Original Project Asset"
+    },
+    {
+      "id": "enemies_atlas",
+      "type": "json",
+      "src": "./assets/sprites/enemies-atlas.json",
+      "license": "Original Project Asset"
+    },
+    {
+      "id": "world_tiles",
+      "type": "image",
+      "src": "./assets/tiles/world-tiles.png",
+      "width": 512,
+      "height": 192,
+      "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+    },
+    {
+      "id": "entities_world",
+      "type": "image",
+      "src": "./assets/sprites/entities-world.png",
+      "width": 1056,
+      "height": 128,
+      "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+    },
+    {
+      "id": "entities_world_atlas",
+      "type": "json",
+      "src": "./assets/sprites/entities-world-atlas.json",
+      "license": "Original Project Asset"
+    },
+    {
+      "id": "world_props",
+      "type": "image",
+      "src": "./assets/sprites/world-props.png",
+      "width": 1024,
+      "height": 80,
+      "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+    },
+    {
+      "id": "world_props_atlas",
+      "type": "json",
+      "src": "./assets/sprites/world-props-atlas.json",
+      "license": "Original Project Asset"
+    }
+  ],
+  "worlds": {
+    "W1": [
+      {
+        "id": "bg_w1",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w1.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W1 Cybercore Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w1",
+        "type": "image",
+        "src": "./assets/sprites/boss_w1.png",
+        "width": 576,
+        "height": 192,
+        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+      },
+      {
+        "id": "music_w1",
+        "musicKey": "W1",
+        "type": "audio",
+        "src": "./assets/audio/music_w1.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w1",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w1.png",
+        "width": 288,
+        "height": 480,
+        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+      },
+      {
+        "id": "mid_w1",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w1.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W1 Cybercore Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w1",
+        "ambientKey": "W1",
+        "type": "audio",
+        "src": "./assets/audio/amb_w1.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "W2": [
+      {
+        "id": "bg_w2",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w2.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W2 Futuristic Egypt Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w2",
+        "type": "image",
+        "src": "./assets/sprites/boss_w2.png",
+        "width": 576,
+        "height": 192,
+        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+      },
+      {
+        "id": "music_w2",
+        "musicKey": "W2",
+        "type": "audio",
+        "src": "./assets/audio/music_w2.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w2",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w2.png",
+        "width": 288,
+        "height": 480,
+        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+      },
+      {
+        "id": "mid_w2",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w2.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W2 Futuristic Egypt Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w2",
+        "ambientKey": "W2",
+        "type": "audio",
+        "src": "./assets/audio/amb_w2.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "W3": [
+      {
+        "id": "bg_w3",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w3.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W3 Secret City Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w3",
+        "type": "image",
+        "src": "./assets/sprites/boss_w3.png",
+        "width": 576,
+        "height": 192,
+        "license": "Approved Project Spritesheet (W3 Secret City Boss 3x1, 576x192 RGBA)"
+      },
+      {
+        "id": "music_w3",
+        "musicKey": "W3",
+        "type": "audio",
+        "src": "./assets/audio/music_w3.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w3",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w3.png",
+        "width": 288,
+        "height": 480,
+        "license": "Approved Project Spritesheet (W3 Secret City Enemies 3x5, 288x480 RGBA)"
+      },
+      {
+        "id": "mid_w3",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w3.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W3 Secret City Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w3",
+        "ambientKey": "W3",
+        "type": "audio",
+        "src": "./assets/audio/amb_w3.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "W4": [
+      {
+        "id": "bg_w4",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w4.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W4 Dark Fantasy Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w4",
+        "type": "image",
+        "src": "./assets/sprites/boss_w4.png",
+        "width": 576,
+        "height": 192,
+        "license": "Approved Project Spritesheet (W4 Dark Fantasy Boss 3x1, 576x192 RGBA)"
+      },
+      {
+        "id": "music_w4",
+        "musicKey": "W4",
+        "type": "audio",
+        "src": "./assets/audio/music_w4.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w4",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w4.png",
+        "width": 288,
+        "height": 480,
+        "license": "Approved Project Spritesheet (W4 Dark Fantasy Enemies 3x5, 288x480 RGBA)"
+      },
+      {
+        "id": "mid_w4",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w4.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W4 Dark Fantasy Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w4",
+        "ambientKey": "W4",
+        "type": "audio",
+        "src": "./assets/audio/amb_w4.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "W5": [
+      {
+        "id": "bg_w5",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w5.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W5 Sunset Medieval Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w5",
+        "type": "image",
+        "src": "./assets/sprites/boss_w5.png",
+        "width": 576,
+        "height": 192,
+        "license": "Approved Project Spritesheet (W5 Sunset Medieval Boss 3x1, 576x192 RGBA)"
+      },
+      {
+        "id": "music_w5",
+        "musicKey": "W5",
+        "type": "audio",
+        "src": "./assets/audio/music_w5.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w5",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w5.png",
+        "width": 288,
+        "height": 480,
+        "license": "Approved Project Spritesheet (W5 Sunset Medieval Enemies 3x5, 288x480 RGBA)"
+      },
+      {
+        "id": "mid_w5",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w5.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W5 Sunset Medieval Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w5",
+        "ambientKey": "W5",
+        "type": "audio",
+        "src": "./assets/audio/amb_w5.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "W6": [
+      {
+        "id": "bg_w6",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w6.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W6 Vaporwave Las Vegas Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w6",
+        "type": "image",
+        "src": "./assets/sprites/boss_w6.png",
+        "width": 576,
+        "height": 192,
+        "license": "Approved Project Spritesheet (W6 Vaporwave Las Vegas Boss 3x1, 576x192 RGBA)"
+      },
+      {
+        "id": "music_w6",
+        "musicKey": "W6",
+        "type": "audio",
+        "src": "./assets/audio/music_w6.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w6",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w6.png",
+        "width": 288,
+        "height": 480,
+        "license": "Approved Project Spritesheet (W6 Vaporwave Las Vegas Enemies 3x5, 288x480 RGBA)"
+      },
+      {
+        "id": "mid_w6",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w6.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W6 Vaporwave Las Vegas Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w6",
+        "ambientKey": "W6",
+        "type": "audio",
+        "src": "./assets/audio/amb_w6.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "W7": [
+      {
+        "id": "bg_w7",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_w7.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (W7 Winter NYC Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_w7",
+        "type": "image",
+        "src": "./assets/sprites/boss_w7.png",
+        "width": 576,
+        "height": 192,
+        "license": "Approved Project Spritesheet (W7 Winter NYC Boss 3x1, 576x192 RGBA)"
+      },
+      {
+        "id": "music_w7",
+        "musicKey": "W7",
+        "type": "audio",
+        "src": "./assets/audio/music_w7.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "enemies_w7",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w7.png",
+        "width": 288,
+        "height": 480,
+        "license": "Approved Project Spritesheet (W7 Winter NYC Enemies 3x5, 288x480 RGBA)"
+      },
+      {
+        "id": "mid_w7",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_w7.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (W7 Winter NYC Parallax Midground, 960x240 RGBA)"
+      },
+      {
+        "id": "amb_w7",
+        "ambientKey": "W7",
+        "type": "audio",
+        "src": "./assets/audio/amb_w7.wav",
+        "license": "Original Project Asset (NumPy/SciPy Ambient Soundscape)"
+      }
+    ],
+    "FINAL": [
+      {
+        "id": "bg_final",
+        "type": "image",
+        "src": "./assets/backgrounds/bg_final.png",
+        "width": 960,
+        "height": 360,
+        "license": "Approved Project Background (FINAL Core of Eternity Parallax BG, 960x360 RGB)"
+      },
+      {
+        "id": "boss_final",
+        "type": "image",
+        "src": "./assets/sprites/boss_final.png",
+        "width": 576,
+        "height": 192,
+        "license": "Approved Project Spritesheet (FINAL Architect Boss 3x1, 576x192 RGBA)"
+      },
+      {
+        "id": "music_final",
+        "musicKey": "FINAL",
+        "type": "audio",
+        "src": "./assets/audio/music_final.wav",
+        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+      },
+      {
+        "id": "mid_final",
+        "type": "image",
+        "src": "./assets/backgrounds/mid_final.png",
+        "width": 960,
+        "height": 240,
+        "license": "Approved Project Background (FINAL Core of Eternity Parallax Midground, 960x240 RGBA)"
+      }
+    ]
+  },
+  "cutscenes": [
+    {
+      "id": "cutscene_opening_0",
+      "type": "image",
+      "src": "./assets/cutscenes/opening_0.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Opening Panel 1 \u2014 The Great Collapse (32-bit Pixel Art), 640x220 RGB)"
+    },
+    {
+      "id": "cutscene_opening_1",
+      "type": "image",
+      "src": "./assets/cutscenes/opening_1.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Opening Panel 2 \u2014 BOLT Awakening in Cybercore (32-bit Pixel Art), 640x220 RGB)"
+    },
+    {
+      "id": "cutscene_opening_2",
+      "type": "image",
+      "src": "./assets/cutscenes/opening_2.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Opening Panel 3 \u2014 Finding NEXO (32-bit Pixel Art), 640x220 RGB)"
+    },
+    {
+      "id": "cutscene_opening_3",
+      "type": "image",
+      "src": "./assets/cutscenes/opening_3.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Opening Panel 4 \u2014 Leap Toward the Temporal Rift (32-bit Pixel Art), 640x220 RGB)"
+    },
+    {
+      "id": "cutscene_finale_0",
+      "type": "image",
+      "src": "./assets/cutscenes/finale_0.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Finale Panel 1 \u2014 Core of Eternity Restored (32-bit Pixel Art), 640x220 RGB)"
+    },
+    {
+      "id": "cutscene_finale_1",
+      "type": "image",
+      "src": "./assets/cutscenes/finale_1.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Finale Panel 2 \u2014 Seven Worlds Healed Mosaic (32-bit Pixel Art), 640x220 RGB)"
+    },
+    {
+      "id": "cutscene_finale_2",
+      "type": "image",
+      "src": "./assets/cutscenes/finale_2.png",
+      "width": 640,
+      "height": 220,
+      "license": "Approved Project Cutscene (Finale Panel 3 \u2014 Golden Eternity Epilogue (32-bit Pixel Art), 640x220 RGB)"
+    }
+  ],
+  "audio": [
+    {
+      "id": "sfx_jump",
+      "sfxKey": "jump",
+      "type": "audio",
+      "src": "./assets/audio/jump.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_double_jump",
+      "sfxKey": "double_jump",
+      "type": "audio",
+      "src": "./assets/audio/double_jump.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_dash",
+      "sfxKey": "dash",
+      "type": "audio",
+      "src": "./assets/audio/dash.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_pistol",
+      "sfxKey": "pistol",
+      "type": "audio",
+      "src": "./assets/audio/pistol.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_triple",
+      "sfxKey": "triple",
+      "type": "audio",
+      "src": "./assets/audio/triple.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_laser",
+      "sfxKey": "laser",
+      "type": "audio",
+      "src": "./assets/audio/laser.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_hit",
+      "sfxKey": "hit",
+      "type": "audio",
+      "src": "./assets/audio/hit.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_crit",
+      "sfxKey": "crit",
+      "type": "audio",
+      "src": "./assets/audio/crit.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_hurt",
+      "sfxKey": "hurt",
+      "type": "audio",
+      "src": "./assets/audio/hurt.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_checkpoint",
+      "sfxKey": "checkpoint",
+      "type": "audio",
+      "src": "./assets/audio/checkpoint.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_collect",
+      "sfxKey": "collect",
+      "type": "audio",
+      "src": "./assets/audio/collect.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_crystal",
+      "sfxKey": "crystal",
+      "type": "audio",
+      "src": "./assets/audio/crystal.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_key",
+      "sfxKey": "key",
+      "type": "audio",
+      "src": "./assets/audio/key.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_bounce",
+      "sfxKey": "bounce",
+      "type": "audio",
+      "src": "./assets/audio/bounce.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_victory",
+      "sfxKey": "victory",
+      "type": "audio",
+      "src": "./assets/audio/victory.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_crumble",
+      "sfxKey": "crumble",
+      "type": "audio",
+      "src": "./assets/audio/crumble.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_shield_block",
+      "sfxKey": "shield_block",
+      "type": "audio",
+      "src": "./assets/audio/shield_block.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_shield_absorb",
+      "sfxKey": "shield_absorb",
+      "type": "audio",
+      "src": "./assets/audio/shield_absorb.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_boss_phase",
+      "sfxKey": "boss_phase",
+      "type": "audio",
+      "src": "./assets/audio/boss_phase.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_ui",
+      "sfxKey": "ui",
+      "type": "audio",
+      "src": "./assets/audio/ui.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "sfx_land",
+      "sfxKey": "land",
+      "type": "audio",
+      "src": "./assets/audio/land.wav",
+      "license": "Original Project Asset (NumPy PCM SFX)"
+    },
+    {
+      "id": "music_menu",
+      "musicKey": "MENU",
+      "type": "audio",
+      "src": "./assets/audio/music_menu.wav",
+      "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+    },
+    {
+      "id": "music_boss",
+      "musicKey": "BOSS",
+      "type": "audio",
+      "src": "./assets/audio/music_boss.wav",
+      "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+    }
+  ]
+}

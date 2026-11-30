@@ -1,0 +1,96 @@
+:root {
+  --bg-deep: #070b14;
+  --bg-panel: rgba(12, 20, 36, 0.92);
+  --bg-card: rgba(19, 31, 56, 0.94);
+  --border-glow: rgba(0, 229, 255, 0.38);
+  --accent-cyan: #00e5ff;
+  --accent-violet: #7c4dff;
+  --accent-gold: #ffca28;
+  --accent-danger: #ff4d6d;
+  --accent-ok: #2ee59d;
+  --text-main: #eef5ff;
+  --text-muted: #9eb3d4;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn {
+  border: 1px solid var(--border-glow);
+  background: rgba(18, 34, 62, 0.9);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.btn:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(25, 48, 86, 0.96);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00b8d4, #2962ff);
+  border-color: #64f4ff;
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: rgba(160, 26, 56, 0.85);
+  border-color: var(--accent-danger);
+}
+
+.btn-ghost {
+  background: rgba(10, 18, 32, 0.65);
+  border-color: rgba(158, 179, 212, 0.3);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  min-height: 36px;
+}
+
+.hud-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}

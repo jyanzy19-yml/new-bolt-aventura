@@ -1,0 +1,1426 @@
+{
+ "W1-L1": {
+  "width": 3229,
+  "par": 65,
+  "archetypes": [
+   "w1_patrol_bot",
+   "w1_arc_rusher"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 1,
+  "spKinds": [
+   "conveyor"
+  ],
+  "spCount": 2,
+  "propKinds": [
+   "W1_server",
+   "W1_pylon"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W1_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 9,
+  "checkpointIds": [
+   "CP_W1_L1_1"
+  ]
+ },
+ "W1-L2": {
+  "width": 3891,
+  "par": 75,
+  "archetypes": [
+   "w1_patrol_bot",
+   "w1_arc_rusher",
+   "w1_hover_drone"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [
+   "conveyor"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W1_server",
+   "W1_pylon"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W1_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W1_L2"
+  },
+  "key": null,
+  "doors": [],
+  "crystals": 10,
+  "checkpointIds": [
+   "CP_W1_L2_1"
+  ]
+ },
+ "W1-L3": {
+  "width": 4429,
+  "par": 85,
+  "archetypes": [
+   "w1_patrol_bot",
+   "w1_arc_rusher",
+   "w1_aegis_unit",
+   "w1_hover_drone"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [
+   "conveyor"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W1_server",
+   "W1_pylon"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W1_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W1_L3",
+   "keyId": "KEY_W1_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W1_L3",
+    "keyId": "KEY_W1_L3"
+   }
+  ],
+  "crystals": 12,
+  "checkpointIds": [
+   "CP_W1_L3_1",
+   "CP_W1_L3_2"
+  ]
+ },
+ "W1-L4": {
+  "width": 4534,
+  "par": 90,
+  "archetypes": [
+   "w1_patrol_bot",
+   "w1_arc_rusher",
+   "w1_aegis_unit",
+   "w1_hover_drone",
+   "w1_pulse_turret"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [
+   "conveyor"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W1_server",
+   "W1_pylon"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W1_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W1_L4"
+  },
+  "key": null,
+  "doors": [],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W1_L4_1",
+   "CP_W1_L4_2"
+  ]
+ },
+ "W1-L5": {
+  "width": 5180,
+  "par": 100,
+  "archetypes": [
+   "w1_arc_rusher",
+   "w1_hover_drone",
+   "w1_pulse_turret",
+   "w1_aegis_unit",
+   "w1_patrol_bot"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [
+   "conveyor"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W1_server",
+   "W1_pylon"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W1_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W1_L5",
+   "keyId": "KEY_W1_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W1_L5",
+    "keyId": "KEY_W1_L5"
+   }
+  ],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W1_L5_1",
+   "CP_W1_L5_2"
+  ]
+ },
+ "W2-L1": {
+  "width": 3171,
+  "par": 65,
+  "archetypes": [
+   "w2_anubis_lancer",
+   "w2_scarab_skitter"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 0,
+  "spKinds": [
+   "crumbling"
+  ],
+  "spCount": 2,
+  "propKinds": [
+   "W2_obelisk",
+   "W2_urn"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W2_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 9,
+  "checkpointIds": [
+   "CP_W2_L1_1"
+  ]
+ },
+ "W2-L2": {
+  "width": 3877,
+  "par": 75,
+  "archetypes": [
+   "w2_anubis_lancer",
+   "w2_obelisk_eye",
+   "w2_scarab_skitter"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 0,
+  "spKinds": [
+   "crumbling"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W2_obelisk",
+   "W2_urn"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W2_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 10,
+  "checkpointIds": [
+   "CP_W2_L2_1"
+  ]
+ },
+ "W2-L3": {
+  "width": 4493,
+  "par": 85,
+  "archetypes": [
+   "w2_anubis_lancer",
+   "w2_obelisk_eye",
+   "w2_scarab_skitter",
+   "w2_sand_golem"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 0,
+  "spKinds": [
+   "crumbling"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W2_obelisk",
+   "W2_urn"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W2_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W2_L3",
+   "keyId": "KEY_W2_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W2_L3",
+    "keyId": "KEY_W2_L3"
+   }
+  ],
+  "crystals": 12,
+  "checkpointIds": [
+   "CP_W2_L3_1",
+   "CP_W2_L3_2"
+  ]
+ },
+ "W2-L4": {
+  "width": 4598,
+  "par": 90,
+  "archetypes": [
+   "w2_anubis_lancer",
+   "w2_obelisk_eye",
+   "w2_hieroglyph_caster",
+   "w2_sand_golem",
+   "w2_scarab_skitter"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 0,
+  "spKinds": [
+   "crumbling"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W2_obelisk",
+   "W2_urn"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W2_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W2_L4_1",
+   "CP_W2_L4_2"
+  ]
+ },
+ "W2-L5": {
+  "width": 5104,
+  "par": 100,
+  "archetypes": [
+   "w2_obelisk_eye",
+   "w2_sand_golem",
+   "w2_scarab_skitter",
+   "w2_hieroglyph_caster",
+   "w2_anubis_lancer"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 0,
+  "spKinds": [
+   "crumbling"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W2_obelisk",
+   "W2_urn"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W2_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W2_L5"
+  },
+  "key": {
+   "id": "item_KEY_W2_L5",
+   "keyId": "KEY_W2_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W2_L5",
+    "keyId": "KEY_W2_L5"
+   }
+  ],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W2_L5_1",
+   "CP_W2_L5_2"
+  ]
+ },
+ "W3-L1": {
+  "width": 3285,
+  "par": 65,
+  "archetypes": [
+   "w3_clockwork_scout",
+   "w3_phantom_courier"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 1,
+  "spKinds": [],
+  "spCount": 0,
+  "propKinds": [
+   "W3_lamp",
+   "W3_crate"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W3_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 9,
+  "checkpointIds": [
+   "CP_W3_L1_1"
+  ]
+ },
+ "W3-L2": {
+  "width": 3867,
+  "par": 75,
+  "archetypes": [
+   "w3_searchlight_drone",
+   "w3_clockwork_scout",
+   "w3_phantom_courier"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [],
+  "spCount": 0,
+  "propKinds": [
+   "W3_lamp",
+   "W3_crate"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W3_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W3_L2"
+  },
+  "key": {
+   "id": "item_KEY_W3_L2",
+   "keyId": "KEY_W3_L2"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W3_L2",
+    "keyId": "KEY_W3_L2"
+   }
+  ],
+  "crystals": 10,
+  "checkpointIds": [
+   "CP_W3_L2_1"
+  ]
+ },
+ "W3-L3": {
+  "width": 4585,
+  "par": 85,
+  "archetypes": [
+   "w3_searchlight_drone",
+   "w3_vault_enforcer",
+   "w3_phantom_courier",
+   "w3_clockwork_scout"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [],
+  "spCount": 0,
+  "propKinds": [
+   "W3_lamp",
+   "W3_crate"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W3_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W3_L3",
+   "keyId": "KEY_W3_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W3_L3",
+    "keyId": "KEY_W3_L3"
+   }
+  ],
+  "crystals": 12,
+  "checkpointIds": [
+   "CP_W3_L3_1",
+   "CP_W3_L3_2"
+  ]
+ },
+ "W3-L4": {
+  "width": 4652,
+  "par": 90,
+  "archetypes": [
+   "w3_searchlight_drone",
+   "w3_vault_enforcer",
+   "w3_clockwork_scout",
+   "w3_cipher_mortar",
+   "w3_phantom_courier"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [],
+  "spCount": 0,
+  "propKinds": [
+   "W3_lamp",
+   "W3_crate"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W3_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W3_L4"
+  },
+  "key": {
+   "id": "item_KEY_W3_L4",
+   "keyId": "KEY_W3_L4"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W3_L4",
+    "keyId": "KEY_W3_L4"
+   }
+  ],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W3_L4_1",
+   "CP_W3_L4_2"
+  ]
+ },
+ "W3-L5": {
+  "width": 5222,
+  "par": 100,
+  "archetypes": [
+   "w3_vault_enforcer",
+   "w3_cipher_mortar",
+   "w3_phantom_courier",
+   "w3_clockwork_scout",
+   "w3_searchlight_drone"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [],
+  "spCount": 0,
+  "propKinds": [
+   "W3_lamp",
+   "W3_crate"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W3_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W3_L5",
+   "keyId": "KEY_W3_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W3_L5",
+    "keyId": "KEY_W3_L5"
+   }
+  ],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W3_L5_1",
+   "CP_W3_L5_2"
+  ]
+ },
+ "W4-L1": {
+  "width": 3180,
+  "par": 65,
+  "archetypes": [
+   "w4_wraith_lantern",
+   "w4_gloom_hound"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 0,
+  "spKinds": [
+   "phasing"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W4_arch",
+   "W4_brazier"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W4_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 9,
+  "checkpointIds": [
+   "CP_W4_L1_1"
+  ]
+ },
+ "W4-L2": {
+  "width": 3899,
+  "par": 75,
+  "archetypes": [
+   "w4_gloom_hound",
+   "w4_wraith_lantern",
+   "w4_thorn_knight"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 0,
+  "spKinds": [
+   "phasing"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W4_arch",
+   "W4_brazier"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W4_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 10,
+  "checkpointIds": [
+   "CP_W4_L2_1"
+  ]
+ },
+ "W4-L3": {
+  "width": 4449,
+  "par": 85,
+  "archetypes": [
+   "w4_gargoyle_diver",
+   "w4_gloom_hound",
+   "w4_thorn_knight",
+   "w4_wraith_lantern"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 0,
+  "spKinds": [
+   "phasing"
+  ],
+  "spCount": 4,
+  "propKinds": [
+   "W4_arch",
+   "W4_brazier"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W4_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W4_L3",
+   "keyId": "KEY_W4_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W4_L3",
+    "keyId": "KEY_W4_L3"
+   }
+  ],
+  "crystals": 12,
+  "checkpointIds": [
+   "CP_W4_L3_1",
+   "CP_W4_L3_2"
+  ]
+ },
+ "W4-L4": {
+  "width": 4554,
+  "par": 90,
+  "archetypes": [
+   "w4_gargoyle_diver",
+   "w4_hex_weaver",
+   "w4_wraith_lantern",
+   "w4_gloom_hound",
+   "w4_thorn_knight"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 0,
+  "spKinds": [
+   "phasing"
+  ],
+  "spCount": 4,
+  "propKinds": [
+   "W4_arch",
+   "W4_brazier"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W4_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W4_L4_1",
+   "CP_W4_L4_2"
+  ]
+ },
+ "W4-L5": {
+  "width": 5108,
+  "par": 100,
+  "archetypes": [
+   "w4_hex_weaver",
+   "w4_gloom_hound",
+   "w4_thorn_knight",
+   "w4_wraith_lantern",
+   "w4_gargoyle_diver"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 0,
+  "spKinds": [
+   "phasing"
+  ],
+  "spCount": 4,
+  "propKinds": [
+   "W4_arch",
+   "W4_brazier"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W4_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W4_L5"
+  },
+  "key": {
+   "id": "item_KEY_W4_L5",
+   "keyId": "KEY_W4_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W4_L5",
+    "keyId": "KEY_W4_L5"
+   }
+  ],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W4_L5_1",
+   "CP_W4_L5_2"
+  ]
+ },
+ "W5-L1": {
+  "width": 3287,
+  "par": 65,
+  "archetypes": [
+   "w5_sun_halberd",
+   "w5_griffin_automaton"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 1,
+  "spKinds": [
+   "bounce"
+  ],
+  "spCount": 2,
+  "propKinds": [
+   "W5_banner",
+   "W5_torch"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W5_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W5_L1_1"
+  ]
+ },
+ "W5-L2": {
+  "width": 3889,
+  "par": 75,
+  "archetypes": [
+   "w5_griffin_automaton",
+   "w5_bastion_paladin",
+   "w5_sun_halberd"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [
+   "bounce"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W5_banner",
+   "W5_torch"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W5_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W5_L2"
+  },
+  "key": null,
+  "doors": [],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W5_L2_1"
+  ]
+ },
+ "W5-L3": {
+  "width": 4541,
+  "par": 85,
+  "archetypes": [
+   "w5_sun_halberd",
+   "w5_griffin_automaton",
+   "w5_catapult_prism",
+   "w5_bastion_paladin"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [
+   "bounce"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W5_banner",
+   "W5_torch"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W5_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W5_L3",
+   "keyId": "KEY_W5_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W5_L3",
+    "keyId": "KEY_W5_L3"
+   }
+  ],
+  "crystals": 15,
+  "checkpointIds": [
+   "CP_W5_L3_1",
+   "CP_W5_L3_2"
+  ]
+ },
+ "W5-L4": {
+  "width": 4646,
+  "par": 90,
+  "archetypes": [
+   "w5_dawn_acolyte",
+   "w5_sun_halberd",
+   "w5_bastion_paladin",
+   "w5_griffin_automaton",
+   "w5_catapult_prism"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [
+   "bounce"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W5_banner",
+   "W5_torch"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W5_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W5_L4"
+  },
+  "key": null,
+  "doors": [],
+  "crystals": 14,
+  "checkpointIds": [
+   "CP_W5_L4_1",
+   "CP_W5_L4_2"
+  ]
+ },
+ "W5-L5": {
+  "width": 5264,
+  "par": 100,
+  "archetypes": [
+   "w5_sun_halberd",
+   "w5_griffin_automaton",
+   "w5_catapult_prism",
+   "w5_bastion_paladin",
+   "w5_dawn_acolyte"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [
+   "bounce"
+  ],
+  "spCount": 3,
+  "propKinds": [
+   "W5_banner",
+   "W5_torch"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W5_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W5_L5",
+   "keyId": "KEY_W5_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W5_L5",
+    "keyId": "KEY_W5_L5"
+   }
+  ],
+  "crystals": 16,
+  "checkpointIds": [
+   "CP_W5_L5_1",
+   "CP_W5_L5_2"
+  ]
+ },
+ "W6-L1": {
+  "width": 3232,
+  "par": 65,
+  "archetypes": [
+   "w6_holo_dealer",
+   "w6_neon_roller"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 1,
+  "spKinds": [
+   "phasing",
+   "conveyor"
+  ],
+  "spCount": 4,
+  "propKinds": [
+   "W6_palm",
+   "W6_sign"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W6_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 9,
+  "checkpointIds": [
+   "CP_W6_L1_1"
+  ]
+ },
+ "W6-L2": {
+  "width": 3913,
+  "par": 75,
+  "archetypes": [
+   "w6_synth_disc",
+   "w6_neon_roller",
+   "w6_holo_dealer"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [
+   "phasing",
+   "conveyor"
+  ],
+  "spCount": 5,
+  "propKinds": [
+   "W6_palm",
+   "W6_sign"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W6_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 10,
+  "checkpointIds": [
+   "CP_W6_L2_1"
+  ]
+ },
+ "W6-L3": {
+  "width": 4425,
+  "par": 85,
+  "archetypes": [
+   "w6_holo_dealer",
+   "w6_synth_disc",
+   "w6_neon_roller",
+   "w6_jackpot_bouncer"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 1,
+  "spKinds": [
+   "phasing",
+   "conveyor"
+  ],
+  "spCount": 6,
+  "propKinds": [
+   "W6_palm",
+   "W6_sign"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W6_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W6_L3",
+   "keyId": "KEY_W6_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W6_L3",
+    "keyId": "KEY_W6_L3"
+   }
+  ],
+  "crystals": 12,
+  "checkpointIds": [
+   "CP_W6_L3_1",
+   "CP_W6_L3_2"
+  ]
+ },
+ "W6-L4": {
+  "width": 4672,
+  "par": 90,
+  "archetypes": [
+   "w6_neon_roller",
+   "w6_holo_dealer",
+   "w6_jackpot_bouncer",
+   "w6_synth_disc",
+   "w6_mirage_hopper"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [
+   "phasing",
+   "conveyor"
+  ],
+  "spCount": 6,
+  "propKinds": [
+   "W6_palm",
+   "W6_sign"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W6_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W6_L4_1",
+   "CP_W6_L4_2"
+  ]
+ },
+ "W6-L5": {
+  "width": 5292,
+  "par": 100,
+  "archetypes": [
+   "w6_holo_dealer",
+   "w6_synth_disc",
+   "w6_mirage_hopper",
+   "w6_jackpot_bouncer",
+   "w6_neon_roller"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 1,
+  "spKinds": [
+   "phasing",
+   "conveyor"
+  ],
+  "spCount": 7,
+  "propKinds": [
+   "W6_palm",
+   "W6_sign"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W6_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W6_L5"
+  },
+  "key": {
+   "id": "item_KEY_W6_L5",
+   "keyId": "KEY_W6_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W6_L5",
+    "keyId": "KEY_W6_L5"
+   }
+  ],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W6_L5_1",
+   "CP_W6_L5_2"
+  ]
+ },
+ "W7-L1": {
+  "width": 3298,
+  "par": 65,
+  "archetypes": [
+   "w7_cryo_trooper",
+   "w7_nutcracker_vanguard"
+  ],
+  "enemyCount": 4,
+  "gates": 0,
+  "moving": 1,
+  "lasers": 0,
+  "spKinds": [
+   "ice",
+   "bounce"
+  ],
+  "spCount": 4,
+  "propKinds": [
+   "W7_tree",
+   "W7_lamp"
+  ],
+  "propCount": 11,
+  "heals": [
+   {
+    "id": "item_W7_L1_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": null,
+  "doors": [],
+  "crystals": 9,
+  "checkpointIds": [
+   "CP_W7_L1_1"
+  ]
+ },
+ "W7-L2": {
+  "width": 3911,
+  "par": 75,
+  "archetypes": [
+   "w7_cryo_trooper",
+   "w7_nutcracker_vanguard",
+   "w7_aurora_drone"
+  ],
+  "enemyCount": 5,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 0,
+  "spKinds": [
+   "ice",
+   "bounce"
+  ],
+  "spCount": 4,
+  "propKinds": [
+   "W7_tree",
+   "W7_lamp"
+  ],
+  "propCount": 13,
+  "heals": [
+   {
+    "id": "item_W7_L2_heal_2",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W7_L2"
+  },
+  "key": null,
+  "doors": [],
+  "crystals": 10,
+  "checkpointIds": [
+   "CP_W7_L2_1"
+  ]
+ },
+ "W7-L3": {
+  "width": 4535,
+  "par": 85,
+  "archetypes": [
+   "w7_aurora_drone",
+   "w7_metro_striker",
+   "w7_nutcracker_vanguard",
+   "w7_cryo_trooper"
+  ],
+  "enemyCount": 9,
+  "gates": 1,
+  "moving": 2,
+  "lasers": 0,
+  "spKinds": [
+   "ice",
+   "bounce"
+  ],
+  "spCount": 5,
+  "propKinds": [
+   "W7_tree",
+   "W7_lamp"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W7_L3_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W7_L3",
+   "keyId": "KEY_W7_L3"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W7_L3",
+    "keyId": "KEY_W7_L3"
+   }
+  ],
+  "crystals": 12,
+  "checkpointIds": [
+   "CP_W7_L3_1",
+   "CP_W7_L3_2"
+  ]
+ },
+ "W7-L4": {
+  "width": 4640,
+  "par": 90,
+  "archetypes": [
+   "w7_nutcracker_vanguard",
+   "w7_aurora_drone",
+   "w7_chrono_sentinel",
+   "w7_metro_striker",
+   "w7_cryo_trooper"
+  ],
+  "enemyCount": 9,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 0,
+  "spKinds": [
+   "ice",
+   "bounce"
+  ],
+  "spCount": 5,
+  "propKinds": [
+   "W7_tree",
+   "W7_lamp"
+  ],
+  "propCount": 15,
+  "heals": [
+   {
+    "id": "item_W7_L4_heal_5",
+    "amount": 35
+   }
+  ],
+  "shield": {
+   "id": "shield_W7_L4"
+  },
+  "key": null,
+  "doors": [],
+  "crystals": 11,
+  "checkpointIds": [
+   "CP_W7_L4_1",
+   "CP_W7_L4_2"
+  ]
+ },
+ "W7-L5": {
+  "width": 5192,
+  "par": 100,
+  "archetypes": [
+   "w7_aurora_drone",
+   "w7_metro_striker",
+   "w7_cryo_trooper",
+   "w7_chrono_sentinel",
+   "w7_nutcracker_vanguard"
+  ],
+  "enemyCount": 10,
+  "gates": 2,
+  "moving": 3,
+  "lasers": 0,
+  "spKinds": [
+   "ice",
+   "bounce"
+  ],
+  "spCount": 5,
+  "propKinds": [
+   "W7_tree",
+   "W7_lamp"
+  ],
+  "propCount": 17,
+  "heals": [
+   {
+    "id": "item_W7_L5_heal_6",
+    "amount": 35
+   }
+  ],
+  "shield": null,
+  "key": {
+   "id": "item_KEY_W7_L5",
+   "keyId": "KEY_W7_L5"
+  },
+  "doors": [
+   {
+    "id": "DOOR_W7_L5",
+    "keyId": "KEY_W7_L5"
+   }
+  ],
+  "crystals": 13,
+  "checkpointIds": [
+   "CP_W7_L5_1",
+   "CP_W7_L5_2"
+  ]
+ }
+}

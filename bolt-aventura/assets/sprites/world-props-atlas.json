@@ -1,0 +1,23 @@
+{
+  "image": "./assets/sprites/world-props.png",
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "frames": [
+    "W1_server",
+    "W1_pylon",
+    "W2_obelisk",
+    "W2_urn",
+    "W3_lamp",
+    "W3_crate",
+    "W4_arch",
+    "W4_brazier",
+    "W5_banner",
+    "W5_torch",
+    "W6_palm",
+    "W6_sign",
+    "W7_tree",
+    "W7_lamp",
+    "FINAL_monolith",
+    "FINAL_conduit"
+  ]
+}

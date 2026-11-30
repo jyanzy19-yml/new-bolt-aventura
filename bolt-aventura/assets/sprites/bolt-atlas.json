@@ -1,0 +1,29 @@
+{
+  "image": "./assets/sprites/bolt-sheet.png",
+  "frameWidth": 96,
+  "frameHeight": 128,
+  "frames": [
+    "idle0",
+    "idle1",
+    "run0",
+    "run1",
+    "jump",
+    "double_jump",
+    "fall",
+    "dash",
+    "shoot",
+    "hurt",
+    "victory"
+  ],
+  "skins": [
+    "bolt_original",
+    "skin_w1_cybercore",
+    "skin_w2_egito",
+    "skin_w3_segredos",
+    "skin_w4_dark",
+    "skin_w5_medieval",
+    "skin_w6_vaporwave",
+    "skin_w7_natal",
+    "skin_legendary_eternity"
+  ]
+}

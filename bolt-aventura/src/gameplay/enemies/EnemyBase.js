@@ -1,0 +1,381 @@
+import { intersects } from '../physics/AABB.js';
+import { HealthComponent } from '../combat/HealthComponent.js';
+import { BALANCE_CONFIG } from '../../config/BalanceConfig.js';
+import { getEnemyArchetype } from './EnemyArchetypes.js';
+
+export class EnemyEntity {
+  constructor({ id, archetypeId, x, y, patrolWidth = 160 }) {
+    const def = getEnemyArchetype(archetypeId);
+    this.id = id;
+    this.def = def;
+    this.archetypeId = def.id;
+    this.x = x;
+    this.y = y;
+    this.homeX = x;
+    this.homeY = y;
+    this.patrolMinX = x - patrolWidth * 0.5;
+    this.patrolMaxX = x + patrolWidth * 0.5;
+    this.w = def.w;
+    this.h = def.h;
+    this.vx = 0;
+    this.vy = 0;
+    this.facing = -1;
+    this.onGround = false;
+
+    this.health = new HealthComponent(def.hp, 0);
+    this.state = 'patrol';
+    this.stateTimer = 0;
+    this.cooldown = Math.random() * 0.6;
+    this.telegraphing = false;
+    this.animTime = Math.random() * 5;
+    this.dead = false;
+    this.diveTargetX = x;
+    this.diveTargetY = y;
+  }
+
+  resetToHome() {
+    this.x = this.homeX;
+    this.y = this.homeY;
+    this.vx = 0;
+    this.vy = 0;
+    this.state = 'patrol';
+    this.stateTimer = 0;
+    this.cooldown = 0.65;
+    this.telegraphing = false;
+  }
+
+  takeDamage(amount, { armorBreak = false, sourceX = this.x } = {}, events) {
+    if (this.dead) return { applied: false };
+    let effective = amount;
+    if (this.def.shieldedFront && !armorBreak) {
+      const fromFront = (this.facing > 0 && sourceX > this.x + this.w * 0.5) ||
+                        (this.facing < 0 && sourceX < this.x + this.w * 0.5);
+      if (fromFront && this.state !== 'recover') {
+        effective = Math.max(
+          BALANCE_CONFIG.combat.shieldFrontMinDamage,
+          Math.round(amount * BALANCE_CONFIG.combat.shieldFrontDamageScale)
+        );
+        events?.emit('enemy:shieldBlock', { x: this.x + this.w * 0.5, y: this.y + this.h * 0.5 });
+      }
+    }
+    const res = this.health.takeDamage(effective, { ignoreInvuln: true });
+    if (res.applied) {
+      events?.emit('enemy:hurt', { id: this.id, x: this.x + this.w * 0.5, y: this.y + this.h * 0.5, dealt: res.dealt });
+      if (res.killed) {
+        this.dead = true;
+        this.state = 'dead';
+        events?.emit('enemy:killed', { id: this.id, archetypeId: this.archetypeId, x: this.x + this.w * 0.5, y: this.y + this.h * 0.5 });
+      }
+    }
+    return res;
+  }
+
+  update(dt, player, physicsWorld, combatSystem, events) {
+    if (this.dead) return;
+    this.animTime += dt;
+    this.health.update(dt);
+    if (this.cooldown > 0) this.cooldown = Math.max(0, this.cooldown - dt);
+
+    const cx = this.x + this.w * 0.5;
+    const cy = this.y + this.h * 0.5;
+    const px = player.x + player.w * 0.5;
+    const py = player.y + player.h * 0.5;
+    const dx = px - cx;
+    const dy = py - cy;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > 780) return;
+
+    this.telegraphing = this.state === 'telegraph';
+
+    switch (this.state) {
+      case 'patrol': {
+        this._doPatrol(dt, physicsWorld);
+        if (!player.health.dead && dist <= this.def.detectRange) {
+          this.facing = dx >= 0 ? 1 : -1;
+          if (dist <= this.def.attackRange && this.cooldown <= 0) {
+            this._enterTelegraph(px, py);
+          } else {
+            this.state = 'pursue';
+          }
+        }
+        break;
+      }
+
+      case 'pursue': {
+        if (player.health.dead || dist > this.def.detectRange * 1.45) {
+          this.state = 'patrol';
+          break;
+        }
+        this.facing = dx >= 0 ? 1 : -1;
+        if (this.def.flying) {
+          const desiredY = py - 95;
+          this.vx = Math.sign(dx) * this.def.speed;
+          this.vy = Math.max(-110, Math.min(110, (desiredY - cy) * 2.2));
+        } else if (this.def.speed > 0) {
+          if (this.onGround && !this._hasFloorAhead(physicsWorld, this.facing)) {
+            this.vx = 0;
+          } else {
+            this.vx = this.facing * this.def.speed;
+          }
+        } else {
+          this.vx = 0;
+        }
+
+        if (dist <= this.def.attackRange && this.cooldown <= 0) {
+          this._enterTelegraph(px, py);
+        }
+        break;
+      }
+
+      case 'telegraph': {
+        this.stateTimer -= dt;
+        this.vx *= 0.78;
+        if (this.def.flying) this.vy *= 0.78;
+        this.facing = dx >= 0 ? 1 : -1;
+        if (this.stateTimer <= 0) {
+          this._executeAttack(dx, dy, dist, physicsWorld, combatSystem, events);
+        }
+        break;
+      }
+
+      case 'attack': {
+        this.stateTimer -= dt;
+        if (this.def.behavior === 'swoop_dive') {
+          const ddx = this.diveTargetX - cx;
+          const ddy = this.diveTargetY - cy;
+          const d = Math.hypot(ddx, ddy) || 1;
+          this.vx = (ddx / d) * 320;
+          this.vy = (ddy / d) * 320;
+        }
+        if (this.stateTimer <= 0) {
+          this.state = 'recover';
+          this.stateTimer = 0.5;
+          this.cooldown = this.def.attackCooldown;
+          this.vx *= 0.35;
+          if (this.def.flying) this.vy = -50;
+        }
+        break;
+      }
+
+      case 'recover': {
+        this.stateTimer -= dt;
+        this.vx *= 0.85;
+        if (this.def.flying) {
+          this.vy = Math.max(-90, Math.min(90, (this.homeY - this.y) * 1.8));
+        }
+        if (this.stateTimer <= 0) {
+          this.state = 'patrol';
+        }
+        break;
+      }
+    }
+
+    if (!this.def.flying) {
+      this.vy = Math.min(720, this.vy + 1420 * dt);
+      physicsWorld.moveAndCollide(this, dt);
+      if (this.onWallLeft || this.onWallRight) {
+        this.facing *= -1;
+        if (this.state === 'attack') this.stateTimer = 0;
+      }
+      if (this.y > physicsWorld.bounds.height + 80) {
+        this.dead = true;
+        this.state = 'dead';
+        return;
+      }
+    } else {
+      this.x += this.vx * dt;
+      this.y += this.vy * dt;
+      this.x = Math.max(8, Math.min(physicsWorld.bounds.width - this.w - 8, this.x));
+      this.y = Math.max(24, Math.min(physicsWorld.bounds.height - this.h - 40, this.y));
+    }
+
+    if (!player.health.dead && intersects(this, player)) {
+      player.applyDamage(this.def.damage, cx, events);
+    }
+  }
+
+  _hasFloorAhead(physicsWorld, dir) {
+    const probeX = dir > 0 ? this.x + this.w + 8 : this.x - 8;
+    const probeY = this.y + this.h + 6;
+    for (const s of physicsWorld.solids) {
+      if (probeX >= s.x && probeX <= s.x + s.w && probeY >= s.y && probeY <= s.y + 36) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  _doPatrol(dt, physicsWorld) {
+    if (this.def.speed <= 0) {
+      this.vx = 0;
+      return;
+    }
+    if (this.x <= this.patrolMinX) this.facing = 1;
+    if (this.x >= this.patrolMaxX) this.facing = -1;
+    if (!this.def.flying && this.onGround && !this._hasFloorAhead(physicsWorld, this.facing)) {
+      this.facing *= -1;
+    }
+    this.vx = this.facing * this.def.speed * 0.72;
+    if (this.def.flying) {
+      this.vy = Math.sin(this.animTime * 2.8) * 34;
+    }
+  }
+
+  _enterTelegraph(px, py) {
+    this.state = 'telegraph';
+    this.stateTimer = this.def.telegraphSec;
+    this.diveTargetX = px;
+    this.diveTargetY = py;
+  }
+
+  _executeAttack(dx, dy, dist, physicsWorld, combatSystem, events) {
+    const cx = this.x + this.w * 0.5;
+    const cy = this.y + this.h * 0.5;
+    const b = this.def.behavior;
+    this.state = 'attack';
+
+    if (b === 'patrol_burst') {
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 16, y: cy,
+        vx: this.facing * 320, vy: 0, damage: this.def.damage,
+        color: this.def.accent, range: 360, size: 9
+      });
+      this.stateTimer = 0.25;
+    } else if (b === 'ground_charge') {
+      this.vx = this.facing * (this.def.chargeSpeed || 340);
+      this.stateTimer = 0.42;
+    } else if (b === 'dash_feint_striker') {
+      // Steps slightly back, hops forward aggressively with a close-range energy slash bolt
+      this.vx = this.facing * (this.def.chargeSpeed || 360);
+      this.vy = -210;
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 18, y: cy,
+        vx: this.facing * 380, vy: 0, damage: this.def.damage,
+        color: this.def.accent, range: 220, size: 11
+      });
+      this.stateTimer = 0.38;
+    } else if (b === 'leap_pounce') {
+      this.vx = this.facing * 270;
+      this.vy = -420;
+      this.stateTimer = 0.45;
+    } else if (b === 'hover_aimed_shot') {
+      const d = dist || 1;
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx, y: cy,
+        vx: (dx / d) * 300, vy: (dy / d) * 300,
+        damage: this.def.damage, color: this.def.accent, range: 420, size: 9
+      });
+      this.stateTimer = 0.28;
+    } else if (b === 'hover_spread') {
+      const baseAngle = Math.atan2(dy, dx);
+      for (const offset of [-0.26, 0, 0.26]) {
+        const ang = baseAngle + offset;
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx, y: cy,
+          vx: Math.cos(ang) * 265, vy: Math.sin(ang) * 265,
+          damage: this.def.damage, color: this.def.accent, range: 380, size: 8
+        });
+      }
+      this.stateTimer = 0.3;
+    } else if (b === 'mine_dropper') {
+      // Aerial unit drops 2 glowing gravity mines below while strafing away
+      this.vx = -this.facing * 140;
+      for (const ox of [-18, 18]) {
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx + ox, y: this.y + this.h,
+          vx: ox * 2.2, vy: 70, damage: this.def.damage,
+          color: this.def.accent, range: 440, size: 11, gravity: 520
+        });
+      }
+      this.stateTimer = 0.35;
+    } else if (b === 'tri_laser_sweep') {
+      // Fires 3 staggered angle energy bolts controlling ground and air lanes
+      for (const vy of [-115, 0, 115]) {
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx + this.facing * 18, y: cy,
+          vx: this.facing * 290, vy, damage: this.def.damage,
+          color: this.def.accent, range: 410, size: 9
+        });
+      }
+      this.stateTimer = 0.34;
+    } else if (b === 'arc_mortar') {
+      const vx = Math.max(-240, Math.min(240, dx * 0.9));
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx, y: this.y,
+        vx, vy: -420, damage: this.def.damage,
+        color: this.def.accent, range: 640, size: 11, gravity: 780
+      });
+      this.stateTimer = 0.35;
+    } else if (b === 'shield_advance_shock') {
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 20, y: this.y + this.h - 10,
+        vx: this.facing * 250, vy: 0, damage: this.def.damage,
+        color: this.def.accent, range: 260, size: 13
+      });
+      this.vx = this.facing * 120;
+      this.stateTimer = 0.4;
+    } else if (b === 'frost_nova_guard') {
+      // Emits symmetric dual ground shockwaves + elevated shard so player must jump over cleanly
+      for (const dir of [-1, 1]) {
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx + dir * 18, y: this.y + this.h - 10,
+          vx: dir * 235, vy: 0, damage: this.def.damage,
+          color: this.def.accent, range: 270, size: 12
+        });
+      }
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx, y: this.y + 8,
+        vx: this.facing * 210, vy: -140, damage: this.def.damage,
+        color: this.def.accent, range: 300, size: 9, gravity: 320
+      });
+      this.stateTimer = 0.42;
+    } else if (b === 'blink_and_cast') {
+      const candidateX = Math.max(
+        24,
+        Math.min(
+          physicsWorld.bounds.width - this.w - 24,
+          Math.max(this.patrolMinX - 80, Math.min(this.patrolMaxX + 80, cx + (dx > 0 ? -110 : 110)))
+        )
+      );
+      const probe = { x: candidateX, y: this.y, w: this.w, h: this.h };
+      const solids = physicsWorld.getActiveSolids();
+      let blocked = false;
+      for (let i = 0; i < solids.length; i++) {
+        if (intersects(probe, solids[i])) {
+          blocked = true;
+          break;
+        }
+      }
+      if (!blocked) {
+        this.x = candidateX;
+      }
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: this.x + this.w * 0.5, y: cy,
+        vx: this.facing * 310, vy: -35, damage: this.def.damage,
+        color: this.def.accent, range: 400, size: 10
+      });
+      this.stateTimer = 0.32;
+    } else if (b === 'homing_orb_caster') {
+      // Fires a slow twin-orb pair aimed straight at player's current position with slight vertical spread
+      const d = dist || 1;
+      const nx = dx / d;
+      const ny = dy / d;
+      for (const spread of [-0.15, 0.15]) {
+        const ang = Math.atan2(ny, nx) + spread;
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx, y: cy,
+          vx: Math.cos(ang) * 235, vy: Math.sin(ang) * 235,
+          damage: this.def.damage, color: this.def.accent, range: 440, size: 11
+        });
+      }
+      this.stateTimer = 0.36;
+    } else if (b === 'swoop_dive') {
+      this.stateTimer = 0.52;
+    } else {
+      this.stateTimer = 0.25;
+    }
+
+    events?.emit('enemy:attack', { id: this.id, behavior: b });
+  }
+}

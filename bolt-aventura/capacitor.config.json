@@ -1,0 +1,17 @@
+{
+  "appId": "com.boltaventura.game",
+  "appName": "BOLT AVENTURA",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#070b14",
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#070b14"
+    }
+  }
+}

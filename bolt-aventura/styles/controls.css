@@ -1,0 +1,102 @@
+.touch-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  padding:
+    calc(12px + var(--safe-top))
+    calc(16px + var(--safe-right))
+    calc(14px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  touch-action: none;
+}
+
+.touch-left-cluster {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+}
+
+.touch-right-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.touch-secondary-row,
+.touch-primary-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.touch-btn {
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 50%;
+  width: calc(64px * var(--touch-scale, 1));
+  height: calc(64px * var(--touch-scale, 1));
+  border: 2px solid rgba(0, 229, 255, 0.55);
+  background: rgba(8, 18, 36, var(--touch-opacity, 0.62));
+  color: #eef7ff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.05s ease, background 0.06s ease, border-color 0.06s ease;
+}
+
+.touch-btn.touch-dir {
+  width: calc(70px * var(--touch-scale, 1));
+  height: calc(70px * var(--touch-scale, 1));
+  font-size: 1.35rem;
+}
+
+.touch-btn.touch-jump {
+  width: calc(72px * var(--touch-scale, 1));
+  height: calc(72px * var(--touch-scale, 1));
+  border-color: rgba(46, 229, 157, 0.72);
+}
+
+.touch-btn.touch-dash {
+  border-color: rgba(255, 202, 40, 0.78);
+  color: #ffe57f;
+}
+
+.touch-btn.touch-shoot {
+  border-color: rgba(255, 92, 138, 0.78);
+  color: #ffb3c6;
+}
+
+.touch-btn.touch-small {
+  width: calc(54px * var(--touch-scale, 1));
+  height: calc(40px * var(--touch-scale, 1));
+  border-radius: 12px;
+  font-size: 0.72rem;
+}
+
+.touch-btn.is-pressed {
+  transform: scale(0.92);
+  background: rgba(0, 229, 255, 0.38);
+  border-color: #ffffff;
+}
+
+/* Left-handed ergonomic mirror option */
+.touch-layer.left-handed {
+  flex-direction: row-reverse;
+}
+
+.touch-layer.left-handed .touch-right-cluster {
+  align-items: flex-start;
+}
+
+.touch-layer.left-handed .touch-primary-row,
+.touch-layer.left-handed .touch-secondary-row {
+  flex-direction: row-reverse;
+}

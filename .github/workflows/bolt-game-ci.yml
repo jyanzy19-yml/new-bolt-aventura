@@ -1,0 +1,62 @@
+name: BOLT game CI
+
+# Qualidade do jogo HTML5 importado em bolt-aventura/ (independente do scaffold da raiz).
+on:
+  push:
+    branches: [main, 'agent/**']
+    paths: ['bolt-aventura/**', '.github/workflows/bolt-game-ci.yml']
+  pull_request:
+    paths: ['bolt-aventura/**', '.github/workflows/bolt-game-ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bolt-game-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: bolt-aventura
+
+jobs:
+  quality:
+    name: Tests, validators, build and browser smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        # Sem package-lock.json ainda (gerar com acesso ao registry e migrar para `npm ci`).
+        run: npm install --no-audit --no-fund
+      - name: Python tools
+        run: pip install pillow numpy
+      - name: Unit/integration tests
+        run: npm test
+      - name: Project validator
+        run: python3 scripts/validate_project.py
+      - name: Asset audit
+        run: python3 scripts/audit_assets.py
+      - name: Level inventory up to date
+        run: node scripts/gen_inventory.mjs --check
+      - name: Production build
+        run: npm run build
+      - name: Install Chromium for smoke
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke (quick)
+        run: npm run smoke:quick
+      - name: Upload smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots-${{ github.sha }}
+          path: bolt-aventura/smoke-out/
+          if-no-files-found: ignore
+          retention-days: 7

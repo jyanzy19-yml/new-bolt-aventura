@@ -1,0 +1,231 @@
+// 35 distinct enemy archetypes (5 per world x 7 worlds) using 14 unique tactical AI behaviors.
+// Zero recolors: every world features 5 distinct combat roles & behavioral patterns.
+export const ENEMY_ARCHETYPES = Object.freeze({
+  // ===== W1: CYBERCORE — ORIGEM =====
+  w1_patrol_bot: {
+    id: 'w1_patrol_bot', world: 'W1', name: 'Sentinela de Ronda', role: 'patrol_shooter',
+    w: 30, h: 34, hp: 45, speed: 95, damage: 12, detectRange: 300, attackRange: 250,
+    telegraphSec: 0.45, attackCooldown: 1.7, behavior: 'patrol_burst',
+    color: '#38bdf8', accent: '#00f5d4', flying: false, shieldedFront: false
+  },
+  w1_arc_rusher: {
+    id: 'w1_arc_rusher', world: 'W1', name: 'Investidor Voltaico', role: 'charger',
+    w: 32, h: 32, hp: 50, speed: 120, chargeSpeed: 340, damage: 18, detectRange: 320, attackRange: 240,
+    telegraphSec: 0.55, attackCooldown: 2.0, behavior: 'ground_charge',
+    color: '#fb7185', accent: '#ffca28', flying: false, shieldedFront: false
+  },
+  w1_hover_drone: {
+    id: 'w1_hover_drone', world: 'W1', name: 'Drone Interceptor', role: 'aerial_strafe',
+    w: 30, h: 24, hp: 35, speed: 115, damage: 12, detectRange: 360, attackRange: 280,
+    telegraphSec: 0.4, attackCooldown: 1.9, behavior: 'hover_aimed_shot',
+    color: '#a78bfa', accent: '#00e5ff', flying: true, shieldedFront: false
+  },
+  w1_aegis_unit: {
+    id: 'w1_aegis_unit', world: 'W1', name: 'Unidade Égide', role: 'shield_guard',
+    w: 36, h: 42, hp: 75, speed: 62, damage: 16, detectRange: 280, attackRange: 190,
+    telegraphSec: 0.6, attackCooldown: 2.2, behavior: 'shield_advance_shock',
+    color: '#64748b', accent: '#38bdf8', flying: false, shieldedFront: true
+  },
+  w1_pulse_turret: {
+    id: 'w1_pulse_turret', world: 'W1', name: 'Torre de Pulso', role: 'mortar_turret',
+    w: 32, h: 30, hp: 55, speed: 0, damage: 15, detectRange: 400, attackRange: 380,
+    telegraphSec: 0.62, attackCooldown: 2.3, behavior: 'tri_laser_sweep',
+    color: '#0ea5e9', accent: '#f43f5e', flying: false, shieldedFront: false
+  },
+
+  // ===== W2: EGITO FUTURISTA — MEMÓRIA =====
+  w2_scarab_skitter: {
+    id: 'w2_scarab_skitter', world: 'W2', name: 'Escaravelho Crono', role: 'leaper',
+    w: 28, h: 24, hp: 40, speed: 135, damage: 14, detectRange: 290, attackRange: 185,
+    telegraphSec: 0.42, attackCooldown: 1.6, behavior: 'leap_pounce',
+    color: '#eab308', accent: '#22d3ee', flying: false, shieldedFront: false
+  },
+  w2_anubis_lancer: {
+    id: 'w2_anubis_lancer', world: 'W2', name: 'Lanceiro Solar', role: 'charger',
+    w: 32, h: 44, hp: 70, speed: 105, chargeSpeed: 370, damage: 18, detectRange: 330, attackRange: 250,
+    telegraphSec: 0.52, attackCooldown: 2.0, behavior: 'dash_feint_striker',
+    color: '#d97706', accent: '#fef08a', flying: false, shieldedFront: false
+  },
+  w2_obelisk_eye: {
+    id: 'w2_obelisk_eye', world: 'W2', name: 'Olho de Obelisco', role: 'aerial_burst',
+    w: 30, h: 30, hp: 50, speed: 85, damage: 14, detectRange: 370, attackRange: 320,
+    telegraphSec: 0.55, attackCooldown: 2.2, behavior: 'hover_spread',
+    color: '#f59e0b', accent: '#38ef7d', flying: true, shieldedFront: false
+  },
+  w2_sand_golem: {
+    id: 'w2_sand_golem', world: 'W2', name: 'Colosso de Areia', role: 'shield_guard',
+    w: 40, h: 46, hp: 95, speed: 55, damage: 20, detectRange: 290, attackRange: 210,
+    telegraphSec: 0.7, attackCooldown: 2.5, behavior: 'shield_advance_shock',
+    color: '#b45309', accent: '#fde047', flying: false, shieldedFront: true
+  },
+  w2_hieroglyph_caster: {
+    id: 'w2_hieroglyph_caster', world: 'W2', name: 'Sacerdote de Memória', role: 'blink_caster',
+    w: 30, h: 40, hp: 60, speed: 70, damage: 16, detectRange: 380, attackRange: 340,
+    telegraphSec: 0.6, attackCooldown: 2.4, behavior: 'blink_and_cast',
+    color: '#06b6d4', accent: '#facc15', flying: false, shieldedFront: false
+  },
+
+  // ===== W3: CIDADE DOS SEGREDOS — VERDADE =====
+  w3_clockwork_scout: {
+    id: 'w3_clockwork_scout', world: 'W3', name: 'Informante Mecânico', role: 'patrol_shooter',
+    w: 28, h: 36, hp: 55, speed: 120, damage: 14, detectRange: 320, attackRange: 270,
+    telegraphSec: 0.42, attackCooldown: 1.6, behavior: 'patrol_burst',
+    color: '#94a3b8', accent: '#f59e0b', flying: false, shieldedFront: false
+  },
+  w3_phantom_courier: {
+    id: 'w3_phantom_courier', world: 'W3', name: 'Mensageiro Oculto', role: 'blink_caster',
+    w: 30, h: 38, hp: 58, speed: 95, damage: 16, detectRange: 360, attackRange: 300,
+    telegraphSec: 0.5, attackCooldown: 2.1, behavior: 'blink_and_cast',
+    color: '#475569', accent: '#fbbf24', flying: false, shieldedFront: false
+  },
+  w3_searchlight_drone: {
+    id: 'w3_searchlight_drone', world: 'W3', name: 'Holofote de Vigilância', role: 'aerial_dive',
+    w: 32, h: 24, hp: 48, speed: 125, damage: 16, detectRange: 380, attackRange: 260,
+    telegraphSec: 0.48, attackCooldown: 2.0, behavior: 'mine_dropper',
+    color: '#cbd5e1', accent: '#ef4444', flying: true, shieldedFront: false
+  },
+  w3_vault_enforcer: {
+    id: 'w3_vault_enforcer', world: 'W3', name: 'Guarda do Cofre', role: 'shield_guard',
+    w: 38, h: 44, hp: 100, speed: 65, damage: 19, detectRange: 300, attackRange: 210,
+    telegraphSec: 0.65, attackCooldown: 2.3, behavior: 'shield_advance_shock',
+    color: '#334155', accent: '#f97316', flying: false, shieldedFront: true
+  },
+  w3_cipher_mortar: {
+    id: 'w3_cipher_mortar', world: 'W3', name: 'Morteiro Cifrado', role: 'mortar_turret',
+    w: 34, h: 32, hp: 65, speed: 0, damage: 18, detectRange: 420, attackRange: 400,
+    telegraphSec: 0.6, attackCooldown: 2.2, behavior: 'arc_mortar',
+    color: '#64748b', accent: '#eab308', flying: false, shieldedFront: false
+  },
+
+  // ===== W4: DARK FANTASY — MEDO =====
+  w4_gloom_hound: {
+    id: 'w4_gloom_hound', world: 'W4', name: 'Cão de Bruma', role: 'leaper',
+    w: 34, h: 26, hp: 60, speed: 145, damage: 17, detectRange: 320, attackRange: 200,
+    telegraphSec: 0.42, attackCooldown: 1.55, behavior: 'leap_pounce',
+    color: '#6b21a8', accent: '#e879f9', flying: false, shieldedFront: false
+  },
+  w4_wraith_lantern: {
+    id: 'w4_wraith_lantern', world: 'W4', name: 'Lanterna Espectral', role: 'aerial_burst',
+    w: 30, h: 34, hp: 58, speed: 95, damage: 16, detectRange: 380, attackRange: 320,
+    telegraphSec: 0.55, attackCooldown: 2.1, behavior: 'homing_orb_caster',
+    color: '#7e22ce', accent: '#38bdf8', flying: true, shieldedFront: false
+  },
+  w4_thorn_knight: {
+    id: 'w4_thorn_knight', world: 'W4', name: 'Cavaleiro de Espinhos', role: 'shield_guard',
+    w: 38, h: 46, hp: 115, speed: 68, damage: 20, detectRange: 300, attackRange: 220,
+    telegraphSec: 0.65, attackCooldown: 2.2, behavior: 'frost_nova_guard',
+    color: '#3b0764', accent: '#c084fc', flying: false, shieldedFront: true
+  },
+  w4_gargoyle_diver: {
+    id: 'w4_gargoyle_diver', world: 'W4', name: 'Gárgula de Obsidiana', role: 'aerial_dive',
+    w: 36, h: 30, hp: 70, speed: 130, damage: 19, detectRange: 380, attackRange: 280,
+    telegraphSec: 0.48, attackCooldown: 1.9, behavior: 'swoop_dive',
+    color: '#4c1d95', accent: '#f472b6', flying: true, shieldedFront: false
+  },
+  w4_hex_weaver: {
+    id: 'w4_hex_weaver', world: 'W4', name: 'Tecelão de Sombras', role: 'blink_caster',
+    w: 30, h: 42, hp: 72, speed: 80, damage: 18, detectRange: 400, attackRange: 350,
+    telegraphSec: 0.55, attackCooldown: 2.2, behavior: 'blink_and_cast',
+    color: '#581c87', accent: '#a855f7', flying: false, shieldedFront: false
+  },
+
+  // ===== W5: REINO MEDIEVAL DO PÔR DO SOL — LUZ =====
+  w5_sun_halberd: {
+    id: 'w5_sun_halberd', world: 'W5', name: 'Alabardeiro Solar', role: 'charger',
+    w: 34, h: 44, hp: 85, speed: 115, chargeSpeed: 390, damage: 20, detectRange: 340, attackRange: 260,
+    telegraphSec: 0.52, attackCooldown: 1.9, behavior: 'dash_feint_striker',
+    color: '#f59e0b', accent: '#fffbeb', flying: false, shieldedFront: false
+  },
+  w5_griffin_automaton: {
+    id: 'w5_griffin_automaton', world: 'W5', name: 'Grifo Autômato', role: 'aerial_dive',
+    w: 36, h: 28, hp: 75, speed: 138, damage: 19, detectRange: 390, attackRange: 280,
+    telegraphSec: 0.46, attackCooldown: 1.85, behavior: 'swoop_dive',
+    color: '#fb923c', accent: '#fef08a', flying: true, shieldedFront: false
+  },
+  w5_bastion_paladin: {
+    id: 'w5_bastion_paladin', world: 'W5', name: 'Paladino do Bastião', role: 'shield_guard',
+    w: 40, h: 46, hp: 125, speed: 70, damage: 22, detectRange: 310, attackRange: 220,
+    telegraphSec: 0.62, attackCooldown: 2.2, behavior: 'shield_advance_shock',
+    color: '#ea580c', accent: '#fde68a', flying: false, shieldedFront: true
+  },
+  w5_catapult_prism: {
+    id: 'w5_catapult_prism', world: 'W5', name: 'Balista de Prisma', role: 'mortar_turret',
+    w: 36, h: 34, hp: 80, speed: 0, damage: 19, detectRange: 440, attackRange: 420,
+    telegraphSec: 0.58, attackCooldown: 2.1, behavior: 'arc_mortar',
+    color: '#dc2626', accent: '#fde047', flying: false, shieldedFront: false
+  },
+  w5_dawn_acolyte: {
+    id: 'w5_dawn_acolyte', world: 'W5', name: 'Acólito do Crepúsculo', role: 'aerial_burst',
+    w: 30, h: 36, hp: 68, speed: 98, damage: 17, detectRange: 390, attackRange: 340,
+    telegraphSec: 0.5, attackCooldown: 2.0, behavior: 'hover_spread',
+    color: '#fb7185', accent: '#fef9c3', flying: true, shieldedFront: false
+  },
+
+  // ===== W6: VAPORWAVE / LAS VEGAS — ILUSÃO =====
+  w6_neon_roller: {
+    id: 'w6_neon_roller', world: 'W6', name: 'Patrulheiro Neon', role: 'charger',
+    w: 32, h: 36, hp: 82, speed: 140, chargeSpeed: 420, damage: 20, detectRange: 350, attackRange: 270,
+    telegraphSec: 0.48, attackCooldown: 1.8, behavior: 'ground_charge',
+    color: '#ec4899', accent: '#00f5ff', flying: false, shieldedFront: false
+  },
+  w6_holo_dealer: {
+    id: 'w6_holo_dealer', world: 'W6', name: 'Crupiê Holográfico', role: 'blink_caster',
+    w: 30, h: 40, hp: 78, speed: 100, damage: 18, detectRange: 400, attackRange: 350,
+    telegraphSec: 0.5, attackCooldown: 1.95, behavior: 'blink_and_cast',
+    color: '#a855f7', accent: '#fffb00', flying: false, shieldedFront: false
+  },
+  w6_synth_disc: {
+    id: 'w6_synth_disc', world: 'W6', name: 'Disco Sintetizador', role: 'aerial_strafe',
+    w: 34, h: 22, hp: 70, speed: 145, damage: 18, detectRange: 400, attackRange: 340,
+    telegraphSec: 0.42, attackCooldown: 1.7, behavior: 'mine_dropper',
+    color: '#06b6d4', accent: '#ff4ecd', flying: true, shieldedFront: false
+  },
+  w6_jackpot_bouncer: {
+    id: 'w6_jackpot_bouncer', world: 'W6', name: 'Segurança de Cassino', role: 'shield_guard',
+    w: 40, h: 46, hp: 130, speed: 75, damage: 22, detectRange: 320, attackRange: 220,
+    telegraphSec: 0.6, attackCooldown: 2.1, behavior: 'tri_laser_sweep',
+    color: '#9333ea', accent: '#fde047', flying: false, shieldedFront: true
+  },
+  w6_mirage_hopper: {
+    id: 'w6_mirage_hopper', world: 'W6', name: 'Saltador de Miragem', role: 'leaper',
+    w: 30, h: 32, hp: 74, speed: 150, damage: 19, detectRange: 340, attackRange: 220,
+    telegraphSec: 0.4, attackCooldown: 1.5, behavior: 'leap_pounce',
+    color: '#f43f5e', accent: '#22d3ee', flying: false, shieldedFront: false
+  },
+
+  // ===== W7: NATAL / NOVA YORK FUTURISTA — EQUILÍBRIO =====
+  w7_cryo_trooper: {
+    id: 'w7_cryo_trooper', world: 'W7', name: 'Soldado Criogênico', role: 'patrol_shooter',
+    w: 32, h: 40, hp: 95, speed: 125, damage: 20, detectRange: 360, attackRange: 310,
+    telegraphSec: 0.42, attackCooldown: 1.6, behavior: 'patrol_burst',
+    color: '#38bdf8', accent: '#f8fafc', flying: false, shieldedFront: false
+  },
+  w7_nutcracker_vanguard: {
+    id: 'w7_nutcracker_vanguard', world: 'W7', name: 'Quebra-Nozes Vanguarda', role: 'shield_guard',
+    w: 40, h: 48, hp: 145, speed: 76, damage: 23, detectRange: 320, attackRange: 230,
+    telegraphSec: 0.58, attackCooldown: 2.0, behavior: 'frost_nova_guard',
+    color: '#dc2626', accent: '#fde047', flying: false, shieldedFront: true
+  },
+  w7_aurora_drone: {
+    id: 'w7_aurora_drone', world: 'W7', name: 'Drone Aurora', role: 'aerial_burst',
+    w: 34, h: 26, hp: 85, speed: 135, damage: 19, detectRange: 410, attackRange: 350,
+    telegraphSec: 0.48, attackCooldown: 1.85, behavior: 'hover_spread',
+    color: '#2dd4bf', accent: '#f43f5e', flying: true, shieldedFront: false
+  },
+  w7_metro_striker: {
+    id: 'w7_metro_striker', world: 'W7', name: 'Interceptor Metropolitano', role: 'aerial_dive',
+    w: 36, h: 28, hp: 90, speed: 150, damage: 21, detectRange: 400, attackRange: 290,
+    telegraphSec: 0.44, attackCooldown: 1.75, behavior: 'swoop_dive',
+    color: '#0284c7', accent: '#fbbf24', flying: true, shieldedFront: false
+  },
+  w7_chrono_sentinel: {
+    id: 'w7_chrono_sentinel', world: 'W7', name: 'Sentinela do Equilíbrio', role: 'blink_caster',
+    w: 32, h: 42, hp: 105, speed: 105, damage: 22, detectRange: 420, attackRange: 360,
+    telegraphSec: 0.48, attackCooldown: 1.9, behavior: 'homing_orb_caster',
+    color: '#10b981', accent: '#fef08a', flying: false, shieldedFront: false
+  }
+});
+
+export function getEnemyArchetype(id) {
+  return ENEMY_ARCHETYPES[id] || ENEMY_ARCHETYPES.w1_patrol_bot;
+}

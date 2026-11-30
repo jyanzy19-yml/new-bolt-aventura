@@ -1,0 +1,36 @@
+{
+  "name": "bolt-aventura",
+  "version": "1.0.0-rc29",
+  "description": "BOLT · AVENTURA — Release 1.0 RC (Pixel Art 32-bit): 9 skins oficiais pixeladas 1:1 (528x576 RGBA, 48x64/frame), 3 camadas parallax, 38 WAVs e 42 fases.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "check:toolchain": "node scripts/check-toolchain.mjs",
+    "check:android": "node scripts/setup-android.mjs",
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview",
+    "serve:python": "python3 -m http.server 8080",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
+    "validate": "python3 scripts/validate_project.py",
+    "levels": "node scripts/level-architect.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:quick": "node scripts/smoke.mjs --quick",
+    "audit:assets": "python3 scripts/audit_assets.py",
+    "inventory": "node scripts/gen_inventory.mjs",
+    "verify": "npm test && python3 scripts/validate_project.py && python3 scripts/audit_assets.py && node scripts/gen_inventory.mjs --check && node scripts/smoke.mjs --quick",
+    "playbot": "node scripts/playbot.mjs",
+    "playbot:report": "node scripts/playbot.mjs --md=docs/BALANCE_REPORT.md --json=playbot-out/report.json"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "playwright": "^1.49.0"
+  },
+  "optionalDependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}

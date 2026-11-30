@@ -1,0 +1,40 @@
+{
+  "id": "./",
+  "name": "BOLT · AVENTURA",
+  "short_name": "BOLT",
+  "description": "Plataforma, ação e aventura 2D em HTML5 Canvas 2D — 7 mundos, 42 fases e confronto final.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#070b14",
+  "theme_color": "#00e5ff",
+  "categories": ["games", "action", "adventure"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/bolt-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

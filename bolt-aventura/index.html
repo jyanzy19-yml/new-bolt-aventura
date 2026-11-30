@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BOLT · AVENTURA</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/bolt-icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/controls.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div id="viewport-stage" class="viewport-stage">
+      <canvas id="game-canvas" aria-label="Área de jogo BOLT AVENTURA"></canvas>
+
+      <!-- HUD Layer -->
+      <div id="hud-layer" class="overlay-layer hidden" aria-live="polite">
+        <div class="hud-top-left">
+          <div class="hud-hp-card">
+            <span class="hud-badge">BOLT</span>
+            <div class="hp-bar-track"><div id="hud-hp-fill" class="hp-bar-fill"></div></div>
+            <span id="hud-hp-text" class="hud-mono">100/100</span>
+            <span id="hud-shield-pill" class="hud-pill hidden" style="border-color:#38bdf8;color:#7dd3fc;padding:1px 6px">ESCUDO</span>
+          </div>
+          <div class="hud-status-row">
+            <div class="hud-pill" title="Recarga do Dash">
+              <span>DASH</span>
+              <div class="mini-bar"><div id="hud-dash-fill" class="mini-bar-fill dash-fill"></div></div>
+            </div>
+            <div class="weapon-slot-bar" role="group" aria-label="Arsenal de BOLT">
+              <button class="weapon-slot active" id="hud-weapon-slot-0" data-weapon-idx="0" type="button" title="Pistola Crono [1]">1·PIST</button>
+              <button class="weapon-slot" id="hud-weapon-slot-1" data-weapon-idx="1" type="button" title="Tríplice Prisma [2]">2·TRIP</button>
+              <button class="weapon-slot" id="hud-weapon-slot-2" data-weapon-idx="2" type="button" title="Laser Nexo [3]">3·LASER</button>
+            </div>
+            <button class="hud-pill hidden" id="hud-weapon-pill" type="button" title="Toque para trocar de arma">
+              <span id="hud-weapon-name">Pistola Crono</span>
+            </button>
+            <div class="hud-pill" id="hud-fragments-pill" title="Fragmentos da Campanha">
+              <span>◆</span><span id="hud-fragments-count">0/7</span>
+            </div>
+            <div class="hud-pill" id="hud-crystals-pill" title="Cristais Crono">
+              <span style="color:#00e5ff">◈</span><span id="hud-crystals-count">0</span>
+            </div>
+            <div class="hud-pill" id="hud-secrets-pill" title="Registros de Memória">
+              <span style="color:#ffd700">★</span><span id="hud-secrets-count">0</span>
+            </div>
+            <div class="hud-pill hidden" id="hud-key-pill" style="border-color:#fbbf24;color:#fde68a">
+              <span>🔑</span><span>CHAVE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-top-center">
+          <div id="hud-level-title" class="hud-level-title">W1-L1</div>
+          <div id="hud-objective" class="hud-objective">Avance pelo setor</div>
+          <div id="hud-level-progress-wrap" class="hud-level-progress-wrap" title="Progresso até o Portal">
+            <div id="hud-level-progress-fill" class="hud-level-progress-fill"></div>
+          </div>
+          <div id="hud-boss-bar" class="hud-boss-bar hidden">
+            <div id="hud-boss-name" class="hud-boss-name">GUARDIÃO</div>
+            <div class="boss-bar-track"><div id="hud-boss-fill" class="boss-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div id="hud-perf-badge" class="hud-perf-badge hidden">60 FPS</div>
+          <button id="btn-hud-mute" class="hud-icon-btn" type="button" aria-label="Alternar áudio">🔊</button>
+          <button id="btn-hud-fullscreen" class="hud-icon-btn" type="button" aria-label="Tela cheia">⛶</button>
+          <button id="btn-hud-pause" class="hud-icon-btn" type="button" aria-label="Pausar jogo">❚❚</button>
+        </div>
+
+        <div id="hud-toast" class="hud-toast hidden"></div>
+        <div id="hud-interact-hint" class="hud-interact-hint hidden">Toque [E] / INTERAGIR</div>
+      </div>
+
+      <!-- Mobile Multitouch Controls Layer -->
+      <div id="touch-layer" class="touch-layer hidden" aria-label="Controles de toque">
+        <div class="touch-left-cluster">
+          <button class="touch-btn touch-dir" data-action="left" type="button" aria-label="Mover esquerda">◀</button>
+          <button class="touch-btn touch-dir" data-action="right" type="button" aria-label="Mover direita">▶</button>
+        </div>
+        <div class="touch-right-cluster">
+          <div class="touch-secondary-row">
+            <button class="touch-btn touch-small" data-action="weapon" type="button" aria-label="Trocar arma">ARMA</button>
+            <button class="touch-btn touch-small" data-action="interact" type="button" aria-label="Interagir">INT</button>
+          </div>
+          <div class="touch-primary-row">
+            <button class="touch-btn touch-dash" data-action="dash" type="button" aria-label="Dash">DASH</button>
+            <button class="touch-btn touch-shoot" data-action="shoot" type="button" aria-label="Atirar">TIRO</button>
+            <button class="touch-btn touch-jump" data-action="jump" type="button" aria-label="Saltar">PULO</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dialogue Overlay -->
+      <div id="dialogue-layer" class="overlay-layer dialogue-layer hidden">
+        <div class="dialogue-box">
+          <div class="dialogue-header">
+            <span id="dialogue-speaker" class="dialogue-speaker">NEXO</span>
+            <span id="dialogue-tag" class="dialogue-tag">CANON</span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div class="dialogue-actions">
+            <button id="btn-dialogue-skip" class="btn btn-ghost btn-sm" type="button">Pular</button>
+            <button id="btn-dialogue-next" class="btn btn-primary btn-sm" type="button">Continuar ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cutscene Overlay -->
+      <div id="cutscene-layer" class="overlay-layer cutscene-layer hidden">
+        <div class="cutscene-card">
+          <div class="cutscene-meta">
+            <span id="cutscene-title" class="cutscene-title">ABERTURA</span>
+            <span id="cutscene-counter" class="hud-mono">1 / 4</span>
+          </div>
+          <canvas id="cutscene-art-canvas" width="640" height="220" class="cutscene-art"></canvas>
+          <p id="cutscene-caption" class="cutscene-caption"></p>
+          <div class="cutscene-actions">
+            <button id="btn-cutscene-skip" class="btn btn-ghost" type="button">Pular Cutscene</button>
+            <button id="btn-cutscene-next" class="btn btn-primary" type="button">Próximo ▶</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu / Screens Layer -->
+      <div id="screen-layer" class="overlay-layer screen-layer"></div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-layer" class="overlay-layer loading-layer hidden">
+        <div class="loading-card">
+          <div class="loading-brand">BOLT · AVENTURA</div>
+          <div id="loading-status" class="loading-status">Carregando sistemas...</div>
+          <div class="loading-track"><div id="loading-fill" class="loading-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Portrait Orientation Guard -->
+      <div id="orientation-guard" class="orientation-guard hidden">
+        <div class="orientation-card">
+          <div class="orientation-icon">⟳</div>
+          <h2>Gire o dispositivo para Paisagem</h2>
+          <p>BOLT · AVENTURA foi projetado para Android em modo paisagem (horizontal) para garantir resposta precisa de movimento, salto e Dash.</p>
+          <button id="btn-dismiss-orientation" class="btn btn-ghost btn-sm" type="button">Continuar mesmo assim</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": [
+    "idle",
+    "telegraph",
+    "attack"
+  ],
+  "worlds": {
+    "W1": [
+      "w1_patrol_bot",
+      "w1_arc_rusher",
+      "w1_hover_drone",
+      "w1_aegis_unit",
+      "w1_pulse_turret"
+    ],
+    "W2": [
+      "w2_scarab_skitter",
+      "w2_anubis_lancer",
+      "w2_obelisk_eye",
+      "w2_sand_golem",
+      "w2_hieroglyph_caster"
+    ],
+    "W3": [
+      "w3_clockwork_scout",
+      "w3_phantom_courier",
+      "w3_searchlight_drone",
+      "w3_vault_enforcer",
+      "w3_cipher_mortar"
+    ],
+    "W4": [
+      "w4_gloom_hound",
+      "w4_wraith_lantern",
+      "w4_thorn_knight",
+      "w4_gargoyle_diver",
+      "w4_hex_weaver"
+    ],
+    "W5": [
+      "w5_sun_halberd",
+      "w5_griffin_automaton",
+      "w5_bastion_paladin",
+      "w5_catapult_prism",
+      "w5_dawn_acolyte"
+    ],
+    "W6": [
+      "w6_neon_roller",
+      "w6_holo_dealer",
+      "w6_synth_disc",
+      "w6_jackpot_bouncer",
+      "w6_mirage_hopper"
+    ],
+    "W7": [
+      "w7_cryo_trooper",
+      "w7_nutcracker_vanguard",
+      "w7_aurora_drone",
+      "w7_metro_striker",
+      "w7_chrono_sentinel"
+    ]
+  }
+}
