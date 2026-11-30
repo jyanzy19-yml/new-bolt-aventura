@@ -32,3 +32,15 @@ KNOWN RISKS:
 DELIVERABLE / PR: branch acima → PR para main (o usuário integra).
 NEXT OWNER: usuário (revisar/integrar) → depois playtest em Android físico.
 ```
+
+## Evidências (execuções reais no GitHub Actions, branch `agent/claude/import-rc29-android-apk`)
+
+| Verificação | Commit | Resultado | Referência |
+|---|---|---|---|
+| BOLT game CI — `npm test` (37 casos), validador, auditoria de arte, inventário, `npm run build` (Vite), smoke Chromium `--quick` | `2226a89` | **success** | run 46401758625 |
+| Android APK (debug) — `npx cap add android`, orientação landscape, `cap sync`, `gradlew assembleDebug`, upload | `2226a89` | **success** (artefato `bolt-aventura-debug-apk`, 20.255.684 bytes) | run 46401758623 |
+| Web CI (scaffold da raiz) | `2226a89` | **failure** — `eslint .` varria `bolt-aventura/` | run 46401758622 |
+| Web CI (scaffold da raiz) | `f5e98c3` | **success** após ignorar `bolt-aventura/**` | — |
+
+**Não executado / não validado:** instalação e execução do APK em aparelho físico Android; FPS/desempenho; toque/multitouch reais;
+`pages.yml` (só roda na `main`/manual); build de release/AAB e assinatura; lockfile. O APK é de **debug** (assinatura de debug, ícone/splash padrão do Capacitor).
