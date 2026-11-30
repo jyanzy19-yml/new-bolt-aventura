@@ -14,8 +14,16 @@ export class ImmersiveAndroid {
     };
   }
 
+  // Dentro do app Android (Capacitor) a orientação e as barras do sistema são controladas pela MainActivity nativa
+  // (sensorLandscape + WindowInsetsController). Pedir fullscreen HTML/orientation.lock a cada toque dentro do WebView é
+  // redundante e disparava blur/fullscreenchange espúrios. Aqui só atuamos em navegador/PWA.
+  static isNativeApp(win = typeof window !== 'undefined' ? window : null) {
+    try { return !!win?.Capacitor?.isNativePlatform?.(); } catch (_) { return false; }
+  }
+
   attach(win = window, doc = document) {
     if (this._attached || !win || !doc) return;
+    if (ImmersiveAndroid.isNativeApp(win)) return;
     this._win = win;
     this._doc = doc;
     win.addEventListener('pointerdown', this._boundGesture, { passive: true });

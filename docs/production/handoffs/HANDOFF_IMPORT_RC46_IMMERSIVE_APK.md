@@ -35,6 +35,9 @@ O pacote **não passava nos próprios testes**: 3 falhas + 1 travamento do `npm 
 | `tests/unit/nexoTutorialAndAndroid.test.js` | `document` inexistente no Node | stub restaurado no `finally` |
 | `tests/unit/narrativeAndBossDialogues.test.js` | esperava 4 painéis; abertura agora tem 6 | esperado = 6 |
 | `tests/unit/rc39Hardening.test.js` | comparava objeto de cache mutável reutilizado | compara cópia do texto |
+| `src/core/AppLifecycle.js` | **Bug real (congelamento ~5 s, reportado pelo usuário).** `window blur/focus` eram tratados como suspensão. Em WebView Android o `blur` dispara espuriamente; com `audio.suspend()` corrigido, isso pausava o jogo (`state=paused`) e o `focus` só reativava o loop: mundo parado, tela ainda animando. Antes o TypeError em `suspend()` mascarava isso. | Só `visibilitychange`/`pagehide`/`pageshow` suspendem/retomam. |
+| `src/core/ImmersiveAndroid.js` | Pedia `requestFullscreen` + `orientation.lock` a cada toque dentro do WebView (fonte provável dos `blur` espúrios). | No-op quando `Capacitor.isNativePlatform()`; só atua em navegador/PWA. |
+| `tests/unit/lifecycleNoSpuriousPause.test.js` | — | Novo: regressão de blur/focus e do no-op nativo. |
 | `package.json` | `playwright` (devDep) ausente, necessário ao smoke no CI | readicionado `^1.49.0` |
 | `.github/workflows/android-apk.yml` | — | Novo passo "Immersive fullscreen": tema `windowFullscreen` + `MainActivity` com `WindowInsetsControllerCompat.hide(systemBars)`, `BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`, reaplicado em `onResume`/`onWindowFocusChanged`, e cutout `SHORT_EDGES`. |
 
@@ -57,3 +60,5 @@ NEXT OWNER: usuário (instalar APK e testar em aparelho) → ChatGPT (review rea
 | Web CI (scaffold da raiz) | **success** | run 46530394121 |
 
 Não executado: instalação do APK em aparelho físico (portanto a ocultação das barras é verificada só por build, não por observação).
+
+**Congelamento (correção 2):** reproduzido em Chromium (blur isolado → `paused`) e corrigido (permanece `playing`); varredura de todas as 44 fases visitando cada tipo de inimigo/chefe: 0 erros de frame. Causa em aparelho físico não confirmada por observação direta. Observação não alterada: `Camera2D.update` zera `zoom/_focusTimer` no `else` do shake (provável resíduo de merge do Gemini; efeito visual a avaliar).

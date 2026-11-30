@@ -20,8 +20,8 @@ export class AppLifecycle {
         this.onResume?.('visibilitychange');
       }
     };
-    this._bound.blur = () => this.onSuspend?.('blur');
-    this._bound.focus = () => this.onResume?.('focus');
+    // NÃO tratar window blur/focus como suspensão: em WebView Android eles disparam espuriamente (fullscreen, barras do
+    // sistema, teclado) e pausavam o jogo no meio da fase, congelando o mundo. Só visibilitychange/pagehide/pageshow contam.
     this._bound.pagehide = () => this.onSuspend?.('pagehide');
     this._bound.pageshow = () => this.onResume?.('pageshow');
     this._bound.resize = () => {
@@ -30,8 +30,6 @@ export class AppLifecycle {
     };
 
     doc.addEventListener('visibilitychange', this._bound.visibility);
-    win.addEventListener('blur', this._bound.blur);
-    win.addEventListener('focus', this._bound.focus);
     win.addEventListener('pagehide', this._bound.pagehide);
     win.addEventListener('pageshow', this._bound.pageshow);
     win.addEventListener('resize', this._bound.resize);
@@ -42,8 +40,6 @@ export class AppLifecycle {
   detach() {
     if (!this._attached) return;
     this._doc.removeEventListener('visibilitychange', this._bound.visibility);
-    this._win.removeEventListener('blur', this._bound.blur);
-    this._win.removeEventListener('focus', this._bound.focus);
     this._win.removeEventListener('pagehide', this._bound.pagehide);
     this._win.removeEventListener('pageshow', this._bound.pageshow);
     this._win.removeEventListener('resize', this._bound.resize);
