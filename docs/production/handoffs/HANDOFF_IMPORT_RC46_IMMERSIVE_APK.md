@@ -47,3 +47,13 @@ Observação: o `src/core/ImmersiveAndroid.js` do Gemini só chama plugins Capac
 - Verificação local (Node 22 sandbox): `npm test` 94/94, validate_project, audit_assets, audit_architecture, gen_inventory --check, smoke --quick: OK. `npm run build` (Vite) não rodado localmente (sem Vite instalado) — coberto pelo CI.
 
 NEXT OWNER: usuário (instalar APK e testar em aparelho) → ChatGPT (review read-only).
+
+## Evidências (GitHub Actions, commit `30ba227`)
+
+| Verificação | Resultado | Referência |
+|---|---|---|
+| BOLT game CI (testes, validadores, auditoria de arte/arquitetura, inventário, build Vite, smoke Chromium `--quick`) | **success** | run 46530394080 |
+| Android APK (debug), incl. passo "Immersive fullscreen" | **success** — artefato `bolt-aventura-debug-apk` (26.909.884 bytes) | run 46530394057 |
+| Web CI (scaffold da raiz) | **success** | run 46530394121 |
+
+Não executado: instalação do APK em aparelho físico (portanto a ocultação das barras é verificada só por build, não por observação).
