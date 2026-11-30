@@ -8,13 +8,17 @@ export class Camera2D {
     this.height = LOGICAL_HEIGHT;
     this.bounds = { width: 2400, height: 640 };
     this.lookAheadX = 0;
+    this.lookAheadY = 0;
     this.deadZoneX = 44;
-    this.deadZoneY = 30;
+    this.deadZoneY = 26;
     this.bossArenaLock = null;
     this.shakeTime = 0;
     this.shakeIntensity = 0;
     this.shakeOffsetX = 0;
     this.shakeOffsetY = 0;
+    this.zoom = 1.0;
+    this._targetZoom = 1.0;
+    this._focusTimer = 0;
   }
 
   setBounds(width, height) {
@@ -40,6 +44,11 @@ export class Camera2D {
     this.y = this._clamp(cy, 0, Math.max(0, this.bounds.height - this.height));
   }
 
+  triggerCinematicFocus({ duration = 1.4, zoom = 1.05 } = {}) {
+    this._focusTimer = Math.max(this._focusTimer, duration);
+    this._targetZoom = Math.max(1.0, Math.min(1.12, zoom));
+  }
+
   shake(intensity = 6, duration = 0.18) {
     this.shakeIntensity = Math.min(14, Math.max(this.shakeIntensity, intensity));
     this.shakeTime = Math.max(this.shakeTime, duration);
@@ -57,11 +66,14 @@ export class Camera2D {
       targetX = focusX - this.width * 0.5;
       targetY = Math.max(0, this.bounds.height - this.height);
     } else {
-      const desiredLook = (target.facing || 1) * 82;
-      this.lookAheadX += (desiredLook - this.lookAheadX) * Math.min(1, dt * 6.2);
+      const desiredLook = (target.facing || 1) * 84;
+      this.lookAheadX += (desiredLook - this.lookAheadX) * Math.min(1, dt * 6.4);
+
+      const desiredLookY = target.vy > 240 ? 46 : (target.vy < -160 ? -32 : 0);
+      this.lookAheadY += (desiredLookY - this.lookAheadY) * Math.min(1, dt * 4.5);
 
       const desiredX = target.x + target.w * 0.5 + this.lookAheadX - this.width * 0.5;
-      const desiredY = target.y + target.h * 0.5 - this.height * 0.56;
+      const desiredY = target.y + target.h * 0.5 + this.lookAheadY - this.height * 0.56;
 
       // Dead zone avoids jitter on small micro-movements
       const deltaX = desiredX - this.x;
@@ -83,6 +95,12 @@ export class Camera2D {
     this.x = this._clamp(this.x, 0, Math.max(0, this.bounds.width - this.width));
     this.y = this._clamp(this.y, 0, Math.max(0, this.bounds.height - this.height));
 
+    if (this._focusTimer > 0) {
+      this._focusTimer = Math.max(0, this._focusTimer - dt);
+      if (this._focusTimer === 0) this._targetZoom = 1.0;
+    }
+    this.zoom += (this._targetZoom - this.zoom) * Math.min(1, dt * 5.5);
+
     if (this.shakeTime > 0) {
       this.shakeTime = Math.max(0, this.shakeTime - dt);
       const decay = this.shakeTime > 0 ? this.shakeIntensity : 0;
@@ -92,6 +110,9 @@ export class Camera2D {
       this.shakeIntensity = 0;
       this.shakeOffsetX = 0;
       this.shakeOffsetY = 0;
+    this.zoom = 1.0;
+    this._targetZoom = 1.0;
+    this._focusTimer = 0;
     }
   }
 

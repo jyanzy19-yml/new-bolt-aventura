@@ -1,3 +1,4 @@
+import { drawCelestialAndArchitectureLayers } from '../worlds/WorldEnvironments.js';
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from '../core/constants.js';
 
 const _bgGradCache = new Map();
@@ -34,23 +35,33 @@ export function drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets 
   const midImg = assets?.get?.(`mid_${wl}`);
 
   if (bgImg) {
-    // Layer 1: Far Sky & Horizon Parallax (0.14x)
+    // Fill upper sky backdrop cleanly when camera scrolls into deep subterranean chambers
+    ctx.fillStyle = getCachedSkyGradient(ctx, theme);
+    ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+
+    // Layer 1: Far Sky & Horizon Parallax (0.14x horizontal, 0.12x vertical)
     const farShift = Math.floor(((camera.x * 0.14) % LOGICAL_WIDTH + LOGICAL_WIDTH) % LOGICAL_WIDTH);
-    ctx.drawImage(bgImg, -farShift, 0, LOGICAL_WIDTH, 390);
-    ctx.drawImage(bgImg, LOGICAL_WIDTH - farShift, 0, LOGICAL_WIDTH, 390);
+    const farY = -Math.min(52, Math.round((camera.y || 0) * 0.12));
+    ctx.drawImage(bgImg, -farShift, farY, LOGICAL_WIDTH, 410);
+    ctx.drawImage(bgImg, LOGICAL_WIDTH - farShift, farY, LOGICAL_WIDTH, 410);
 
     // Lower atmospheric fade behind playfield
+    const horizonY = 398 + farY;
     ctx.fillStyle = getCachedBottomGradient(ctx, theme);
-    ctx.fillRect(0, 388, LOGICAL_WIDTH, LOGICAL_HEIGHT - 388);
+    ctx.fillRect(0, horizonY, LOGICAL_WIDTH, LOGICAL_HEIGHT - horizonY);
 
-    // Layer 2: Dedicated Midground Architectural Parallax (0.40x)
+    // Layer 2: Dedicated Midground Architectural Parallax (0.40x horizontal, 0.24x vertical)
     if (midImg) {
       const midShift = Math.floor(((camera.x * 0.40) % LOGICAL_WIDTH + LOGICAL_WIDTH) % LOGICAL_WIDTH);
-      ctx.drawImage(midImg, -midShift, 225, LOGICAL_WIDTH, 240);
-      ctx.drawImage(midImg, LOGICAL_WIDTH - midShift, 225, LOGICAL_WIDTH, 240);
+      const midY = 235 - Math.min(92, Math.round((camera.y || 0) * 0.24));
+      ctx.drawImage(midImg, -midShift, midY, LOGICAL_WIDTH, 240);
+      ctx.drawImage(midImg, LOGICAL_WIDTH - midShift, midY, LOGICAL_WIDTH, 240);
     }
 
-    // Layer 3: Living Ecosystem & Weather Atmosphere
+    // Layer 2-4: Celestial & Distant Architecture Depth
+    drawCelestialAndArchitectureLayers(ctx, theme, camera, time, lowParticleMode);
+
+    // Layer 8: Living Ecosystem & Weather Atmosphere
     _drawWorldEcosystemAndWeather(ctx, theme, camera, time, lowParticleMode);
     return;
   }
@@ -177,21 +188,53 @@ function _drawWorldEcosystemAndWeather(ctx, theme, camera, time, lowParticleMode
   ctx.restore();
 }
 
-// Non-intrusive foreground parallax silhouettes along extreme bottom margin (1.22x speed)
+// Camada 7: Moldura de primeiro plano por universo (1.22x speed, restrita aos 18px inferiores)
 export function drawForegroundDepthLayer(ctx, theme, camera, lowParticleMode = false) {
   if (lowParticleMode) return;
+  const wid = theme?.id || 'W1';
   const shift = Math.floor(((camera.x * 1.22) % 320 + 320) % 320);
   ctx.save();
-  ctx.fillStyle = 'rgba(4, 7, 15, 0.55)';
+  ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
   for (let x = -shift; x < LOGICAL_WIDTH + 320; x += 320) {
-    // Low silhouette framing purely at bottom 16px — never obscures gameplay platforms/hazards
-    ctx.beginPath();
-    ctx.moveTo(x, LOGICAL_HEIGHT);
-    ctx.lineTo(x + 28, LOGICAL_HEIGHT - 16);
-    ctx.lineTo(x + 92, LOGICAL_HEIGHT - 12);
-    ctx.lineTo(x + 124, LOGICAL_HEIGHT);
-    ctx.closePath();
-    ctx.fill();
+    if (wid === 'W1') {
+      // Tubulações industriais com filete ciano
+      ctx.fillRect(x, LOGICAL_HEIGHT - 12, 110, 12);
+      ctx.fillStyle = 'rgba(0, 229, 255, 0.28)';
+      ctx.fillRect(x + 8, LOGICAL_HEIGHT - 10, 94, 2);
+      ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
+    } else if (wid === 'W2') {
+      // Cristas suaves de areia no primeiro plano
+      ctx.beginPath();
+      ctx.moveTo(x, LOGICAL_HEIGHT);
+      ctx.quadraticCurveTo(x + 70, LOGICAL_HEIGHT - 18, x + 150, LOGICAL_HEIGHT);
+      ctx.closePath();
+      ctx.fill();
+    } else if (wid === 'W6') {
+      // Trilho neon sintético discreto
+      ctx.fillRect(x + 12, LOGICAL_HEIGHT - 10, 120, 10);
+      ctx.fillStyle = 'rgba(255, 78, 205, 0.35)';
+      ctx.fillRect(x + 12, LOGICAL_HEIGHT - 11, 120, 2);
+      ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
+    } else if (wid === 'W7') {
+      // Bancos baixos de neve com brilho frio
+      ctx.beginPath();
+      ctx.moveTo(x, LOGICAL_HEIGHT);
+      ctx.quadraticCurveTo(x + 64, LOGICAL_HEIGHT - 17, x + 132, LOGICAL_HEIGHT);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.22)';
+      ctx.fillRect(x + 28, LOGICAL_HEIGHT - 9, 68, 2);
+      ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
+    } else {
+      // Silhueta natural / arquitetônica (W3, W4, W5, FINAL)
+      ctx.beginPath();
+      ctx.moveTo(x, LOGICAL_HEIGHT);
+      ctx.lineTo(x + 28, LOGICAL_HEIGHT - 16);
+      ctx.lineTo(x + 92, LOGICAL_HEIGHT - 12);
+      ctx.lineTo(x + 124, LOGICAL_HEIGHT);
+      ctx.closePath();
+      ctx.fill();
+    }
   }
   ctx.restore();
 }
@@ -226,6 +269,7 @@ export function drawTexturedSolid(ctx, s, theme, assets = null) {
         ctx.fillRect(s.x, s.y + 64, s.w, s.h - 64);
       }
     }
+    _drawWallJumpEdgeMarkers(ctx, s, theme);
     return;
   }
 
@@ -236,6 +280,21 @@ export function drawTexturedSolid(ctx, s, theme, assets = null) {
   ctx.strokeStyle = theme.platformDark;
   ctx.lineWidth = 1;
   ctx.strokeRect(s.x + 0.5, s.y + 0.5, s.w - 1, s.h - 1);
+  _drawWallJumpEdgeMarkers(ctx, s, theme);
+}
+
+// Marcadores luminosos sutis nas laterais verticais de blocos elegíveis para Wall Jump (h >= 64 e y > 0)
+function _drawWallJumpEdgeMarkers(ctx, s, theme) {
+  if (!s || s.y <= 0 || s.h < 64 || s.w < 28 || s.wallJumpable === false) return;
+  ctx.save();
+  ctx.fillStyle = theme?.accent || '#00e5ff';
+  ctx.globalAlpha = 0.42;
+  const maxY = Math.min(s.y + s.h - 12, s.y + 220);
+  for (let my = s.y + 14; my < maxY; my += 24) {
+    ctx.fillRect(s.x + 1, my, 2.5, 10);
+    ctx.fillRect(s.x + s.w - 3.5, my, 2.5, 10);
+  }
+  ctx.restore();
 }
 
 export function drawSpecialPlatform(ctx, sp, time) {

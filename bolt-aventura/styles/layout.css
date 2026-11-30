@@ -645,7 +645,7 @@
   margin: 0 auto 6px;
   background-image: url('../assets/sprites/bolt-sheet.png');
   background-repeat: no-repeat;
-  background-size: 528px 576px;
+  background-size: 960px 576px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }

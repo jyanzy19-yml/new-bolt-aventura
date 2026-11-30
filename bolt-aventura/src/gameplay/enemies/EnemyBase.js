@@ -2,6 +2,7 @@ import { intersects } from '../physics/AABB.js';
 import { HealthComponent } from '../combat/HealthComponent.js';
 import { BALANCE_CONFIG } from '../../config/BalanceConfig.js';
 import { getEnemyArchetype } from './EnemyArchetypes.js';
+import { getEnemyPersonality } from './EnemyAIProfiles.js';
 
 export class EnemyEntity {
   constructor({ id, archetypeId, x, y, patrolWidth = 160 }) {
@@ -9,6 +10,7 @@ export class EnemyEntity {
     this.id = id;
     this.def = def;
     this.archetypeId = def.id;
+    this.personality = getEnemyPersonality(def);
     this.x = x;
     this.y = y;
     this.homeX = x;
@@ -23,7 +25,7 @@ export class EnemyEntity {
     this.onGround = false;
 
     this.health = new HealthComponent(def.hp, 0);
-    this.state = 'patrol';
+    this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
     this.stateTimer = 0;
     this.cooldown = Math.random() * 0.6;
     this.telegraphing = false;
@@ -31,6 +33,14 @@ export class EnemyEntity {
     this.dead = false;
     this.diveTargetX = x;
     this.diveTargetY = y;
+
+    // Estados expandidos de percepção e animação por categoria
+    this.lastSeenX = x;
+    this.alertTimer = 0;
+    this.staggerTimer = 0;
+    this.scaleX = 1;
+    this.scaleY = 1;
+    this.tiltRad = 0;
   }
 
   resetToHome() {
@@ -38,28 +48,64 @@ export class EnemyEntity {
     this.y = this.homeY;
     this.vx = 0;
     this.vy = 0;
-    this.state = 'patrol';
+    this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
     this.stateTimer = 0;
     this.cooldown = 0.65;
     this.telegraphing = false;
+    this.alertTimer = 0;
+    this.staggerTimer = 0;
+    this.scaleX = 1;
+    this.scaleY = 1;
+    this.tiltRad = 0;
   }
 
   takeDamage(amount, { armorBreak = false, sourceX = this.x } = {}, events) {
     if (this.dead) return { applied: false };
+    // Criaturas neutras/pacíficas nunca morrem letalmente: assustam-se e fogem com graça
+    if (this.def.passive) {
+      this.facing = sourceX >= this.x + this.w * 0.5 ? -1 : 1;
+      this.state = 'retreat';
+      this.stateTimer = 1.35;
+      this.vx = this.facing * Math.max(135, this.def.speed * 1.35);
+      this.scaleX = 0.86;
+      this.scaleY = 1.18;
+      events?.emit('enemy:alert', { id: this.id, x: this.x + this.w * 0.5, y: this.y });
+      return { applied: false, dealt: 0, killed: false, fled: true };
+    }
     let effective = amount;
-    if (this.def.shieldedFront && !armorBreak) {
+    const isDefending = this.state === 'defend';
+    if ((this.def.shieldedFront || isDefending) && !armorBreak) {
       const fromFront = (this.facing > 0 && sourceX > this.x + this.w * 0.5) ||
                         (this.facing < 0 && sourceX < this.x + this.w * 0.5);
-      if (fromFront && this.state !== 'recover') {
+      if ((fromFront || isDefending) && this.state !== 'recover') {
         effective = Math.max(
           BALANCE_CONFIG.combat.shieldFrontMinDamage,
           Math.round(amount * BALANCE_CONFIG.combat.shieldFrontDamageScale)
         );
+        this.scaleX = 0.9;
+        this.scaleY = 1.08;
         events?.emit('enemy:shieldBlock', { x: this.x + this.w * 0.5, y: this.y + this.h * 0.5 });
       }
     }
     const res = this.health.takeDamage(effective, { ignoreInvuln: true });
     if (res.applied) {
+      // Reação física e visual ao impacto (squash & micro recuo)
+      this.scaleX = 1.22;
+      this.scaleY = 0.82;
+      this.staggerTimer = 0.14;
+      if (this.def.speed > 0 && !this.def.shieldedFront && this.state !== 'attack') {
+        const pushDir = sourceX >= this.x + this.w * 0.5 ? -1 : 1;
+        this.vx = pushDir * 85;
+      }
+      if (this.state === 'patrol' || this.state === 'investigate' || this.state === 'ambient' || this.state === 'observe') {
+        this.facing = sourceX >= this.x + this.w * 0.5 ? 1 : -1;
+        this.lastSeenX = sourceX;
+        this.state = 'pursue';
+      } else if (this.personality.canDefend && !armorBreak && this.state === 'pursue' && this.health.ratio < 0.78) {
+        this.state = 'defend';
+        this.stateTimer = 0.85;
+        this.vx = 0;
+      }
       events?.emit('enemy:hurt', { id: this.id, x: this.x + this.w * 0.5, y: this.y + this.h * 0.5, dealt: res.dealt });
       if (res.killed) {
         this.dead = true;
@@ -70,11 +116,17 @@ export class EnemyEntity {
     return res;
   }
 
-  update(dt, player, physicsWorld, combatSystem, events) {
+  update(dt, player, physicsWorld, combatSystem, events, encounterCoordinator = null) {
     if (this.dead) return;
     this.animTime += dt;
     this.health.update(dt);
     if (this.cooldown > 0) this.cooldown = Math.max(0, this.cooldown - dt);
+    if (this.alertTimer > 0) this.alertTimer = Math.max(0, this.alertTimer - dt);
+    if (this.staggerTimer > 0) this.staggerTimer = Math.max(0, this.staggerTimer - dt);
+
+    const spring = Math.min(1, dt * 13);
+    this.scaleX += (1 - this.scaleX) * spring;
+    this.scaleY += (1 - this.scaleY) * spring;
 
     const cx = this.x + this.w * 0.5;
     const cy = this.y + this.h * 0.5;
@@ -89,11 +141,89 @@ export class EnemyEntity {
     this.telegraphing = this.state === 'telegraph';
 
     switch (this.state) {
+      case 'ambient': {
+        this._doPatrol(dt, physicsWorld);
+        if (!player.health.dead) {
+          if (this.def.passive) {
+            if (dist <= this.def.detectRange) {
+              this.state = 'retreat';
+              this.stateTimer = 1.1;
+              this.facing = dx >= 0 ? -1 : 1;
+            }
+          } else if (dist <= this.def.detectRange) {
+            this.facing = dx >= 0 ? 1 : -1;
+            this.lastSeenX = px;
+            this.state = 'alert';
+            this.stateTimer = this.personality.alertSec;
+            this.alertTimer = 0.55;
+            events?.emit('enemy:alert', { id: this.id, x: cx, y: this.y });
+          } else if (this.personality.canObserve && dist <= this.def.detectRange * 1.32) {
+            this.facing = dx >= 0 ? 1 : -1;
+            this.state = 'observe';
+            this.stateTimer = 0.85;
+          }
+        }
+        break;
+      }
+
+      case 'observe': {
+        this.stateTimer -= dt;
+        this.vx *= 0.82;
+        if (this.def.flying) this.vy = Math.sin(this.animTime * 2.4) * 20;
+        this.facing = dx >= 0 ? 1 : -1;
+        if (!player.health.dead && dist <= this.def.detectRange) {
+          this.lastSeenX = px;
+          this.state = this.def.passive ? 'retreat' : 'alert';
+          this.stateTimer = this.def.passive ? 1.1 : this.personality.alertSec;
+          this.alertTimer = 0.55;
+          events?.emit('enemy:alert', { id: this.id, x: cx, y: this.y });
+        } else if (dist > this.def.detectRange * 1.45 || this.stateTimer <= 0) {
+          this.state = (this.def.passive || this.def.role === 'specialist_support') ? 'ambient' : 'patrol';
+        }
+        break;
+      }
+
+      case 'defend': {
+        this.stateTimer -= dt;
+        this.vx *= 0.72;
+        this.facing = dx >= 0 ? 1 : -1;
+        if (this.stateTimer <= 0) {
+          if (!player.health.dead && dist <= this.def.attackRange && this.cooldown <= 0) {
+            this._enterTelegraph(px, py);
+          } else {
+            this.state = 'pursue';
+          }
+        }
+        break;
+      }
+
       case 'patrol': {
         this._doPatrol(dt, physicsWorld);
         if (!player.health.dead && dist <= this.def.detectRange) {
           this.facing = dx >= 0 ? 1 : -1;
-          if (dist <= this.def.attackRange && this.cooldown <= 0) {
+          this.lastSeenX = px;
+          this.state = 'alert';
+          this.stateTimer = this.personality.alertSec;
+          this.alertTimer = 0.55;
+          this.scaleX = 0.88;
+          this.scaleY = 1.15;
+          events?.emit('enemy:alert', { id: this.id, x: cx, y: this.y });
+        } else if (!player.health.dead && this.personality.canObserve && dist <= this.def.detectRange * 1.32) {
+          this.facing = dx >= 0 ? 1 : -1;
+          this.state = 'observe';
+          this.stateTimer = 0.8;
+        }
+        break;
+      }
+
+      case 'alert': {
+        this.stateTimer -= dt;
+        this.vx *= 0.8;
+        if (this.def.flying) this.vy *= 0.8;
+        this.facing = dx >= 0 ? 1 : -1;
+        this.lastSeenX = px;
+        if (this.stateTimer <= 0) {
+          if (dist <= this.def.attackRange && this.cooldown <= 0 && (!encounterCoordinator || encounterCoordinator.requestAttackSlot(this.id, this.def.telegraphSec + 0.45))) {
             this._enterTelegraph(px, py);
           } else {
             this.state = 'pursue';
@@ -104,26 +234,87 @@ export class EnemyEntity {
 
       case 'pursue': {
         if (player.health.dead || dist > this.def.detectRange * 1.45) {
-          this.state = 'patrol';
+          this.state = 'investigate';
+          this.stateTimer = this.personality.investigateSec;
           break;
         }
         this.facing = dx >= 0 ? 1 : -1;
+        this.lastSeenX = px;
+
+        // Personalidades evasivas / ranged recuam estrategicamente se BOLT ficar perto demais
+        if (this.personality.retreatRange > 0 && dist < this.personality.retreatRange && this.cooldown > 0.25) {
+          this.state = 'retreat';
+          this.stateTimer = 0.45;
+          break;
+        }
+
+        const pSpeed = this.def.speed * this.personality.pursueSpeedScale;
         if (this.def.flying) {
           const desiredY = py - 95;
-          this.vx = Math.sign(dx) * this.def.speed;
-          this.vy = Math.max(-110, Math.min(110, (desiredY - cy) * 2.2));
-        } else if (this.def.speed > 0) {
+          this.vx = Math.sign(dx) * pSpeed;
+          this.vy = Math.max(-115, Math.min(115, (desiredY - cy) * 2.2));
+        } else if (pSpeed > 0) {
           if (this.onGround && !this._hasFloorAhead(physicsWorld, this.facing)) {
             this.vx = 0;
           } else {
-            this.vx = this.facing * this.def.speed;
+            this.vx = this.facing * pSpeed;
           }
         } else {
           this.vx = 0;
         }
 
-        if (dist <= this.def.attackRange && this.cooldown <= 0) {
+        if (dist <= this.def.attackRange && this.cooldown <= 0 && (!encounterCoordinator || encounterCoordinator.requestAttackSlot(this.id, this.def.telegraphSec + 0.45))) {
           this._enterTelegraph(px, py);
+        }
+        break;
+      }
+
+      case 'retreat': {
+        this.stateTimer -= dt;
+        const awayDir = dx >= 0 ? -1 : 1;
+        this.facing = -awayDir; // mantém o olhar em BOLT enquanto recua
+        if (this.def.flying) {
+          this.vx = awayDir * this.def.speed * 1.08;
+          this.vy = -45;
+        } else if (this.def.speed > 0 && (!this.onGround || this._hasFloorAhead(physicsWorld, awayDir))) {
+          this.vx = awayDir * this.def.speed * 0.92;
+        } else {
+          this.vx = 0;
+        }
+        if (this.stateTimer <= 0 || dist >= this.personality.retreatRange * 1.45) {
+          if (this.def.passive) {
+            this.state = 'ambient';
+          } else {
+            this.state = this.cooldown <= 0 ? 'telegraph' : 'pursue';
+            if (this.state === 'telegraph') this._enterTelegraph(px, py);
+          }
+        }
+        break;
+      }
+
+      case 'investigate': {
+        this.stateTimer -= dt;
+        if (!player.health.dead && dist <= this.def.detectRange) {
+          this.state = 'pursue';
+          break;
+        }
+        const toLast = this.lastSeenX - cx;
+        if (Math.abs(toLast) > 22 && this.def.speed > 0) {
+          const dir = toLast >= 0 ? 1 : -1;
+          this.facing = dir;
+          if (!this.def.flying && this.onGround && !this._hasFloorAhead(physicsWorld, dir)) {
+            this.vx = 0;
+          } else {
+            this.vx = dir * this.def.speed * 0.62;
+          }
+        } else {
+          this.vx *= 0.8;
+        }
+        if (this.def.flying) {
+          this.vy = Math.sin(this.animTime * 3.5) * 24;
+        }
+        if (this.stateTimer <= 0) {
+          this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
         }
         break;
       }
@@ -133,6 +324,8 @@ export class EnemyEntity {
         this.vx *= 0.78;
         if (this.def.flying) this.vy *= 0.78;
         this.facing = dx >= 0 ? 1 : -1;
+        this.scaleX = 0.92 + Math.sin(this.animTime * 32) * 0.06;
+        this.scaleY = 1.08 - Math.sin(this.animTime * 32) * 0.06;
         if (this.stateTimer <= 0) {
           this._executeAttack(dx, dy, dist, physicsWorld, combatSystem, events);
         }
@@ -150,7 +343,7 @@ export class EnemyEntity {
         }
         if (this.stateTimer <= 0) {
           this.state = 'recover';
-          this.stateTimer = 0.5;
+          this.stateTimer = 0.5 * this.personality.recoverScale;
           this.cooldown = this.def.attackCooldown;
           this.vx *= 0.35;
           if (this.def.flying) this.vy = -50;
@@ -165,11 +358,17 @@ export class EnemyEntity {
           this.vy = Math.max(-90, Math.min(90, (this.homeY - this.y) * 1.8));
         }
         if (this.stateTimer <= 0) {
-          this.state = 'patrol';
+          this.state = def.passive ? 'ambient' : (def.role === 'specialist_support' ? 'ambient' : 'patrol');
         }
         break;
       }
     }
+
+    // Inclinação animada por categoria (aéreos inclinam na direção do voo; terrestres inclinam no avanço)
+    const targetTilt = this.def.flying
+      ? Math.max(-0.22, Math.min(0.22, this.vx / 520))
+      : (this.state === 'attack' ? this.facing * 0.14 : (Math.abs(this.vx) > 40 ? this.facing * 0.06 : 0));
+    this.tiltRad += (targetTilt - this.tiltRad) * Math.min(1, dt * 12);
 
     if (!this.def.flying) {
       this.vy = Math.min(720, this.vy + 1420 * dt);
@@ -190,7 +389,7 @@ export class EnemyEntity {
       this.y = Math.max(24, Math.min(physicsWorld.bounds.height - this.h - 40, this.y));
     }
 
-    if (!player.health.dead && intersects(this, player)) {
+    if (!this.def.passive && this.def.damage > 0 && !player.health.dead && intersects(this, player)) {
       player.applyDamage(this.def.damage, cx, events);
     }
   }
@@ -234,6 +433,8 @@ export class EnemyEntity {
     const cy = this.y + this.h * 0.5;
     const b = this.def.behavior;
     this.state = 'attack';
+    this.scaleX = 1.16;
+    this.scaleY = 0.88;
 
     if (b === 'patrol_burst') {
       combatSystem.spawnProjectile({
@@ -246,7 +447,6 @@ export class EnemyEntity {
       this.vx = this.facing * (this.def.chargeSpeed || 340);
       this.stateTimer = 0.42;
     } else if (b === 'dash_feint_striker') {
-      // Steps slightly back, hops forward aggressively with a close-range energy slash bolt
       this.vx = this.facing * (this.def.chargeSpeed || 360);
       this.vy = -210;
       combatSystem.spawnProjectile({
@@ -279,7 +479,6 @@ export class EnemyEntity {
       }
       this.stateTimer = 0.3;
     } else if (b === 'mine_dropper') {
-      // Aerial unit drops 2 glowing gravity mines below while strafing away
       this.vx = -this.facing * 140;
       for (const ox of [-18, 18]) {
         combatSystem.spawnProjectile({
@@ -290,7 +489,6 @@ export class EnemyEntity {
       }
       this.stateTimer = 0.35;
     } else if (b === 'tri_laser_sweep') {
-      // Fires 3 staggered angle energy bolts controlling ground and air lanes
       for (const vy of [-115, 0, 115]) {
         combatSystem.spawnProjectile({
           owner: 'enemy', x: cx + this.facing * 18, y: cy,
@@ -304,7 +502,7 @@ export class EnemyEntity {
       combatSystem.spawnProjectile({
         owner: 'enemy', x: cx, y: this.y,
         vx, vy: -420, damage: this.def.damage,
-        color: this.def.accent, range: 640, size: 11, gravity: 780
+        color: this.def.accent, range: 640, size: 11, gravity: 780, interceptable: true
       });
       this.stateTimer = 0.35;
     } else if (b === 'shield_advance_shock') {
@@ -316,7 +514,6 @@ export class EnemyEntity {
       this.vx = this.facing * 120;
       this.stateTimer = 0.4;
     } else if (b === 'frost_nova_guard') {
-      // Emits symmetric dual ground shockwaves + elevated shard so player must jump over cleanly
       for (const dir of [-1, 1]) {
         combatSystem.spawnProjectile({
           owner: 'enemy', x: cx + dir * 18, y: this.y + this.h - 10,
@@ -357,7 +554,6 @@ export class EnemyEntity {
       });
       this.stateTimer = 0.32;
     } else if (b === 'homing_orb_caster') {
-      // Fires a slow twin-orb pair aimed straight at player's current position with slight vertical spread
       const d = dist || 1;
       const nx = dx / d;
       const ny = dy / d;
@@ -366,12 +562,78 @@ export class EnemyEntity {
         combatSystem.spawnProjectile({
           owner: 'enemy', x: cx, y: cy,
           vx: Math.cos(ang) * 235, vy: Math.sin(ang) * 235,
-          damage: this.def.damage, color: this.def.accent, range: 440, size: 11
+          damage: this.def.damage, color: this.def.accent, range: 440, size: 11, interceptable: true
         });
       }
       this.stateTimer = 0.36;
     } else if (b === 'swoop_dive') {
       this.stateTimer = 0.52;
+    } else if (b === 'support_pulse') {
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 14, y: cy,
+        vx: this.facing * 260, vy: 0, damage: this.def.damage,
+        color: this.def.accent, range: 300, size: 10, interceptable: true
+      });
+      this.stateTimer = 0.34;
+    } else if (b === 'deflect_guard') {
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 16, y: cy,
+        vx: this.facing * 310, vy: -30, damage: this.def.damage,
+        color: this.def.accent, range: 340, size: 10, interceptable: true
+      });
+      this.stateTimer = 0.36;
+    } else if (b === 'alarm_call') {
+      events?.emit('enemy:alert', { id: this.id, x: cx, y: this.y });
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 14, y: cy,
+        vx: this.facing * 290, vy: 0, damage: this.def.damage,
+        color: this.def.accent, range: 330, size: 9
+      });
+      this.stateTimer = 0.32;
+    } else if (b === 'ambush_pounce') {
+      this.vx = this.facing * 300;
+      this.vy = -410;
+      this.stateTimer = 0.44;
+    } else if (b === 'decoy_flash') {
+      const baseAng = Math.atan2(dy, dx);
+      for (const off of [-0.2, 0.2]) {
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx, y: cy,
+          vx: Math.cos(baseAng + off) * 240, vy: Math.sin(baseAng + off) * 240,
+          damage: this.def.damage, color: this.def.accent, range: 360, size: 10, interceptable: true
+        });
+      }
+      this.vx = -this.facing * 120;
+      this.stateTimer = 0.34;
+    } else if (b === 'elite_barrage') {
+      for (const vy of [-90, 0, 90]) {
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx + this.facing * 20, y: cy,
+          vx: this.facing * 270, vy, damage: this.def.damage,
+          color: this.def.accent, range: 430, size: 11, interceptable: vy !== 0
+        });
+      }
+      this.stateTimer = 0.42;
+    } else if (b === 'elite_ring_cast') {
+      for (let k = 0; k < 6; k++) {
+        const ang = (k / 6) * Math.PI * 2;
+        combatSystem.spawnProjectile({
+          owner: 'enemy', x: cx, y: cy,
+          vx: Math.cos(ang) * 210, vy: Math.sin(ang) * 210,
+          damage: this.def.damage, color: this.def.accent, range: 380, size: 11, interceptable: true
+        });
+      }
+      this.stateTimer = 0.46;
+    } else if (b === 'elite_charge_shock') {
+      this.vx = this.facing * (this.def.chargeSpeed || 350);
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 22, y: this.y + this.h - 10,
+        vx: this.facing * 265, vy: 0, damage: this.def.damage,
+        color: this.def.accent, range: 320, size: 13
+      });
+      this.stateTimer = 0.44;
+    } else if (b === 'ambient_wander' || b === 'ambient_flutter') {
+      this.stateTimer = 0.2;
     } else {
       this.stateTimer = 0.25;
     }

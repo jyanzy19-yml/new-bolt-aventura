@@ -46,10 +46,18 @@ def iter_manifest_images(m):
 def frame_layout(item_id, size):
     """(colunas, linhas) dos sprites conhecidos; None se não for folha de quadros."""
     W, H = size
+    if item_id == 'bolt_sheet' and W == 1920 and H == 1152:
+        return 20, 9
     if item_id.startswith('boss_') and W == 576 and H == 192:
         return 3, 1
-    if item_id.startswith('enemies_') and W == 288 and H == 480:
-        return 3, 5
+    if item_id.startswith('enemies_extra_') and W == 768 and H == 288:
+        return 8, 3
+    if item_id.startswith('enemies_') and W == 768 and H == 480:
+        return 8, 5
+    if item_id == 'interactables_sheet' and W == 384 and H == 64:
+        return 6, 1
+    if item_id == 'world_decor_sheet' and W == 1120 and H == 48:
+        return 28, 1
     return None
 
 

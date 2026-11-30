@@ -1,4 +1,4 @@
-// 35 distinct enemy archetypes (5 per world x 7 worlds) using 14 unique tactical AI behaviors.
+// 56 distinct enemy families (8 per world x 7 worlds: 35 base + 7 specialists + 7 rare elites + 7 reactive neutrals) using 14 unique tactical AI behaviors.
 // Zero recolors: every world features 5 distinct combat roles & behavioral patterns.
 export const ENEMY_ARCHETYPES = Object.freeze({
   // ===== W1: CYBERCORE — ORIGEM =====
@@ -223,6 +223,147 @@ export const ENEMY_ARCHETYPES = Object.freeze({
     w: 32, h: 42, hp: 105, speed: 105, damage: 22, detectRange: 420, attackRange: 360,
     telegraphSec: 0.48, attackCooldown: 1.9, behavior: 'homing_orb_caster',
     color: '#10b981', accent: '#fef08a', flying: false, shieldedFront: false
+  },
+
+  // ===== EXPANSÃO LOTE 2: 21 NOVAS FAMÍLIAS (ESPECIALISTAS, ELITES RARAS E NEUTRAS REATIVAS) =====
+  // --- W1: CYBERCORE ---
+  w1_relay_welder: {
+    id: 'w1_relay_welder', world: 'W1', name: 'Soldador de Relés', role: 'specialist_support', tier: 'specialist',
+    w: 30, h: 34, hp: 60, speed: 105, damage: 14, detectRange: 300, attackRange: 210,
+    telegraphSec: 0.48, attackCooldown: 2.1, behavior: 'support_pulse',
+    color: '#0284c7', accent: '#00f5d4', flying: true, shieldedFront: false, crystalReward: 7
+  },
+  w1_substation_colossus: {
+    id: 'w1_substation_colossus', world: 'W1', name: 'Colosso Subestação', role: 'elite_vanguard', tier: 'elite',
+    w: 44, h: 52, hp: 140, speed: 74, damage: 22, detectRange: 360, attackRange: 280,
+    telegraphSec: 0.62, attackCooldown: 2.4, behavior: 'elite_barrage',
+    color: '#1e3a8a', accent: '#ffca28', flying: false, shieldedFront: true, crystalReward: 14
+  },
+  w1_micro_janitor: {
+    id: 'w1_micro_janitor', world: 'W1', name: 'Micro-Zelador', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 24, h: 20, hp: 30, speed: 95, damage: 0, detectRange: 140, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    color: '#38bdf8', accent: '#a5f3fc', flying: false, shieldedFront: false, crystalReward: 2
+  },
+
+  // --- W2: EGITO FUTURISTA ---
+  w2_solar_mirrorer: {
+    id: 'w2_solar_mirrorer', world: 'W2', name: 'Espelhador Solar', role: 'specialist_support', tier: 'specialist',
+    w: 32, h: 40, hp: 72, speed: 88, damage: 16, detectRange: 320, attackRange: 250,
+    telegraphSec: 0.52, attackCooldown: 2.1, behavior: 'deflect_guard',
+    color: '#d97706', accent: '#fef08a', flying: false, shieldedFront: true, crystalReward: 8
+  },
+  w2_golden_anubis: {
+    id: 'w2_golden_anubis', world: 'W2', name: 'Guarda Anúbis Dourado', role: 'elite_vanguard', tier: 'elite',
+    w: 44, h: 54, hp: 155, speed: 86, chargeSpeed: 360, damage: 24, detectRange: 370, attackRange: 290,
+    telegraphSec: 0.6, attackCooldown: 2.35, behavior: 'elite_barrage',
+    color: '#b45309', accent: '#22d3ee', flying: false, shieldedFront: false, crystalReward: 15
+  },
+  w2_solar_ibis: {
+    id: 'w2_solar_ibis', world: 'W2', name: 'Íbis Fotovoltaico', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 24, h: 20, hp: 30, speed: 115, damage: 0, detectRange: 150, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_flutter',
+    color: '#fbbf24', accent: '#fef08a', flying: true, shieldedFront: false, crystalReward: 2
+  },
+
+  // --- W3: SPEAKEASY / CIDADE DOS SEGREDOS ---
+  w3_alarm_whistler: {
+    id: 'w3_alarm_whistler', world: 'W3', name: 'Apito de Alarme', role: 'specialist_support', tier: 'specialist',
+    w: 28, h: 36, hp: 65, speed: 112, damage: 15, detectRange: 350, attackRange: 260,
+    telegraphSec: 0.5, attackCooldown: 2.3, behavior: 'alarm_call',
+    color: '#475569', accent: '#fbbf24', flying: false, shieldedFront: false, crystalReward: 8
+  },
+  w3_artdeco_enforcer: {
+    id: 'w3_artdeco_enforcer', world: 'W3', name: 'Executor Art Déco', role: 'elite_vanguard', tier: 'elite',
+    w: 44, h: 52, hp: 165, speed: 76, damage: 24, detectRange: 360, attackRange: 290,
+    telegraphSec: 0.62, attackCooldown: 2.3, behavior: 'elite_barrage',
+    color: '#334155', accent: '#f59e0b', flying: false, shieldedFront: true, crystalReward: 15
+  },
+  w3_clockwork_cat: {
+    id: 'w3_clockwork_cat', world: 'W3', name: 'Gato-Relógio', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 24, h: 20, hp: 30, speed: 125, damage: 0, detectRange: 145, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    color: '#64748b', accent: '#f59e0b', flying: false, shieldedFront: false, crystalReward: 2
+  },
+
+  // --- W4: DARK FANTASY ---
+  w4_stone_mimic: {
+    id: 'w4_stone_mimic', world: 'W4', name: 'Mímico de Pedra', role: 'specialist_ambush', tier: 'specialist',
+    w: 34, h: 36, hp: 82, speed: 118, damage: 19, detectRange: 250, attackRange: 185,
+    telegraphSec: 0.45, attackCooldown: 1.9, behavior: 'ambush_pounce',
+    color: '#4c1d95', accent: '#e879f9', flying: false, shieldedFront: false, crystalReward: 9
+  },
+  w4_eclipse_herald: {
+    id: 'w4_eclipse_herald', world: 'W4', name: 'Arauto do Eclipse', role: 'elite_vanguard', tier: 'elite',
+    w: 42, h: 52, hp: 170, speed: 92, damage: 24, detectRange: 380, attackRange: 320,
+    telegraphSec: 0.62, attackCooldown: 2.4, behavior: 'elite_ring_cast',
+    color: '#581c87', accent: '#c084fc', flying: true, shieldedFront: false, crystalReward: 16
+  },
+  w4_firefly_stag: {
+    id: 'w4_firefly_stag', world: 'W4', name: 'Cervo de Vaga-Lumes', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 28, h: 28, hp: 35, speed: 105, damage: 0, detectRange: 155, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    color: '#a855f7', accent: '#e879f9', flying: false, shieldedFront: false, crystalReward: 2
+  },
+
+  // --- W5: REINO MEDIEVAL DO PÔR DO SOL ---
+  w5_banner_bearer: {
+    id: 'w5_banner_bearer', world: 'W5', name: 'Portador de Estandarte', role: 'specialist_support', tier: 'specialist',
+    w: 32, h: 44, hp: 88, speed: 94, damage: 17, detectRange: 330, attackRange: 240,
+    telegraphSec: 0.5, attackCooldown: 2.1, behavior: 'support_pulse',
+    color: '#b45309', accent: '#fde047', flying: false, shieldedFront: false, crystalReward: 9
+  },
+  w5_sunset_knight: {
+    id: 'w5_sunset_knight', world: 'W5', name: 'Cavaleiro do Sol Poente', role: 'elite_vanguard', tier: 'elite',
+    w: 44, h: 54, hp: 180, speed: 88, chargeSpeed: 370, damage: 25, detectRange: 370, attackRange: 260,
+    telegraphSec: 0.58, attackCooldown: 2.25, behavior: 'elite_charge_shock',
+    color: '#9a3412', accent: '#fde68a', flying: false, shieldedFront: true, crystalReward: 16
+  },
+  w5_golden_hare: {
+    id: 'w5_golden_hare', world: 'W5', name: 'Lebre Dourada', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 22, h: 18, hp: 30, speed: 135, damage: 0, detectRange: 150, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    color: '#f59e0b', accent: '#fffbeb', flying: false, shieldedFront: false, crystalReward: 2
+  },
+
+  // --- W6: VAPORWAVE / LAS VEGAS ---
+  w6_holo_projector: {
+    id: 'w6_holo_projector', world: 'W6', name: 'Projetor de Clone', role: 'specialist_support', tier: 'specialist',
+    w: 32, h: 38, hp: 84, speed: 108, damage: 18, detectRange: 360, attackRange: 290,
+    telegraphSec: 0.5, attackCooldown: 2.1, behavior: 'decoy_flash',
+    color: '#9333ea', accent: '#00f5ff', flying: true, shieldedFront: false, crystalReward: 9
+  },
+  w6_synth_dj: {
+    id: 'w6_synth_dj', world: 'W6', name: 'DJ Sintético', role: 'elite_vanguard', tier: 'elite',
+    w: 44, h: 52, hp: 185, speed: 90, damage: 24, detectRange: 380, attackRange: 320,
+    telegraphSec: 0.56, attackCooldown: 2.15, behavior: 'elite_barrage',
+    color: '#db2777', accent: '#fffb00', flying: false, shieldedFront: false, crystalReward: 16
+  },
+  w6_holo_koi: {
+    id: 'w6_holo_koi', world: 'W6', name: 'Carpa Holográfica', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 26, h: 18, hp: 30, speed: 112, damage: 0, detectRange: 145, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_flutter',
+    color: '#ff4ecd', accent: '#00f5ff', flying: true, shieldedFront: false, crystalReward: 2
+  },
+
+  // --- W7: NATAL / NOVA YORK FUTURISTA ---
+  w7_cryo_engineer: {
+    id: 'w7_cryo_engineer', world: 'W7', name: 'Engenheiro de Gelo', role: 'specialist_support', tier: 'specialist',
+    w: 34, h: 42, hp: 96, speed: 95, damage: 19, detectRange: 350, attackRange: 260,
+    telegraphSec: 0.52, attackCooldown: 2.1, behavior: 'frost_nova_guard',
+    color: '#0284c7', accent: '#e0f2fe', flying: false, shieldedFront: false, crystalReward: 10
+  },
+  w7_nutcracker_titan: {
+    id: 'w7_nutcracker_titan', world: 'W7', name: 'Titã Quebra-Nozes', role: 'elite_vanguard', tier: 'elite',
+    w: 46, h: 56, hp: 205, speed: 82, chargeSpeed: 350, damage: 26, detectRange: 380, attackRange: 270,
+    telegraphSec: 0.62, attackCooldown: 2.25, behavior: 'elite_charge_shock',
+    color: '#b91c1c', accent: '#fde047', flying: false, shieldedFront: true, crystalReward: 18
+  },
+  w7_snow_fox_bot: {
+    id: 'w7_snow_fox_bot', world: 'W7', name: 'Raposa-Robô de Neve', role: 'neutral_ambient', tier: 'neutral', passive: true,
+    w: 26, h: 20, hp: 35, speed: 122, damage: 0, detectRange: 155, attackRange: 0,
+    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    color: '#f8fafc', accent: '#2dd4bf', flying: false, shieldedFront: false, crystalReward: 2
   }
 });
 

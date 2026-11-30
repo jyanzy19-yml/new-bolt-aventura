@@ -1,0 +1,13 @@
+{
+  "image": "./assets/sprites/interactables-sheet.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": [
+    "chest_closed",
+    "chest_open",
+    "crate_intact",
+    "crate_damaged",
+    "relay_off",
+    "relay_on"
+  ]
+}

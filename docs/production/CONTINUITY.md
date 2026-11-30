@@ -1,5 +1,11 @@
 # BOLT · AVENTURA — Continuity Log
 
+## Snapshot — 2026-11-30 (Claude Code · IMPORT-RC46-IMMERSIVE-APK)
+
+- Branch `agent/claude/import-rc46-immersive-apk` (empilhada sobre o rc29): `bolt-aventura/` agora contém o **rc46** (Gemini) com correções do Claude: `AdaptiveMusicEngine.pause/resume` (crash ao ir para segundo plano), diálogo de introdução coberto pelo overlay de carregamento, 3 testes defasados; `npm test` 94/94.
+- `android-apk.yml` agora aplica modo imersivo nativo (status bar + navigation bar ocultas). Não validado em aparelho físico.
+- Pendências: confirmar abertura de 6 painéis (conteúdo do Gemini), lockfile, playtest em Android real, decisão clean-start vs. jogo isolado.
+
 ## Snapshot — 2026-11-30 (Claude Code · IMPORT-RC29-ANDROID-APK)
 
 - Branch `agent/claude/import-rc29-android-apk` (base `27c3407`): o jogo HTML5 preexistente do usuário (**1.0.0-rc29**, 44 fases, 37 testes `node:test`, smoke em Chromium, playbot) foi importado **isolado** em `bolt-aventura/`. O scaffold da raiz e o CI existente não foram alterados.

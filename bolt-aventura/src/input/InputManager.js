@@ -1,61 +1,36 @@
 import { ACTIONS } from '../core/constants.js';
 import { ActionBuffer } from './ActionBuffer.js';
 
-const KEY_BINDINGS = {
-  ArrowLeft: ACTIONS.LEFT,
-  KeyA: ACTIONS.LEFT,
-  ArrowRight: ACTIONS.RIGHT,
-  KeyD: ACTIONS.RIGHT,
-  Space: ACTIONS.JUMP,
-  KeyW: ACTIONS.JUMP,
-  ArrowUp: ACTIONS.JUMP,
-  KeyZ: ACTIONS.JUMP,
-  ShiftLeft: ACTIONS.DASH,
-  ShiftRight: ACTIONS.DASH,
-  KeyK: ACTIONS.DASH,
-  KeyX: ACTIONS.DASH,
-  KeyJ: ACTIONS.SHOOT,
-  KeyF: ACTIONS.SHOOT,
-  Enter: ACTIONS.SHOOT,
-  KeyQ: ACTIONS.WEAPON,
-  Tab: ACTIONS.WEAPON,
-  Digit1: ACTIONS.WEAPON_1,
-  Digit2: ACTIONS.WEAPON_2,
-  Digit3: ACTIONS.WEAPON_3,
-  KeyE: ACTIONS.INTERACT,
-  Escape: ACTIONS.PAUSE,
-  KeyP: ACTIONS.PAUSE
-};
-
-const BUFFERED_ACTIONS = new Set([ACTIONS.JUMP, ACTIONS.DASH, ACTIONS.WEAPON, ACTIONS.WEAPON_1, ACTIONS.WEAPON_2, ACTIONS.WEAPON_3, ACTIONS.INTERACT, ACTIONS.PAUSE]);
+const BUFFERED_ACTIONS = new Set([
+  ACTIONS.JUMP,
+  ACTIONS.DASH,
+  ACTIONS.WEAPON,
+  ACTIONS.WEAPON_1,
+  ACTIONS.WEAPON_2,
+  ACTIONS.WEAPON_3,
+  ACTIONS.NEXO,
+  ACTIONS.INTERACT,
+  ACTIONS.PAUSE
+]);
 
 export class InputManager {
   constructor() {
     this.buffer = new ActionBuffer(0.12);
     this._sources = {
-      keyboard: new Set(),
       touch: new Set()
     };
     this._held = new Set();
     this._justPressed = new Set();
     this._justReleased = new Set();
     this._attached = false;
-    this._boundKeyDown = this._onKeyDown.bind(this);
-    this._boundKeyUp = this._onKeyUp.bind(this);
   }
 
-  attach(win = window) {
-    if (this._attached) return;
-    this._win = win;
-    win.addEventListener('keydown', this._boundKeyDown);
-    win.addEventListener('keyup', this._boundKeyUp);
+  attach() {
     this._attached = true;
   }
 
   detach() {
-    if (!this._attached) return;
-    this._win.removeEventListener('keydown', this._boundKeyDown);
-    this._win.removeEventListener('keyup', this._boundKeyUp);
+    this.clearAllState();
     this._attached = false;
   }
 
@@ -128,21 +103,5 @@ export class InputManager {
       if (set.has(action)) return true;
     }
     return false;
-  }
-
-  _onKeyDown(e) {
-    const action = KEY_BINDINGS[e.code];
-    if (!action) return;
-    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) {
-      e.preventDefault();
-    }
-    if (e.repeat) return;
-    this.setSourceAction('keyboard', action, true);
-  }
-
-  _onKeyUp(e) {
-    const action = KEY_BINDINGS[e.code];
-    if (!action) return;
-    this.setSourceAction('keyboard', action, false);
   }
 }

@@ -1,448 +1,507 @@
-import { COSMETICS } from '../gameplay/player/Cosmetics.js';
-import { CAMPAIGN_WORLDS } from '../levels/LevelRegistry.js';
-import { FRAGMENT_CATALOG } from '../gameplay/world/ItemCatalog.js';
-import { ENEMY_ARCHETYPES } from '../gameplay/enemies/EnemyArchetypes.js';
-import { BOSS_DEFS } from '../gameplay/enemies/BossSystem.js';
-import { TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID } from '../core/constants.js';
+import { COSMETICS, getCosmeticById } from '../gameplay/player/Cosmetics.js';
+import { CAMPAIGN_WORLDS, ALL_LEVELS } from '../levels/LevelRegistry.js';
+import { TUTORIAL_LEVEL_ID } from '../core/constants.js';
+import {
+  WORLD_UI_PROFILES,
+  getWorldUiProfile,
+  renderCrystalSvg,
+  renderCompassSvg,
+  renderMenuIconSvg,
+  renderWorldLandmarkSvg,
+  renderBoltNexoHeroDiorama
+} from './MenuVisuals.js';
+import { buildCentralHubHtml, buildExpeditionsHtml, buildEquipmentHtml, buildEncyclopediaHtml } from './HubScreens.js';
+import { PuzzleModal } from './PuzzleModal.js';
+import { buildSaveSlotsHtml, buildWeaponShopHtml } from './SlotAndShopScreens.js';
+import { isQaModeAvailable, buildSettingsHtml, buildPauseHtml, buildVictoryHtml, buildDefeatHtml, buildCreditsHtml, buildConfirmModalHtml } from './SettingsAndUtilityViews.js';
+import { HudController } from './HudController.js';
+
+const SKIN_POSES = Object.freeze([
+  { id: 'idle', label: 'Parado', col: 0 },
+  { id: 'run', label: 'Corrida', col: 2 },
+  { id: 'jump', label: 'Salto', col: 4 },
+  { id: 'wall_slide', label: 'Wall Slide', col: 18 },
+  { id: 'wall_jump', label: 'Wall Jump', col: 19 },
+  { id: 'dash', label: 'Dash', col: 7 },
+  { id: 'shoot', label: 'Disparo', col: 8 },
+  { id: 'victory', label: 'Vitória', col: 10 }
+]);
 
 export class UIManager {
   constructor(dom, actions) {
     this.dom = dom;
     this.actions = actions;
-    this._toastTimer = null;
+    this.hud = new HudController(dom, actions);
+    this._lastActionAt = 0;
+    this._selectedWorldId = 'W1';
+    this._inspectedSkinId = null;
+    this._skinPoseCol = 0;
+    this._encyclopediaTab = 'chronicles';
+    this._encyclopediaReturnTo = 'menu';
+    this._selectedMenuIndex = 0;
+    this._activeScreenType = 'none';
 
-    this.dom.pauseBtn?.addEventListener('click', () => this.actions.onTogglePause());
-    this.dom.muteBtn?.addEventListener('click', () => this.actions.onToggleMute?.());
-    this.dom.fullscreenBtn?.addEventListener('click', () => this.actions.onToggleFullscreen?.());
-    this.dom.weaponPill?.addEventListener('click', () => this.actions.onCycleWeapon?.());
-    [this.dom.weaponSlot0, this.dom.weaponSlot1, this.dom.weaponSlot2].forEach((btn, idx) => {
-      btn?.addEventListener('click', () => this.actions.onSelectWeapon?.(idx));
+    this.puzzleModal = new PuzzleModal({
+      onUiClick: (cue) => this.actions.onUiClick?.(cue || 'ui'),
+      onSolved: (puzzle) => this.actions.onPuzzleSolved?.(puzzle),
+      onClose: () => this.actions.onPuzzleClosed?.()
     });
-    this.dom.dismissOrientationBtn?.addEventListener('click', () => {
-      this._orientationDismissed = true;
-      this.dom.orientationGuard?.classList.add('hidden');
-    });
   }
 
-  setHudVisible(visible) {
-    this.dom.hudLayer?.classList.toggle('hidden', !visible);
-  }
-
-  setTouchVisible(visible) {
-    this.dom.touchLayer?.classList.toggle('hidden', !visible);
-  }
-
-  showLoading(message = 'Carregando...') {
-    if (this.dom.loadingStatus) this.dom.loadingStatus.textContent = message;
-    if (this.dom.loadingFill) this.dom.loadingFill.style.width = '12%';
-    this.dom.loadingLayer?.classList.remove('hidden');
-  }
-
-  setLoadingProgress(ratio, label) {
-    if (this.dom.loadingFill && typeof ratio === 'number') {
-      const pct = Math.max(5, Math.min(100, Math.round(ratio * 100)));
-      this.dom.loadingFill.style.width = `${pct}%`;
-    }
-    if (this.dom.loadingStatus && label) {
-      this.dom.loadingStatus.textContent = label;
-    }
-  }
-
-  hideLoading() {
-    this.dom.loadingLayer?.classList.add('hidden');
-  }
+  setHudVisible(visible) { this.hud.setHudVisible(visible); }
+  setTouchVisible(visible) { this.hud.setTouchVisible(visible); }
+  showLoading(message) { this.hud.showLoading(message); }
+  showLoadingError(message) { this.hud.showLoadingError(message); }
+  setLoadingProgress(ratio, label) { this.hud.setLoadingProgress(ratio, label); }
+  hideLoading() { this.hud.hideLoading(); }
+  showToast(message, durationMs) { this.hud.showToast(message, durationMs); }
+  updateOrientationGuard(isLandscape) { this.hud.updateOrientationGuard(isLandscape); }
+  updateHud(payload) { this.hud.updateHud(payload); }
 
   hideScreens() {
+    this._activeScreenType = 'none';
+    this.dom.screenLayer?.classList.remove('main-menu-mode');
     this.dom.screenLayer?.classList.add('hidden');
     if (this.dom.screenLayer) this.dom.screenLayer.innerHTML = '';
   }
 
-  showToast(message, durationMs = 2400) {
-    if (!this.dom.hudToast) return;
-    this.dom.hudToast.textContent = message;
-    this.dom.hudToast.classList.remove('hidden');
-    if (this._toastTimer) clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => {
-      this.dom.hudToast?.classList.add('hidden');
-    }, durationMs);
-  }
-
-  updateOrientationGuard(isLandscape) {
-    if (this._orientationDismissed) return;
-    this.dom.orientationGuard?.classList.toggle('hidden', isLandscape);
-  }
-
-  updateHud({ player, weapon, weaponIndex = 0, level, boss, progress, collectibles, nearbyNpc, perfText, showPerf, muted = false }) {
-    if (this.dom.hpFill) {
-      this.dom.hpFill.style.width = `${Math.round(player.health.ratio * 100)}%`;
-    }
-    if (this.dom.hpText) {
-      this.dom.hpText.textContent = `${Math.ceil(player.health.hp)}/${player.health.maxHp}`;
-    }
-    if (this.dom.shieldPill) {
-      this.dom.shieldPill.classList.toggle('hidden', !player.hasOverchargeShield);
-    }
-    if (this.dom.dashFill) {
-      this.dom.dashFill.style.width = `${Math.round(player.dashReadyRatio * 100)}%`;
-    }
-    if (this.dom.weaponName) {
-      this.dom.weaponName.textContent = weapon.name;
-      this.dom.weaponName.style.color = weapon.color;
-    }
-    [this.dom.weaponSlot0, this.dom.weaponSlot1, this.dom.weaponSlot2].forEach((btn, idx) => {
-      if (!btn) return;
-      btn.classList.toggle('active', idx === weaponIndex);
-      btn.style.borderColor = idx === weaponIndex ? weapon.color : 'transparent';
-    });
-    if (this.dom.fragmentsCount) {
-      this.dom.fragmentsCount.textContent = `${progress.state.fragments.length}/7`;
-    }
-    if (this.dom.crystalsCount) {
-      this.dom.crystalsCount.textContent = String(progress.state.chrono_crystals || 0);
-    }
-    if (this.dom.secretsCount) {
-      this.dom.secretsCount.textContent = String(progress.state.collected_secrets.length);
-    }
-    if (this.dom.keyPill) {
-      const hasKey = Boolean(collectibles && collectibles.keysHeld.size > 0);
-      this.dom.keyPill.classList.toggle('hidden', !hasKey);
-    }
-    if (this.dom.levelTitle && level) {
-      this.dom.levelTitle.textContent = level.title;
-    }
-    if (this.dom.objective && level) {
-      this.dom.objective.textContent = boss && !boss.dead
-        ? level.primary_objective
-        : (boss && boss.dead ? 'Guardião derrotado! Atravesse o Portal Temporal.' : level.primary_objective);
-    }
-    if (this.dom.levelProgressWrap && this.dom.levelProgressFill && level) {
-      const isBossStage = Boolean(boss);
-      this.dom.levelProgressWrap.classList.toggle('hidden', isBossStage);
-      if (!isBossStage && level.goalPortal) {
-        const span = Math.max(1, level.goalPortal.x - (level.spawn?.x || 0));
-        const pct = Math.max(0, Math.min(100, Math.round(((player.x - (level.spawn?.x || 0)) / span) * 100)));
-        this.dom.levelProgressFill.style.width = `${pct}%`;
-      }
-    }
-    if (this.dom.bossBar) {
-      const showBoss = Boolean(boss && !boss.dead);
-      this.dom.bossBar.classList.toggle('hidden', !showBoss);
-      if (showBoss) {
-        if (this.dom.bossName) this.dom.bossName.textContent = `${boss.def.name} · FASE ${boss.phase}/3`;
-        if (this.dom.bossFill) this.dom.bossFill.style.width = `${Math.round(boss.health.ratio * 100)}%`;
-      }
-    }
-    if (this.dom.interactHint) {
-      this.dom.interactHint.classList.toggle('hidden', !nearbyNpc);
-      if (nearbyNpc) {
-        this.dom.interactHint.textContent = `Interagir com ${nearbyNpc.name} [E / INT]`;
-      }
-    }
-    if (this.dom.muteBtn) {
-      this.dom.muteBtn.textContent = muted ? '🔇' : '🔊';
-    }
-    if (this.dom.perfBadge) {
-      this.dom.perfBadge.classList.toggle('hidden', !showPerf);
-      if (showPerf) this.dom.perfBadge.textContent = perfText;
-    }
-  }
-
-  renderMainMenu(progress) {
-    const hasSave = progress.hasSavedCampaign();
+  // ---------------------------------------------------------------------------
+  // 1. MENU PRINCIPAL (Referência Visual 16:9: BOLT · AVENTURA + 8 Botões)
+  // ---------------------------------------------------------------------------
+  renderMainMenu(progress, { hasAnySave = null } = {}) {
+    this._activeScreenType = 'main_menu';
+    const hasSave = hasAnySave !== null ? Boolean(hasAnySave) : progress.hasSavedCampaign();
     const completed = progress.state.completed_level_ids.length;
+    const totalLevels = ALL_LEVELS.length;
+    const campaignPct = Math.min(100, Math.round((completed / Math.max(1, totalLevels)) * 100));
     const frags = progress.state.fragments.length;
     const crystals = progress.state.chrono_crystals || 0;
+    const currentSkin = progress.state.selected_cosmetic || 'bolt_original';
+
+    this._selectedMenuIndex = hasSave ? 0 : 1;
+
     this._mountScreen(`
-      <div class="screen-card">
-        <div class="brand-hero">
-          <div>
-            <h1 class="brand-title">BOLT · AVENTURA</h1>
-            <p class="brand-subtitle">Campanha 2D HTML5 Canvas · 7 Mundos · 42 Fases · Confronto Final: O Arquiteto</p>
+      <div class="main-menu-stage">
+        <div class="menu-left-column">
+          <div class="hero-logo-block">
+            <div class="hero-title-plate">
+              <h1 class="hero-game-title">
+                <span class="title-bolt">B<span class="title-bolt-o" aria-label="O">⚡</span>LT</span><span class="title-dot">·</span><span class="title-aventura">AVENTURA</span>
+              </h1>
+            </div>
+            <div class="hero-subtitle-ribbon">
+              <span>O DESPERTAR DOS SETE UNIVERSOS</span>
+            </div>
           </div>
-          <div class="hud-mono" style="text-align:right;color:#9eb3d4">
-            <div>Fragmentos: <strong style="color:#ffca28">${frags}/7</strong> · Cristais: <strong style="color:#00e5ff">${crystals}</strong></div>
-            <div>Fases concluídas: <strong style="color:#2ee59d">${completed}</strong> · Registros: <strong style="color:#ffd700">${progress.state.collected_secrets.length}</strong></div>
+
+          ${renderBoltNexoHeroDiorama(currentSkin)}
+
+          <div class="hero-footer-bar">
+            <span class="hero-touch-prompt">TOQUE PARA SELECIONAR</span>
+            <span class="hero-controls-hint hud-mono">◈ ${crystals} · ★ ${progress.state.collected_secrets.length}</span>
           </div>
         </div>
-        <div class="menu-grid">
-          <button id="menu-continue" class="btn btn-primary" type="button" ${hasSave ? '' : 'disabled'}>Continuar (${progress.state.current_level_id})</button>
-          <button id="menu-new-game" class="btn" type="button">Novo Jogo</button>
-          <button id="menu-tutorial" class="btn" type="button">Tutorial NEXO</button>
-          <button id="menu-levels" class="btn" type="button">Seleção de Mundos / Fases</button>
-          <button id="menu-cosmetics" class="btn" type="button">Cosméticos (${progress.state.unlocked_cosmetics.length}/9)</button>
-          <button id="menu-archive" class="btn" type="button">Arquivo & Bestiário</button>
-          <button id="menu-settings" class="btn" type="button">Configurações</button>
-          <button id="menu-credits" class="btn btn-ghost" type="button">Créditos</button>
-        </div>
-        <div class="screen-footer">
-          <span class="hud-mono" style="color:#9eb3d4">Teclado: A/D Mover · Espaço Pulo · Shift Dash · J Tiro · Q Arma · E Interagir · P Pausa</span>
-          <span class="hud-mono" style="color:#00e5ff">Android Paisagem Multitouch Ativo</span>
+
+        <div class="menu-right-column">
+          <div class="campaign-hud-card" aria-label="Progresso da campanha">
+            ${renderCrystalSvg('#00e5ff', 30)}
+            <div class="campaign-hud-info">
+              <div class="campaign-hud-top">
+                <span>CAMPANHA</span>
+                <span class="campaign-hud-pct">${campaignPct}%</span>
+              </div>
+              <div class="campaign-progress-track">
+                <div class="campaign-progress-fill" style="width:${campaignPct}%"></div>
+              </div>
+              <div class="campaign-hud-sub">Fragmentos: ${frags}/7 · Fases: ${completed}/${totalLevels}</div>
+            </div>
+            ${renderCompassSvg()}
+          </div>
+
+          <nav class="holo-menu-stack" aria-label="Menu Principal">
+            <button id="menu-continue" class="holo-menu-btn btn-gold-featured ${hasSave ? 'is-selected' : ''}" type="button" ${hasSave ? '' : 'disabled'}>
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('continue')}<span>CONTINUAR</span></span>
+              <span class="holo-menu-tag">${hasSave ? `SLOT 0${progress.activeSlotId || 1}` : 'SEM SAVE'}</span>
+            </button>
+
+            <button id="menu-new-game" class="holo-menu-btn ${!hasSave ? 'is-selected' : ''}" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('new_game')}<span>NOVO JOGO</span></span>
+              <span class="holo-menu-tag">3 SLOTS</span>
+            </button>
+
+            <button id="menu-shop" class="holo-menu-btn" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('shop')}<span>LOJA DE MELHORIAS</span></span>
+              <span class="holo-menu-tag">◈ ${crystals}</span>
+            </button>
+
+            <button id="menu-tutorial" class="holo-menu-btn" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('tutorial')}<span>TUTORIAL</span></span>
+              <span class="holo-menu-tag">NEXO</span>
+            </button>
+
+            <button id="menu-cosmetics" class="holo-menu-btn" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('skins')}<span>SKINS</span></span>
+              <span class="holo-menu-tag">${progress.state.unlocked_cosmetics.length}/9</span>
+            </button>
+
+            <button id="menu-archive" class="holo-menu-btn" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('archive')}<span>ARQUIVO E BESTIÁRIO</span></span>
+              <span class="holo-menu-tag">${frags}/7 ◆</span>
+            </button>
+
+            <button id="menu-settings" class="holo-menu-btn" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('settings')}<span>CONFIGURAÇÕES</span></span>
+              <span class="holo-menu-tag">UX/ÁUDIO</span>
+            </button>
+
+            <button id="menu-credits" class="holo-menu-btn" type="button">
+              <span class="holo-menu-btn-left">${renderMenuIconSvg('credits')}<span>CRÉDITOS</span></span>
+              <span class="holo-menu-tag">JUANZY10</span>
+            </button>
+          </nav>
         </div>
       </div>
-    `);
+    `, { fullBleedMain: true });
 
     this._bind('menu-continue', () => this.actions.onContinue());
-    this._bind('menu-new-game', () => this.renderConfirmNewGame());
+    this._bind('menu-new-game', () => this.actions.onOpenNewGameSlots());
+    this._bind('menu-shop', () => this.actions.onOpenWeaponShop());
     this._bind('menu-tutorial', () => this.actions.onStartLevel(TUTORIAL_LEVEL_ID));
-    this._bind('menu-levels', () => this.actions.onOpenLevelSelect());
     this._bind('menu-cosmetics', () => this.actions.onOpenCosmetics());
     this._bind('menu-archive', () => this.actions.onOpenArchive());
     this._bind('menu-settings', () => this.actions.onOpenSettings('menu'));
     this._bind('menu-credits', () => this.actions.onOpenCredits());
   }
 
-  renderArchive(progress) {
-    const fragHtml = FRAGMENT_CATALOG.map((f) => {
-      const owned = progress.state.fragments.includes(f.id);
-      return `
-        <div class="world-card" style="opacity:${owned ? 1 : 0.52}">
-          <h3 style="color:${owned ? '#ffca28' : '#9eb3d4'}">${owned ? '◆ ' : '◇ '}${f.name}</h3>
-          <p>${f.worldId} · ${f.worldName}</p>
-          <div style="font-size:0.78rem;line-height:1.4;color:#d6e4f7">${owned ? f.lore : 'Ainda não recuperado. Derrote o Guardião correspondente.'}</div>
-        </div>
-      `;
-    }).join('');
-
-    const memoryEntries = Object.entries(progress.state.memory_archive || {});
-    const memoryHtml = memoryEntries.length
-      ? memoryEntries.map(([id, m]) => `
-          <div class="setting-item">
-            <strong style="color:#ffd700">★ ${m.name || id}</strong>
-            <span style="color:#cfe0f7;font-size:0.8rem">${m.lore}</span>
-          </div>
-        `).join('')
-      : '<p style="color:#9eb3d4;font-size:0.84rem">Nenhum Registro de Memória coletado ainda. Explore plataformas elevadas nas fases!</p>';
-
-    const totalEnemies = Object.keys(ENEMY_ARCHETYPES).length;
-    const seenEnemies = progress.state.discovered_enemies.length;
-    const totalBosses = Object.keys(BOSS_DEFS).length;
-    const seenBosses = progress.state.discovered_bosses.length;
-
-    const enemyTags = progress.state.discovered_enemies.map((id) => {
-      const def = ENEMY_ARCHETYPES[id];
-      return def ? `<span class="hud-pill" style="border-color:${def.accent}">${def.world} · ${def.name}</span>` : '';
-    }).join('');
-
-    const bossTags = progress.state.discovered_bosses.map((id) => {
-      const def = BOSS_DEFS[id];
-      return def ? `<span class="hud-pill" style="border-color:${def.color};color:#fff8dc">👑 ${def.name}</span>` : '';
-    }).join('');
-
-    this._mountScreen(`
-      <div class="screen-card">
-        <div class="brand-hero">
-          <div>
-            <h2 style="margin:0">Arquivo de NEXO & Bestiário</h2>
-            <p class="brand-subtitle">Fragmentos (${progress.state.fragments.length}/7) · Registros (${progress.state.collected_secrets.length}) · Inimigos (${seenEnemies}/${totalEnemies}) · Guardiões (${seenBosses}/${totalBosses})</p>
-          </div>
-          <button id="btn-back-menu" class="btn btn-ghost btn-sm" type="button">◀ Voltar</button>
-        </div>
-
-        <h3 style="margin:8px 0 6px;color:#00e5ff">Fragmentos do Núcleo da Eternidade</h3>
-        <div class="world-grid">${fragHtml}</div>
-
-        <h3 style="margin:16px 0 6px;color:#ffd700">Registros de Memória Coletados</h3>
-        <div class="settings-grid">${memoryHtml}</div>
-
-        <h3 style="margin:16px 0 6px;color:#ff8fa3">Bestiário Registrado (${seenEnemies}/${totalEnemies} Arquétipos)</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">${enemyTags || '<span style="color:#9eb3d4;font-size:0.82rem">Enfrente inimigos na campanha para catalogar seus arquétipos.</span>'}</div>
-
-        <h3 style="margin:16px 0 6px;color:#ffca28">Guardiões & Arquiteto Catalogados (${seenBosses}/${totalBosses})</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">${bossTags || '<span style="color:#9eb3d4;font-size:0.82rem">Alcance as fases finais de cada mundo para registrar os Guardiões.</span>'}</div>
-      </div>
-    `);
-
-    this._bind('btn-back-menu', () => this.actions.onReturnToMenu());
+  // ---------------------------------------------------------------------------
+  // 1B. SELEÇÃO DE SLOTS DE CAMPANHA (SLOT 01 / SLOT 02 / SLOT 03) & LOJA
+  // ---------------------------------------------------------------------------
+  renderSaveSlots(summaries, mode = 'new_game') {
+    this._activeScreenType = 'save_slots';
+    this._mountScreen(buildSaveSlotsHtml(summaries, mode));
+    this._bind('btn-slots-back', () => this.actions.onReturnToMenu());
+    this.dom.screenLayer?.querySelectorAll('[data-pick-slot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const slotId = Number(btn.getAttribute('data-pick-slot')) || 1;
+        const occupied = btn.getAttribute('data-slot-occupied') === '1';
+        this.actions.onUiClick?.('ui_slot');
+        if (mode === 'continue') {
+          this.actions.onSelectContinueSlot?.(slotId);
+          return;
+        }
+        const summary = summaries.find((s) => s.slotId === slotId);
+        if (occupied) {
+          this.renderConfirmModal({
+            title: `Substituir Campanha do SLOT 0${slotId}?`,
+            message: `O SLOT 0${slotId} possui uma campanha em ${summary?.currentLevelId || 'andamento'} (${summary?.fragmentsCount || 0}/7 fragmentos, ◈ ${summary?.crystals || 0} cristais). Criar uma nova campanha substituirá permanentemente este slot.`,
+            confirmId: 'btn-confirm-new',
+            cancelId: 'btn-cancel-new',
+            confirmLabel: `Substituir SLOT 0${slotId}`,
+            danger: true,
+            onCancel: () => this.renderSaveSlots(summaries, 'new_game'),
+            onConfirm: () => this.actions.onNewGame(slotId)
+          });
+        } else {
+          this.renderConfirmModal({
+            title: `Iniciar Campanha no SLOT 0${slotId}?`,
+            message: `Uma nova campanha independente será iniciada no SLOT 0${slotId}, começando pela abertura cinematográfica e pelo tutorial em Cybercore.`,
+            confirmId: 'btn-confirm-new',
+            cancelId: 'btn-cancel-new',
+            confirmLabel: `Criar no SLOT 0${slotId}`,
+            danger: false,
+            onCancel: () => this.renderSaveSlots(summaries, 'new_game'),
+            onConfirm: () => this.actions.onNewGame(slotId)
+          });
+        }
+      });
+    });
+    this.dom.screenLayer?.querySelectorAll('[data-delete-slot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slotId = Number(btn.getAttribute('data-delete-slot')) || 1;
+        const summary = summaries.find((s) => s.slotId === slotId);
+        this.actions.onUiClick?.('ui_cancel');
+        this.renderConfirmModal({
+          title: `Apagar Campanha do SLOT 0${slotId}?`,
+          message: `Os dados salvos do SLOT 0${slotId} (${summary?.currentLevelId || 'campanha'}, ${summary?.fragmentsCount || 0}/7 fragmentos, ◈ ${summary?.crystals || 0} cristais) serão removidos permanentemente. Os demais slots permanecerão intactos.`,
+          confirmId: 'btn-confirm-delete-slot',
+          cancelId: 'btn-cancel-delete-slot',
+          confirmLabel: `Apagar SLOT 0${slotId}`,
+          danger: true,
+          onCancel: () => this.renderSaveSlots(summaries, mode),
+          onConfirm: () => this.actions.onDeleteSaveSlot?.(slotId, mode)
+        });
+      });
+    });
   }
 
-  renderConfirmNewGame() {
-    this._mountScreen(`
-      <div class="screen-card" style="max-width:480px">
-        <h2>Iniciar Novo Jogo?</h2>
-        <p style="color:#9eb3d4">Seu progresso salvo atual (fases, checkpoints, fragmentos, cristais e cosméticos) será reiniciado do início da jornada.</p>
-        <div class="screen-footer">
-          <button id="btn-cancel-new" class="btn btn-ghost" type="button">Cancelar</button>
-          <button id="btn-confirm-new" class="btn btn-danger" type="button">Confirmar Novo Jogo</button>
-        </div>
-      </div>
-    `);
-    this._bind('btn-cancel-new', () => this.actions.onReturnToMenu());
-    this._bind('btn-confirm-new', () => this.actions.onNewGame());
+  renderWeaponShop(progress) {
+    this._activeScreenType = 'weapon_shop';
+    this._mountScreen(buildWeaponShopHtml(progress));
+    this._bind('btn-shop-back', () => this.actions.onReturnToMenu());
+    this.dom.screenLayer?.querySelectorAll('[data-shop-buy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const upgId = btn.getAttribute('data-shop-buy');
+        if (!upgId) return;
+        this.actions.onUiClick?.();
+        this.renderConfirmModal({
+          title: 'Confirmar Melhoria de Arma?',
+          message: 'Os Cristais serão descontados apenas do slot de campanha atual e o aprimoramento será salvo imediatamente.',
+          confirmId: 'btn-confirm-shop-buy',
+          cancelId: 'btn-cancel-shop-buy',
+          confirmLabel: 'Confirmar Compra',
+          danger: false,
+          onCancel: () => this.renderWeaponShop(progress),
+          onConfirm: async () => {
+            await this.actions.onPurchaseUpgrade?.(upgId);
+            this.renderWeaponShop(progress);
+          }
+        });
+      });
+    });
   }
 
-  renderLevelSelect(progress, settings) {
-    const qaAll = Boolean(settings.qaUnlockAllLevels);
-    const finalUnlocked = progress.isLevelUnlocked(FINAL_BOSS_LEVEL_ID, qaAll);
+  // ---------------------------------------------------------------------------
+  // 2 & 3. SELEÇÃO DE MUNDOS (7 Universos com Identidade Própria) E FASES (6/Mundo)
+  // ---------------------------------------------------------------------------
+  renderLevelSelect(progress, settings, selectedWorldId = null) {
+    this._activeScreenType = 'world_select';
+    if (selectedWorldId && WORLD_UI_PROFILES[selectedWorldId]) {
+      this._selectedWorldId = selectedWorldId;
+    }
 
-    const worldCards = CAMPAIGN_WORLDS.map((w, idx) => {
-      const buttons = w.levels.map((lvl, lIdx) => {
-        const unlocked = progress.isLevelUnlocked(lvl.level_id, qaAll);
-        const done = progress.state.completed_level_ids.includes(lvl.level_id);
-        const rank = progress.state.level_ranks?.[lvl.level_id];
-        const isBoss = lIdx === 5;
-        return `<button class="level-chip ${done ? 'completed' : ''} ${isBoss ? 'boss' : ''}" data-level-id="${lvl.level_id}" ${unlocked ? '' : 'disabled'}>
-          ${isBoss ? '👑 ' : ''}${lvl.level_id}${rank ? ` [${rank}]` : (done ? ' ✓' : '')}
-        </button>`;
-      }).join('');
-      return `
-        <div class="world-card">
-          <h3>M${idx + 1} · ${w.name}</h3>
-          <p>Tema: ${w.themeWord}</p>
-          <div class="level-btn-row">${buttons}</div>
-        </div>
-      `;
-    }).join('');
-
-    this._mountScreen(`
-      <div class="screen-card">
-        <div class="brand-hero">
-          <div>
-            <h2 style="margin:0">Seleção de Mundos e 42 Fases</h2>
-            <p class="brand-subtitle">Conclua cada fase para desbloquear a próxima ou ative o modo QA em Configurações.</p>
-          </div>
-          <button id="btn-back-menu" class="btn btn-ghost btn-sm" type="button">◀ Voltar</button>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <button class="btn btn-sm" data-level-id="${TUTORIAL_LEVEL_ID}">Tutorial NEXO</button>
-          <button class="btn btn-primary btn-sm" data-level-id="${FINAL_BOSS_LEVEL_ID}" ${finalUnlocked ? '' : 'disabled'}>
-            ⚡ Confronto Final: O Arquiteto ${finalUnlocked ? '' : '(Requer 7 Fragmentos)'}
-          </button>
-        </div>
-        <div class="world-grid">${worldCards}</div>
-      </div>
-    `);
+    this._mountScreen(buildCentralHubHtml(progress, settings));
 
     this._bind('btn-back-menu', () => this.actions.onReturnToMenu());
+    this._bind('hub-open-expeditions', () => this.renderExpeditions(progress, settings));
+    this._bind('hub-open-equipment', () => this.renderEquipment(progress, settings));
+    this._bind('hub-open-encyclopedia', () => this.renderArchive(progress, 'chronicles', null, 'hub', settings));
+    this._bind('hub-open-skins', () => this.actions.onOpenCosmetics({ returnTo: 'hub' }));
+    this._bind('hub-talk-nexo', () => this.actions.onTalkHubNpc?.());
+
+    this.dom.screenLayer?.querySelectorAll('[data-open-world]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const wid = btn.getAttribute('data-open-world');
+        if (wid) {
+          this.actions.onUiClick?.();
+          this.renderWorldStages(wid, progress, settings);
+        }
+      });
+    });
     this.dom.screenLayer?.querySelectorAll('[data-level-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         const id = btn.getAttribute('data-level-id');
-        if (id) this.actions.onStartLevel(id);
+        if (id) this._guardedCall(() => this.actions.onStartLevel(id));
       });
     });
   }
 
-  renderCosmetics(progress) {
-    const cards = COSMETICS.map((skin, skinIdx) => {
-      const unlocked = progress.state.unlocked_cosmetics.includes(skin.id);
-      const selected = progress.state.selected_cosmetic === skin.id;
+  renderExpeditions(progress, settings) {
+    this._activeScreenType = 'expeditions';
+    this._mountScreen(buildExpeditionsHtml(progress));
+    this._bind('btn-back-hub', () => this.renderLevelSelect(progress, settings));
+  }
+
+  renderEquipment(progress, settings) {
+    this._activeScreenType = 'equipment';
+    this._mountScreen(buildEquipmentHtml(progress));
+    this._bind('btn-back-hub', () => this.renderLevelSelect(progress, settings));
+    this.dom.screenLayer?.querySelectorAll('[data-select-nexo-ab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const abId = btn.getAttribute('data-select-nexo-ab');
+        if (abId) {
+          this.actions.onUiClick?.();
+          this.actions.onSelectNexoAbility?.(abId);
+          this.renderEquipment(progress, settings);
+        }
+      });
+    });
+    this.dom.screenLayer?.querySelectorAll('[data-buy-upgrade]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        const upgId = btn.getAttribute('data-buy-upgrade');
+        if (upgId) {
+          this.actions.onUiClick?.();
+          this.actions.onPurchaseUpgrade?.(upgId);
+          this.renderEquipment(progress, settings);
+        }
+      });
+    });
+  }
+
+  openWorldPuzzle(worldId, alreadySolved = false) {
+    this._activeScreenType = 'puzzle';
+    this.puzzleModal.open(this.dom.screenLayer, worldId, alreadySolved);
+  }
+
+  renderWorldStages(worldId, progress, settings) {
+    this._activeScreenType = 'stage_select';
+    this._selectedWorldId = worldId;
+    const qaAll = Boolean(settings.qaUnlockAllLevels);
+    const activeWorld = CAMPAIGN_WORLDS.find((w) => w.id === worldId) || CAMPAIGN_WORLDS[0];
+    const prof = getWorldUiProfile(activeWorld.id);
+    const hasFrag = prof.fragmentId && progress.state.fragments.includes(prof.fragmentId);
+    const doneCount = activeWorld.levels.filter((l) => progress.state.completed_level_ids.includes(l.level_id)).length;
+
+    const stageCards = activeWorld.levels.map((lvl, idx) => {
+      const unlocked = progress.isLevelUnlocked(lvl.level_id, qaAll);
+      const done = progress.state.completed_level_ids.includes(lvl.level_id);
+      const rank = progress.state.level_ranks?.[lvl.level_id];
+      const isBoss = idx === 5;
+      const stateClass = done ? 'completed' : (unlocked ? 'unlocked' : 'locked');
+      const stateLabel = done ? `CONCLUÍDA${rank ? ` · ${rank}` : ''}` : (unlocked ? 'DISPONÍVEL' : 'BLOQUEADA');
+      const crystTotal = (lvl.items || []).filter((i) => i.kind === 'crystal').length;
+      const secTotal = (lvl.secrets || []).length;
+      const secFound = (lvl.secrets || []).filter((s) => progress.state.collected_secrets.includes(s.id)).length;
+
       return `
-        <div class="skin-card ${selected ? 'selected' : ''}">
-          <div class="skin-sprite-preview" style="background-position: 0px -${skinIdx * 64}px" aria-hidden="true"></div>
-          <div style="font-weight:700;font-size:0.84rem;margin-bottom:4px">${skin.name}</div>
-          <div style="font-size:0.72rem;color:#9eb3d4;margin-bottom:8px">${skin.unlockHint}</div>
-          <button class="btn btn-sm ${selected ? 'btn-primary' : ''}" data-skin-id="${skin.id}" ${unlocked ? '' : 'disabled'}>
-            ${selected ? 'Equipada' : (unlocked ? 'Equipar' : 'Bloqueada')}
-          </button>
-        </div>
+        <button
+          class="stage-select-card ${done ? 'is-completed' : ''} ${isBoss ? 'is-boss' : ''}"
+          data-level-id="${lvl.level_id}"
+          type="button"
+          style="--w-primary:${prof.primary}"
+          ${unlocked ? '' : 'disabled'}
+        >
+          <div class="stage-preview-thumb" style="background-image:linear-gradient(180deg, rgba(6,12,26,0.18), rgba(6,12,26,0.72)), url('./assets/backgrounds/bg_${activeWorld.id.toLowerCase()}.png')">
+            <span class="hud-mono" style="font-weight:800;color:${isBoss ? '#ffca28' : prof.primary}">
+              ${isBoss ? '👑 GUARDIÃO · ' : `FASE ${idx + 1}/6 · `}${lvl.level_id}
+            </span>
+            <span class="stage-state-pill ${stateClass}">${stateLabel}</span>
+          </div>
+          <div style="font-weight:800;font-size:0.92rem">${lvl.title}</div>
+          <div style="font-size:0.74rem;color:#cbd5e1;line-height:1.32">${lvl.primary_objective}</div>
+          <div class="hud-mono" style="display:flex;justify-content:space-between;font-size:0.68rem;color:#94a3b8">
+            <span>◈ ${crystTotal} cristais</span>
+            <span>★ ${secFound}/${secTotal} segredos</span>
+            <span>Meta ${lvl.par_time_sec || 75}s</span>
+          </div>
+        </button>
       `;
     }).join('');
 
     this._mountScreen(`
-      <div class="screen-card">
+      <div class="screen-card wide-panel holo-frame" style="border-color:${prof.primary}">
         <div class="brand-hero">
           <div>
-            <h2 style="margin:0">Aparências Cosméticas de BOLT (9)</h2>
-            <p class="brand-subtitle">Cosméticos possuem acessórios visuais próprios — hitbox, física, Dash e armas permanecem 100% idênticos.</p>
+            <div class="hud-mono" style="color:${prof.primary};font-size:0.72rem;font-weight:800">
+              UNIVERSO ${prof.number} · ${prof.themeWord.toUpperCase()} · ${doneCount}/6 FASES CONCLUÍDAS
+            </div>
+            <h2 style="margin:2px 0 0">${activeWorld.name}</h2>
           </div>
-          <button id="btn-back-menu" class="btn btn-ghost btn-sm" type="button">◀ Voltar</button>
+          <button id="btn-back-worlds" class="btn btn-primary btn-sm" type="button">◀ Seleção de Mundos</button>
         </div>
-        <div class="skin-grid">${cards}</div>
+
+        <div class="universe-showcase-banner" style="--w-primary:${prof.primary};--w-glow:${prof.glow};--w-grad:${prof.gradient}">
+          <div style="min-width:0;flex:1">
+            <p style="margin:0 0 8px;font-size:0.82rem;color:#f1f5f9">${prof.tagline}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span class="hud-pill" style="border-color:${prof.primary};color:${hasFrag ? '#ffca28' : '#cbd5e1'}">
+                ${hasFrag ? `◆ ${prof.fragmentName} (Obtido)` : `◇ ${prof.fragmentName} (Pendente)`}
+              </span>
+              <span class="hud-pill">👑 ${prof.guardian}</span>
+            </div>
+          </div>
+          <div class="universe-landmark-box">
+            ${renderWorldLandmarkSvg(activeWorld.id)}
+          </div>
+        </div>
+
+        <div class="stages-6-grid">${stageCards}</div>
       </div>
     `);
 
-    this._bind('btn-back-menu', () => this.actions.onReturnToMenu());
-    this.dom.screenLayer?.querySelectorAll('[data-skin-id]').forEach((btn) => {
+    this._bind('btn-back-worlds', () => this.actions.onOpenLevelSelect());
+    this.dom.screenLayer?.querySelectorAll('[data-level-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.actions.onSelectCosmetic(btn.getAttribute('data-skin-id'));
+        if (btn.disabled) return;
+        const id = btn.getAttribute('data-level-id');
+        if (id) this._guardedCall(() => this.actions.onStartLevel(id));
       });
     });
   }
 
-  renderSettings(settings, returnTo = 'menu') {
-    this._mountScreen(`
-      <div class="screen-card">
-        <div class="brand-hero">
-          <div>
-            <h2 style="margin:0">Configurações</h2>
-            <p class="brand-subtitle">Áudio, Controles Touch, Desempenho Mobile e QA</p>
-          </div>
-          <button id="btn-settings-back" class="btn btn-ghost btn-sm" type="button">◀ Voltar</button>
-        </div>
-        <div class="settings-grid">
-          <label class="setting-item">
-            <span>Volume Geral (${Math.round(settings.masterVolume * 100)}%)</span>
-            <input id="set-master" type="range" min="0" max="1" step="0.05" value="${settings.masterVolume}" />
-          </label>
-          <label class="setting-item">
-            <span>Música (${Math.round(settings.musicVolume * 100)}%)</span>
-            <input id="set-music" type="range" min="0" max="1" step="0.05" value="${settings.musicVolume}" />
-          </label>
-          <label class="setting-item">
-            <span>Efeitos Sonoros (${Math.round(settings.sfxVolume * 100)}%)</span>
-            <input id="set-sfx" type="range" min="0" max="1" step="0.05" value="${settings.sfxVolume}" />
-          </label>
-          <label class="setting-item">
-            <span><input id="set-muted" type="checkbox" ${settings.muted ? 'checked' : ''} /> Silenciar todo o áudio</span>
-          </label>
-          <label class="setting-item">
-            <span>Escala dos Botões Touch (${settings.touchScale.toFixed(2)}x)</span>
-            <input id="set-touch-scale" type="range" min="0.8" max="1.3" step="0.05" value="${settings.touchScale}" />
-          </label>
-          <label class="setting-item">
-            <span>Opacidade dos Controles (${Math.round(settings.touchOpacity * 100)}%)</span>
-            <input id="set-touch-opacity" type="range" min="0.3" max="0.95" step="0.05" value="${settings.touchOpacity}" />
-          </label>
-          <label class="setting-item">
-            <span><input id="set-force-touch" type="checkbox" ${settings.forceShowTouch ? 'checked' : ''} /> Exibir controles touch no desktop</span>
-          </label>
-          <label class="setting-item">
-            <span><input id="set-left-handed" type="checkbox" ${settings.leftHandedTouch ? 'checked' : ''} /> Modo canhoto (inverter controles touch)</span>
-          </label>
-          <label class="setting-item">
-            <span>Limite de DPR (Performance Android)</span>
-            <select id="set-dpr">
-              <option value="1" ${settings.maxDpr === 1 ? 'selected' : ''}>1.0x (Economia / Helio G99)</option>
-              <option value="1.5" ${settings.maxDpr === 1.5 ? 'selected' : ''}>1.5x (Equilibrado)</option>
-              <option value="2" ${settings.maxDpr === 2 ? 'selected' : ''}>2.0x (Alta nitidez)</option>
-            </select>
-          </label>
-          <label class="setting-item">
-            <span><input id="set-haptics" type="checkbox" ${settings.hapticsEnabled !== false ? 'checked' : ''} /> Vibração tátil mobile (Dash/Impacto)</span>
-          </label>
-          <label class="setting-item">
-            <span><input id="set-adaptive" type="checkbox" ${settings.adaptiveQuality !== false ? 'checked' : ''} /> Qualidade adaptativa (modo Eco em p95 > 26ms)</span>
-          </label>
-          <label class="setting-item">
-            <span><input id="set-perf" type="checkbox" ${settings.showPerfHud ? 'checked' : ''} /> Exibir Telemetria FPS / Frame Time</span>
-          </label>
-          <label class="setting-item">
-            <span><input id="set-qa-unlock" type="checkbox" ${settings.qaUnlockAllLevels ? 'checked' : ''} /> Modo QA: Desbloquear todas as 42 fases + Final</span>
-          </label>
-        </div>
-      </div>
-    `);
+  // ---------------------------------------------------------------------------
+  // 4. CONFIGURAÇÕES (Volume Geral, Música, SFX, Escala, Opacidade, Lado, Vibração, Qualidade)
+  // ---------------------------------------------------------------------------
+  renderSettings(settings, returnTo = 'menu', { qaAvailable = null } = {}) {
+    this._activeScreenType = 'settings';
+    const showQa = isQaModeAvailable(qaAvailable);
+    this._mountScreen(buildSettingsHtml(settings, { qaAvailable: showQa }));
 
     const emitChange = () => {
+      const master = parseFloat(document.getElementById('set-master').value);
+      const music = parseFloat(document.getElementById('set-music').value);
+      const sfx = parseFloat(document.getElementById('set-sfx').value);
+      const voice = parseFloat(document.getElementById('set-voice')?.value ?? 0.8);
+      const tScale = parseFloat(document.getElementById('set-touch-scale').value);
+      const tOp = parseFloat(document.getElementById('set-touch-opacity').value);
+      const qVal = document.getElementById('set-graphics-quality').value;
+      const dprMap = { low: 1, medium: 1.5, high: 2 };
+
+      const lblM = document.getElementById('lbl-master');
+      if (lblM) lblM.textContent = `Volume Geral (${Math.round(master * 100)}%)`;
+      const lblMu = document.getElementById('lbl-music');
+      if (lblMu) lblMu.textContent = `Música (${Math.round(music * 100)}%)`;
+      const lblS = document.getElementById('lbl-sfx');
+      if (lblS) lblS.textContent = `Efeitos Sonoros (${Math.round(sfx * 100)}%)`;
+      const lblV = document.getElementById('lbl-voice');
+      if (lblV) lblV.textContent = `Vozes de BOLT (${Math.round(voice * 100)}%)`;
+      const lblTs = document.getElementById('lbl-touch-scale');
+      if (lblTs) lblTs.textContent = `Escala dos Controles (${tScale.toFixed(2)}x)`;
+      const lblTo = document.getElementById('lbl-touch-opacity');
+      if (lblTo) lblTo.textContent = `Opacidade dos Controles (${Math.round(tOp * 100)}%)`;
+
+      const qaEl = document.getElementById('set-qa-unlock');
       const patch = {
-        masterVolume: parseFloat(document.getElementById('set-master').value),
-        musicVolume: parseFloat(document.getElementById('set-music').value),
-        sfxVolume: parseFloat(document.getElementById('set-sfx').value),
+        masterVolume: master,
+        musicVolume: music,
+        sfxVolume: sfx,
+        voiceVolume: voice,
         muted: document.getElementById('set-muted').checked,
-        touchScale: parseFloat(document.getElementById('set-touch-scale').value),
-        touchOpacity: parseFloat(document.getElementById('set-touch-opacity').value),
-        forceShowTouch: document.getElementById('set-force-touch').checked,
-        leftHandedTouch: document.getElementById('set-left-handed').checked,
-        maxDpr: parseFloat(document.getElementById('set-dpr').value),
+        touchScale: tScale,
+        touchOpacity: tOp,
+        leftHandedTouch: document.getElementById('set-left-handed-select').value === 'left',
+        graphicsQuality: qVal,
+        maxDpr: dprMap[qVal] ?? 2,
         hapticsEnabled: document.getElementById('set-haptics').checked,
         adaptiveQuality: document.getElementById('set-adaptive').checked,
         showPerfHud: document.getElementById('set-perf').checked,
-        qaUnlockAllLevels: document.getElementById('set-qa-unlock').checked
+        ...(qaEl ? { qaUnlockAllLevels: qaEl.checked } : {})
       };
       this.actions.onSettingsChanged(patch);
     };
 
-    ['set-master', 'set-music', 'set-sfx', 'set-muted', 'set-touch-scale', 'set-touch-opacity', 'set-force-touch', 'set-left-handed', 'set-haptics', 'set-adaptive', 'set-dpr', 'set-perf', 'set-qa-unlock']
+    ['set-master', 'set-music', 'set-sfx', 'set-voice', 'set-touch-scale', 'set-touch-opacity'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', emitChange);
+    });
+    ['set-master', 'set-music', 'set-sfx', 'set-voice', 'set-muted', 'set-touch-scale', 'set-touch-opacity', 'set-left-handed-select', 'set-haptics', 'set-adaptive', 'set-graphics-quality', 'set-perf', 'set-qa-unlock']
       .forEach((id) => document.getElementById(id)?.addEventListener('change', emitChange));
+
+    this._bind('btn-test-haptics', () => {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate([18, 25, 24]); } catch (_) {}
+      }
+      this.showToast('Pulso tátil enviado.', 1200);
+    });
+
+    this._bind('btn-open-customizer', () => this.actions.onOpenButtonCustomizer?.());
+
+    this._bind('btn-settings-reset', () => {
+      this.renderConfirmModal({
+        title: 'Restaurar Configurações Padrão?',
+        message: 'Volume, vozes, escala/opacidade dos controles touch, lado destro/canhoto e qualidade gráfica voltarão aos valores originais.',
+        confirmId: 'btn-confirm-reset-settings',
+        confirmLabel: 'Restaurar Padrões',
+        onCancel: () => this.renderSettings(this.actions.getSettings?.() || settings, returnTo, { qaAvailable: showQa }),
+        onConfirm: () => {
+          this.actions.onResetSettings?.();
+          this.renderSettings(this.actions.getSettings?.() || settings, returnTo, { qaAvailable: showQa });
+        }
+      });
+    });
 
     this._bind('btn-settings-back', () => {
       if (returnTo === 'pause') this.actions.onReturnToPause();
@@ -450,115 +509,275 @@ export class UIManager {
     });
   }
 
-  renderPauseMenu(level) {
-    this._mountScreen(`
-      <div class="screen-card" style="max-width:460px">
-        <h2 style="margin-top:0">Jogo Pausado</h2>
-        <p style="color:#9eb3d4">${level?.title || ''}</p>
-        <div class="menu-grid" style="grid-template-columns:1fr">
-          <button id="pause-resume" class="btn btn-primary" type="button">Continuar</button>
-          <button id="pause-checkpoint" class="btn" type="button">Voltar ao Último Checkpoint</button>
-          <button id="pause-restart" class="btn" type="button">Reiniciar Fase</button>
-          <button id="pause-settings" class="btn" type="button">Configurações</button>
-          <button id="pause-exit" class="btn btn-danger" type="button">Sair para o Menu Principal</button>
-        </div>
-      </div>
-    `);
+  renderPauseMenu(level, runStats = {}) {
+    this._activeScreenType = 'pause';
+    this._mountScreen(buildPauseHtml(level, runStats));
 
     this._bind('pause-resume', () => this.actions.onResumeFromPause());
-    this._bind('pause-checkpoint', () => this.actions.onRespawnCheckpoint());
-    this._bind('pause-restart', () => this.actions.onRestartLevel());
+    this._bind('pause-checkpoint', () => {
+      this.renderConfirmModal({
+        title: 'Voltar ao Último Checkpoint?',
+        message: 'BOLT retornará ao último checkpoint ativado nesta fase com energia restaurada.',
+        confirmId: 'btn-confirm-checkpoint',
+        confirmLabel: 'Confirmar Checkpoint',
+        danger: false,
+        onCancel: () => this.renderPauseMenu(level, runStats),
+        onConfirm: () => this.actions.onRespawnCheckpoint()
+      });
+    });
+    this._bind('pause-restart', () => {
+      this.renderConfirmModal({
+        title: 'Reiniciar Fase desde o Início?',
+        message: 'O tempo da tentativa atual e os checkpoints desta fase serão reiniciados.',
+        confirmId: 'btn-confirm-restart',
+        confirmLabel: 'Reiniciar Fase',
+        onCancel: () => this.renderPauseMenu(level, runStats),
+        onConfirm: () => this.actions.onRestartLevel()
+      });
+    });
     this._bind('pause-settings', () => this.actions.onOpenSettings('pause'));
     this._bind('pause-exit', () => this.renderConfirmExit());
   }
 
-  renderConfirmExit() {
+  // ---------------------------------------------------------------------------
+  // 6. GALERIA DE SKINS (9 Skins, Visualização do Personagem, Estados e Equipada)
+  // ---------------------------------------------------------------------------
+  renderCosmetics(progress, inspectedSkinId = null, { continueFlow = false, returnTo = 'menu' } = {}) {
+    this._activeScreenType = 'cosmetics';
+    const equippedId = progress.state.selected_cosmetic || 'bolt_original';
+    const recentSet = new Set(progress.state.recently_unlocked_cosmetics || []);
+    if (inspectedSkinId) this._inspectedSkinId = inspectedSkinId;
+    if (!this._inspectedSkinId || !COSMETICS.some((s) => s.id === this._inspectedSkinId)) {
+      this._inspectedSkinId = equippedId;
+    }
+
+    const activeSkin = getCosmeticById(this._inspectedSkinId);
+    const activeIdx = Math.max(0, COSMETICS.findIndex((s) => s.id === activeSkin.id));
+    const activeUnlocked = progress.state.unlocked_cosmetics.includes(activeSkin.id);
+    const activeEquipped = equippedId === activeSkin.id;
+    const voiceInfo = this.actions.getSkinVoiceInfo?.(activeSkin.id) || { name: 'Voz Exclusiva', label: '“Hup!”' };
+
+    const poseButtons = SKIN_POSES.map((p) => `
+      <button class="pose-chip ${this._skinPoseCol === p.col ? 'active' : ''}" data-pose-col="${p.col}" type="button">${p.label}</button>
+    `).join('');
+
+    const cards = COSMETICS.map((skin, skinIdx) => {
+      const unlocked = progress.state.unlocked_cosmetics.includes(skin.id);
+      const selected = equippedId === skin.id;
+      const inspecting = activeSkin.id === skin.id;
+      const isNew = recentSet.has(skin.id);
+      return `
+        <div class="skin-card ${selected ? 'selected' : ''}" data-inspect-skin="${skin.id}" style="cursor:pointer;${inspecting ? 'background:rgba(24,44,82,0.96)' : ''}">
+          ${isNew ? '<div class="hud-mono" style="color:#ffca28;font-size:0.64rem;font-weight:900">★ NOVA!</div>' : ''}
+          <div class="skin-sprite-preview" style="background-position: 0px -${skinIdx * 64}px;${unlocked ? '' : 'filter:grayscale(0.85) brightness(0.6)'}" aria-hidden="true"></div>
+          <div style="font-weight:800;font-size:0.82rem;margin-bottom:3px">${skin.name}</div>
+          <div style="font-size:0.7rem;color:#9eb3d4;margin-bottom:8px">${skin.unlockHint}</div>
+          <button class="btn btn-sm ${selected ? 'btn-primary' : ''}" data-skin-id="${skin.id}" type="button" ${unlocked ? '' : 'disabled'}>
+            ${selected ? '✓ Equipada' : (unlocked ? 'Equipar' : '🔒 Bloqueada')}
+          </button>
+        </div>
+      `;
+    }).join('');
+
     this._mountScreen(`
-      <div class="screen-card" style="max-width:440px">
-        <h2>Voltar ao Menu Principal?</h2>
-        <p style="color:#9eb3d4">Seu progresso salvo até o último checkpoint/fase concluída permanece protegido.</p>
-        <div class="screen-footer">
-          <button id="exit-cancel" class="btn btn-ghost" type="button">Voltar à Pausa</button>
-          <button id="exit-confirm" class="btn btn-danger" type="button">Confirmar Saída</button>
+      <div class="screen-card wide-panel holo-frame">
+        <div class="brand-hero">
+          <div>
+            <div class="hud-mono" style="color:#ffca28;font-size:0.72rem;font-weight:800">
+              ${continueFlow ? `SLOT 0${progress.activeSlotId || 1} · ESCOLHA SUA SKIN ANTES DE CONTINUAR` : `SLOT 0${progress.activeSlotId || 1} · GALERIA COSMÉTICA`}
+            </div>
+            <h2 style="margin:2px 0 0">Seleção de Skins de BOLT (${progress.state.unlocked_cosmetics.length}/9)</h2>
+            <p class="brand-subtitle">100% cosméticas (sem vantagens de atributo) · Equipada: <strong style="color:#00e5ff">${getCosmeticById(equippedId).name}</strong></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${continueFlow
+              ? '<button id="btn-confirm-skin-continue" class="btn btn-primary btn-sm" type="button">▶ Confirmar Skin e Entrar</button>'
+              : ''}
+            <button id="btn-back-menu" class="btn btn-ghost btn-sm" type="button">${continueFlow ? '◀ Slots' : (returnTo === 'hub' ? '◀ Hub Central' : '◀ Menu')}</button>
+          </div>
+        </div>
+
+        <div class="skins-armory-layout">
+          <div class="skin-preview-stage" style="border-color:${activeSkin.trim}">
+            <div class="hud-mono" style="font-size:0.7rem;color:${activeSkin.trim};font-weight:800">
+              ${activeEquipped ? '★ SKIN EQUIPADA' : (recentSet.has(activeSkin.id) ? '★ DESBLOQUEADA RECENTEMENTE' : (activeUnlocked ? '✓ DISPONÍVEL' : '🔒 BLOQUEADA'))}
+            </div>
+            <div
+              class="skin-sprite-large"
+              style="background-position: -${this._skinPoseCol * 96}px -${activeIdx * 128}px;${activeUnlocked ? '' : 'filter:grayscale(0.85) brightness(0.62)'}"
+              aria-hidden="true"
+            ></div>
+            <h3 style="margin:4px 0">${activeSkin.name}</h3>
+            <p style="margin:0 0 6px;font-size:0.76rem;color:#9eb3d4">${activeSkin.unlockHint}</p>
+            <div class="hud-mono" style="font-size:0.7rem;color:#bae6fd;margin-bottom:8px">
+              Voz: ${voiceInfo.name} (${voiceInfo.label})
+            </div>
+            <div class="pose-switcher-row">${poseButtons}</div>
+            <div style="display:flex;gap:6px;margin-top:6px">
+              <button id="btn-preview-voice" class="btn btn-ghost btn-sm" style="flex:1" type="button">🔊 Ouvir Voz</button>
+              <button id="btn-equip-inspected" class="btn btn-primary btn-sm" style="flex:1.4" type="button" ${activeUnlocked && !activeEquipped ? '' : 'disabled'}>
+                ${activeEquipped ? 'Equipada' : (activeUnlocked ? 'Equipar' : 'Bloqueada')}
+              </button>
+            </div>
+          </div>
+
+          <div class="skin-grid" style="margin:0">${cards}</div>
         </div>
       </div>
     `);
-    this._bind('exit-cancel', () => this.actions.onReturnToPause());
-    this._bind('exit-confirm', () => this.actions.onExitToMenu());
+
+    this._bind('btn-back-menu', () => {
+      if (continueFlow) this.actions.onContinue?.();
+      else if (returnTo === 'hub') this.actions.onOpenWorldSelect?.();
+      else this.actions.onReturnToMenu();
+    });
+    this._bind('btn-confirm-skin-continue', () => this.actions.onConfirmSkinAndContinue?.());
+    this._bind('btn-preview-voice', () => this.actions.onPreviewSkinVoice?.(activeSkin.id));
+    this._bind('btn-equip-inspected', () => {
+      if (activeUnlocked && !activeEquipped) {
+        this.actions.onSelectCosmetic(activeSkin.id, { continueFlow, returnTo });
+      }
+    });
+    this.dom.screenLayer?.querySelectorAll('[data-pose-col]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this._skinPoseCol = Number(btn.getAttribute('data-pose-col')) || 0;
+        this.actions.onUiClick?.();
+        this.renderCosmetics(progress, activeSkin.id, { continueFlow, returnTo });
+      });
+    });
+    this.dom.screenLayer?.querySelectorAll('[data-inspect-skin]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-skin-id]')) return;
+        const sid = card.getAttribute('data-inspect-skin');
+        if (sid) {
+          this.actions.onUiClick?.();
+          this.renderCosmetics(progress, sid, { continueFlow, returnTo });
+        }
+      });
+    });
+    this.dom.screenLayer?.querySelectorAll('[data-skin-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = btn.getAttribute('data-skin-id');
+        if (sid) {
+          this._inspectedSkinId = sid;
+          this.actions.onSelectCosmetic(sid, { continueFlow, returnTo });
+        }
+      });
+    });
   }
 
-  renderVictory({ level, elapsedSec, damageTaken, crystalsFound, secretsFound, rank, nextLevelId, grantedFragment }) {
-    const rankColor = rank === 'S' ? '#ffd700' : (rank === 'A' ? '#2ee59d' : '#00e5ff');
-    this._mountScreen(`
-      <div class="screen-card" style="max-width:540px;text-align:center">
-        <h2 style="color:#2ee59d;margin-top:0">FASE CONCLUÍDA!</h2>
-        <p style="font-weight:700;margin-bottom:8px">${level.title}</p>
-        <div style="font-size:2.2rem;font-weight:900;color:${rankColor};margin:4px 0">RANK ${rank}</div>
-        ${grantedFragment ? `<p style="color:#ffca28;font-weight:700">◆ Fragmento Recuperado: ${grantedFragment}</p>` : ''}
-        <p class="hud-mono" style="color:#9eb3d4">
-          Tempo: ${elapsedSec.toFixed(1)}s (Meta: ${level.par_time_sec || 75}s) · Dano: ${damageTaken} · Cristais: ${crystalsFound} · Registros: ${secretsFound}
-        </p>
-        <div class="screen-footer" style="justify-content:center">
-          <button id="vic-menu" class="btn btn-ghost" type="button">Menu Principal</button>
-          <button id="vic-replay" class="btn" type="button">Jogar Novamente</button>
-          ${nextLevelId && nextLevelId !== level.level_id
-            ? `<button id="vic-next" class="btn btn-primary" type="button">Próxima Fase (${nextLevelId}) ▶</button>`
-            : `<button id="vic-credits" class="btn btn-primary" type="button">Ver Encerramento e Créditos</button>`}
-        </div>
-      </div>
-    `);
+  // ---------------------------------------------------------------------------
+  // 7. ARQUIVO E BESTIÁRIO (Fragmentos, Registros Narrativos, Inimigos e Chefes)
+  // ---------------------------------------------------------------------------
+  renderArchive(progress, tab = null, _worldFilter = null, returnTo = 'menu', settings = null) {
+    this._activeScreenType = 'archive';
+    if (tab && ['chronicles', 'collections', 'worlds', 'bestiary', 'records'].includes(tab)) {
+      this._encyclopediaTab = tab;
+    }
+    this._encyclopediaReturnTo = returnTo || 'menu';
+    this._mountScreen(buildEncyclopediaHtml(progress, this._encyclopediaTab));
+
+    this._bind('btn-back-enc', () => {
+      if (this._encyclopediaReturnTo === 'hub' && settings) {
+        this.renderLevelSelect(progress, settings);
+      } else {
+        this.actions.onReturnToMenu();
+      }
+    });
+    this.dom.screenLayer?.querySelectorAll('[data-enc-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.actions.onUiClick?.();
+        const nextTab = btn.getAttribute('data-enc-tab');
+        this.renderArchive(progress, nextTab, null, this._encyclopediaReturnTo, settings);
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8–10. VITÓRIA, DERROTA, CRÉDITOS & MODAIS (delegados a SettingsAndUtilityViews)
+  // ---------------------------------------------------------------------------
+  renderVictory(payload) {
+    this._activeScreenType = 'victory';
+    this._mountScreen(buildVictoryHtml(payload));
+    this._bind('vic-worlds', () => this.actions.onOpenWorldSelect?.());
     this._bind('vic-menu', () => this.actions.onExitToMenu());
     this._bind('vic-replay', () => this.actions.onRestartLevel());
-    this._bind('vic-next', () => this.actions.onStartLevel(nextLevelId));
+    this._bind('vic-next', () => this.actions.onStartLevel(payload.nextLevelId));
     this._bind('vic-credits', () => this.actions.onOpenCredits());
   }
 
-  renderDefeat(level) {
-    this._mountScreen(`
-      <div class="screen-card" style="max-width:460px;text-align:center">
-        <h2 style="color:#ff4d6d;margin-top:0">SISTEMAS DE BOLT DESATIVADOS</h2>
-        <p style="color:#9eb3d4">${level?.title || ''}</p>
-        <div class="screen-footer" style="justify-content:center">
-          <button id="def-menu" class="btn btn-ghost" type="button">Menu Principal</button>
-          <button id="def-restart" class="btn" type="button">Reiniciar Fase</button>
-          <button id="def-checkpoint" class="btn btn-primary" type="button">Tentar do Checkpoint</button>
-        </div>
-      </div>
-    `);
+  renderDefeat(level, hasCheckpoint = true) {
+    this._activeScreenType = 'defeat';
+    this._mountScreen(buildDefeatHtml(level, hasCheckpoint));
     this._bind('def-menu', () => this.actions.onExitToMenu());
     this._bind('def-restart', () => this.actions.onRestartLevel());
     this._bind('def-checkpoint', () => this.actions.onRespawnCheckpoint());
   }
 
   renderCredits(progress) {
-    this._mountScreen(`
-      <div class="screen-card" style="max-width:600px;text-align:center">
-        <h2 class="brand-title" style="font-size:1.7rem">BOLT · AVENTURA</h2>
-        <p style="color:#ffca28;font-weight:700">${progress.state.architect_defeated ? 'CAMPANHA CONCLUÍDA — EQUILÍBRIO RESTAURADO' : 'CRÉDITOS DO PROJETO'}</p>
-        <div style="text-align:left;background:rgba(0,0,0,0.3);padding:14px;border-radius:10px;line-height:1.6;font-size:0.88rem;color:#cfe0f7">
-          <div><strong>Direção Criativa & Canon:</strong> Universo BOLT · AVENTURA (7 Mundos, 42 Fases, NEXO, Núcleo da Eternidade, O Arquiteto)</div>
-          <div><strong>Tecnologia:</strong> HTML5 · CSS3 · JavaScript ES Modules · Canvas 2D · Web Audio API · IndexedDB/LocalStorage (Schema v2)</div>
-          <div><strong>Recursos Visuais & Sonoros:</strong> Arte vetorial procedural articulada em Canvas 2D e síntese dual-layer Web Audio API (classificados como provisórios no inventário de assets para futura substituição por spritesheets/áudio masterizado).</div>
-          <div><strong>Progresso Atual:</strong> ${progress.state.completed_level_ids.length} fases concluídas · ${progress.state.fragments.length}/7 fragmentos · ${progress.state.chrono_crystals || 0} cristais · ${progress.state.collected_secrets.length} registros.</div>
-        </div>
-        <div class="screen-footer" style="justify-content:center">
-          <button id="cred-back" class="btn btn-primary" type="button">Voltar ao Menu Principal</button>
-        </div>
-      </div>
-    `);
+    this._activeScreenType = 'credits';
+    this._mountScreen(buildCreditsHtml(progress));
     this._bind('cred-back', () => this.actions.onReturnToMenu());
   }
 
-  _mountScreen(html) {
+  renderConfirmModal({ title, message, confirmId, confirmLabel = 'Confirmar', cancelId = 'btn-modal-cancel', danger = true, onCancel, onConfirm }) {
+    this._activeScreenType = 'modal';
+    this._mountScreen(buildConfirmModalHtml({ title, message, confirmId, confirmLabel, cancelId, danger }));
+    this._bind(cancelId, () => onCancel?.());
+    this._bind(confirmId, () => onConfirm?.());
+  }
+
+  renderConfirmNewGame() {
+    this.renderConfirmModal({
+      title: 'Iniciar Novo Jogo?',
+      message: 'Seu progresso salvo atual (fases concluídas, checkpoints, fragmentos, cristais e skins desbloqueadas) será reiniciado do início da jornada.',
+      confirmId: 'btn-confirm-new',
+      cancelId: 'btn-cancel-new',
+      confirmLabel: 'Confirmar Novo Jogo',
+      danger: true,
+      onCancel: () => this.actions.onReturnToMenu(),
+      onConfirm: () => this.actions.onNewGame()
+    });
+  }
+
+  renderConfirmExit() {
+    this.renderConfirmModal({
+      title: 'Voltar ao Menu Principal?',
+      message: 'O progresso não concluído desde o último checkpoint será descartado, mantendo seu save protegido.',
+      confirmId: 'exit-confirm',
+      cancelId: 'exit-cancel',
+      confirmLabel: 'Confirmar Saída',
+      danger: true,
+      onCancel: () => this.actions.onReturnToPause(),
+      onConfirm: () => this.actions.onExitToMenu()
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Internal Mounting, Anti-Double-Tap Guard & Keyboard Navigation
+  // ---------------------------------------------------------------------------
+  _mountScreen(html, { fullBleedMain = false } = {}) {
     if (!this.dom.screenLayer) return;
+    this.dom.screenLayer.classList.toggle('main-menu-mode', fullBleedMain);
     this.dom.screenLayer.innerHTML = html;
     this.dom.screenLayer.classList.remove('hidden');
   }
 
+  _guardedCall(fn) {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (now - this._lastActionAt < 200) return;
+    this._lastActionAt = now;
+    fn();
+  }
+
   _bind(id, fn) {
-    document.getElementById(id)?.addEventListener('click', () => {
-      this.actions.onUiClick?.();
-      fn();
+    document.getElementById(id)?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (btn?.disabled) return;
+      this._guardedCall(() => {
+        this.actions.onUiClick?.();
+        fn();
+      });
     });
   }
 }

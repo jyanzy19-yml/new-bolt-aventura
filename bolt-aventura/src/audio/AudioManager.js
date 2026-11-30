@@ -1,3 +1,6 @@
+import { BoltVoiceEngine } from './BoltVoiceEngine.js';
+import { AdaptiveMusicEngine } from './AdaptiveMusicEngine.js';
+import { SoundscapeEngine } from './SoundscapeEngine.js';
 // Web Audio API engine supporting:
 // - 10 real multi-voice looping WAV music tracks (assets/audio/music_*.wav) with smooth crossfade
 // - 21 real PCM WAV SFX buffers with anti-overlap polyphony throttling
@@ -21,8 +24,9 @@ export class AudioManager {
     this.musicGain = null;
     this.ambientGain = null;
     this.sfxGain = null;
+    this.voiceGain = null;
     this.unlocked = false;
-    this.settings = { masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, muted: false };
+    this.settings = { masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, voiceVolume: 0.80, muted: false };
 
     this._musicTimer = null;
     this._musicSource = null;
@@ -37,6 +41,9 @@ export class AudioManager {
     this._musicBuffers = new Map();
     this._buffersLoading = false;
     this._lastSfxTime = new Map();
+    this.adaptive = new AdaptiveMusicEngine();
+    this.soundscape = new SoundscapeEngine();
+    this.voices = new BoltVoiceEngine();
   }
 
   unlock(assetLoader = null) {
@@ -50,10 +57,15 @@ export class AudioManager {
       this.musicGain = this.ctx.createGain();
       this.ambientGain = this.ctx.createGain();
       this.sfxGain = this.ctx.createGain();
+      this.voiceGain = this.ctx.createGain();
       this.musicGain.connect(this.masterGain);
       this.ambientGain.connect(this.masterGain);
       this.sfxGain.connect(this.masterGain);
+      this.voiceGain.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
+      this.adaptive.attach(this.ctx, this.musicGain);
+      this.soundscape.attach(this.ctx, this.ambientGain);
+      this.voices.attach(this.ctx, this.voiceGain);
       this.applySettings(this.settings);
     }
 
@@ -82,11 +94,49 @@ export class AudioManager {
     const master = this.settings.muted ? 0 : this.settings.masterVolume;
     this.masterGain.gain.setTargetAtTime(master, now, 0.025);
     this.musicGain.gain.setTargetAtTime(this.settings.musicVolume * 0.45, now, 0.025);
-    if (this.ambientGain) this.ambientGain.gain.setTargetAtTime(this.settings.musicVolume * 0.22, now, 0.04);
+    if (this.ambientGain) this.ambientGain.gain.setTargetAtTime(this.settings.musicVolume * 0.24, now, 0.04);
     this.sfxGain.gain.setTargetAtTime(this.settings.sfxVolume * 0.55, now, 0.025);
+    if (this.voiceGain) this.voiceGain.gain.setTargetAtTime((this.settings.voiceVolume ?? 0.8) * 0.62, now, 0.025);
+  }
+
+  setAdaptiveContext(context = {}) {
+    this.adaptive.setContext(context);
+    this.setCombatIntensity(context.combat || 0);
+  }
+
+  playBoltVoice(skinId, eventType, opts = {}) {
+    if (this.settings.muted || (this.settings.voiceVolume ?? 0.8) <= 0.01) return false;
+    return this.voices.play(skinId, eventType, opts);
+  }
+
+  setDialogueVoiceMute(muted) {
+    this.voices.setDialogueMuted(muted);
+  }
+
+  playEnvironmentalCue(cueType, opts = {}) {
+    if (this.settings.muted) return false;
+    return this.soundscape.triggerCue(cueType, opts);
+  }
+
+  setCombatIntensity(intensity = 0) {
+    if (!this.ctx || !this.musicGain || !this.ambientGain) return;
+    const clamped = Math.max(0, Math.min(1, Number(intensity) || 0));
+    const now = this.ctx.currentTime;
+    const musicBoost = 0.45 + clamped * 0.14;
+    const ambDuck = Math.max(0.10, 0.24 - clamped * 0.10);
+    this.musicGain.gain.setTargetAtTime(this.settings.musicVolume * musicBoost, now, 0.18);
+    this.ambientGain.gain.setTargetAtTime(this.settings.musicVolume * ambDuck, now, 0.18);
+  }
+
+  playPositionalSfx(key, sourceX, sourceY, listenerX, listenerY, maxDist = 520) {
+    const dist = Math.hypot((sourceX || 0) - (listenerX || 0), (sourceY || 0) - (listenerY || 0));
+    if (dist > maxDist) return;
+    const atten = Math.max(0.15, 1 - dist / maxDist);
+    this.playSfx(key, { volumeScale: atten });
   }
 
   suspend() {
+    this.adaptive?.pause();
     if (this.ctx && this.ctx.state === 'running') {
       this.ctx.suspend().catch(() => {});
     }
@@ -96,6 +146,7 @@ export class AudioManager {
     if (this.unlocked && this.ctx && this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
     }
+    this.adaptive?.resume();
   }
 
   startMenuMusic(assetLoader = null) {
@@ -145,7 +196,7 @@ export class AudioManager {
     this._ambientWorld = null;
   }
 
-  startWorldMusic(worldId = 'W1', isBoss = false, assetLoader = null) {
+  startWorldMusic(worldId = 'W1', isBoss = false, assetLoader = null, bossId = null) {
     const trackKey = `${worldId}:${isBoss ? 'boss' : 'std'}`;
     this._desiredTrack = { worldId, isBoss };
 
@@ -171,6 +222,11 @@ export class AudioManager {
     this.stopMusic();
     this._currentTrack = trackKey;
     this._musicStep = 0;
+    if (worldId !== 'MENU') {
+      this.adaptive.start({ worldId, bossId: isBoss ? (bossId || `boss_${worldId.toLowerCase()}_guardian`) : null });
+    } else {
+      this.adaptive.stop();
+    }
 
     // 1. Prefer real decoded multi-voice looping WAV track with smooth fade-in
     if (decodedBuf && this.ctx) {
@@ -247,6 +303,7 @@ export class AudioManager {
   }
 
   stopMusic() {
+    this.adaptive?.stop();
     this._clearProceduralTimer();
     if (this._musicSource) {
       const src = this._musicSource;
@@ -268,20 +325,66 @@ export class AudioManager {
     this._currentTrack = null;
   }
 
-  playSfx(kind) {
+  playSurfaceStep(material = 'metal', { volumeScale = 0.48 } = {}) {
+    if (!this.unlocked || !this.ctx || this.ctx.state !== 'running' || this.settings.muted) return;
+    const now = this.ctx.currentTime;
+    const prev = this._lastSfxTime.get('surface_step') || 0;
+    if (now - prev < 0.06) return;
+    this._lastSfxTime.set('surface_step', now);
+
+    const profiles = {
+      metal:      { f0: 260, f1: 115, dur: 0.036, wave: 'triangle' },
+      sand:       { f0: 145, f1: 72,  dur: 0.048, wave: 'sine' },
+      stone:      { f0: 195, f1: 88,  dur: 0.038, wave: 'triangle' },
+      obsidian:   { f0: 155, f1: 66,  dur: 0.042, wave: 'sawtooth' },
+      wood:       { f0: 215, f1: 105, dur: 0.040, wave: 'triangle' },
+      neon_glass: { f0: 420, f1: 240, dur: 0.032, wave: 'sine' },
+      ice:        { f0: 540, f1: 310, dur: 0.035, wave: 'sine' },
+      astral:     { f0: 360, f1: 190, dur: 0.042, wave: 'triangle' }
+    };
+    const p = profiles[material] || profiles.metal;
+    const jitter = 0.92 + Math.random() * 0.16;
+    const scale = Math.max(0.1, Math.min(1.0, Number(volumeScale) || 0.48));
+    this._playSweep(p.f0 * jitter, p.f1 * jitter, p.dur, p.wave, 0.14 * scale);
+  }
+
+  playSurfaceLand(material = 'metal', { volumeScale = 0.85 } = {}) {
+    if (!this.unlocked || !this.ctx || this.ctx.state !== 'running' || this.settings.muted) return;
+    const now = this.ctx.currentTime;
+    const prev = this._lastSfxTime.get('surface_land') || 0;
+    if (now - prev < 0.06) return;
+    this._lastSfxTime.set('surface_land', now);
+
+    const baseMap = {
+      metal: 185, sand: 110, stone: 150, obsidian: 120,
+      wood: 165, neon_glass: 280, ice: 340, astral: 230
+    };
+    const f0 = (baseMap[material] || 155) * (0.94 + Math.random() * 0.12);
+    const scale = Math.max(0.1, Math.min(1.0, Number(volumeScale) || 0.85));
+    this._playSweep(f0, Math.max(48, f0 * 0.42), 0.065, material === 'sand' ? 'sine' : 'triangle', 0.24 * scale);
+  }
+
+  playSfx(kind, { volumeScale = 1.0 } = {}) {
     if (!this.unlocked || !this.ctx || this.ctx.state !== 'running' || this.settings.muted) return;
 
     const now = this.ctx.currentTime;
     const prev = this._lastSfxTime.get(kind) || 0;
-    if (now - prev < 0.035) return;
+    if (now - prev < 0.045) return;
     this._lastSfxTime.set(kind, now);
+    const scale = Math.max(0.1, Math.min(1.0, Number(volumeScale) || 1.0));
 
     const mappedKey = kind === 'unlock' ? 'key' : kind;
     const buf = this._sfxBuffers.get(mappedKey);
     if (buf) {
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
-      src.connect(this.sfxGain);
+      if (src.playbackRate && kind !== 'ui' && kind !== 'victory') {
+        src.playbackRate.value = 0.95 + Math.random() * 0.10;
+      }
+      const gain = this.ctx.createGain();
+      gain.gain.value = (kind === 'ui' ? 0.55 : 0.88) * scale;
+      src.connect(gain);
+      gain.connect(this.sfxGain);
       src.start(now);
       return;
     }
@@ -290,7 +393,10 @@ export class AudioManager {
       case 'jump': this._playSweep(240, 520, 0.11, 'square', 0.34); break;
       case 'double_jump': this._playSweep(360, 760, 0.13, 'triangle', 0.38); break;
       case 'dash': this._playSweep(680, 180, 0.14, 'sawtooth', 0.4); break;
-      case 'land': this._playSweep(140, 58, 0.06, 'triangle', 0.24); break;
+      case 'footstep': this._playSweep(165 + Math.random() * 35, 78, 0.035, 'triangle', 0.11 * scale); break;
+      case 'skid': this._playSweep(320, 120, 0.07, 'sawtooth', 0.14 * scale); break;
+      case 'alert': this._playSweep(520, 880, 0.08, 'sine', 0.18 * scale); break;
+      case 'land': this._playSweep(140, 58, 0.06, 'triangle', 0.24 * scale); break;
       case 'bounce': this._playSweep(210, 880, 0.19, 'sine', 0.45); break;
       case 'crumble': this._playSweep(190, 75, 0.16, 'sawtooth', 0.35); break;
       case 'pistol': this._playSweep(760, 320, 0.08, 'square', 0.3); break;
@@ -308,7 +414,20 @@ export class AudioManager {
       case 'collect': this._playSweep(520, 980, 0.14, 'sine', 0.38); break;
       case 'boss_phase': this._playSweep(140, 420, 0.35, 'sawtooth', 0.48); break;
       case 'victory': this._playFanfare([392, 493.88, 587.33, 783.99]); break;
-      case 'ui': this._playTone({ freq: 580, duration: 0.05, type: 'sine', target: this.sfxGain, volume: 0.24 }); break;
+      case 'ui': this._playTone({ freq: 580, duration: 0.05, type: 'sine', target: this.sfxGain, volume: 0.24 * scale }); break;
+      case 'ui_confirm': this._playSweep(520, 780, 0.075, 'triangle', 0.26 * scale); break;
+      case 'ui_cancel': this._playSweep(420, 260, 0.075, 'sine', 0.22 * scale); break;
+      case 'ui_slot': this._playSweep(380, 640, 0.09, 'triangle', 0.26 * scale); break;
+      case 'ui_skin': this._playSweep(460, 840, 0.10, 'sine', 0.26 * scale); break;
+      case 'shop_buy': this._playFanfare([523.25, 659.25, 783.99]); break;
+      case 'shop_denied': this._playSweep(210, 140, 0.12, 'sawtooth', 0.24 * scale); break;
+      case 'puzzle_tick': this._playTone({ freq: 640 + Math.random() * 80, duration: 0.045, type: 'triangle', target: this.sfxGain, volume: 0.22 * scale }); break;
+      case 'puzzle_scan': this._playSweep(440, 920, 0.18, 'sine', 0.28 * scale); break;
+      case 'puzzle_solve': this._playFanfare([440, 554.37, 659.25, 880]); break;
+      case 'save_ok': this._playSweep(480, 720, 0.09, 'sine', 0.20 * scale); break;
+      case 'weapon_swap': this._playSweep(340, 760, 0.075, 'triangle', 0.28 * scale); break;
+      case 'chest_open': this._playFanfare([523.25, 659.25, 783.99, 1046.5]); break;
+      case 'crate_break': this._playSweep(240, 82, 0.11, 'sawtooth', 0.30 * scale); break;
     }
   }
 

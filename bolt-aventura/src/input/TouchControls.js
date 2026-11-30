@@ -1,5 +1,16 @@
 const DIR_ACTIONS = new Set(['left', 'right']);
 
+export const DEFAULT_TOUCH_LAYOUT = Object.freeze({
+  left:     { xPct: 0.032, yPct: 0.77, scale: 1.0, label: 'Esquerda (◀)' },
+  right:    { xPct: 0.132, yPct: 0.77, scale: 1.0, label: 'Direita (▶)' },
+  weapon:   { xPct: 0.725, yPct: 0.62, scale: 1.0, label: 'Trocar Arma (ARMA)' },
+  nexo:     { xPct: 0.815, yPct: 0.62, scale: 1.0, label: 'Pulso NEXO (NEXO)' },
+  interact: { xPct: 0.905, yPct: 0.62, scale: 1.0, label: 'Interagir (INT)' },
+  dash:     { xPct: 0.695, yPct: 0.78, scale: 1.0, label: 'Dash (DASH)' },
+  shoot:    { xPct: 0.795, yPct: 0.78, scale: 1.0, label: 'Atirar (TIRO)' },
+  jump:     { xPct: 0.895, yPct: 0.76, scale: 1.0, label: 'Saltar (PULO)' }
+});
+
 export class TouchControls {
   constructor({ container, inputManager }) {
     this.container = container;
@@ -9,6 +20,8 @@ export class TouchControls {
     this._actionButtons = new Map();
     this._bound = {};
     this._attached = false;
+    this._customLayout = null;
+    this._baseScale = 1.0;
   }
 
   attach() {
@@ -28,7 +41,6 @@ export class TouchControls {
       if (this._pointerToAction.has(pid)) {
         this._releasePointer(pid);
       }
-      // Do not lock pointer capture on directional buttons so left thumb can slide fluidly between Left <-> Right
       if (!DIR_ACTIONS.has(action)) {
         try {
           btn.setPointerCapture?.(pid);
@@ -41,7 +53,6 @@ export class TouchControls {
     this._bound.move = (e) => {
       const currentAction = this._pointerToAction.get(e.pointerId);
       if (!currentAction || !DIR_ACTIONS.has(currentAction)) return;
-      // Check if the thumb slid onto the opposite directional button
       const hitEl = typeof document !== 'undefined' && document.elementFromPoint
         ? document.elementFromPoint(e.clientX, e.clientY)
         : null;
@@ -77,6 +88,7 @@ export class TouchControls {
       window.addEventListener('pointercancel', this._bound.cancel);
     }
     this._attached = true;
+    this._applyButtonLayout();
   }
 
   detach() {
@@ -95,11 +107,46 @@ export class TouchControls {
     this._attached = false;
   }
 
-  applyVisualSettings({ scale = 1, opacity = 0.62, leftHanded = false }) {
+  applyVisualSettings({ scale = 1, opacity = 0.64, leftHanded = false, customLayout = null }) {
+    this._baseScale = Number(scale) || 1;
+    this._customLayout = customLayout && typeof customLayout === 'object' ? customLayout : null;
     if (!this.container) return;
-    this.container.style.setProperty('--touch-scale', String(scale));
+    this.container.style.setProperty('--touch-scale', String(this._baseScale));
     this.container.style.setProperty('--touch-opacity', String(opacity));
     this.container.classList.toggle('left-handed', Boolean(leftHanded));
+    this.container.classList.toggle('has-custom-layout', Boolean(this._customLayout));
+    this._applyButtonLayout();
+  }
+
+  setHighlightedActions(actions = []) {
+    const activeSet = new Set(actions || []);
+    for (const [action, btn] of this._actionButtons.entries()) {
+      btn.classList.toggle('tutorial-highlight', activeSet.has(action));
+    }
+  }
+
+  _applyButtonLayout() {
+    if (!this.container) return;
+    const buttons = this._actionButtons.size
+      ? [...this._actionButtons.entries()]
+      : [...this.container.querySelectorAll('[data-action]')].map((b) => [b.getAttribute('data-action'), b]);
+
+    for (const [action, btn] of buttons) {
+      if (!btn?.style) continue;
+      const entry = this._customLayout?.[action];
+      if (entry && typeof entry.xPct === 'number' && typeof entry.yPct === 'number') {
+        const indScale = Number(entry.scale) || 1.0;
+        btn.style.position = 'fixed';
+        btn.style.left = `${Math.max(1, Math.min(92, entry.xPct * 100)).toFixed(2)}%`;
+        btn.style.top = `${Math.max(10, Math.min(90, entry.yPct * 100)).toFixed(2)}%`;
+        btn.style.setProperty('--btn-custom-scale', String(indScale));
+      } else {
+        btn.style.position = '';
+        btn.style.left = '';
+        btn.style.top = '';
+        btn.style.removeProperty('--btn-custom-scale');
+      }
+    }
   }
 
   resetAll() {

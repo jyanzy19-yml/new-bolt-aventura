@@ -6,6 +6,9 @@ export class CombatSystem {
   constructor() {
     this.weaponIndex = 0;
     this.cooldown = 0;
+    this.autoFireEnabled = false;
+    this.weaponModifiers = { pistol: { cooldownMult: 1, rangeBonus: 0 }, triple: { cooldownMult: 1, rangeBonus: 0 }, laser: { cooldownMult: 1, rangeBonus: 0 } };
+    this.overchargeActive = false;
     this.projectiles = [];
     this.beams = [];
     this.muzzleFlashes = [];
@@ -23,12 +26,36 @@ export class CombatSystem {
       rangeLeft: 300,
       piercing: false,
       gravity: 0,
+      interceptable: false,
+      canIntercept: false,
       hitIds: new Set()
     }));
   }
 
   get currentWeapon() {
     return getWeaponByIndex(this.weaponIndex);
+  }
+
+  setWeaponModifiers(mods) {
+    if (mods && typeof mods === 'object') {
+      this.weaponModifiers = { ...this.weaponModifiers, ...mods };
+    }
+  }
+
+  setOverchargeActive(active) {
+    this.overchargeActive = Boolean(active);
+  }
+
+  setAutoFire(enabled, events = null) {
+    const next = Boolean(enabled);
+    if (this.autoFireEnabled === next) return this.autoFireEnabled;
+    this.autoFireEnabled = next;
+    events?.emit('combat:autoFireChanged', { enabled: this.autoFireEnabled });
+    return this.autoFireEnabled;
+  }
+
+  toggleAutoFire(events = null) {
+    return this.setAutoFire(!this.autoFireEnabled, events);
   }
 
   selectWeapon(index, events) {
@@ -43,8 +70,9 @@ export class CombatSystem {
     return this.selectWeapon(this.weaponIndex + 1, events);
   }
 
-  reset() {
+  reset(events = null) {
     this.cooldown = 0;
+    this.setAutoFire(false, events);
     this.beams.length = 0;
     this.muzzleFlashes.length = 0;
     for (const p of this._pool) {
@@ -52,6 +80,24 @@ export class CombatSystem {
       p.hitIds.clear();
     }
     this.projectiles.length = 0;
+  }
+
+  interceptEnemyProjectilesInRadius(cx, cy, radius = 175, events = null) {
+    let intercepted = 0;
+    for (let i = this.projectiles.length - 1; i >= 0; i--) {
+      const p = this.projectiles[i];
+      if (!p || !p.active || p.owner !== 'enemy' || !p.interceptable) continue;
+      const px = p.x + p.w * 0.5;
+      const py = p.y + p.h * 0.5;
+      if (Math.hypot(px - cx, py - cy) <= radius) {
+        p.active = false;
+        p.hitIds.clear();
+        this.projectiles.splice(i, 1);
+        intercepted++;
+        events?.emit('combat:intercept', { x: px, y: py, source: 'emp' });
+      }
+    }
+    return intercepted;
   }
 
   clearEnemyProjectiles() {
@@ -65,7 +111,7 @@ export class CombatSystem {
     }
   }
 
-  spawnProjectile({ owner, x, y, vx, vy, damage, color, range = 420, size = 8, piercing = false, gravity = 0 }) {
+  spawnProjectile({ owner, x, y, vx, vy, damage, color, range = 420, size = 8, piercing = false, gravity = 0, interceptable = false, canIntercept = false }) {
     const slot = this._pool.find((p) => !p.active);
     if (!slot) return null;
     slot.active = true;
@@ -81,24 +127,42 @@ export class CombatSystem {
     slot.rangeLeft = range;
     slot.piercing = piercing;
     slot.gravity = gravity;
+    slot.interceptable = Boolean(interceptable);
+    slot.canIntercept = Boolean(canIntercept);
     slot.hitIds.clear();
     this.projectiles.push(slot);
     return slot;
   }
 
-  tryPlayerFire(player, enemies, boss, physicsWorld, events) {
+  tryPlayerFire(player, enemies, boss, physicsWorld, events, synergy = null, destructibles = null) {
     if (this.cooldown > 0 || player.health.dead || player.hurtTimer > 0) return false;
     const weapon = this.currentWeapon;
-    this.cooldown = weapon.cooldown;
-    player.triggerFireRecoil?.();
+    const mod = this.weaponModifiers[weapon.id] || { cooldownMult: 1, rangeBonus: 0 };
+    const overchargeMult = this.overchargeActive ? 0.78 : 1.0;
+    this.cooldown = weapon.cooldown * mod.cooldownMult * overchargeMult;
+    const effectiveRange = weapon.range + (mod.rangeBonus || 0);
+    player.triggerFireRecoil?.(weapon.id);
 
     const muzzleX = player.facing > 0 ? player.x + player.w + 5 : player.x - 5;
     const muzzleY = player.y + player.h * 0.46;
-    this.muzzleFlashes.push({ x: muzzleX, y: muzzleY, color: weapon.color, life: 0.065, maxLife: 0.065, radius: weapon.id === 'laser' ? 12 : 8 });
+    this.muzzleFlashes.push({
+      x: muzzleX,
+      y: muzzleY,
+      color: weapon.color,
+      life: 0.075,
+      maxLife: 0.075,
+      radius: weapon.id === 'laser' ? 13 : (weapon.id === 'triple' ? 10 : 8)
+    });
 
     if (weapon.type === 'projectile') {
+      const postDashImpulse = weapon.id === 'triple' && Boolean(synergy?.isPostDashImpulseReady);
+      const spreadScale = postDashImpulse ? 0.62 : 1.0;
+      const dmgMult = postDashImpulse ? 1.15 : 1.0;
+      if (postDashImpulse) {
+        events?.emit('synergy:triggered', { kind: 'impulse', x: muzzleX, y: muzzleY });
+      }
       for (const deg of weapon.spreadDeg) {
-        const rad = (deg * Math.PI) / 180;
+        const rad = (deg * spreadScale * Math.PI) / 180;
         const vx = Math.cos(rad) * weapon.speed * player.facing;
         const vy = Math.sin(rad) * weapon.speed;
         this.spawnProjectile({
@@ -107,19 +171,20 @@ export class CombatSystem {
           y: muzzleY,
           vx,
           vy,
-          damage: weapon.damage,
-          color: weapon.color,
-          range: weapon.range,
+          damage: Math.round(weapon.damage * dmgMult),
+          color: postDashImpulse ? '#fef08a' : weapon.color,
+          range: effectiveRange,
           size: weapon.radius * 2,
-          piercing: weapon.piercing
+          piercing: weapon.piercing,
+          canIntercept: weapon.id === 'triple'
         });
       }
-      events?.emit('combat:fire', { weaponId: weapon.id, x: muzzleX, y: muzzleY });
+      events?.emit('combat:fire', { weaponId: weapon.id, x: muzzleX, y: muzzleY, auto: this.autoFireEnabled });
       return true;
     }
 
     if (weapon.type === 'beam') {
-      let endX = muzzleX + player.facing * weapon.range;
+      let endX = muzzleX + player.facing * effectiveRange;
       let hitWall = false;
       const solids = physicsWorld.getActiveSolids();
       for (const s of solids) {
@@ -151,16 +216,22 @@ export class CombatSystem {
       for (const enemy of enemies) {
         if (enemy.dead) continue;
         if (segmentIntersectsRect(muzzleX, muzzleY, endX, muzzleY, enemy)) {
-          enemy.takeDamage(weapon.damage, { armorBreak: true, sourceX: muzzleX }, events);
-          events?.emit('combat:impact', { x: enemy.x + enemy.w * 0.5, y: muzzleY, color: weapon.color });
+          const resonant = Boolean(synergy?.consumeEmpResonance?.(enemy.id));
+          const finalDmg = resonant ? Math.round(weapon.damage * 1.25) : weapon.damage;
+          enemy.takeDamage(finalDmg, { armorBreak: true, sourceX: muzzleX }, events);
+          events?.emit('combat:impact', { x: enemy.x + enemy.w * 0.5, y: muzzleY, color: resonant ? '#00e5ff' : weapon.color });
+          if (resonant) {
+            events?.emit('synergy:triggered', { kind: 'resonance', x: enemy.x + enemy.w * 0.5, y: enemy.y });
+          }
         }
       }
+      destructibles?.hitWithBeam?.(muzzleX, muzzleY, endX, muzzleY, weapon.damage, events);
       if (boss && !boss.dead && segmentIntersectsRect(muzzleX, muzzleY, endX, muzzleY, boss)) {
         boss.takeDamage(weapon.damage, { armorBreak: true, sourceX: muzzleX }, events);
         events?.emit('combat:impact', { x: boss.x + boss.w * 0.5, y: muzzleY, color: weapon.color });
       }
 
-      events?.emit('combat:fire', { weaponId: weapon.id, x: muzzleX, y: muzzleY });
+      events?.emit('combat:fire', { weaponId: weapon.id, x: muzzleX, y: muzzleY, auto: this.autoFireEnabled });
       return true;
     }
     return false;
@@ -182,8 +253,6 @@ export class CombatSystem {
 
     for (let i = this.projectiles.length - 1; i >= 0; i--) {
       const p = this.projectiles[i];
-      // Um handler de evento (ex.: boss:defeated → clearEnemyProjectiles) pode encurtar a lista durante o laço.
-      // Sem esta guarda, p era undefined → TypeError → GameLoop parava de agendar frames (jogo congelava ao matar o chefe).
       if (!p) continue;
       if (!p.active) {
         const idx = this.projectiles.indexOf(p);
@@ -211,6 +280,27 @@ export class CombatSystem {
       }
 
       if (!remove && p.owner === 'player') {
+        if (p.canIntercept) {
+          for (let j = this.projectiles.length - 1; j >= 0; j--) {
+            const other = this.projectiles[j];
+            if (!other || !other.active || other.owner !== 'enemy' || !other.interceptable) continue;
+            if (intersects(p, other)) {
+              other.active = false;
+              other.hitIds.clear();
+              events?.emit('combat:intercept', { x: other.x + other.w * 0.5, y: other.y + other.h * 0.5, source: 'triple' });
+              if (!p.piercing) {
+                remove = true;
+                break;
+              }
+            }
+          }
+        }
+        if (remove) {
+          p.active = false;
+          const idx = this.projectiles.indexOf(p);
+          if (idx >= 0) this.projectiles.splice(idx, 1);
+          continue;
+        }
         for (const enemy of enemies) {
           if (enemy.dead || p.hitIds.has(enemy.id)) continue;
           if (intersects(p, enemy)) {

@@ -7,12 +7,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>BOLT · AVENTURA</title>
+  <title>BOLT · AVENTURA — O Despertar dos Sete Universos</title>
   <link rel="icon" type="image/svg+xml" href="./icons/bolt-icon.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./styles/main.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/controls.css" />
+  <link rel="stylesheet" href="./styles/menus.css" />
 </head>
 <body>
   <div id="app-shell" class="app-shell">
@@ -20,6 +21,7 @@
       <canvas id="game-canvas" aria-label="Área de jogo BOLT AVENTURA"></canvas>
 
       <!-- HUD Layer -->
+      <div id="low-hp-vignette" class="low-hp-vignette hidden" aria-hidden="true"></div>
       <div id="hud-layer" class="overlay-layer hidden" aria-live="polite">
         <div class="hud-top-left">
           <div class="hud-hp-card">
@@ -40,6 +42,12 @@
             </div>
             <button class="hud-pill hidden" id="hud-weapon-pill" type="button" title="Toque para trocar de arma">
               <span id="hud-weapon-name">Pistola Crono</span>
+            </button>
+            <button class="hud-pill hud-autofire-pill" id="hud-autofire-pill" type="button" title="Alternar disparo contínuo">
+              <span id="hud-autofire-label">TIRO: MANUAL</span>
+            </button>
+            <button class="hud-pill hud-nexo-pill" id="hud-nexo-pill" type="button" title="Alternar habilidade de NEXO">
+              <span id="hud-nexo-label">NEXO: EMP</span>
             </button>
             <div class="hud-pill" id="hud-fragments-pill" title="Fragmentos da Campanha">
               <span>◆</span><span id="hud-fragments-count">0/7</span>
@@ -88,11 +96,12 @@
         <div class="touch-right-cluster">
           <div class="touch-secondary-row">
             <button class="touch-btn touch-small" data-action="weapon" type="button" aria-label="Trocar arma">ARMA</button>
+            <button id="btn-touch-nexo" class="touch-btn touch-small" data-action="nexo" type="button" aria-label="Habilidade NEXO">NEXO</button>
             <button class="touch-btn touch-small" data-action="interact" type="button" aria-label="Interagir">INT</button>
           </div>
           <div class="touch-primary-row">
-            <button class="touch-btn touch-dash" data-action="dash" type="button" aria-label="Dash">DASH</button>
-            <button class="touch-btn touch-shoot" data-action="shoot" type="button" aria-label="Atirar">TIRO</button>
+            <button id="btn-touch-dash" class="touch-btn touch-dash" data-action="dash" type="button" aria-label="Dash">DASH</button>
+            <button id="btn-touch-shoot" class="touch-btn touch-shoot" data-action="shoot" type="button" aria-label="Alternar disparo contínuo" aria-pressed="false"><span class="shoot-main-lbl">TIRO</span><span class="shoot-mode-tag">TOQUE</span></button>
             <button class="touch-btn touch-jump" data-action="jump" type="button" aria-label="Saltar">PULO</button>
           </div>
         </div>
@@ -117,8 +126,14 @@
       <div id="cutscene-layer" class="overlay-layer cutscene-layer hidden">
         <div class="cutscene-card">
           <div class="cutscene-meta">
-            <span id="cutscene-title" class="cutscene-title">ABERTURA</span>
-            <span id="cutscene-counter" class="hud-mono">1 / 4</span>
+            <div>
+              <span id="cutscene-title" class="cutscene-title">ABERTURA</span>
+              <span id="cutscene-speaker" class="cutscene-speaker">NEXO</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span id="cutscene-portrait" class="cutscene-portrait hidden" aria-hidden="true"></span>
+              <span id="cutscene-counter" class="hud-mono">1 / 6</span>
+            </div>
           </div>
           <canvas id="cutscene-art-canvas" width="640" height="220" class="cutscene-art"></canvas>
           <p id="cutscene-caption" class="cutscene-caption"></p>
@@ -132,22 +147,41 @@
       <!-- Menu / Screens Layer -->
       <div id="screen-layer" class="overlay-layer screen-layer"></div>
 
-      <!-- Loading Overlay -->
-      <div id="loading-layer" class="overlay-layer loading-layer hidden">
-        <div class="loading-card">
+      <!-- Loading Overlay (Cybercore Real Boot & Initialization Flow) -->
+      <div id="loading-layer" class="overlay-layer loading-layer cybercore-boot-screen" role="status" aria-live="polite">
+        <div class="loading-card holo-frame loading-card-pro">
+          <div class="loading-visual-row" aria-hidden="true">
+            <div class="loading-bolt-badge">⚡ BOLT</div>
+            <div class="loading-portal-ring">
+              <div class="loading-portal-core">◆</div>
+            </div>
+            <div class="loading-nexo-badge">NEXO ◎</div>
+          </div>
           <div class="loading-brand">BOLT · AVENTURA</div>
-          <div id="loading-status" class="loading-status">Carregando sistemas...</div>
+          <div class="loading-sub">O DESPERTAR DOS SETE UNIVERSOS</div>
+          <div class="loading-premise">SETE UNIVERSOS. SETE FRAGMENTOS. UMA ÚLTIMA ESPERANÇA.</div>
+          <div class="loading-meta-row">
+            <span id="loading-status" class="loading-status">Aguardando inicialização...</span>
+            <span id="loading-percent" class="hud-mono loading-pct">0%</span>
+          </div>
           <div class="loading-track"><div id="loading-fill" class="loading-fill"></div></div>
+          <div id="loading-tip" class="loading-tip">Dica: NEXO pode alternar entre Pulso EMP Temporal, Escudo de Fase e Sobrecarga Crono.</div>
+          <button id="btn-loading-retry" class="btn btn-primary btn-sm hidden" style="margin-top:10px" type="button">↻ Tentar Novamente</button>
         </div>
       </div>
 
       <!-- Portrait Orientation Guard -->
-      <div id="orientation-guard" class="orientation-guard hidden">
-        <div class="orientation-card">
-          <div class="orientation-icon">⟳</div>
-          <h2>Gire o dispositivo para Paisagem</h2>
-          <p>BOLT · AVENTURA foi projetado para Android em modo paisagem (horizontal) para garantir resposta precisa de movimento, salto e Dash.</p>
-          <button id="btn-dismiss-orientation" class="btn btn-ghost btn-sm" type="button">Continuar mesmo assim</button>
+      <div id="orientation-guard" class="orientation-guard hidden" role="dialog" aria-modal="true" aria-label="Orientação de tela">
+        <div class="orientation-card holo-frame">
+          <div class="orientation-device-anim" aria-hidden="true">
+            <span class="device-box">📱</span>
+            <span class="rotate-arrow">⟳</span>
+            <span class="device-box landscape">📲</span>
+          </div>
+          <div class="orientation-kicker">MODO PAISAGEM RECOMENDADO</div>
+          <h2>Gire o dispositivo para Horizontal</h2>
+          <p>BOLT · AVENTURA foi projetado para celulares Android em paisagem (16:9), garantindo botões confortáveis, leitura ampla dos menus e resposta precisa de salto e Dash.</p>
+          <button id="btn-dismiss-orientation" class="btn holo-btn-cyan btn-sm" type="button">Continuar mesmo assim</button>
         </div>
       </div>
     </div>

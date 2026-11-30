@@ -44,6 +44,8 @@ jobs:
         run: python3 scripts/validate_project.py
       - name: Asset audit
         run: python3 scripts/audit_assets.py
+      - name: Architecture governance audit
+        run: python3 scripts/audit_architecture.py
       - name: Level inventory up to date
         run: node scripts/gen_inventory.mjs --check
       - name: Production build

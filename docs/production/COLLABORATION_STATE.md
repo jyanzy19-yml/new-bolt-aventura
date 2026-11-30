@@ -6,6 +6,9 @@
 **Integration owner:** user.
 
 ## Current assignment
+**IMPORT-RC46-IMMERSIVE-APK** — primary writer: Claude Code (explicit user instruction, 2026-11-30); branch `agent/claude/import-rc46-immersive-apk` (stacked on `agent/claude/import-rc29-android-apk`, base `9396cf4`); handoff: `docs/production/handoffs/HANDOFF_IMPORT_RC46_IMMERSIVE_APK.md`. Supersedes the rc29 import in `bolt-aventura/**`; same paths, do not edit concurrently.
+
+Previous (still open, superseded):
 **IMPORT-RC29-ANDROID-APK** — primary writer: Claude Code (explicit user instruction, 2026-11-30); branch `agent/claude/import-rc29-android-apk`; base `27c3407`; handoff: `docs/production/handoffs/HANDOFF_IMPORT_RC29_ANDROID_APK.md`. Scope is limited to the new `bolt-aventura/` folder, three new workflows and these records. Do not edit those paths concurrently. Integration (merge) belongs to the user.
 
 Any other work still requires a named primary writer, reviewer, baseline commit, branch, allowed/forbidden paths and acceptance criteria.

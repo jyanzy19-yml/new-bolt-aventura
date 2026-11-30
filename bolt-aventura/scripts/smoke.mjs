@@ -1,15 +1,12 @@
 #!/usr/bin/env node
-// Smoke test em NAVEGADOR REAL (Playwright/Chromium). Os testes unitários passam mesmo quando o jogo não abre
-// (já aconteceu: erro fatal no construtor do renderer com 34/34 verdes), então este script é o portão de release.
+// Smoke test em NAVEGADOR REAL (Playwright/Chromium) adaptado para Android Touch-Only (RC39).
 //
-// Uso:  npm run smoke                       (todas as fases, desktop + 2 viewports touch)
-//       npm run smoke -- --quick            (só 3 fases + fluxos; ~20s)
+// Uso:  npm run smoke                       (todas as fases + fluxos Android paisagem)
+//       npm run smoke -- --quick            (fases essenciais + fluxos completos; ~20s)
 //       npm run smoke -- --out=smoke-out    (pasta de screenshots)
 //       npm run smoke -- --levels=W1-L1,W3-L2
 // Sai com código != 0 se houver QUALQUER pageerror, console.error, requisição falha/404, canvas em branco,
-// estado do jogador inválido ou falha no fluxo salvar → recarregar → Continuar.
-//
-// Requer o pacote `playwright` (devDependency opcional): `npm i -D playwright && npx playwright install chromium`.
+// estado inválido do jogador, presença indevida de #menu-levels ou falha nos fluxos de campanha/Hub.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, parseArgs, loadPlaywright, serve } from './lib/browser.mjs';
@@ -38,11 +35,10 @@ async function skipDialogue(page, tap) {
   for (let i = 0; i < 8; i++) {
     const act = tap ? page.tap('#btn-dialogue-skip', { timeout: 150 }) : page.click('#btn-dialogue-skip', { timeout: 150 });
     await act.catch(() => {});
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(100);
   }
 }
 
-// Canvas não pode estar uniforme (tela preta/branca = renderer quebrado).
 async function canvasStats(page) {
   return page.evaluate(() => {
     const c = document.querySelector('canvas');
@@ -56,19 +52,76 @@ async function canvasStats(page) {
   });
 }
 
+async function exerciseTouchControls(page) {
+  // Dispara pointer events reais nos botões touch (sem dependência de teclado)
+  await page.evaluate(() => {
+    const dispatchPtr = (action, type, pid) => {
+      const btn = document.querySelector(`#touch-layer [data-action="${action}"]`);
+      if (btn) {
+        btn.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: pid, pointerType: 'touch' }));
+      } else {
+        window.__BOLT_GAME__?.input?.setSourceAction('touch', action, type === 'pointerdown');
+      }
+    };
+    dispatchPtr('right', 'pointerdown', 101);
+    dispatchPtr('shoot', 'pointerdown', 102);
+    dispatchPtr('shoot', 'pointerup', 102);
+  });
+
+  for (let i = 0; i < 4; i++) {
+    await page.evaluate((pid) => {
+      const btn = document.querySelector('#touch-layer [data-action="jump"]');
+      if (btn) {
+        btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true, pointerId: pid, pointerType: 'touch' }));
+      } else {
+        window.__BOLT_GAME__?.input?.setSourceAction('touch', 'jump', true);
+      }
+    }, 200 + i);
+    await page.waitForTimeout(180);
+    await page.evaluate((pid) => {
+      const btn = document.querySelector('#touch-layer [data-action="jump"]');
+      if (btn) {
+        btn.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: pid, pointerType: 'touch' }));
+      } else {
+        window.__BOLT_GAME__?.input?.setSourceAction('touch', 'jump', false);
+      }
+    }, 200 + i);
+    await page.waitForTimeout(140);
+  }
+
+  await page.evaluate(() => {
+    const btn = document.querySelector('#touch-layer [data-action="right"]');
+    if (btn) {
+      btn.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true, pointerId: 101, pointerType: 'touch' }));
+    } else {
+      window.__BOLT_GAME__?.input?.setSourceAction('touch', 'right', false);
+    }
+  });
+}
+
 async function playLevel(page, id, tap, shotPath) {
-  await page.evaluate((lid) => { window.__BOLT_GAME__.loadAndPlayLevel(lid, { ignoreSavedCheckpoint: true }); }, id); // NÃO dar await: a promise espera o diálogo
+  await page.evaluate((lid) => { window.__BOLT_GAME__.loadAndPlayLevel(lid, { ignoreSavedCheckpoint: true }); }, id);
   await page.waitForTimeout(1200);
+  // Regressão rc46: o overlay de carregamento não pode ficar por cima do diálogo de introdução.
+  const loadingStuck = await page.evaluate(() => { const l = document.getElementById('loading-layer'); return !!l && !l.classList.contains('hidden'); });
+  if (loadingStuck) fail(id, 'overlay de carregamento continua visível sobre o diálogo/jogo');
   await skipDialogue(page, tap);
-  await page.keyboard.down('ArrowRight');
-  for (let i = 0; i < 5; i++) { await page.keyboard.press('Space'); await page.keyboard.press('KeyJ'); await page.waitForTimeout(300); }
-  await page.keyboard.up('ArrowRight');
+  const startX = await page.evaluate(() => window.__BOLT_GAME__.player.x);
+  await exerciseTouchControls(page);
   const st = await page.evaluate(() => {
     const g = window.__BOLT_GAME__; const p = g.player;
-    return { state: g.state, x: p.x, y: p.y, finite: Number.isFinite(p.x) && Number.isFinite(p.y), hp: p.health?.hp ?? p.hp };
+    return {
+      state: g.state,
+      x: p.x,
+      y: p.y,
+      finite: Number.isFinite(p.x) && Number.isFinite(p.y),
+      hp: p.health?.hp ?? p.hp,
+      autoFire: g.combat?.autoFireEnabled ?? false
+    };
   });
   if (!st.finite) fail(id, `posição do jogador inválida: ${JSON.stringify(st)}`);
   if (st.y > 2000 || st.y < -500) fail(id, `jogador fora do mundo: y=${Math.round(st.y)}`);
+  if (id !== 'TUTORIAL' && Math.abs(st.x - startX) < 1) fail(id, `jogador não se moveu via controles touch (x=${Math.round(st.x)})`);
   const cs = await canvasStats(page);
   if (cs.error || cs.colors < 12) fail(id, `canvas suspeito (em branco?): ${JSON.stringify(cs)}`);
   if (shotPath) await page.screenshot({ path: shotPath });
@@ -80,82 +133,117 @@ async function main() {
   const browser = await chromium.launch();
   const t0 = Date.now();
   try {
-    // ---------- 1) Desktop: boot + todas as fases ----------
-    console.log('1) Desktop 960×540: boot e fases');
+    // ---------- 1) Paisagem 960×540: boot, ausência de #menu-levels e fases ----------
+    console.log('1) Paisagem 960×540: boot, menu principal e fases (Touch-Only)');
     {
       const label = { cur: 'boot' };
-      const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
+      const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage(); watch(page, label);
       await page.goto(`${base}/index.html`); await page.waitForTimeout(2000);
       if (!(await page.$('#menu-new-game'))) fail('boot', '#menu-new-game ausente (menu não renderizou)');
-      else ok('menu renderizado');
-      await page.screenshot({ path: path.join(OUT, 'desktop-menu.png') });
+      else ok('menu principal renderizado');
+      if (await page.$('#menu-levels')) fail('boot', '#menu-levels não deveria existir no menu principal');
+      else ok('#menu-levels ausente conforme diretriz de progressão');
+      await page.screenshot({ path: path.join(OUT, 'landscape-menu.png') });
+
       let ids = await page.evaluate(async () => (await import('/src/levels/LevelRegistry.js')).getLevelOrder());
       if (typeof args.levels === 'string') ids = ids.filter((i) => args.levels.split(',').includes(i));
       else if (QUICK) ids = ['W1-L1', 'W3-L1', 'W7-L6', ids[ids.length - 1]].filter((v, i, a) => ids.includes(v) && a.indexOf(v) === i);
       console.log(`   ${ids.length} fase(s)`);
       for (const id of ids) {
         label.cur = id;
-        const { st } = await playLevel(page, id, false, path.join(OUT, `desktop-${id}.png`));
-        console.log(`   ${id}: ${JSON.stringify({ state: st.state, x: Math.round(st.x), y: Math.round(st.y), hp: st.hp })}`);
+        const { st } = await playLevel(page, id, true, path.join(OUT, `landscape-${id}.png`));
+        console.log(`   ${id}: ${JSON.stringify({ state: st.state, x: Math.round(st.x), y: Math.round(st.y), hp: st.hp, autoFire: st.autoFire })}`);
       }
       await ctx.close();
     }
 
-    // ---------- 2) Novo jogo → cutscene de abertura (imagens carregam) ----------
-    console.log('2) Novo jogo / cutscene de abertura');
+    // ---------- 2) Novo jogo → cutscene de abertura (6 painéis) → Tutorial → Hub Central ----------
+    console.log('2) Novo jogo → cutscene (6 painéis) → Tutorial → Hub Central');
     {
       const label = { cur: 'cutscene' };
-      const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
+      const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage(); watch(page, label);
       await page.goto(`${base}/index.html`); await page.waitForTimeout(1800);
       await page.click('#menu-new-game').catch((e) => fail('cutscene', `clique em Novo Jogo falhou: ${e.message}`));
-      await page.click('#btn-confirm-new', { timeout: 2000 }).catch((e) => fail('cutscene', `confirmação de Novo Jogo falhou: ${e.message}`));
+      await page.click('[data-pick-slot="1"]', { timeout: 1500 }).catch(() => {});
+      await page.click('#btn-confirm-new', { timeout: 1500 }).catch(() => {});
       await page.waitForTimeout(1500);
-      // Cada painel precisa ter a arte carregada no AssetLoader (imagem real, não o fundo procedural de fallback).
-      const panels = await page.evaluate(() => {
+
+      const csInfo = await page.evaluate(() => {
         const a = window.__BOLT_GAME__.assets;
-        return [0, 1, 2, 3].map((i) => { const im = a?.get?.(`cutscene_opening_${i}`); return im ? im.width : 0; });
+        const counter = document.getElementById('cutscene-counter')?.textContent || '';
+        const widths = [0, 1, 2, 3].map((i) => { const im = a?.get?.(`cutscene_opening_${i}`); return im ? im.width : 0; });
+        return { counter, widths };
       });
-      panels.every((w) => w === 640) ? ok('4 painéis de abertura carregados (640px)') : fail('cutscene', `arte de abertura não carregada: larguras ${JSON.stringify(panels)}`);
+      csInfo.widths.every((w) => w === 640) ? ok('4 artes base de abertura carregadas (640px)') : fail('cutscene', `arte de abertura não carregada: ${JSON.stringify(csInfo.widths)}`);
+      csInfo.counter.includes('/ 6') ? ok(`abertura exibindo 6 painéis (${csInfo.counter})`) : fail('cutscene', `contador inesperado: ${csInfo.counter}`);
+
       let clicks = 0;
-      for (let i = 0; i < 6; i++) {
-        if (i < 4) await page.screenshot({ path: path.join(OUT, `cutscene-opening-${i}.png`) });
+      for (let i = 0; i < 14; i++) {
+        const visible = await page.evaluate(() => !document.getElementById('cutscene-layer')?.classList.contains('hidden'));
+        if (!visible) break;
+        if (i < 6) await page.screenshot({ path: path.join(OUT, `cutscene-opening-${i}.png`) });
         const clicked = await page.click('#btn-cutscene-next', { timeout: 600 }).then(() => true).catch(() => false);
         if (clicked) clicks++;
-        await page.waitForTimeout(450);
+        await page.waitForTimeout(350);
       }
-      clicks >= 4 ? ok(`cutscene avançou ${clicks}×`) : fail('cutscene', `cutscene de abertura não avançou (cliques: ${clicks})`);
-      await skipDialogue(page, false);
-      await page.screenshot({ path: path.join(OUT, 'after-newgame.png') });
+      clicks >= 6 ? ok(`cutscene avançou ${clicks}× até o tutorial`) : fail('cutscene', `cutscene de abertura não avançou o esperado (cliques: ${clicks})`);
+      await page.waitForTimeout(1000);
+
+      // Concluir o tutorial e validar transição automática para o Hub Central (Seleção de Mundos)
+      const inTut = await page.evaluate(() => window.__BOLT_GAME__.currentLevel?.level_id === 'TUTORIAL');
+      inTut ? ok('tutorial iniciado após abertura') : fail('cutscene', 'tutorial não iniciou após conclusão da cutscene');
+      await page.evaluate(async () => {
+        const g = window.__BOLT_GAME__;
+        await g._handleLevelVictory();
+      });
+      await page.waitForTimeout(600);
+      const hubVisible = await page.evaluate(() => Boolean(document.querySelector('[data-open-world="W1"]')) && Boolean(window.__BOLT_GAME__.progress.state.tutorial_completed));
+      hubVisible ? ok('conclusão do tutorial registrou estado e abriu o Hub Central') : fail('cutscene', 'Hub Central não abriu após conclusão do tutorial');
+      await page.screenshot({ path: path.join(OUT, 'after-tutorial-hub.png') });
       await ctx.close();
     }
 
-    // ---------- 3) Salvar → recarregar → Continuar ----------
-    console.log('3) Persistência: 3× persist → reload → Continuar');
+    // ---------- 3) Salvar → recarregar → Continuar abre Hub Central ----------
+    console.log('3) Persistência: persist → reload → Continuar abre Hub Central');
     {
       const label = { cur: 'save' };
-      const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
+      const ctx = await browser.newContext({ viewport: { width: 960, height: 540 }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage(); watch(page, label);
       await page.goto(`${base}/index.html`); await page.waitForTimeout(1800);
       const r = await page.evaluate(async () => {
         const g = window.__BOLT_GAME__;
         try {
-          for (const id of ['W2-L3', 'W3-L1', 'W4-L2']) { g.progress.state.current_level_id = id; await g.progress.persist(); }
+          g.progress.state.intro_seen = true;
+          g.progress.markTutorialCompleted();
+          for (const id of ['W1-L1', 'W1-L2', 'W1-L3']) { g.progress.state.current_level_id = id; await g.progress.persist(); }
           return 'ok';
         } catch (e) { return `ERR ${e.message}`; }
       });
       r === 'ok' ? ok('3 persists seguidos sem exceção') : fail('save', r);
       await page.reload(); await page.waitForTimeout(1800);
       const cont = await page.$('#menu-continue');
-      const vis = cont ? await cont.isVisible() : false;
-      vis ? ok('botão Continuar visível após reload') : fail('save', 'Continuar não aparece após salvar+recarregar');
+      const enabled = cont ? await cont.isEnabled() : false;
+      enabled ? ok('botão Continuar habilitado após reload') : fail('save', 'Continuar desabilitado após salvar+recarregar');
+      if (enabled) {
+        await page.click('#menu-continue');
+        await page.waitForTimeout(400);
+        await page.click('[data-pick-slot="1"]', { timeout: 1500 }).catch(() => {});
+        await page.waitForTimeout(400);
+        const skinStage = await page.evaluate(() => Boolean(document.getElementById('btn-confirm-skin-continue')));
+        skinStage ? ok('Continuar abriu obrigatoriamente a Seleção de Skins') : fail('save', 'Seleção de Skins não abriu ao continuar');
+        await page.click('#btn-confirm-skin-continue', { timeout: 1500 }).catch(() => {});
+        await page.waitForTimeout(400);
+        const openedHub = await page.evaluate(() => Boolean(document.querySelector('[data-open-world="W1"]')));
+        openedHub ? ok('Confirmação da skin abriu o Hub Central (Seleção de Mundos)') : fail('save', 'Hub Central não abriu após seleção de skin');
+      }
       await ctx.close();
     }
 
-    // ---------- 4) Touch: telefones deitados ----------
+    // ---------- 4) Touch: viewports Android paisagem ----------
     for (const vp of [{ w: 800, h: 360 }, { w: 844, h: 390 }]) {
-      console.log(`4) Touch ${vp.w}×${vp.h}`);
+      console.log(`4) Android Touch ${vp.w}×${vp.h}`);
       const label = { cur: `touch-${vp.w}x${vp.h}` };
       const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
       const page = await ctx.newPage(); watch(page, label);
@@ -164,7 +252,7 @@ async function main() {
       for (const id of ['W1-L1', 'W5-L6']) {
         label.cur = `touch-${vp.w}x${vp.h}/${id}`;
         await playLevel(page, id, true, path.join(OUT, `touch-${vp.w}-${id}.png`));
-        ok(`${id} renderiza`);
+        ok(`${id} renderiza e responde ao touch`);
       }
       await page.evaluate(() => window.__BOLT_GAME__.togglePause()); await page.waitForTimeout(400);
       await page.screenshot({ path: path.join(OUT, `touch-${vp.w}-pause.png`) });

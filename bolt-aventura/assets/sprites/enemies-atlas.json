@@ -1,10 +1,15 @@
 {
-  "frameWidth": 48,
-  "frameHeight": 48,
+  "frameWidth": 96,
+  "frameHeight": 96,
   "frames": [
-    "idle",
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
     "telegraph",
-    "attack"
+    "attack",
+    "hurt"
   ],
   "worlds": {
     "W1": [

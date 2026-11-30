@@ -39,6 +39,12 @@ export class CollectibleSystem {
     this.items = [...mappedItems, ...mappedSecrets];
   }
 
+  recordBonusCrystals(amount = 0) {
+    const n = Math.max(0, Math.round(Number(amount) || 0));
+    if (n > 0) this.crystalsCollectedInSession += n;
+    return this.crystalsCollectedInSession;
+  }
+
   update(player, physicsWorld, events) {
     for (const item of this.items) {
       if (item.collected) continue;

@@ -44,6 +44,61 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' "$M"
           grep -n 'screenOrientation' "$M"
+      - name: Immersive fullscreen (hide status bar + navigation bar)
+        run: |
+          # Tema: janela em tela cheia (sem barra de status) desde o primeiro frame.
+          ST=android/app/src/main/res/values/styles.xml
+          sed -i 's#<item name="windowActionBar">false</item>#&\n        <item name="android:windowFullscreen">true</item>#' "$ST"
+          grep -q 'android:windowFullscreen' "$ST" || { echo "falha ao aplicar windowFullscreen no tema"; exit 1; }
+          # Atividade: oculta barra de status + navegação (swipe da borda mostra transitoriamente) e reaplica ao voltar.
+          J=android/app/src/main/java/com/boltaventura/game/MainActivity.java
+          test -f "$J" || { echo "MainActivity.java não encontrada"; exit 1; }
+          cat > "$J" <<'JAVA'
+          package com.boltaventura.game;
+
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+              if (Build.VERSION.SDK_INT >= 28) {
+                getWindow().getAttributes().layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+              }
+              hideSystemBars();
+              // Se o sistema reexibir as barras (ex.: swipe da borda), esconde de novo.
+              getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(visibility -> hideSystemBars());
+            }
+
+            @Override
+            public void onResume() {
+              super.onResume();
+              hideSystemBars();
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) hideSystemBars();
+            }
+
+            private void hideSystemBars() {
+              WindowInsetsControllerCompat c =
+                  WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+              c.hide(WindowInsetsCompat.Type.systemBars());
+            }
+          }
+          JAVA
+          head -5 "$J"
       - name: Sync web assets into Android project
         run: npx cap sync android
       - name: Assemble debug APK

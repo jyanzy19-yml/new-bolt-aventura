@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bolt-aventura-v1-0-0-rc29';
+const CACHE_NAME = 'bolt-aventura-v1-0-0-rc46';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -34,7 +34,9 @@ export class PhysicsWorld {
       startY: m.y,
       dx: 0,
       dy: 0,
-      phase: m.phase || 0
+      phase: m.phase || 0,
+      _initSpeed: m.speed || 1.6,
+      _initPhase: m.phase || 0
     }));
     this.energyGates = energyGates.map((g) => ({
       ...g,
@@ -45,21 +47,34 @@ export class PhysicsWorld {
       isOpen: false,
       telegraphing: false
     }));
-    this.specialPlatforms = specialPlatforms.map((sp, idx) => ({
-      id: sp.id || `sp_${idx}`,
-      ...sp,
-      kind: sp.kind || 'crumbling',
-      state: 'solid',
-      stateTimer: 0,
-      shakeDuration: sp.shakeDuration || 0.55,
-      respawnDuration: sp.respawnDuration || 2.6,
-      timer: sp.offset || 0,
-      period: sp.period || 3.8,
-      solidDuration: sp.solidDuration || 2.1,
-      isSolid: true,
-      telegraphing: false,
-      bounceAnim: 0
-    }));
+    this.specialPlatforms = specialPlatforms.map((sp, idx) => {
+      const respawnDuration = sp.respawnDuration || 2.6;
+      const period = sp.period || 3.8;
+      const solidDuration = sp.solidDuration || 2.1;
+      const offset = sp.offset || 0;
+      return {
+        id: sp.id || `sp_${idx}`,
+        ...sp,
+        kind: sp.kind || 'crumbling',
+        state: 'solid',
+        stateTimer: 0,
+        shakeDuration: sp.shakeDuration || 0.55,
+        respawnDuration,
+        timer: offset,
+        period,
+        solidDuration,
+        isSolid: true,
+        telegraphing: false,
+        bounceAnim: 0,
+        _initSurfaceSpeed: sp.surfaceSpeed,
+        _initRespawnDuration: respawnDuration,
+        _initPeriod: period,
+        _initSolidDuration: solidDuration,
+        _initLaunchSpeed: sp.launchSpeed,
+        _initFrictionScale: sp.frictionScale,
+        _initOffset: offset
+      };
+    });
     this.lockedDoors = lockedDoors.map((d, idx) => ({
       id: d.id || `door_${idx}`,
       ...d,
@@ -71,13 +86,27 @@ export class PhysicsWorld {
   }
 
   resetTransientGeometry() {
+    for (const m of this.movingPlatforms) {
+      m.x = m.startX;
+      m.y = m.startY;
+      m.dx = 0;
+      m.dy = 0;
+      m.phase = m._initPhase ?? 0;
+      m.speed = m._initSpeed ?? (m.speed || 1.6);
+    }
     for (const sp of this.specialPlatforms) {
-      if (sp.kind === 'crumbling') {
-        sp.state = 'solid';
-        sp.stateTimer = 0;
-        sp.isSolid = true;
-      }
+      sp.state = 'solid';
+      sp.stateTimer = 0;
+      sp.isSolid = true;
+      sp.telegraphing = false;
       sp.bounceAnim = 0;
+      sp.timer = sp._initOffset ?? 0;
+      sp.respawnDuration = sp._initRespawnDuration ?? sp.respawnDuration;
+      sp.period = sp._initPeriod ?? sp.period;
+      sp.solidDuration = sp._initSolidDuration ?? sp.solidDuration;
+      if (sp._initSurfaceSpeed !== undefined) sp.surfaceSpeed = sp._initSurfaceSpeed;
+      if (sp._initLaunchSpeed !== undefined) sp.launchSpeed = sp._initLaunchSpeed;
+      if (sp._initFrictionScale !== undefined) sp.frictionScale = sp._initFrictionScale;
     }
   }
 
@@ -190,6 +219,8 @@ export class PhysicsWorld {
     entity.onGround = false;
     entity.onWallLeft = false;
     entity.onWallRight = false;
+    entity.wallJumpableLeft = false;
+    entity.wallJumpableRight = false;
     entity.hitCeiling = false;
     entity.ridingPlatform = null;
     entity.surfaceFriction = 1.0;
@@ -228,12 +259,15 @@ export class PhysicsWorld {
       for (let i = 0; i < solids.length; i++) {
         const box = solids[i];
         if (intersects(entity, box)) {
+          const isWallEligible = box.type === 'solid' && box.wallJumpable !== false && box.h >= 64;
           if (stepDx > 0) {
             entity.x = box.x - entity.w;
             entity.onWallRight = true;
+            if (isWallEligible) entity.wallJumpableRight = true;
           } else if (stepDx < 0) {
             entity.x = box.x + box.w;
             entity.onWallLeft = true;
+            if (isWallEligible) entity.wallJumpableLeft = true;
           }
           entity.vx = 0;
         }
@@ -250,9 +284,29 @@ export class PhysicsWorld {
             entity.vy = 0;
             entity.onGround = true;
           } else {
-            entity.y = box.y + box.h;
-            entity.vy = 0;
-            entity.hitCeiling = true;
+            // Ceiling corner nudge (<= 6px): preserva o impulso vertical ao raspar na quina de uma plataforma no touch
+            const cornerTolerance = 6;
+            const leftOverlap = (entity.x + entity.w) - box.x;
+            const rightOverlap = (box.x + box.w) - entity.x;
+            let nudged = false;
+            if (leftOverlap > 0 && leftOverlap <= cornerTolerance && box.x - entity.w >= 0) {
+              const probe = { x: box.x - entity.w - 0.5, y: entity.y, w: entity.w, h: entity.h };
+              if (!this._overlapsAnySolid(probe, solids, box)) {
+                entity.x = probe.x;
+                nudged = true;
+              }
+            } else if (rightOverlap > 0 && rightOverlap <= cornerTolerance && box.x + box.w + entity.w <= this.bounds.width) {
+              const probe = { x: box.x + box.w + 0.5, y: entity.y, w: entity.w, h: entity.h };
+              if (!this._overlapsAnySolid(probe, solids, box)) {
+                entity.x = probe.x;
+                nudged = true;
+              }
+            }
+            if (!nudged) {
+              entity.y = box.y + box.h;
+              entity.vy = 0;
+              entity.hitCeiling = true;
+            }
           }
         }
       }
@@ -328,5 +382,33 @@ export class PhysicsWorld {
     }
 
     entity.x = clamp(entity.x, 0, Math.max(0, this.bounds.width - entity.w));
+
+    // Probe de contato lateral (2px) para estabilidade do Wall Slide / Wall Jump sem ativações acidentais
+    if (!entity.onGround) {
+      const probeY = entity.y + 6;
+      const probeH = Math.max(12, entity.h - 12);
+      for (let i = 0; i < solids.length; i++) {
+        const box = solids[i];
+        if (box.type !== 'solid' || box.wallJumpable === false || box.h < 64) continue;
+        if (probeY + probeH > box.y && probeY < box.y + box.h) {
+          if (Math.abs((entity.x + entity.w) - box.x) <= 2.5) {
+            entity.onWallRight = true;
+            entity.wallJumpableRight = true;
+          } else if (Math.abs(entity.x - (box.x + box.w)) <= 2.5) {
+            entity.onWallLeft = true;
+            entity.wallJumpableLeft = true;
+          }
+        }
+      }
+    }
+  }
+
+  _overlapsAnySolid(rect, solids, ignoreBox = null) {
+    for (let i = 0; i < solids.length; i++) {
+      const s = solids[i];
+      if (s === ignoreBox) continue;
+      if (intersects(rect, s)) return true;
+    }
+    return false;
   }
 }

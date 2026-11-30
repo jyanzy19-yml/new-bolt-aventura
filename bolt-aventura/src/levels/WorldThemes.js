@@ -1,6 +1,8 @@
 export const WORLD_THEMES = Object.freeze({
   W1: {
     id: 'W1',
+    surfaceMaterial: 'metal',
+    dustColor: '#7dd3fc',
     name: 'Cybercore',
     themeWord: 'Origem',
     fragmentId: 'FRAG_ORIGEM',
@@ -21,6 +23,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   W2: {
     id: 'W2',
+    surfaceMaterial: 'sand',
+    dustColor: '#fde68a',
     name: 'Egito Futurista',
     themeWord: 'Memória',
     fragmentId: 'FRAG_MEMORIA',
@@ -41,6 +45,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   W3: {
     id: 'W3',
+    surfaceMaterial: 'stone',
+    dustColor: '#cbd5e1',
     name: 'Cidade dos Segredos',
     themeWord: 'Verdade',
     fragmentId: 'FRAG_VERDADE',
@@ -61,6 +67,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   W4: {
     id: 'W4',
+    surfaceMaterial: 'obsidian',
+    dustColor: '#d8b4fe',
     name: 'Dark Fantasy',
     themeWord: 'Medo',
     fragmentId: 'FRAG_MEDO',
@@ -81,6 +89,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   W5: {
     id: 'W5',
+    surfaceMaterial: 'wood',
+    dustColor: '#fed7aa',
     name: 'Reino Medieval do Pôr do Sol',
     themeWord: 'Luz',
     fragmentId: 'FRAG_LUZ',
@@ -101,6 +111,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   W6: {
     id: 'W6',
+    surfaceMaterial: 'neon_glass',
+    dustColor: '#f9a8d4',
     name: 'Vaporwave / Las Vegas',
     themeWord: 'Ilusão',
     fragmentId: 'FRAG_ILUSAO',
@@ -121,6 +133,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   W7: {
     id: 'W7',
+    surfaceMaterial: 'ice',
+    dustColor: '#e0f2fe',
     name: 'Natal / Nova York Futurista',
     themeWord: 'Equilíbrio',
     fragmentId: 'FRAG_EQUILIBRIO',
@@ -141,6 +155,8 @@ export const WORLD_THEMES = Object.freeze({
   },
   FINAL: {
     id: 'FINAL',
+    surfaceMaterial: 'astral',
+    dustColor: '#fef08a',
     name: 'Núcleo da Eternidade',
     themeWord: 'Confronto Final',
     fragmentId: null,

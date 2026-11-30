@@ -34,13 +34,15 @@ export const ACTIONS = Object.freeze({
   WEAPON_1: 'weapon_1',
   WEAPON_2: 'weapon_2',
   WEAPON_3: 'weapon_3',
+  NEXO: 'nexo',
   INTERACT: 'interact',
   PAUSE: 'pause'
 });
 
 export const WORLD_IDS = Object.freeze(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7']);
 
-export const SAVE_SCHEMA_VERSION = 2;
+export const SAVE_SCHEMA_VERSION = 3;
+export const SAVE_SLOT_IDS = Object.freeze([1, 2, 3]);
 export const CAMPAIGN_ID = 'main';
 export const TUTORIAL_LEVEL_ID = 'TUTORIAL';
 export const FINAL_BOSS_LEVEL_ID = 'FINAL-ARCHITECT';

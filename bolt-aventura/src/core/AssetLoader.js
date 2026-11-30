@@ -1,5 +1,5 @@
-const FALLBACK_MANIFEST = {
-  version: '1.0.0-rc29',
+export const FALLBACK_MANIFEST = Object.freeze({
+  version: '1.0.0-rc46',
   core: [
     { id: 'icon_192', type: 'image', src: './icons/icon-192.png' },
     { id: 'bolt_sheet', type: 'image', src: './assets/sprites/bolt-sheet.png' },
@@ -9,12 +9,20 @@ const FALLBACK_MANIFEST = {
     { id: 'entities_world', type: 'image', src: './assets/sprites/entities-world.png' },
     { id: 'entities_world_atlas', type: 'json', src: './assets/sprites/entities-world-atlas.json' },
     { id: 'world_props', type: 'image', src: './assets/sprites/world-props.png' },
-    { id: 'world_props_atlas', type: 'json', src: './assets/sprites/world-props-atlas.json' }
+    { id: 'world_props_atlas', type: 'json', src: './assets/sprites/world-props-atlas.json' },
+    { id: 'menu_backdrop', type: 'image', src: './assets/ui/menu-backdrop.png' },
+    { id: 'nexo_sheet', type: 'image', src: './assets/sprites/nexo-sheet.png' },
+    { id: 'nexo_atlas', type: 'json', src: './assets/sprites/nexo-atlas.json' },
+    { id: 'enemies_expanded_atlas', type: 'json', src: './assets/sprites/enemies-expanded-atlas.json' },
+    { id: 'interactables_sheet', type: 'image', src: './assets/sprites/interactables-sheet.png' },
+    { id: 'interactables_atlas', type: 'json', src: './assets/sprites/interactables-atlas.json' },
+    { id: 'world_decor_sheet', type: 'image', src: './assets/sprites/world-decor-sheet.png' },
+    { id: 'world_decor_atlas', type: 'json', src: './assets/sprites/world-decor-atlas.json' }
   ],
   worlds: {},
   cutscenes: [],
   audio: []
-};
+});
 
 const noop = () => {};
 
@@ -24,6 +32,7 @@ export class AssetLoader {
     this.inFlight = new Map();
     this.worldOwnedKeys = new Map(); // worldId -> Set<assetId>
     this.coreKeys = new Set();
+    this.cutsceneKeys = new Map(); // cutsceneId -> Set<assetId>
     this.manifest = null;
     this.errors = [];
   }
@@ -41,7 +50,22 @@ export class AssetLoader {
       totalCached: this.cache.size,
       coreCached: this.coreKeys.size,
       activeWorlds: [...this.worldOwnedKeys.keys()],
+      activeCutscenes: [...this.cutsceneKeys.keys()],
       errorCount: this.errors.length
+    };
+  }
+
+  getMemoryFootprintSummary() {
+    let worldKeys = 0;
+    for (const set of this.worldOwnedKeys.values()) worldKeys += set.size;
+    let cutsceneCount = 0;
+    for (const set of this.cutsceneKeys.values()) cutsceneCount += set.size;
+    return {
+      totalEntries: this.cache.size,
+      coreEntries: this.coreKeys.size,
+      worldEntries: worldKeys,
+      cutsceneEntries: cutsceneCount,
+      inFlight: this.inFlight.size
     };
   }
 
@@ -94,12 +118,32 @@ export class AssetLoader {
   async loadCutsceneArt(cutsceneId) {
     const prefix = `cutscene_${cutsceneId}_`;
     const list = (this.manifest?.cutscenes || []).filter((item) => item.id?.startsWith(prefix));
-    const results = await Promise.allSettled(list.map((item) => this._loadItem(item)));
+    const owned = this.cutsceneKeys.get(cutsceneId) || new Set();
+    const results = await Promise.allSettled(list.map(async (item) => {
+      const value = await this._loadItem(item);
+      if (value !== null) owned.add(item.id);
+      return value;
+    }));
+    if (owned.size > 0) this.cutsceneKeys.set(cutsceneId, owned);
     return {
       loaded: results.filter((result) => result.status === 'fulfilled' && result.value !== null).length,
       total: list.length,
       errors: results.filter((result) => result.status === 'rejected').map((result) => result.reason?.message || String(result.reason))
     };
+  }
+
+  releaseCutsceneArt(cutsceneId = null) {
+    let evicted = 0;
+    for (const [cid, keySet] of [...this.cutsceneKeys.entries()]) {
+      if (cutsceneId && cid !== cutsceneId) continue;
+      for (const key of keySet) {
+        if (!this.coreKeys.has(key) && this.cache.delete(key)) {
+          evicted++;
+        }
+      }
+      this.cutsceneKeys.delete(cid);
+    }
+    return evicted;
   }
 
   async loadAudioBuffers(audioContext) {

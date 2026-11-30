@@ -1,0 +1,49 @@
+# Handoff — Importação do jogo rc46 (Gemini) + APK em modo imersivo
+
+```text
+TASK ID: IMPORT-RC46-IMMERSIVE-APK
+PRIMARY WRITER: Claude Code (por instrução explícita do usuário/product owner)
+REVIEWER: ChatGPT (read-only, a definir pelo usuário)
+BASE COMMIT: 9396cf4 (HEAD de agent/claude/import-rc29-android-apk; main continua em 27c3407)
+BRANCH: agent/claude/import-rc46-immersive-apk  (empilhada sobre a branch do rc29, que ainda não foi integrada)
+OBJECTIVE: Substituir o rc29 em bolt-aventura/ pelo rc46 (evoluído pelo Gemini), corrigir bugs encontrados na auditoria e
+  gerar APK debug com barra de status e barra de navegação do Android ocultas.
+IN SCOPE: bolt-aventura/** (mesma pasta da tarefa IMPORT-RC29-ANDROID-APK, que este trabalho SUPERSEDE),
+  .github/workflows/{android-apk,bolt-game-ci}.yml, este handoff, COLLABORATION_STATE.md, CONTINUITY.md.
+FORBIDDEN / RESERVED PATHS: scaffold da raiz, canon/bíblias em docs/game-design/**, MASTER_DIRECTIVE.md, CLAUDE.md, AGENTS.md.
+CONFLITO DE PROPRIEDADE: a tarefa IMPORT-RC29-ANDROID-APK (mesmos paths) ainda está aberta. Esta branch parte dela; integrar
+  primeiro a branch do rc29 e depois esta, OU integrar somente esta (contém tudo da anterior).
+ACCEPTANCE CRITERIA:
+  1. npm test sem falhas e sem travar; validadores e auditorias sem erro; smoke em Chromium OK.
+  2. APK debug gerado pelo workflow, com MainActivity ocultando status bar + navigation bar.
+  3. Nenhuma alteração fora dos paths acima.
+```
+
+## Auditoria do pacote rc46 (código de terceiro tratado como não confiável)
+
+Sem chamadas de rede além de `fetch` local de assets, sem `eval`/`new Function`, sem segredos. Correções do rc29 (GameLoop/CombatSystem), smoke e playbot preservados.
+O pacote **não passava nos próprios testes**: 3 falhas + 1 travamento do `npm test`.
+
+## Mudanças do Claude sobre o rc46 original
+
+| Arquivo | Problema | Correção |
+|---|---|---|
+| `src/audio/AdaptiveMusicEngine.js` | **Bug real.** `AudioManager.suspend()` chama `adaptive.pause()`, que não existia → TypeError a cada app em segundo plano; o jogo não pausava e o intervalo de música continuava vivo (travava o `npm test`). | Adicionados `pause()` e `resume()`. |
+| `src/app/Game.js` | **Bug real.** O diálogo de introdução (1ª entrada de cada mundo, intro de chefe, chefe final) era aguardado dentro da transição; o overlay de carregamento (z-index 40) só era escondido depois, ficando por cima do diálogo (z-index 25) e bloqueando "Pular". | Diálogo é aberto depois da transição (`pendingDialogue`). |
+| `scripts/smoke.mjs` | — | Nova checagem: overlay de carregamento não pode ficar visível sobre o jogo/diálogo. |
+| `tests/unit/architectureGovernance.test.js` | mock de DOM sem `addEventListener` | mock completado |
+| `tests/unit/nexoTutorialAndAndroid.test.js` | `document` inexistente no Node | stub restaurado no `finally` |
+| `tests/unit/narrativeAndBossDialogues.test.js` | esperava 4 painéis; abertura agora tem 6 | esperado = 6 |
+| `tests/unit/rc39Hardening.test.js` | comparava objeto de cache mutável reutilizado | compara cópia do texto |
+| `package.json` | `playwright` (devDep) ausente, necessário ao smoke no CI | readicionado `^1.49.0` |
+| `.github/workflows/android-apk.yml` | — | Novo passo "Immersive fullscreen": tema `windowFullscreen` + `MainActivity` com `WindowInsetsControllerCompat.hide(systemBars)`, `BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE`, reaplicado em `onResume`/`onWindowFocusChanged`, e cutout `SHORT_EDGES`. |
+
+Observação: o `src/core/ImmersiveAndroid.js` do Gemini só chama plugins Capacitor `StatusBar`/`NavigationBar` que **não estão instalados**, portanto não ocultava nada; a ocultação real agora é nativa.
+
+## Riscos conhecidos / não validado
+- Ocultação das barras **não testada em aparelho físico** (só gerada no build). Com o gesto de borda as barras reaparecem por instantes e são ocultadas de novo (comportamento padrão do Android; não é possível bloquear o gesto do sistema).
+- Abertura com 6 painéis sobre 4 imagens (`cutscene_opening_0..3`) é conteúdo do Gemini: **confirmar com o usuário** (canon/arte).
+- Sem `package-lock.json`; APK de debug (assinatura debug); sem medição de FPS; playbot completo não reexecutado no rc46.
+- Verificação local (Node 22 sandbox): `npm test` 94/94, validate_project, audit_assets, audit_architecture, gen_inventory --check, smoke --quick: OK. `npm run build` (Vite) não rodado localmente (sem Vite instalado) — coberto pelo CI.
+
+NEXT OWNER: usuário (instalar APK e testar em aparelho) → ChatGPT (review read-only).

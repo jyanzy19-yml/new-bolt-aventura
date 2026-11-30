@@ -1,5 +1,6 @@
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT, DEFAULT_MAX_DPR } from '../core/constants.js';
-import { drawBoltCharacter, drawEnemyCharacter, drawBossCharacter } from './CharacterArt.js';
+import { drawBoltCharacter, drawEnemyCharacter, drawBossCharacter, drawNexoCompanion } from './CharacterArt.js';
+import { traceRoundedRect } from './CanvasPrimitives.js';
 import { drawWorldParallaxAndAtmosphere, drawTexturedSolid, drawSpecialPlatform, drawLockedDoor, drawForegroundVignette, drawForegroundDepthLayer } from './WorldArt.js';
 
 export class CanvasRenderer {
@@ -8,6 +9,7 @@ export class CanvasRenderer {
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.maxDpr = DEFAULT_MAX_DPR;
     this.drawCalls = 0;
+    this._nexoBubbleCache = { key: '', lines: [], bw: 0, bh: 0, headerH: 0 };
     this.ctx.imageSmoothingEnabled = false;
     this.resize();
   }
@@ -48,18 +50,31 @@ export class CanvasRenderer {
     const ctx = this.ctx;
     if (!ctx) return;
     this.drawCalls = 0;
+    this._nexoBubbleCache = { key: '', lines: [], bw: 0, bh: 0, headerH: 0 };
     ctx.imageSmoothingEnabled = false;
     const {
       theme, camera, physics, hazards, checkpoints, collectibles,
-      interactions, props = [], player, enemies, boss, combat, particles,
+      interactions, props = [], ecosystem = null, destructibles = null, worldMoments = null, synergy = null, cinematic = null, player, nexo = null, enemies, boss, combat, particles,
       cosmeticId, time, alpha = 1, fadeAlpha = 0, assets = null, lowParticleMode = false
     } = scene;
 
-    // 1. Multi-layer Parallax & World Weather
+    // 1. Multi-layer Parallax, World Weather & Spontaneous Phenomena
     drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets, lowParticleMode);
+    if (worldMoments) {
+      worldMoments.renderBackgroundPhenomena(ctx, theme, time, lowParticleMode);
+      this.drawCalls += 2;
+    }
+    if (cinematic) {
+      cinematic.renderAtmosphereRays(ctx, theme, time, lowParticleMode);
+    }
     this.drawCalls += 10;
 
     ctx.save();
+    if (camera.zoom && Math.abs(camera.zoom - 1.0) > 0.002) {
+      ctx.translate(LOGICAL_WIDTH * 0.5, LOGICAL_HEIGHT * 0.5);
+      ctx.scale(camera.zoom, camera.zoom);
+      ctx.translate(-LOGICAL_WIDTH * 0.5, -LOGICAL_HEIGHT * 0.5);
+    }
     ctx.translate(-Math.round(camera.x + camera.shakeOffsetX), -Math.round(camera.y + camera.shakeOffsetY));
 
     // 2. Grounded Environmental Props (rendered behind gameplay entities for crisp readability)
@@ -79,6 +94,12 @@ export class CanvasRenderer {
           this.drawCalls++;
         }
       }
+    }
+
+    // 2b. Animated World Flora & Interactive Objects
+    if (ecosystem?.renderFlora) {
+      ecosystem.renderFlora(ctx, camera, time, assets);
+      this.drawCalls += 2;
     }
 
     // 3. Solid platforms (culled)
@@ -236,10 +257,50 @@ export class CanvasRenderer {
       }
     }
 
-    // 11. NPCs (animated 2-frame raster sprite)
+    // 11. NPCs (população variada por universo com silhuetas, vestimentas e animações próprias)
     for (const npc of interactions.npcs) {
       if (!camera.isVisible(npc.x, npc.y, npc.w, npc.h)) continue;
-      if (entSheet && entAtlas) {
+      if (npc.isAmbientNpc) {
+        const nx = Math.round(npc.x);
+        const ny = Math.round(npc.y);
+        const bob = npc.role === 'work' ? Math.sin(time * 7 + (npc.animPhase || 0)) * 1.8 : Math.sin(time * 3 + (npc.animPhase || 0)) * 1.2;
+        ctx.save();
+        // Brilho pulsante discreto em objetos de Histórias Escondidas e Terminais de Puzzle pendentes
+        if ((npc.isHiddenStory || npc.isPuzzleTerminal) && !npc.interacted) {
+          const glowPulse = 0.22 + Math.abs(Math.sin(time * 4.2)) * 0.25;
+          ctx.strokeStyle = npc.cloakColor || '#ffca28';
+          ctx.globalAlpha = glowPulse;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(nx + npc.w * 0.5, ny + npc.h * 0.5, 22 + Math.sin(time * 4.2) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        // Manto/vestimenta exclusiva do universo
+        ctx.fillStyle = npc.bodyColor || '#1e293b';
+        ctx.fillRect(nx + 5, ny + 15 + bob, npc.w - 10, npc.h - 15 - bob);
+        ctx.fillStyle = npc.cloakColor || '#00e5ff';
+        ctx.fillRect(nx + 3, ny + 18 + bob, npc.w - 6, 8);
+        // Cabeça + acessório temático
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(nx + 8, ny + 2 + bob, npc.w - 16, 13);
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(npc.facing > 0 ? nx + 14 : nx + 10, ny + 6 + bob, 9, 5);
+        ctx.fillStyle = npc.cloakColor || '#00e5ff';
+        ctx.fillRect(npc.facing > 0 ? nx + 17 : nx + 12, ny + 8 + bob, 4, 2);
+        if (npc.headStyle === 'hat') {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(nx + 4, ny + 1 + bob, npc.w - 8, 3);
+          ctx.fillRect(nx + 9, ny - 4 + bob, npc.w - 18, 5);
+        } else if (npc.headStyle === 'pharaoh' || npc.headStyle === 'crown') {
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(nx + 7, ny - 2 + bob, npc.w - 14, 4);
+        } else if (npc.headStyle === 'antenna') {
+          ctx.fillStyle = '#00e5ff';
+          ctx.fillRect(nx + npc.w * 0.5 - 1, ny - 5 + bob, 2, 7);
+        }
+        ctx.restore();
+      } else if (entSheet && entAtlas) {
         const frame = Math.floor(time * 2.4) % 2 === 0 ? 'npc_idle0' : 'npc_idle1';
         const idx = entAtlas.frames.indexOf(frame);
         ctx.drawImage(entSheet, idx * entFW, 0, entFW, entFH, npc.x - 7, npc.y - 16, 48, 64);
@@ -250,9 +311,15 @@ export class CanvasRenderer {
         ctx.fillRect(npc.x + 4, npc.y, npc.w - 8, 16);
       }
       const bob = Math.sin(time * 4) * 3;
-      ctx.fillStyle = npc.interacted ? '#2ee59d' : '#00e5ff';
+      ctx.fillStyle = npc.interacted ? '#2ee59d' : (npc.surprisedTimer > 0 ? '#ffca28' : '#00e5ff');
       ctx.font = 'bold 13px monospace';
       ctx.fillText(npc.interacted ? '✓' : '!', npc.x + npc.w * 0.5 - 4, npc.y - 12 + bob);
+      this.drawCalls += 2;
+    }
+
+    // 11b. Interactive Chrono Chests, Destructible Crates & Diegetic Relays
+    if (destructibles) {
+      destructibles.render(ctx, camera, time, assets);
       this.drawCalls += 2;
     }
 
@@ -276,8 +343,12 @@ export class CanvasRenderer {
       this.drawCalls += 6;
     }
 
-    // 15. BOLT Player + NEXO + Held Weapon
-    drawBoltCharacter(ctx, player, cosmeticId, combat.currentWeapon, alpha, assets);
+    // 15. BOLT Player + NEXO Companion + Held Weapon
+    drawBoltCharacter(ctx, player, cosmeticId, combat.currentWeapon, alpha, assets, Boolean(nexo));
+    if (nexo) {
+      drawNexoCompanion(ctx, nexo, assets);
+      this.drawCalls += 2;
+    }
     this.drawCalls += 8;
 
     // 16. Muzzle Flashes, Laser Beams & Projectiles with Motion Trails
@@ -337,11 +408,71 @@ export class CanvasRenderer {
       ctx.beginPath();
       ctx.arc(pcx, pcy, p.w * 0.24, 0, Math.PI * 2);
       ctx.fill();
+      if (p.owner === 'enemy' && p.interceptable) {
+        ctx.strokeStyle = 'rgba(255, 235, 130, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(pcx, pcy, p.w * 0.78, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       this.drawCalls += 3;
+    }
+
+    // 16b. Living World Ecosystem (fauna/autonomous motes) & Optional Chrono Rings
+    if (ecosystem) {
+      ecosystem.render(ctx, camera);
+      this.drawCalls += 2;
+    }
+    if (synergy) {
+      synergy.render(ctx, camera, time);
+      this.drawCalls += 2;
     }
 
     // 17. Particles & Floating Combat Text
     particles.render(ctx);
+
+    // 17a. NEXO Holographic Speech Bubble (layout & measureText cacheados por texto; zero alocação por frame)
+    if (nexo && nexo.speech && nexo.speech.text) {
+      const npos = nexo.getRenderPosition ? nexo.getRenderPosition() : { x: nexo.x, y: nexo.y };
+      const ncx = npos.x + nexo.w * 0.5;
+      const ntop = npos.y - 14;
+      const lineH = 14;
+      ctx.save();
+      const layout = this._getCachedNexoBubbleLayout(ctx, nexo.speech, 244, lineH);
+      const { lines, bw, bh } = layout;
+
+      let bx = ncx - bw * 0.5;
+      let by = ntop - bh - 10;
+      const minX = camera.x + 12;
+      const maxX = camera.x + camera.width - bw - 12;
+      const minY = camera.y + 84;
+      const maxY = camera.y + camera.height - 150 - bh;
+      bx = Math.max(minX, Math.min(maxX, bx));
+      by = Math.max(minY, Math.min(maxY, by));
+
+      ctx.fillStyle = 'rgba(7, 17, 36, 0.90)';
+      ctx.strokeStyle = '#00e5ff';
+      ctx.lineWidth = 1.6;
+      traceRoundedRect(ctx, bx, by, bw, bh, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      let ty = by + 13;
+      if (nexo.speech.stepLabel) {
+        ctx.fillStyle = '#ffca28';
+        ctx.font = '800 9.5px monospace';
+        ctx.fillText(nexo.speech.stepLabel, bx + 9, ty);
+        ty += 13;
+      }
+      ctx.fillStyle = '#eef8ff';
+      ctx.font = '600 11px "Segoe UI", system-ui, sans-serif';
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], bx + 9, ty);
+        ty += lineH;
+      }
+      ctx.restore();
+      this.drawCalls += 2;
+    }
 
     ctx.restore();
 
@@ -354,11 +485,61 @@ export class CanvasRenderer {
       this.drawCalls++;
     }
 
+    // 18b. World Set-Piece Lighting Overlay & Cinematic Direction (Letterbox / Title Cards / Flourish)
+    if (worldMoments) {
+      worldMoments.renderWorldOverlay(ctx, player, nexo, camera);
+    }
+    if (cinematic) {
+      cinematic.renderOverlay(ctx, time);
+      this.drawCalls += 2;
+    }
+
     // 19. Smooth Scene / Respawn Fade Transition
     if (fadeAlpha > 0.01) {
       ctx.fillStyle = `rgba(5, 8, 16, ${Math.min(1, fadeAlpha)})`;
       ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
     }
+  }
+
+  _getCachedNexoBubbleLayout(ctx, speech, maxBubbleW = 244, lineH = 14) {
+    const text = String(speech.text || '');
+    const stepLabel = String(speech.stepLabel || '');
+    const cacheKey = `${stepLabel}|${text}|${maxBubbleW}`;
+    if (this._nexoBubbleCache.key === cacheKey) {
+      return this._nexoBubbleCache;
+    }
+
+    ctx.font = '600 11px "Segoe UI", system-ui, sans-serif';
+    const words = text.split(' ');
+    const lines = [];
+    let curLine = '';
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+      const test = curLine ? `${curLine} ${word}` : word;
+      if (ctx.measureText(test).width > maxBubbleW - 18 && curLine) {
+        lines.push(curLine);
+        curLine = word;
+      } else {
+        curLine = test;
+      }
+    }
+    if (curLine) lines.push(curLine);
+
+    const headerH = stepLabel ? 14 : 0;
+    let maxLineW = 96;
+    for (let i = 0; i < lines.length; i++) {
+      const lw = ctx.measureText(lines[i]).width;
+      if (lw > maxLineW) maxLineW = lw;
+    }
+    const bw = Math.min(maxBubbleW, Math.max(116, maxLineW + 20));
+    const bh = lines.length * lineH + headerH + 12;
+
+    this._nexoBubbleCache.key = cacheKey;
+    this._nexoBubbleCache.lines = lines;
+    this._nexoBubbleCache.bw = bw;
+    this._nexoBubbleCache.bh = bh;
+    this._nexoBubbleCache.headerH = headerH;
+    return this._nexoBubbleCache;
   }
 
   _drawCollectible(ctx, item, time, entSheet, entAtlas) {

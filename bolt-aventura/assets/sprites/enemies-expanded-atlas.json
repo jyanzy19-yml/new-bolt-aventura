@@ -1,0 +1,51 @@
+{
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "frames": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "telegraph",
+    "attack",
+    "hurt"
+  ],
+  "worlds": {
+    "W1": [
+      "w1_relay_welder",
+      "w1_substation_colossus",
+      "w1_micro_janitor"
+    ],
+    "W2": [
+      "w2_solar_mirrorer",
+      "w2_golden_anubis",
+      "w2_solar_ibis"
+    ],
+    "W3": [
+      "w3_alarm_whistler",
+      "w3_artdeco_enforcer",
+      "w3_clockwork_cat"
+    ],
+    "W4": [
+      "w4_stone_mimic",
+      "w4_eclipse_herald",
+      "w4_firefly_stag"
+    ],
+    "W5": [
+      "w5_banner_bearer",
+      "w5_sunset_knight",
+      "w5_golden_hare"
+    ],
+    "W6": [
+      "w6_holo_projector",
+      "w6_synth_dj",
+      "w6_holo_koi"
+    ],
+    "W7": [
+      "w7_cryo_engineer",
+      "w7_nutcracker_titan",
+      "w7_snow_fox_bot"
+    ]
+  }
+}

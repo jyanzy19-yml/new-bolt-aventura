@@ -100,3 +100,73 @@
 .touch-layer.left-handed .touch-secondary-row {
   flex-direction: row-reverse;
 }
+
+.touch-btn.touch-shoot {
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.05;
+}
+
+.touch-btn.touch-shoot .shoot-mode-tag {
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  opacity: 0.78;
+}
+
+@keyframes autoFirePulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(255, 77, 109, 0.55), inset 0 0 10px rgba(255, 202, 40, 0.35); }
+  50%      { box-shadow: 0 0 24px rgba(255, 77, 109, 0.92), inset 0 0 16px rgba(255, 202, 40, 0.62); }
+}
+
+.touch-btn.touch-shoot.is-autofire-active {
+  background: radial-gradient(circle at center, rgba(225, 29, 72, 0.88) 0%, rgba(136, 19, 55, 0.92) 100%);
+  border-color: #ffca28;
+  color: #ffffff;
+  animation: autoFirePulse 0.9s infinite;
+}
+
+.touch-btn.touch-shoot.is-autofire-active .shoot-mode-tag {
+  color: #fde047;
+  opacity: 1;
+  font-weight: 900;
+}
+
+.hud-autofire-pill {
+  cursor: pointer;
+  border-color: rgba(158, 179, 212, 0.32);
+  color: #cbd5e1;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.hud-autofire-pill.is-active {
+  background: rgba(225, 29, 72, 0.32);
+  border-color: #ffca28;
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.35);
+}
+
+/* Visual Cooldown State on DASH & NEXO Touch Buttons */
+.touch-btn.is-recharging {
+  opacity: calc(var(--touch-opacity, 0.64) * 0.62);
+  border-color: rgba(148, 163, 184, 0.45);
+  background-image: linear-gradient(
+    0deg,
+    rgba(0, 229, 255, 0.28) 0%,
+    rgba(0, 229, 255, 0.28) var(--btn-ready-pct, 100%),
+    rgba(10, 18, 34, 0.78) var(--btn-ready-pct, 100%)
+  );
+}
+
+/* Subtle Low-HP Danger Vignette (only outer edges, never blocks gameplay or touch) */
+@keyframes lowHpPulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.85; }
+}
+.low-hp-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  box-shadow: inset 0 0 64px rgba(239, 68, 68, 0.65);
+  animation: lowHpPulse 1.05s ease-in-out infinite;
+}

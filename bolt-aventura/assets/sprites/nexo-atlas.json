@@ -1,0 +1,25 @@
+{
+  "image": "./assets/sprites/nexo-sheet.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "cols": 4,
+  "rows": 4,
+  "frames": [
+    "idle",
+    "happy",
+    "blink",
+    "calm",
+    "cheer",
+    "surprised",
+    "tilt_left",
+    "tilt_right",
+    "turn_left",
+    "turn_right",
+    "thruster_pulse",
+    "dash_trail",
+    "fly_left",
+    "fly_right",
+    "energy_field",
+    "alert_smile"
+  ]
+}

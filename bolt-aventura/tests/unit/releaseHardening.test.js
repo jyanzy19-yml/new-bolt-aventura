@@ -72,10 +72,10 @@ test('BoltController resolves animation state immediately on the final tick of D
   const bolt = new BoltController(100, 360);
   for (let i = 0; i < 15; i++) bolt.update(1 / 60, input, world);
 
-  input.setSourceAction('keyboard', ACTIONS.DASH, true);
+  input.setSourceAction('touch', ACTIONS.DASH, true);
   bolt.update(1 / 60, input, world);
   assert.equal(bolt.state, 'dash');
-  input.setSourceAction('keyboard', ACTIONS.DASH, false);
+  input.setSourceAction('touch', ACTIONS.DASH, false);
   input.endFrame();
 
   for (let i = 0; i < 15 && bolt.isDashing; i++) {

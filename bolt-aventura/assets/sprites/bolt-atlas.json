@@ -13,7 +13,16 @@
     "dash",
     "shoot",
     "hurt",
-    "victory"
+    "victory",
+    "idle2",
+    "run2",
+    "run3",
+    "run4",
+    "run5",
+    "decel",
+    "land",
+    "wall_slide",
+    "wall_jump"
   ],
   "skins": [
     "bolt_original",

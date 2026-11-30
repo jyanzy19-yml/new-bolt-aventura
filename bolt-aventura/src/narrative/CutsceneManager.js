@@ -1,10 +1,24 @@
 export class CutsceneManager {
-  constructor({ layerEl, titleEl, counterEl, canvasEl, captionEl, nextBtn, skipBtn, assets = null, audio = null }) {
+  constructor({
+    layerEl,
+    titleEl,
+    counterEl,
+    canvasEl,
+    captionEl,
+    speakerEl = null,
+    portraitEl = null,
+    nextBtn,
+    skipBtn,
+    assets = null,
+    audio = null
+  }) {
     this.layerEl = layerEl;
     this.titleEl = titleEl;
     this.counterEl = counterEl;
     this.canvasEl = canvasEl;
     this.captionEl = captionEl;
+    this.speakerEl = speakerEl;
+    this.portraitEl = portraitEl;
     this.nextBtn = nextBtn;
     this.skipBtn = skipBtn;
     this.assets = assets;
@@ -16,7 +30,6 @@ export class CutsceneManager {
     this._rafId = null;
     this._panelStartMs = 0;
     this._captionFullyShown = false;
-    this._boundKey = this._onKeyDown.bind(this);
     this._boundFrame = this._animatePanel.bind(this);
 
     this.nextBtn?.addEventListener('click', () => this.advance());
@@ -30,9 +43,6 @@ export class CutsceneManager {
     this.scene = cutsceneDef;
     this.index = 0;
     this.layerEl?.classList.remove('hidden');
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', this._boundKey);
-    }
     this._beginPanel();
     return new Promise((resolve) => {
       this._resolve = resolve;
@@ -41,7 +51,6 @@ export class CutsceneManager {
 
   advance() {
     if (!this.active) return;
-    // First tap completes typewriter text immediately; second tap advances panel
     const panel = this.scene.panels[this.index];
     if (!this._captionFullyShown && this.captionEl && panel) {
       this._captionFullyShown = true;
@@ -66,23 +75,13 @@ export class CutsceneManager {
       this._rafId = null;
     }
     this.layerEl?.classList.add('hidden');
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('keydown', this._boundKey);
+    const finishedId = this.scene?.id || null;
+    if (finishedId) {
+      this.assets?.releaseCutsceneArt?.(finishedId);
     }
     const cb = this._resolve;
     this._resolve = null;
     cb?.();
-  }
-
-  _onKeyDown(e) {
-    if (!this.active) return;
-    if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') {
-      e.preventDefault();
-      this.advance();
-    } else if (e.code === 'Escape') {
-      e.preventDefault();
-      this.finish();
-    }
   }
 
   _beginPanel() {
@@ -90,11 +89,23 @@ export class CutsceneManager {
     this._panelStartMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
     this._captionFullyShown = false;
 
+    if (panel?.sfx) {
+      this.audio?.playSfx?.(panel.sfx);
+    }
+
     if (this.titleEl) this.titleEl.textContent = this.scene.title;
     if (this.counterEl) this.counterEl.textContent = `${this.index + 1} / ${this.scene.panels.length}`;
+    if (this.speakerEl) {
+      this.speakerEl.textContent = panel?.speaker || 'NEXO';
+      this.speakerEl.classList.toggle('is-nexo', panel?.speaker === 'NEXO');
+    }
+    if (this.portraitEl) {
+      const showNexo = Boolean(panel?.nexoPortrait);
+      this.portraitEl.classList.toggle('hidden', !showNexo);
+    }
     if (this.captionEl) this.captionEl.textContent = '';
     if (this.nextBtn) {
-      this.nextBtn.textContent = this.index === this.scene.panels.length - 1 ? 'Iniciar ▶' : 'Próximo ▶';
+      this.nextBtn.textContent = this.index === this.scene.panels.length - 1 ? 'Iniciar Tutorial ▶' : 'Continuar ▶';
     }
 
     this._renderFrame(0);
@@ -116,7 +127,7 @@ export class CutsceneManager {
 
     const panel = this.scene.panels[this.index];
     if (!this._captionFullyShown && this.captionEl && panel) {
-      const chars = Math.min(panel.caption.length, Math.floor(elapsedSec * 46));
+      const chars = Math.min(panel.caption.length, Math.floor(elapsedSec * 42));
       this.captionEl.textContent = panel.caption.slice(0, chars);
       if (chars >= panel.caption.length) this._captionFullyShown = true;
     }
@@ -131,20 +142,28 @@ export class CutsceneManager {
     const w = this.canvasEl.width;
     const h = this.canvasEl.height;
     const panel = this.scene.panels[this.index];
-    const artKey = `cutscene_${this.scene.id}_${this.index}`;
+    const artKey = panel.artKey || `cutscene_${this.scene.id}_${this.index}`;
     const img = this.assets?.get?.(artKey);
 
     ctx.clearRect(0, 0, w, h);
     ctx.imageSmoothingEnabled = false;
     ctx.save();
 
-    // Subtle cinematic Ken Burns pan & slow zoom (1.0 -> 1.07 over 6 seconds)
-    const progress = Math.min(1, elapsedSec / 6.0);
-    const zoom = 1.0 + progress * 0.07;
-    const panX = (this.index % 2 === 0 ? -1 : 1) * progress * 14;
+    const rawT = Math.min(1, elapsedSec / 7.5);
+    const ease = rawT * rawT * (3 - 2 * rawT);
+    const cam = panel.camera || { z0: 1.0, z1: 1.08, x0: (this.index % 2 === 0 ? -10 : 10), x1: (this.index % 2 === 0 ? 10 : -10), y0: 0, y1: 0 };
+    const zoom = (cam.z0 ?? 1.0) + ((cam.z1 ?? 1.07) - (cam.z0 ?? 1.0)) * ease;
+    let panX = (cam.x0 ?? 0) + ((cam.x1 ?? 0) - (cam.x0 ?? 0)) * ease;
+    let panY = (cam.y0 ?? 0) + ((cam.y1 ?? 0) - (cam.y0 ?? 0)) * ease;
+
+    if (panel.fx === 'shake_sparks' && elapsedSec < 0.85) {
+      const decay = 1 - elapsedSec / 0.85;
+      panX += Math.sin(elapsedSec * 65) * 6 * decay;
+      panY += Math.cos(elapsedSec * 52) * 4 * decay;
+    }
 
     if (img) {
-      ctx.translate(w * 0.5 + panX, h * 0.5);
+      ctx.translate(w * 0.5 + panX, h * 0.5 + panY);
       ctx.scale(zoom, zoom);
       ctx.drawImage(img, -w * 0.5, -h * 0.5, w, h);
     } else {
@@ -161,22 +180,57 @@ export class CutsceneManager {
     }
     ctx.restore();
 
-    // Floating atmospheric cinematic sparks
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-    for (let i = 0; i < 14; i++) {
-      const sx = ((i * 73 + elapsedSec * 16) % w);
-      const sy = ((i * 41 - elapsedSec * 12) % h + h) % h;
-      ctx.fillRect(sx, sy, 2, 2);
+    if (panel.fx === 'rain') {
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let i = 0; i < 28; i++) {
+        const rx = ((i * 53 - elapsedSec * 140) % w + w) % w;
+        const ry = ((i * 37 + elapsedSec * 360) % h);
+        ctx.moveTo(rx, ry);
+        ctx.lineTo(rx - 4, ry + 12);
+      }
+      ctx.stroke();
+    } else if (panel.fx === 'shards') {
+      const colors = ['#00e5ff', '#fbbf24', '#f59e0b', '#c084fc', '#fb923c', '#ff4ecd', '#2dd4bf'];
+      for (let i = 0; i < 7; i++) {
+        const ang = elapsedSec * 0.9 + (i / 7) * Math.PI * 2;
+        const dist = 34 + Math.min(1, elapsedSec / 3.5) * (65 + (i % 3) * 18);
+        const sx = w * 0.5 + Math.cos(ang) * dist * 1.5;
+        const sy = h * 0.48 + Math.sin(ang) * dist * 0.65;
+        ctx.fillStyle = colors[i];
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 6);
+        ctx.lineTo(sx + 5, sy);
+        ctx.lineTo(sx, sy + 6);
+        ctx.lineTo(sx - 5, sy);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (panel.fx === 'nexo_pulse') {
+      const pulseR = 24 + ((elapsedSec * 48) % 90);
+      const alpha = Math.max(0, 0.65 - (pulseR - 24) / 140);
+      ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(w * 0.64, h * 0.48, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      for (let i = 0; i < 16; i++) {
+        const sx = ((i * 73 + elapsedSec * 18) % w);
+        const sy = ((i * 41 - elapsedSec * 14) % h + h) % h;
+        ctx.fillRect(sx, sy, 2, 2);
+      }
     }
 
-    // Soft cinematic letterbox bars + fade-in transition
-    ctx.fillStyle = 'rgba(4, 7, 15, 0.85)';
+    ctx.fillStyle = 'rgba(4, 7, 15, 0.88)';
     ctx.fillRect(0, 0, w, 10);
     ctx.fillRect(0, h - 10, w, 10);
 
-    if (elapsedSec < 0.35) {
-      ctx.fillStyle = `rgba(3, 6, 12, ${1 - elapsedSec / 0.35})`;
+    if (elapsedSec < 0.4) {
+      ctx.fillStyle = `rgba(3, 6, 12, ${1 - elapsedSec / 0.4})`;
       ctx.fillRect(0, 0, w, h);
     }
     ctx.restore();

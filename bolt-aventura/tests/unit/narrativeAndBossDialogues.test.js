@@ -5,7 +5,7 @@ import { BOSS_DEFS } from '../../src/gameplay/enemies/BossSystem.js';
 import { DialogueManager } from '../../src/narrative/DialogueManager.js';
 
 test('StoryData covers opening/finale cutscenes, all 7 world intros + FINAL, and intro/victory dialogues for all 8 bosses', () => {
-  assert.equal(CUTSCENES.opening.panels.length, 4);
+  assert.equal(CUTSCENES.opening.panels.length, 6); // rc46: abertura expandida (6 painéis sobre 4 imagens cutscene_opening_0..3)
   assert.equal(CUTSCENES.finale.panels.length, 3);
   for (const wid of ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'FINAL']) {
     assert.ok(WORLD_INTROS[wid]?.lines?.length >= 1, `Missing WORLD_INTROS for ${wid}`);

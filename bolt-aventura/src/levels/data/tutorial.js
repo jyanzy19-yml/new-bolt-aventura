@@ -1,90 +1,100 @@
 export const TUTORIAL_LEVEL = {
   world_id: 'W1',
   level_id: 'TUTORIAL',
-  title: 'Despertar — Treinamento com NEXO',
-  narrative_role: 'Contexto pós-Grande Colapso: BOLT desperta, conecta-se a NEXO e calibra movimento, salto duplo, Dash e combate.',
-  primary_objective: 'Conclua o percurso de calibração e acesse o Portal Temporal.',
-  secondary_objectives: ['Converse com o Robô Mensageiro (provisório)', 'Colete o Registro Oculto de Calibração e os Cristais Crono'],
-  mechanics_introduced: ['Movimento horizontal', 'Salto e Pulo Duplo', 'Dash (ADR-001)', 'Troca de armas e disparo', 'Escudo de Sobrecarga'],
-  mechanics_combined: ['Salto + Dash sobre vão', 'Combate contra sentinela'],
-  par_time_sec: 55,
-  bounds: { width: 2240, height: 600 },
+  title: 'Despertar — Treinamento Interativo com NEXO',
+  narrative_role: 'Após a abertura cinematográfica, BOLT calibra movimentação, salto, pulo duplo, obstáculos, combate e habilidades de NEXO em Cybercore.',
+  primary_objective: 'Conclua as 7 etapas de calibração com NEXO e acesse o Portal Temporal.',
+  secondary_objectives: ['Execute cada ação solicitada por NEXO', 'Colete os Cristais Crono e o Registro de Calibração'],
+  mechanics_introduced: [
+    'Etapa 1: Movimentação horizontal',
+    'Etapa 2: Pulo simples em desnível',
+    'Etapa 3: Pulo duplo sobre vão',
+    'Etapa 4: Obstáculos e Dash (ADR-001)',
+    'Etapa 5: Combate e troca de armas',
+    'Etapa 6: Habilidade Pulso Crono de NEXO',
+    'Etapa 7: Conclusão e abertura do Portal'
+  ],
+  mechanics_combined: ['Salto + Pulo Duplo', 'Desvio de laser + Dash', 'Pulso Crono NEXO + disparo'],
+  par_time_sec: 75,
+  bounds: { width: 3120, height: 600 },
   spawn: { x: 64, y: 400 },
   solids: [
-    { x: 0, y: 460, w: 540, h: 140 },
-    { x: 630, y: 460, w: 380, h: 140 },
-    { x: 1120, y: 430, w: 420, h: 170 },
-    { x: 1650, y: 460, w: 590, h: 140 },
+    { x: 0, y: 460, w: 560, h: 140 },
+    { x: 560, y: 385, w: 430, h: 215 },
+    { x: 990, y: 520, w: 175, h: 80 },
+    { x: 1165, y: 375, w: 755, h: 225 },
+    { x: 1920, y: 430, w: 1200, h: 170 },
     { x: 0, y: 0, w: 20, h: 600 },
-    { x: 2220, y: 0, w: 20, h: 600 }
+    { x: 3100, y: 0, w: 20, h: 600 }
   ],
   oneWay: [
-    { x: 280, y: 370, w: 140, h: 14 },
-    { x: 740, y: 350, w: 150, h: 14 },
-    { x: 1260, y: 315, w: 160, h: 14 }
+    { x: 640, y: 295, w: 140, h: 14 },
+    { x: 2060, y: 330, w: 160, h: 14 }
   ],
-  moving: [
-    { x: 1550, y: 390, w: 92, h: 16, rangeX: 0, rangeY: -70, speed: 1.5 }
-  ],
+  moving: [],
   specialPlatforms: [
-    { id: 'tut_conv_1', kind: 'conveyor', x: 1710, y: 448, w: 130, h: 14, surfaceSpeed: 95 }
+    { id: 'tut_bounce_safe', kind: 'bounce', x: 1035, y: 506, w: 84, h: 14, launchSpeed: 640 }
   ],
-  energyGates: [],
+  energyGates: [
+    { id: 'tut_gate_1', x: 435, y: 330, w: 20, h: 130, isTutorialControlled: true, isOpen: false },
+    { id: 'tut_gate_2', x: 855, y: 255, w: 20, h: 130, isTutorialControlled: true, isOpen: false },
+    { id: 'tut_gate_3', x: 1365, y: 245, w: 20, h: 130, isTutorialControlled: true, isOpen: false },
+    { id: 'tut_gate_4', x: 1900, y: 245, w: 20, h: 130, isTutorialControlled: true, isOpen: false },
+    { id: 'tut_gate_5', x: 2455, y: 300, w: 20, h: 130, isTutorialControlled: true, isOpen: false },
+    { id: 'tut_gate_6', x: 2865, y: 300, w: 20, h: 130, isTutorialControlled: true, isOpen: false }
+  ],
   lockedDoors: [],
   props: [
-    { kind: 'W1_server', x: 110, y: 380 },
-    { kind: 'W1_pylon', x: 455, y: 380 },
-    { kind: 'W1_server', x: 675, y: 380 },
-    { kind: 'W1_pylon', x: 1445, y: 350 },
-    { kind: 'W1_server', x: 1960, y: 380 }
+    { kind: 'W1_server', x: 120, y: 380 },
+    { kind: 'W1_pylon', x: 390, y: 380 },
+    { kind: 'W1_server', x: 770, y: 305 },
+    { kind: 'W1_pylon', x: 1290, y: 295 },
+    { kind: 'W1_server', x: 1960, y: 350 },
+    { kind: 'W1_pylon', x: 2790, y: 350 },
+    { kind: 'W1_server', x: 2945, y: 350 }
   ],
   hazards: [
-    { x: 540, y: 540, w: 90, h: 60, kind: 'plasma', damage: 20 },
-    { x: 1010, y: 540, w: 110, h: 60, kind: 'plasma', damage: 20 }
+    { x: 1555, y: 255, w: 18, h: 120, kind: 'pulse_laser', period: 3.2, activeDuration: 1.1, offset: 0.2, damage: 15 }
   ],
   enemies: [
-    { id: 'tut_target_1', archetypeId: 'w1_patrol_bot', x: 1240, y: 385, patrolWidth: 110 },
-    { id: 'tut_drone_1', archetypeId: 'w1_hover_drone', x: 1860, y: 320, patrolWidth: 120 }
+    { id: 'tut_target_1', archetypeId: 'w1_patrol_bot', x: 2260, y: 388, patrolWidth: 120 }
   ],
   checkpoints: [
-    { id: 'CP_TUT_1', x: 1150, y: 376 }
+    { id: 'CP_TUT_1', x: 1935, y: 376 }
   ],
-  npcs: [
-    {
-      id: 'npc_tut_messenger',
-      name: 'Robô Mensageiro (Provisório)',
-      x: 190,
-      y: 416,
-      status: 'PROVISIONAL',
-      lines: [
-        'Sistemas de BOLT detectados! Use A/D ou os botões direcionais para se mover e ESPAÇO/PULO para saltar.',
-        'Pressione PULO no ar para o Pulo Duplo e SHIFT/DASH para cruzar o vão à frente com segurança.',
-        'Atire com J/TIRO e alterne entre Pistola Crono, Tríplice Prisma e Laser Nexo com Q/ARMA. Colete o Escudo azul na plataforma superior!'
-      ]
-    }
-  ],
+  npcs: [],
   items: [
-    { id: 'tut_c1', kind: 'crystal', x: 565, y: 390, value: 1 },
-    { id: 'tut_c2', kind: 'crystal', x: 595, y: 378, value: 1 },
-    { id: 'tut_c3', kind: 'crystal', x: 1045, y: 375, value: 1 },
-    { id: 'tut_c4', kind: 'crystal', x: 1080, y: 365, value: 1 },
-    { id: 'tut_shield', kind: 'shield', x: 340, y: 336 },
-    { id: 'item_tut_heal', kind: 'heal', x: 1320, y: 280, amount: 35 }
+    { id: 'tut_c1', kind: 'crystal', x: 240, y: 420, value: 1 },
+    { id: 'tut_c2', kind: 'crystal', x: 695, y: 260, value: 1 },
+    { id: 'tut_c3', kind: 'crystal', x: 1030, y: 315, value: 1 },
+    { id: 'tut_c4', kind: 'crystal', x: 1080, y: 295, value: 1 },
+    { id: 'tut_c5', kind: 'crystal', x: 1130, y: 315, value: 1 },
+    { id: 'tut_shield', kind: 'shield', x: 1650, y: 340 },
+    { id: 'item_tut_heal', kind: 'heal', x: 2130, y: 295, amount: 35 },
+    { id: 'tut_c6', kind: 'crystal', x: 2680, y: 390, value: 1 }
   ],
   secrets: [
     {
       id: 'SEC_TUT_1',
       name: 'Registro de Calibração NEXO',
-      lore: 'Log inicial de NEXO (provisório): conexão sincronizada com a unidade BOLT após o Grande Colapso. Sete sinais de fragmento detectados.',
-      x: 800,
-      y: 315
+      lore: 'Log inicial de NEXO: conexão sincronizada com a unidade BOLT após o Grande Colapso. Sete sinais de fragmento detectados.',
+      x: 2810,
+      y: 390
     }
   ],
   events: ['tutorial_complete'],
   audio: { world: 'W1', isBoss: false },
   visual_theme: 'W1',
-  goalPortal: { x: 2100, y: 392, unlocked: true },
+  goalPortal: { x: 3010, y: 362, unlocked: false },
   boss: null,
-  completion_criteria: 'Alcançar o portal de saída no final do setor de calibração.',
-  qa_criteria: ['Validar movimento', 'Validar pulo duplo', 'Validar Dash', 'Validar disparo e troca de armas', 'Validar checkpoint, escudo e interação NPC']
+  completion_criteria: 'Cumprir as 7 etapas do tutorial interativo e atravessar o Portal Temporal.',
+  qa_criteria: [
+    'Etapa 1: Movimentação exigida',
+    'Etapa 2: Pulo exigido',
+    'Etapa 3: Pulo Duplo exigido',
+    'Etapa 4: Obstáculo + Dash exigidos',
+    'Etapa 5: Combate exigido',
+    'Etapa 6: Habilidade NEXO exigida',
+    'Etapa 7: Conclusão e salvamento'
+  ]
 };

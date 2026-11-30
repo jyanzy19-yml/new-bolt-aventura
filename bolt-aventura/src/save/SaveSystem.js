@@ -84,6 +84,18 @@ export class SaveSystem {
     await this._deleteRaw(`${key}_backup`);
   }
 
+  async getActiveSlotId() {
+    const raw = await this._readRaw(SAVE_KEYS.ACTIVE_SLOT);
+    const n = Number(raw);
+    return n === 2 || n === 3 ? n : 1;
+  }
+
+  async setActiveSlotId(slotId) {
+    const safe = Number(slotId) === 2 ? 2 : (Number(slotId) === 3 ? 3 : 1);
+    await this._writeRaw(SAVE_KEYS.ACTIVE_SLOT, String(safe));
+    return safe;
+  }
+
   async _tryParseAndValidate(key, validateFn, migrateFn) {
     const raw = await this._readRaw(key);
     if (!raw) return { ok: false, reason: 'not_found', warnings: [] };
@@ -220,5 +232,16 @@ export class SaveSystem {
 
 export const SAVE_KEYS = Object.freeze({
   CAMPAIGN: PRIMARY_KEY,
-  CAMPAIGN_BACKUP: BACKUP_KEY
+  CAMPAIGN_BACKUP: BACKUP_KEY,
+  SLOT_1: PRIMARY_KEY,
+  SLOT_2: 'campaign_progress_slot_2',
+  SLOT_3: 'campaign_progress_slot_3',
+  ACTIVE_SLOT: 'active_save_slot'
 });
+
+export function getSlotSaveKey(slotId = 1) {
+  const n = Number(slotId);
+  if (n === 2) return SAVE_KEYS.SLOT_2;
+  if (n === 3) return SAVE_KEYS.SLOT_3;
+  return SAVE_KEYS.SLOT_1;
+}

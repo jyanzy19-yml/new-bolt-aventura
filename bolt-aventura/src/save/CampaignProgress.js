@@ -1,7 +1,7 @@
-import { CAMPAIGN_ID, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID } from '../core/constants.js';
+import { CAMPAIGN_ID, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID, SAVE_SLOT_IDS, WORLD_IDS } from '../core/constants.js';
 import { BALANCE_CONFIG } from '../config/BalanceConfig.js';
 import { COSMETICS } from '../gameplay/player/Cosmetics.js';
-import { SAVE_KEYS } from './SaveSystem.js';
+import { getSlotSaveKey } from './SaveSystem.js';
 
 const RANK_PRIORITY = { B: 1, A: 2, S: 3 };
 
@@ -22,6 +22,23 @@ export function createDefaultCampaignProgress() {
     unlocked_cosmetics: ['bolt_original'],
     selected_cosmetic: 'bolt_original',
     narrative_flags: {},
+    completed_missions: [],
+    solved_puzzles: [],
+    world_states: {},
+    upgrades: {},
+    upgrade_components: 0,
+    selected_nexo_ability: 'emp_pulse',
+    unlocked_collections: [],
+    met_npcs: [],
+    discovered_creatures: [],
+    discovered_stories: [],
+    mastery_trials_completed: [],
+    opened_chests: [],
+    energized_relays: [],
+    slot_id: 1,
+    playtime_sec: 0,
+    last_saved_at: null,
+    recently_unlocked_cosmetics: [],
     tutorial_completed: false,
     intro_seen: false,
     architect_defeated: false
@@ -74,36 +91,129 @@ export class CampaignProgress {
   constructor(saveSystem, levelOrderProvider) {
     this.saveSystem = saveSystem;
     this.getLevelOrder = levelOrderProvider;
+    this.activeSlotId = 1;
     this.state = createDefaultCampaignProgress();
     this.lastLoadMeta = { source: 'default', recovered: false, warnings: [] };
   }
 
-  async load() {
+  async setActiveSlot(slotId) {
+    const safe = Number(slotId) === 2 ? 2 : (Number(slotId) === 3 ? 3 : 1);
+    this.activeSlotId = safe;
+    if (this.saveSystem?.setActiveSlotId) {
+      await this.saveSystem.setActiveSlotId(safe);
+    }
+    return safe;
+  }
+
+  async load(slotId = null) {
+    const resolvedSlot = slotId !== null
+      ? (Number(slotId) === 2 ? 2 : (Number(slotId) === 3 ? 3 : 1))
+      : (this.saveSystem?.getActiveSlotId ? await this.saveSystem.getActiveSlotId() : this.activeSlotId);
+    this.activeSlotId = resolvedSlot;
+    const key = getSlotSaveKey(this.activeSlotId);
     const validIds = new Set(this.getLevelOrder());
-    const result = await this.saveSystem.load(SAVE_KEYS.CAMPAIGN, {
+    const result = await this.saveSystem.load(key, {
       validateFn: (d) => validateCampaignProgress(d, validIds),
       migrateFn: migrateCampaignProgress,
-      defaultFactory: createDefaultCampaignProgress
+      defaultFactory: () => ({ ...createDefaultCampaignProgress(), slot_id: this.activeSlotId })
     });
-    this.state = this._sanitize(result.data, validIds);
-    this.lastLoadMeta = { source: result.source, recovered: result.recovered, warnings: result.warnings };
+    this.state = this._sanitize({ ...result.data, slot_id: this.activeSlotId }, validIds);
+    this.lastLoadMeta = { source: result.source, recovered: result.recovered, warnings: result.warnings, slotId: this.activeSlotId };
     return this.state;
+  }
+
+  async loadSlot(slotId) {
+    await this.setActiveSlot(slotId);
+    return this.load(this.activeSlotId);
   }
 
   async persist() {
     const validIds = new Set(this.getLevelOrder());
+    this.state.slot_id = this.activeSlotId;
+    this.state.last_saved_at = new Date().toISOString();
     this.state = this._sanitize(this.state, validIds);
+    if (this.saveSystem?.setActiveSlotId) {
+      await this.saveSystem.setActiveSlotId(this.activeSlotId);
+    }
     return this.saveSystem.save(
-      SAVE_KEYS.CAMPAIGN,
+      getSlotSaveKey(this.activeSlotId),
       this.state,
       (d) => validateCampaignProgress(d, validIds)
     );
   }
 
-  async resetNewGame() {
-    this.state = createDefaultCampaignProgress();
+  async resetNewGame(slotId = null) {
+    if (slotId !== null) {
+      await this.setActiveSlot(slotId);
+    }
+    this.state = { ...createDefaultCampaignProgress(), slot_id: this.activeSlotId };
     await this.persist();
     return this.state;
+  }
+
+  async getAllSlotSummaries() {
+    const validIds = new Set(this.getLevelOrder());
+    const totalLevels = Math.max(1, validIds.size);
+    const summaries = [];
+    for (const sid of SAVE_SLOT_IDS) {
+      const key = getSlotSaveKey(sid);
+      const res = await this.saveSystem.load(key, {
+        validateFn: (d) => validateCampaignProgress(d, validIds),
+        migrateFn: migrateCampaignProgress,
+        defaultFactory: () => ({ ...createDefaultCampaignProgress(), slot_id: sid })
+      });
+      const st = this._sanitize({ ...res.data, slot_id: sid }, validIds);
+      const occupied = (
+        res.source !== 'default' && (
+          st.intro_seen ||
+          st.tutorial_completed ||
+          st.completed_level_ids.length > 0 ||
+          st.active_checkpoint_id !== null
+        )
+      );
+      const worldsCompleted = WORLD_IDS.filter((wid) => st.completed_level_ids.includes(`${wid}-L6`)).length;
+      const status = !occupied ? 'empty' : (st.architect_defeated ? 'completed' : 'in_progress');
+      const curWorld = (st.current_level_id || 'W1-L1').startsWith('W')
+        ? st.current_level_id.split('-')[0]
+        : (st.current_level_id === FINAL_BOSS_LEVEL_ID ? 'FINAL' : 'W1');
+      summaries.push({
+        slotId: sid,
+        label: `SLOT 0${sid}`,
+        status,
+        occupied,
+        recovered: Boolean(res.recovered),
+        skinId: st.selected_cosmetic || 'bolt_original',
+        currentWorldId: curWorld,
+        currentLevelId: st.current_level_id,
+        worldsCompleted,
+        fragmentsCount: st.fragments.length,
+        crystals: st.chrono_crystals || 0,
+        playtimeSec: Math.round(st.playtime_sec || 0),
+        lastSavedAt: st.last_saved_at || null,
+        completionPct: occupied ? Math.min(100, Math.round((st.completed_level_ids.length / totalLevels) * 100)) : 0
+      });
+    }
+    return summaries;
+  }
+
+  addPlaytime(dtSec) {
+    if (dtSec > 0 && Number.isFinite(dtSec)) {
+      this.state.playtime_sec = (this.state.playtime_sec || 0) + dtSec;
+    }
+  }
+
+  async deleteSlot(slotId) {
+    const target = Number(slotId) === 2 ? 2 : (Number(slotId) === 3 ? 3 : 1);
+    const key = getSlotSaveKey(target);
+    await this.saveSystem.clear(key);
+    if (this.activeSlotId === target) {
+      this.state = { ...createDefaultCampaignProgress(), slot_id: target };
+    }
+    return target;
+  }
+
+  clearRecentlyUnlockedCosmetics() {
+    this.state.recently_unlocked_cosmetics = [];
   }
 
   hasSavedCampaign() {
@@ -113,6 +223,45 @@ export class CampaignProgress {
       this.state.completed_level_ids.length > 0 ||
       this.state.active_checkpoint_id !== null
     );
+  }
+
+  isWorldUnlocked(worldId, qaUnlockAll = false) {
+    if (qaUnlockAll) return true;
+    if (!worldId) return false;
+    if (worldId === 'W1') return true;
+    const order = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'];
+    const frags = ['FRAG_ORIGEM', 'FRAG_MEMORIA', 'FRAG_VERDADE', 'FRAG_MEDO', 'FRAG_LUZ', 'FRAG_ILUSAO', 'FRAG_EQUILIBRIO'];
+    const idx = order.indexOf(worldId);
+    if (idx <= 0) return idx === 0;
+    const prevWorld = order[idx - 1];
+    const hasPrevFrag = this.state.fragments.includes(frags[idx - 1]);
+    const hasPrevBossClear = this.state.completed_level_ids.includes(`${prevWorld}-L6`);
+    const anyUnlockedInWorld = this.state.unlocked_level_ids.some((id) => id.startsWith(`${worldId}-`));
+    return Boolean(hasPrevFrag || hasPrevBossClear || anyUnlockedInWorld);
+  }
+
+  recordTutorialStep(stepId) {
+    if (!stepId) return;
+    if (!Array.isArray(this.state.narrative_flags.tutorial_steps_done)) {
+      this.state.narrative_flags.tutorial_steps_done = [];
+    }
+    if (!this.state.narrative_flags.tutorial_steps_done.includes(stepId)) {
+      this.state.narrative_flags.tutorial_steps_done.push(stepId);
+    }
+  }
+
+  markTutorialCompleted() {
+    this.state.tutorial_completed = true;
+    this.state.intro_seen = true;
+    if (!this.state.completed_level_ids.includes(TUTORIAL_LEVEL_ID)) {
+      this.state.completed_level_ids.push(TUTORIAL_LEVEL_ID);
+    }
+    if (!this.state.unlocked_level_ids.includes('W1-L1')) {
+      this.state.unlocked_level_ids.push('W1-L1');
+    }
+    if (this.state.current_level_id === TUTORIAL_LEVEL_ID) {
+      this.state.current_level_id = 'W1-L1';
+    }
   }
 
   isLevelUnlocked(levelId, qaUnlockAll = false) {
@@ -167,6 +316,159 @@ export class CampaignProgress {
     return false;
   }
 
+  selectNexoAbility(abilityId) {
+    const valid = ['emp_pulse', 'phase_shield', 'chrono_overcharge'];
+    if (!valid.includes(abilityId)) return false;
+    this.state.selected_nexo_ability = abilityId;
+    return true;
+  }
+
+  cycleNexoAbility() {
+    const order = ['emp_pulse', 'phase_shield', 'chrono_overcharge'];
+    const idx = Math.max(0, order.indexOf(this.state.selected_nexo_ability));
+    const next = order[(idx + 1) % order.length];
+    this.state.selected_nexo_ability = next;
+    return next;
+  }
+
+  recordNpcMet(npcName) {
+    if (npcName && !this.state.met_npcs.includes(npcName)) {
+      this.state.met_npcs.push(npcName);
+    }
+  }
+
+  recordCreatureDiscovered(kind) {
+    if (kind && !this.state.discovered_creatures.includes(kind)) {
+      this.state.discovered_creatures.push(kind);
+    }
+  }
+
+  recordHiddenStory(storyId, crystals = 0) {
+    if (!storyId) return false;
+    const isNew = !this.state.discovered_stories.includes(storyId);
+    if (isNew) {
+      this.state.discovered_stories.push(storyId);
+      if (crystals > 0) this.addCrystals(crystals);
+    }
+    return isNew;
+  }
+
+  recordMasteryTrial(levelId, crystals = 0) {
+    if (!levelId) return false;
+    const isNew = !this.state.mastery_trials_completed.includes(levelId);
+    if (isNew) {
+      this.state.mastery_trials_completed.push(levelId);
+      if (crystals > 0) this.addCrystals(crystals);
+    }
+    return isNew;
+  }
+
+  recordChestOpened(chestId, crystals = 0) {
+    if (!chestId) return false;
+    const isNew = !this.state.opened_chests.includes(chestId);
+    if (isNew) {
+      this.state.opened_chests.push(chestId);
+      if (crystals > 0) this.addCrystals(crystals);
+    }
+    return isNew;
+  }
+
+  recordRelayEnergized(relayId, crystals = 0) {
+    if (!relayId) return false;
+    const isNew = !this.state.energized_relays.includes(relayId);
+    if (isNew) {
+      this.state.energized_relays.push(relayId);
+      if (crystals > 0) this.addCrystals(crystals);
+    }
+    return isNew;
+  }
+
+  computeCompletionBreakdown() {
+    const st = this.state;
+    const mainLevelsCleared = st.completed_level_ids.filter((id) => /^W[1-7]-L[1-6]$/.test(id)).length;
+    const sRanks = Object.values(st.level_ranks || {}).filter((r) => r === 'S').length;
+    const fragments = st.fragments.length;
+    const chests = (st.opened_chests || []).length;
+    const stories = (st.discovered_stories || []).length;
+    const puzzles = (st.solved_puzzles || []).length;
+    const missions = (st.completed_missions || []).length;
+    const bestiary = (st.discovered_enemies || []).length;
+    const overallPct = Math.min(100, Math.round((
+      (mainLevelsCleared / 42) * 45 +
+      (fragments / 7) * 20 +
+      (Math.min(35, chests) / 35) * 10 +
+      (Math.min(14, stories) / 14) * 10 +
+      (Math.min(7, puzzles) / 7) * 7.5 +
+      (Math.min(14, missions) / 14) * 7.5
+    )));
+    return {
+      mainLevelsCleared,
+      totalMainLevels: 42,
+      sRanks,
+      fragments,
+      chests,
+      totalChests: 35,
+      stories,
+      totalStories: 14,
+      puzzles,
+      totalPuzzles: 7,
+      missions,
+      totalMissions: 14,
+      bestiary,
+      totalBestiary: 56,
+      overallPct,
+      eternitySkinUnlocked: st.unlocked_cosmetics.includes('skin_legendary_eternity')
+    };
+  }
+
+  recordPuzzleSolved(puzzleId, worldId, reward = null) {
+    if (!puzzleId) return false;
+    const isNew = !this.state.solved_puzzles.includes(puzzleId);
+    if (isNew) {
+      this.state.solved_puzzles.push(puzzleId);
+      if (worldId && this.state.world_states[worldId] !== 'restored') {
+        this.state.world_states[worldId] = 'stabilizing';
+      }
+      if (reward?.crystals) this.addCrystals(reward.crystals);
+      if (reward?.components) {
+        this.state.upgrade_components = (this.state.upgrade_components || 0) + reward.components;
+      }
+      if (reward?.lore) {
+        this.state.memory_archive[puzzleId] = {
+          name: `Puzzle Resolvido (${worldId || ''})`,
+          lore: reward.lore
+        };
+      }
+    }
+    return isNew;
+  }
+
+  completeMission(missionId, reward = null) {
+    if (!missionId || this.state.completed_missions.includes(missionId)) return false;
+    this.state.completed_missions.push(missionId);
+    if (reward?.crystals) this.addCrystals(reward.crystals);
+    if (reward?.components) {
+      this.state.upgrade_components = (this.state.upgrade_components || 0) + reward.components;
+    }
+    if (reward?.collectionId && !this.state.unlocked_collections.includes(reward.collectionId)) {
+      this.state.unlocked_collections.push(reward.collectionId);
+    }
+    return true;
+  }
+
+  purchaseUpgrade(upgradeId, cost, maxLevel = 4) {
+    if (!upgradeId || !cost) return false;
+    const curLvl = Number(this.state.upgrades[upgradeId]) || 0;
+    if (curLvl >= maxLevel) return false;
+    const crystals = Number(this.state.chrono_crystals) || 0;
+    const comps = Number(this.state.upgrade_components) || 0;
+    if (crystals < (cost.crystals || 0) || comps < (cost.components || 0)) return false;
+    this.state.chrono_crystals = crystals - (cost.crystals || 0);
+    this.state.upgrade_components = comps - (cost.components || 0);
+    this.state.upgrades[upgradeId] = curLvl + 1;
+    return true;
+  }
+
   completeLevel(levelId, { worldId = null, grantedFragment = null, rank = 'A' } = {}) {
     if (!this.state.completed_level_ids.includes(levelId)) {
       this.state.completed_level_ids.push(levelId);
@@ -181,11 +483,17 @@ export class CampaignProgress {
     if (grantedFragment && !this.state.fragments.includes(grantedFragment)) {
       this.state.fragments.push(grantedFragment);
     }
+    if (worldId && (grantedFragment || levelId.endsWith('-L6'))) {
+      this.state.world_states[worldId] = 'restored';
+    }
 
     if (worldId && levelId.endsWith('-L6')) {
       const skin = COSMETICS.find((c) => c.worldId === worldId);
       if (skin && !this.state.unlocked_cosmetics.includes(skin.id)) {
         this.state.unlocked_cosmetics.push(skin.id);
+        if (!this.state.recently_unlocked_cosmetics.includes(skin.id)) {
+          this.state.recently_unlocked_cosmetics.push(skin.id);
+        }
       }
     }
 
@@ -197,6 +505,9 @@ export class CampaignProgress {
       this.state.architect_defeated = true;
       if (!this.state.unlocked_cosmetics.includes('skin_legendary_eternity')) {
         this.state.unlocked_cosmetics.push('skin_legendary_eternity');
+        if (!this.state.recently_unlocked_cosmetics.includes('skin_legendary_eternity')) {
+          this.state.recently_unlocked_cosmetics.push('skin_legendary_eternity');
+        }
       }
     }
 
@@ -223,6 +534,24 @@ export class CampaignProgress {
     clean.chrono_crystals = Math.max(0, Number(clean.chrono_crystals) || 0);
     clean.level_ranks = clean.level_ranks && typeof clean.level_ranks === 'object' ? clean.level_ranks : {};
     clean.memory_archive = clean.memory_archive && typeof clean.memory_archive === 'object' ? clean.memory_archive : {};
+    clean.completed_missions = [...new Set(clean.completed_missions || [])];
+    clean.solved_puzzles = [...new Set(clean.solved_puzzles || [])];
+    clean.unlocked_collections = [...new Set(clean.unlocked_collections || [])];
+    clean.met_npcs = [...new Set(clean.met_npcs || [])];
+    clean.discovered_creatures = [...new Set(clean.discovered_creatures || [])];
+    clean.discovered_stories = [...new Set(clean.discovered_stories || [])];
+    clean.mastery_trials_completed = [...new Set(clean.mastery_trials_completed || [])];
+    clean.opened_chests = [...new Set(clean.opened_chests || [])];
+    clean.energized_relays = [...new Set(clean.energized_relays || [])];
+    clean.recently_unlocked_cosmetics = [...new Set(clean.recently_unlocked_cosmetics || [])];
+    clean.playtime_sec = Math.max(0, Number(clean.playtime_sec) || 0);
+    clean.slot_id = Number(clean.slot_id) === 2 ? 2 : (Number(clean.slot_id) === 3 ? 3 : 1);
+    clean.world_states = clean.world_states && typeof clean.world_states === 'object' ? clean.world_states : {};
+    clean.upgrades = clean.upgrades && typeof clean.upgrades === 'object' ? clean.upgrades : {};
+    clean.upgrade_components = Math.max(0, Number(clean.upgrade_components) || 0);
+    if (!['emp_pulse', 'phase_shield', 'chrono_overcharge'].includes(clean.selected_nexo_ability)) {
+      clean.selected_nexo_ability = 'emp_pulse';
+    }
     clean.unlocked_cosmetics = [...new Set(['bolt_original', ...clean.unlocked_cosmetics])];
     if (!clean.unlocked_cosmetics.includes(clean.selected_cosmetic)) {
       clean.selected_cosmetic = 'bolt_original';

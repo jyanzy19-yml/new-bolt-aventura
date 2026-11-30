@@ -1,10 +1,9 @@
-# Documento de Continuidade Técnica — `1.0.0-rc29`
+# Documento de Continuidade Técnica — `1.0.0-rc46`
 
-- **Base:** `bolt-aventura-v1.0-rc27.zip` (arte aprovada W3–W7/final + cutscenes) sobre as fases redesenhadas e provadas alcançáveis (rc20).
-- **Estado verificado:** 55 módulos ES · 44 fases · 37 testes (19 arquivos) · validador exit 0 · `npm run smoke` OK · `audit_assets.py` 0 erros.
-- **Regras invioláveis:** Dash é canon (ADR-001) e a física do `BalanceConfig` não muda; fases `world1..7.js` são geradas (`npm run levels`); sem afirmações de Android/60 FPS sem medição real.
-- **Próximos passos (ordem):**
-  1. ~~P1-A playbot~~ ✔ feito em rc28 (`npm run playbot`, `docs/BALANCE_REPORT.md`). Próximo: decidir, com playtest humano, se os pares sugeridos e os offsets `phasing` de W4/W6 serão ajustados no `level-blueprint.json`.
-  2. Decidir o tamanho visual dos chefes (ver `docs/LIMITATIONS.md` item 5).
-  3. `npm run build` + `npm run preview` e repetir o smoke contra `dist/`.
-  4. Playtest humano e medição em Android seguindo `docs/ANDROID_VALIDATION_PROTOCOL.md`.
+- **Estado atual:** `1.0.0-rc46` — 93 módulos ES em `src/` (128 módulos somando `tests/`), 44 fases (Tutorial + 42 fases evoluídas nos 7 mundos + Confronto Final), 35 arquivos de teste, 54 PNGs + 38 WAVs verificados.
+- **Validações aprovadas na RC46:** `validate_project.py` (0 erros) · `audit_assets.py` (0 erros, 0 avisos) · `audit_architecture.py` (DAG estrito entre 15 domínios, 0 imports mortos, 0 órfãos, paridade `FALLBACK_MANIFEST`).
+- **Regras invioláveis:** Dash é canon (ADR-001); escopo fechado em 7 universos + 42 fases + Arquiteto Temporal (sem pós-campanha nem 8º mundo); Android exclusivo paisagem touch; sem afirmações de FPS/Android sem medição real.
+- **Próximos passos em máquina local (ordem):**
+  1. Rodar `npm install && npm test && npm run build && npm run smoke` em ambiente com Node 18+ e Playwright.
+  2. Executar `npx cap add android && npx cap sync android && npx cap open android` para compilar APK debug.
+  3. Realizar playtest humano e coleta de telemetria em aparelho Android físico seguindo `docs/ANDROID_VALIDATION_PROTOCOL.md`.

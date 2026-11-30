@@ -17,6 +17,13 @@ import { comfortableGap, checkLevelReachability } from '../src/levels/LevelReach
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BP = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/level-blueprint.json'), 'utf8'));
 const DRY = process.argv.includes('--dry');
+const FORCE_LEGACY = process.argv.includes('--force-legacy-h620');
+if (!DRY && !FORCE_LEGACY) {
+  console.warn('[BOLT Level Architect Guard] As 42 fases atuais (src/levels/data/world1..7.js) utilizam a arquitetura evoluída H=880 (rotas diagonais, torres, câmaras subterrâneas, 70 segredos e arenas multi-nível).');
+  console.warn('Para evitar sobrescrita acidental com o molde legado H=620, nenhuma fase foi modificada.');
+  console.warn('Use `--dry` para inspeção ou passe explicitamente `--force-legacy-h620` apenas se desejar regredir ao molde antigo.');
+  process.exit(0);
+}
 const H = 620;
 const GY_MIN = 340;
 const GY_MAX = 500;

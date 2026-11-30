@@ -16,7 +16,7 @@ function createMem() {
 test('Full end-to-end campaign progression: Tutorial -> 42 levels -> 7 Fragments -> Unlock & Defeat Architect -> Save/Reload', async () => {
   assert.equal(CAMPAIGN_WORLDS.length, 7);
   assert.equal(ALL_LEVELS.length, 44);
-  assert.equal(Object.keys(ENEMY_ARCHETYPES).length, 35);
+  assert.equal(Object.keys(ENEMY_ARCHETYPES).length, 56);
   assert.equal(Object.keys(BOSS_DEFS).length, 8);
   assert.equal(COSMETICS.length, 9);
 

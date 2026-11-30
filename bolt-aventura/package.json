@@ -1,7 +1,7 @@
 {
   "name": "bolt-aventura",
-  "version": "1.0.0-rc29",
-  "description": "BOLT · AVENTURA — Release 1.0 RC (Pixel Art 32-bit): 9 skins oficiais pixeladas 1:1 (528x576 RGBA, 48x64/frame), 3 camadas parallax, 38 WAVs e 42 fases.",
+  "version": "1.0.0-rc46",
+  "description": "BOLT · AVENTURA — Release 1.0 RC46: Spritesheets Expandidas & Animações Fluidas (BOLT 20 Quadros x 9 Skins com Corrida 6-Frames, Wall Slide, Wall Jump, Decel e Land; Todas as 56 Famílias de Inimigos com 8 Quadros: Idle 2-Frames, Walk 3-Frames, Telegraph, Attack e Hurt).",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
@@ -20,9 +20,10 @@
     "smoke:quick": "node scripts/smoke.mjs --quick",
     "audit:assets": "python3 scripts/audit_assets.py",
     "inventory": "node scripts/gen_inventory.mjs",
-    "verify": "npm test && python3 scripts/validate_project.py && python3 scripts/audit_assets.py && node scripts/gen_inventory.mjs --check && node scripts/smoke.mjs --quick",
+    "verify": "npm test && python3 scripts/validate_project.py && python3 scripts/audit_assets.py && python3 scripts/audit_architecture.py && node scripts/gen_inventory.mjs --check && node scripts/smoke.mjs --quick",
     "playbot": "node scripts/playbot.mjs",
-    "playbot:report": "node scripts/playbot.mjs --md=docs/BALANCE_REPORT.md --json=playbot-out/report.json"
+    "playbot:report": "node scripts/playbot.mjs --md=docs/BALANCE_REPORT.md --json=playbot-out/report.json",
+    "audit:arch": "python3 scripts/audit_architecture.py"
   },
   "devDependencies": {
     "vite": "^6.0.0",

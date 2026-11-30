@@ -4,13 +4,16 @@ export const DEFAULT_SETTINGS = Object.freeze({
   masterVolume: 0.75,
   musicVolume: 0.55,
   sfxVolume: 0.85,
+  voiceVolume: 0.80,
   muted: false,
   touchScale: 1.0,
   touchOpacity: 0.64,
   forceShowTouch: false,
   leftHandedTouch: false,
+  touchCustomLayout: null,
   hapticsEnabled: true,
   adaptiveQuality: true,
+  graphicsQuality: 'high',
   maxDpr: 2,
   showPerfHud: false,
   qaUnlockAllLevels: false
@@ -18,7 +21,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 
 export class SettingsStore {
   constructor() {
-    this.values = { ...DEFAULT_SETTINGS };
+    this.values = { ...DEFAULT_SETTINGS, touchCustomLayout: null };
   }
 
   load() {
@@ -44,5 +47,9 @@ export class SettingsStore {
       }
     } catch (_) {}
     return this.values;
+  }
+
+  reset() {
+    return this.update({ ...DEFAULT_SETTINGS, touchCustomLayout: null });
   }
 }

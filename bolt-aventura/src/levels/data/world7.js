@@ -1,4 +1,3 @@
-// Mundo 7: Natal / Nova York Futurista — Equilíbrio (6 fases individualizadas com mecânica assinatura: Superfícies Congeladas de Baixo Atrito e Síntese dos Mundos)
 export const WORLD_7_LEVELS = [
   {
     "world_id": "W7",
@@ -19,150 +18,301 @@ export const WORLD_7_LEVELS = [
       "Troca Tática de Arsenal",
       "Superfícies Congeladas de Baixo Atrito e Síntese dos Mundos"
     ],
-    "par_time_sec": 75,
+    "par_time_sec": 110,
     "bounds": {
-      "width": 3715,
-      "height": 620
+      "width": 6167,
+      "height": 880
     },
     "spawn": {
       "x": 64,
-      "y": 410
+      "y": 470
     },
     "solids": [
       {
         "x": 0,
-        "y": 460,
+        "y": 520,
         "w": 440,
-        "h": 160
+        "h": 360
       },
       {
         "x": 440,
-        "y": 410,
-        "w": 195,
+        "y": 670,
+        "w": 180,
         "h": 210
       },
       {
-        "x": 635,
-        "y": 363,
-        "w": 151,
-        "h": 257
+        "x": 620,
+        "y": 589,
+        "w": 159,
+        "h": 291
       },
       {
-        "x": 786,
-        "y": 354,
-        "w": 215,
-        "h": 266
+        "x": 924,
+        "y": 508,
+        "w": 168,
+        "h": 372
       },
       {
-        "x": 1001,
-        "y": 354,
-        "w": 873,
-        "h": 266
+        "x": 1268,
+        "y": 449,
+        "w": 178,
+        "h": 431
       },
       {
-        "x": 2177,
-        "y": 354,
-        "w": 262,
-        "h": 266
+        "x": 1446,
+        "y": 449,
+        "w": 1006,
+        "h": 431
       },
       {
-        "x": 2439,
-        "y": 354,
-        "w": 656,
-        "h": 266
+        "x": 2452,
+        "y": 449,
+        "w": 331,
+        "h": 431
       },
       {
-        "x": 3095,
-        "y": 354,
-        "w": 600,
-        "h": 266
+        "x": 3033,
+        "y": 449,
+        "w": 355,
+        "h": 431
+      },
+      {
+        "x": 3498,
+        "y": 529,
+        "w": 175,
+        "h": 351
+      },
+      {
+        "x": 3788,
+        "y": 603,
+        "w": 158,
+        "h": 277
+      },
+      {
+        "x": 4045,
+        "y": 687,
+        "w": 183,
+        "h": 193
+      },
+      {
+        "x": 4228,
+        "y": 687,
+        "w": 410,
+        "h": 193
+      },
+      {
+        "x": 4777,
+        "y": 562,
+        "w": 250,
+        "h": 318
+      },
+      {
+        "x": 5027,
+        "y": 562,
+        "w": 480,
+        "h": 318
+      },
+      {
+        "x": 5507,
+        "y": 562,
+        "w": 640,
+        "h": 318
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 3695,
+        "x": 6147,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       }
     ],
     "oneWay": [
       {
-        "x": 1091,
-        "y": 269,
-        "w": 130,
+        "x": 934,
+        "y": 412,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 1241,
-        "y": 184,
-        "w": 130,
+        "x": 1278,
+        "y": 353,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 1441,
-        "y": 184,
-        "w": 160,
+        "x": 1531,
+        "y": 357,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1676,
+        "y": 265,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1821,
+        "y": 173,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2025,
+        "y": 173,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 2819,
+        "y": 309,
+        "w": 195,
+        "h": 14
+      },
+      {
+        "x": 4278,
+        "y": 582,
+        "w": 150,
+        "h": 14
+      },
+      {
+        "x": 5072,
+        "y": 457,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 5282,
+        "y": 357,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 5082,
+        "y": 257,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 5287,
+        "y": 257,
+        "w": 170,
         "h": 14
       }
     ],
-    "moving": [
-      {
-        "x": 1936,
-        "y": 346,
-        "w": 96,
-        "h": 16,
-        "rangeX": 83,
-        "rangeY": -24,
-        "speed": 1.28
-      }
-    ],
+    "moving": [],
     "specialPlatforms": [
       {
-        "id": "sp_W7_L1_ice_1",
-        "kind": "ice",
-        "x": 2559,
-        "y": 344,
-        "w": 408,
-        "h": 10,
-        "frictionScale": 0.24
+        "id": "sp_W7_L1_bounce_1",
+        "kind": "bounce",
+        "x": 2707,
+        "y": 435,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 695
+      },
+      {
+        "id": "sp_W7_L1_bounce_2",
+        "kind": "bounce",
+        "x": 4562,
+        "y": 673,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
     "energyGates": [],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 1321,
-        "y": 338,
-        "w": 56,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 1491,
-        "y": 338,
-        "w": 56,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 1874,
-        "y": 556,
-        "w": 303,
+        "x": 779,
+        "y": 816,
+        "w": 145,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
       },
       {
-        "x": 3037,
-        "y": 338,
+        "x": 1092,
+        "y": 816,
+        "w": 176,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 1800,
+        "y": 433,
+        "w": 59,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2020,
+        "y": 433,
+        "w": 57,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2230,
+        "y": 433,
         "w": 54,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2783,
+        "y": 816,
+        "w": 250,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3388,
+        "y": 816,
+        "w": 110,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3673,
+        "y": 816,
+        "w": 115,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3946,
+        "y": 816,
+        "w": 99,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4638,
+        "y": 816,
+        "w": 139,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5242,
+        "y": 546,
+        "w": 56,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -172,40 +322,87 @@ export const WORLD_7_LEVELS = [
       {
         "id": "en_W7_L1_1",
         "archetypeId": "w7_cryo_trooper",
-        "x": 1803,
-        "y": 314,
-        "patrolWidth": 100
+        "x": 3300,
+        "y": 409,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L1_2",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 1062,
-        "y": 306,
-        "patrolWidth": 130
+        "archetypeId": "w7_cryo_trooper",
+        "x": 2399,
+        "y": 409,
+        "patrolWidth": 110
       },
       {
         "id": "en_W7_L1_3",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 1579,
+        "y": 401,
+        "patrolWidth": 130
+      },
+      {
+        "id": "en_W7_L1_4",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 5147,
+        "y": 514,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L1_5",
         "archetypeId": "w7_cryo_trooper",
-        "x": 725,
-        "y": 323,
-        "patrolWidth": 81
+        "x": 4532,
+        "y": 647,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L1_6",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 4330,
+        "y": 639,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L1_7",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 3109,
+        "y": 401,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L1_8",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 5415,
+        "y": 522,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L1_9",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 2730,
+        "y": 409,
+        "patrolWidth": 180
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W7_L1_1",
-        "x": 877,
-        "y": 300
+        "x": 1340,
+        "y": 395
       },
       {
         "id": "CP_W7_L1_2",
-        "x": 2291,
-        "y": 300
+        "x": 2600,
+        "y": 395
       },
       {
         "id": "CP_W7_L1_3",
-        "x": 2507,
-        "y": 300
+        "x": 4120,
+        "y": 633
+      },
+      {
+        "id": "CP_W7_L1_4",
+        "x": 4885,
+        "y": 508
       }
     ],
     "npcs": [
@@ -213,7 +410,7 @@ export const WORLD_7_LEVELS = [
         "id": "npc_w7_l1",
         "name": "Guia da Aurora (Provisório)",
         "x": 215,
-        "y": 416,
+        "y": 476,
         "status": "PROVISIONAL",
         "lines": [
           "As plataformas cobertas de gelo têm menor atrito — antecipe suas freadas e use o Dash para estabilizar!",
@@ -225,128 +422,288 @@ export const WORLD_7_LEVELS = [
       {
         "id": "cryst_W7_L1_1",
         "kind": "crystal",
-        "x": 538,
-        "y": 362,
+        "x": 635,
+        "y": 545,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_2",
         "kind": "crystal",
-        "x": 711,
-        "y": 315,
+        "x": 764,
+        "y": 545,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_3",
         "kind": "crystal",
-        "x": 894,
-        "y": 306,
+        "x": 939,
+        "y": 464,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_4",
         "kind": "crystal",
-        "x": 1156,
-        "y": 229,
+        "x": 1077,
+        "y": 464,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_5",
         "kind": "crystal",
-        "x": 1306,
-        "y": 144,
+        "x": 1000,
+        "y": 374,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_6",
         "kind": "crystal",
-        "x": 1461,
-        "y": 144,
+        "x": 1283,
+        "y": 405,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_7",
         "kind": "crystal",
-        "x": 1521,
-        "y": 120,
+        "x": 1431,
+        "y": 405,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_8",
         "kind": "crystal",
-        "x": 1581,
-        "y": 144,
+        "x": 1344,
+        "y": 315,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_9",
         "kind": "crystal",
-        "x": 1944,
-        "y": 254,
+        "x": 1599,
+        "y": 317,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_10",
         "kind": "crystal",
-        "x": 1998,
-        "y": 231,
+        "x": 1744,
+        "y": 225,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_11",
         "kind": "crystal",
-        "x": 2053,
-        "y": 231,
+        "x": 1889,
+        "y": 133,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_12",
         "kind": "crystal",
-        "x": 2107,
-        "y": 254,
+        "x": 2045,
+        "y": 133,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_13",
         "kind": "crystal",
-        "x": 2579,
-        "y": 292,
+        "x": 2108,
+        "y": 109,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_14",
         "kind": "crystal",
-        "x": 2702,
-        "y": 273,
+        "x": 2170,
+        "y": 133,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_15",
         "kind": "crystal",
-        "x": 2824,
-        "y": 273,
+        "x": 2849,
+        "y": 267,
         "value": 1
       },
       {
         "id": "cryst_W7_L1_16",
         "kind": "crystal",
-        "x": 2947,
-        "y": 292,
+        "x": 2916,
+        "y": 249,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_17",
+        "kind": "crystal",
+        "x": 2984,
+        "y": 267,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_18",
+        "kind": "crystal",
+        "x": 3378,
+        "y": 413,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_19",
+        "kind": "crystal",
+        "x": 3443,
+        "y": 385,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_20",
+        "kind": "crystal",
+        "x": 3508,
+        "y": 413,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_21",
+        "kind": "crystal",
+        "x": 3663,
+        "y": 493,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_22",
+        "kind": "crystal",
+        "x": 3730,
+        "y": 465,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_23",
+        "kind": "crystal",
+        "x": 3798,
+        "y": 493,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_24",
+        "kind": "crystal",
+        "x": 3936,
+        "y": 567,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_25",
+        "kind": "crystal",
+        "x": 3996,
+        "y": 539,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_26",
+        "kind": "crystal",
+        "x": 4055,
+        "y": 567,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_27",
+        "kind": "crystal",
+        "x": 4323,
+        "y": 546,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_28",
+        "kind": "crystal",
+        "x": 4373,
+        "y": 546,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_29",
+        "kind": "crystal",
+        "x": 5096,
+        "y": 419,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_30",
+        "kind": "crystal",
+        "x": 5213,
+        "y": 419,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_31",
+        "kind": "crystal",
+        "x": 5306,
+        "y": 319,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_32",
+        "kind": "crystal",
+        "x": 5423,
+        "y": 319,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_33",
+        "kind": "crystal",
+        "x": 5106,
+        "y": 219,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_34",
+        "kind": "crystal",
+        "x": 5233,
+        "y": 219,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_35",
+        "kind": "crystal",
+        "x": 5312,
+        "y": 219,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_36",
+        "kind": "crystal",
+        "x": 5372,
+        "y": 201,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L1_37",
+        "kind": "crystal",
+        "x": 5432,
+        "y": 219,
         "value": 1
       },
       {
         "id": "item_W7_L1_heal_2",
         "kind": "heal",
-        "x": 997,
-        "y": 320,
+        "x": 1435,
+        "y": 415,
         "amount": 35
       },
       {
-        "id": "item_W7_L1_heal_x",
+        "id": "item_W7_L1_heal_2",
         "kind": "heal",
-        "x": 2411,
-        "y": 320,
+        "x": 2695,
+        "y": 415,
         "amount": 35
+      },
+      {
+        "id": "item_W7_L1_heal_3",
+        "kind": "heal",
+        "x": 4215,
+        "y": 653,
+        "amount": 35
+      },
+      {
+        "id": "shield_W7_L1_bonus",
+        "kind": "shield",
+        "x": 1320,
+        "y": 315
       }
     ],
     "secrets": [
@@ -354,8 +711,15 @@ export const WORLD_7_LEVELS = [
         "id": "SEC_W7_L1",
         "name": "Registro de Natal / Nova York Futurista #1",
         "lore": "Registro Equilíbrio #1 (provisório): Neve e luzes festivas resistem nos arranha-céus suspensos da Estação Aurora.",
-        "x": 1521,
-        "y": 140
+        "x": 2107,
+        "y": 129
+      },
+      {
+        "id": "SEC_W7_L1_2",
+        "name": "Telemetria da Aurora Boreal (W7-L1)",
+        "lore": "Registro da estação orbital: o equilíbrio entre os sete universos depende da convergência simultânea dos fragmentos.",
+        "x": 5170,
+        "y": 213
       }
     ],
     "events": [
@@ -367,8 +731,8 @@ export const WORLD_7_LEVELS = [
     },
     "visual_theme": "W7",
     "goalPortal": {
-      "x": 3575,
-      "y": 286,
+      "x": 6027,
+      "y": 494,
       "unlocked": true
     },
     "boss": null,
@@ -382,57 +746,82 @@ export const WORLD_7_LEVELS = [
       {
         "kind": "W7_tree",
         "x": 120,
-        "y": 380
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 342,
-        "y": 380
-      },
-      {
-        "kind": "W7_tree",
-        "x": 2483,
-        "y": 274
-      },
-      {
-        "kind": "W7_tree",
-        "x": 1066,
-        "y": 274
-      },
-      {
-        "kind": "W7_tree",
-        "x": 2241,
-        "y": 274
-      },
-      {
-        "kind": "W7_tree",
-        "x": 2741,
-        "y": 274
-      },
-      {
-        "kind": "W7_tree",
-        "x": 696,
-        "y": 283
+        "x": 340,
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 1798,
-        "y": 274
+        "x": 1372,
+        "y": 369
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 2354,
+        "y": 369
       },
       {
         "kind": "W7_tree",
-        "x": 2932,
-        "y": 274
+        "x": 2595,
+        "y": 369
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 5261,
+        "y": 482
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4129,
+        "y": 607
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 5108,
+        "y": 482
       },
       {
         "kind": "W7_tree",
-        "x": 910,
-        "y": 274
+        "x": 1497,
+        "y": 369
       },
       {
         "kind": "W7_tree",
-        "x": 2368,
-        "y": 274
+        "x": 3307,
+        "y": 369
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4823,
+        "y": 482
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4337,
+        "y": 607
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 3191,
+        "y": 369
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4552,
+        "y": 607
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4940,
+        "y": 482
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 3062,
+        "y": 369
       }
     ]
   },
@@ -455,183 +844,333 @@ export const WORLD_7_LEVELS = [
       "Troca Tática de Arsenal",
       "Superfícies Congeladas de Baixo Atrito e Síntese dos Mundos"
     ],
-    "par_time_sec": 90,
+    "par_time_sec": 130,
     "bounds": {
-      "width": 4654,
-      "height": 620
+      "width": 7327,
+      "height": 880
     },
     "spawn": {
       "x": 64,
-      "y": 410
+      "y": 470
     },
     "solids": [
       {
         "x": 0,
-        "y": 460,
+        "y": 520,
         "w": 440,
-        "h": 160
+        "h": 360
       },
       {
         "x": 440,
-        "y": 417,
-        "w": 213,
-        "h": 203
+        "y": 670,
+        "w": 180,
+        "h": 210
       },
       {
-        "x": 653,
-        "y": 363,
-        "w": 162,
-        "h": 257
+        "x": 620,
+        "y": 600,
+        "w": 180,
+        "h": 280
       },
       {
-        "x": 1145,
-        "y": 363,
-        "w": 282,
-        "h": 257
+        "x": 968,
+        "y": 522,
+        "w": 189,
+        "h": 358
       },
       {
-        "x": 1427,
-        "y": 363,
-        "w": 619,
-        "h": 257
+        "x": 1330,
+        "y": 447,
+        "w": 176,
+        "h": 433
       },
       {
-        "x": 2399,
-        "y": 363,
-        "w": 235,
-        "h": 257
+        "x": 1506,
+        "y": 447,
+        "w": 990,
+        "h": 433
       },
       {
-        "x": 2634,
-        "y": 363,
-        "w": 893,
-        "h": 257
+        "x": 2888,
+        "y": 447,
+        "w": 262,
+        "h": 433
       },
       {
-        "x": 3527,
-        "y": 363,
-        "w": 507,
-        "h": 257
+        "x": 3150,
+        "y": 447,
+        "w": 310,
+        "h": 433
       },
       {
-        "x": 4034,
-        "y": 363,
-        "w": 600,
-        "h": 257
+        "x": 3710,
+        "y": 447,
+        "w": 291,
+        "h": 433
+      },
+      {
+        "x": 4001,
+        "y": 447,
+        "w": 503,
+        "h": 433
+      },
+      {
+        "x": 4610,
+        "y": 530,
+        "w": 195,
+        "h": 350
+      },
+      {
+        "x": 4936,
+        "y": 611,
+        "w": 165,
+        "h": 269
+      },
+      {
+        "x": 5233,
+        "y": 686,
+        "w": 199,
+        "h": 194
+      },
+      {
+        "x": 5432,
+        "y": 686,
+        "w": 387,
+        "h": 194
+      },
+      {
+        "x": 5937,
+        "y": 561,
+        "w": 250,
+        "h": 319
+      },
+      {
+        "x": 6187,
+        "y": 561,
+        "w": 480,
+        "h": 319
+      },
+      {
+        "x": 6667,
+        "y": 561,
+        "w": 640,
+        "h": 319
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 4634,
+        "x": 7307,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       }
     ],
     "oneWay": [
       {
-        "x": 2724,
-        "y": 278,
-        "w": 130,
+        "x": 978,
+        "y": 426,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 2874,
-        "y": 193,
-        "w": 130,
+        "x": 1340,
+        "y": 351,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 3074,
-        "y": 193,
-        "w": 160,
+        "x": 1591,
+        "y": 355,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1736,
+        "y": 263,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1881,
+        "y": 171,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2085,
+        "y": 171,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 3496,
+        "y": 307,
+        "w": 195,
+        "h": 14
+      },
+      {
+        "x": 5482,
+        "y": 581,
+        "w": 150,
+        "h": 14
+      },
+      {
+        "x": 6232,
+        "y": 456,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 6442,
+        "y": 356,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 6242,
+        "y": 256,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 6447,
+        "y": 256,
+        "w": 170,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 877,
-        "y": 355,
-        "w": 96,
+        "x": 2558,
+        "y": 437,
+        "w": 98,
         "h": 16,
-        "rangeX": 110,
+        "rangeX": 170,
         "rangeY": 0,
-        "speed": 1.34
-      },
-      {
-        "x": 2108,
-        "y": 355,
-        "w": 96,
-        "h": 16,
-        "rangeX": 133,
-        "rangeY": 0,
-        "speed": 1.34
+        "speed": 1.36
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W7_L2_ice_1",
-        "kind": "ice",
-        "x": 1547,
-        "y": 353,
-        "w": 380,
-        "h": 10,
-        "frictionScale": 0.24
+        "id": "sp_W7_L2_bounce_1",
+        "kind": "bounce",
+        "x": 3384,
+        "y": 433,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 695
+      },
+      {
+        "id": "sp_W7_L2_bounce_2",
+        "kind": "bounce",
+        "x": 5743,
+        "y": 672,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
     "energyGates": [
       {
-        "x": 3756,
-        "y": 251,
+        "x": 4291,
+        "y": 335,
         "w": 22,
         "h": 112,
         "period": 3.8,
-        "openDuration": 1.95,
-        "offset": 0.89
+        "openDuration": 2.0,
+        "offset": 0.47
       }
     ],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 815,
-        "y": 556,
-        "w": 330,
+        "x": 800,
+        "y": 816,
+        "w": 168,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
       },
       {
-        "x": 1997,
-        "y": 347,
-        "w": 54,
+        "x": 1157,
+        "y": 816,
+        "w": 173,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 1837,
+        "y": 431,
+        "w": 68,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 2046,
-        "y": 556,
-        "w": 353,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 24
-      },
-      {
-        "x": 2946,
-        "y": 347,
-        "w": 77,
+        "x": 2056,
+        "y": 431,
+        "w": 59,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 3158,
-        "y": 347,
-        "w": 77,
+        "x": 2496,
+        "y": 816,
+        "w": 392,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3460,
+        "y": 816,
+        "w": 250,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4504,
+        "y": 816,
+        "w": 106,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4805,
+        "y": 816,
+        "w": 131,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5101,
+        "y": 816,
+        "w": 132,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5819,
+        "y": 816,
+        "w": 118,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6402,
+        "y": 545,
+        "w": 56,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -640,74 +1179,114 @@ export const WORLD_7_LEVELS = [
     "enemies": [
       {
         "id": "en_W7_L2_1",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 2522,
-        "y": 323,
-        "patrolWidth": 165
+        "archetypeId": "w7_aurora_drone",
+        "x": 2378,
+        "y": 319,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L2_2",
         "archetypeId": "w7_aurora_drone",
-        "x": 1488,
-        "y": 233,
+        "x": 5878,
+        "y": 558,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L2_3",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 752,
-        "y": 323,
-        "patrolWidth": 92
-      },
-      {
-        "id": "en_W7_L2_4",
         "archetypeId": "w7_aurora_drone",
-        "x": 2223,
-        "y": 233,
+        "x": 3585,
+        "y": 319,
         "patrolWidth": 180
       },
       {
+        "id": "en_W7_L2_4",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 4406,
+        "y": 407,
+        "patrolWidth": 150
+      },
+      {
         "id": "en_W7_L2_5",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 3455,
-        "y": 315,
-        "patrolWidth": 100
+        "archetypeId": "w7_aurora_drone",
+        "x": 3380,
+        "y": 319,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L2_6",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 3875,
-        "y": 315,
-        "patrolWidth": 150
+        "archetypeId": "w7_cryo_trooper",
+        "x": 1582,
+        "y": 407,
+        "patrolWidth": 130
       },
       {
         "id": "en_W7_L2_7",
         "archetypeId": "w7_aurora_drone",
-        "x": 980,
-        "y": 233,
+        "x": 4870,
+        "y": 402,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L2_8",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 5618,
+        "y": 646,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L2_9",
+        "archetypeId": "w7_aurora_drone",
+        "x": 5167,
+        "y": 483,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L2_10",
+        "archetypeId": "w7_aurora_drone",
+        "x": 2692,
+        "y": 319,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L2_11",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 6466,
+        "y": 513,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L2_12",
+        "archetypeId": "w7_aurora_drone",
+        "x": 884,
+        "y": 472,
         "patrolWidth": 180
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W7_L2_1",
-        "x": 1269,
-        "y": 309
+        "x": 1401,
+        "y": 393
       },
       {
         "id": "CP_W7_L2_2",
-        "x": 1720,
-        "y": 309
+        "x": 3002,
+        "y": 393
       },
       {
         "id": "CP_W7_L2_3",
-        "x": 2712,
-        "y": 309
+        "x": 3838,
+        "y": 393
       },
       {
         "id": "CP_W7_L2_4",
-        "x": 3595,
-        "y": 309
+        "x": 5316,
+        "y": 632
+      },
+      {
+        "id": "CP_W7_L2_5",
+        "x": 6045,
+        "y": 507
       }
     ],
     "npcs": [],
@@ -715,169 +1294,330 @@ export const WORLD_7_LEVELS = [
       {
         "id": "cryst_W7_L2_1",
         "kind": "crystal",
-        "x": 547,
-        "y": 369,
+        "x": 635,
+        "y": 556,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_2",
         "kind": "crystal",
-        "x": 734,
-        "y": 315,
+        "x": 785,
+        "y": 556,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_3",
         "kind": "crystal",
-        "x": 885,
-        "y": 263,
+        "x": 983,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_4",
         "kind": "crystal",
-        "x": 948,
-        "y": 240,
+        "x": 1142,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_5",
         "kind": "crystal",
-        "x": 1012,
-        "y": 240,
+        "x": 1044,
+        "y": 388,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_6",
         "kind": "crystal",
-        "x": 1075,
-        "y": 263,
+        "x": 1345,
+        "y": 403,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_7",
         "kind": "crystal",
-        "x": 1567,
-        "y": 301,
+        "x": 1491,
+        "y": 403,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_8",
         "kind": "crystal",
-        "x": 1680,
-        "y": 282,
+        "x": 1406,
+        "y": 313,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_9",
         "kind": "crystal",
-        "x": 1794,
-        "y": 282,
+        "x": 1659,
+        "y": 315,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_10",
         "kind": "crystal",
-        "x": 1907,
-        "y": 301,
+        "x": 1804,
+        "y": 223,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_11",
         "kind": "crystal",
-        "x": 2116,
-        "y": 263,
+        "x": 1949,
+        "y": 131,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_12",
         "kind": "crystal",
-        "x": 2187,
-        "y": 240,
+        "x": 2105,
+        "y": 131,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_13",
         "kind": "crystal",
-        "x": 2258,
-        "y": 240,
+        "x": 2168,
+        "y": 107,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_14",
         "kind": "crystal",
-        "x": 2329,
-        "y": 263,
+        "x": 2230,
+        "y": 131,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_15",
         "kind": "crystal",
-        "x": 2789,
-        "y": 238,
+        "x": 2566,
+        "y": 343,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_16",
         "kind": "crystal",
-        "x": 2939,
-        "y": 153,
+        "x": 2650,
+        "y": 320,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_17",
         "kind": "crystal",
-        "x": 3094,
-        "y": 153,
+        "x": 2734,
+        "y": 320,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_18",
         "kind": "crystal",
-        "x": 3154,
-        "y": 129,
+        "x": 2818,
+        "y": 343,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_19",
         "kind": "crystal",
-        "x": 3214,
-        "y": 153,
+        "x": 3526,
+        "y": 265,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_20",
         "kind": "crystal",
-        "x": 3676,
-        "y": 323,
+        "x": 3594,
+        "y": 247,
         "value": 1
       },
       {
         "id": "cryst_W7_L2_21",
         "kind": "crystal",
-        "x": 3836,
-        "y": 323,
+        "x": 3661,
+        "y": 265,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_22",
+        "kind": "crystal",
+        "x": 4211,
+        "y": 407,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_23",
+        "kind": "crystal",
+        "x": 4371,
+        "y": 407,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_24",
+        "kind": "crystal",
+        "x": 4494,
+        "y": 411,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_25",
+        "kind": "crystal",
+        "x": 4557,
+        "y": 383,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_26",
+        "kind": "crystal",
+        "x": 4620,
+        "y": 411,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_27",
+        "kind": "crystal",
+        "x": 4795,
+        "y": 494,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_28",
+        "kind": "crystal",
+        "x": 4870,
+        "y": 466,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_29",
+        "kind": "crystal",
+        "x": 4946,
+        "y": 494,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_30",
+        "kind": "crystal",
+        "x": 5091,
+        "y": 575,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_31",
+        "kind": "crystal",
+        "x": 5167,
+        "y": 547,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_32",
+        "kind": "crystal",
+        "x": 5243,
+        "y": 575,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_33",
+        "kind": "crystal",
+        "x": 5527,
+        "y": 545,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_34",
+        "kind": "crystal",
+        "x": 5577,
+        "y": 545,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_35",
+        "kind": "crystal",
+        "x": 6256,
+        "y": 418,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_36",
+        "kind": "crystal",
+        "x": 6373,
+        "y": 418,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_37",
+        "kind": "crystal",
+        "x": 6466,
+        "y": 318,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_38",
+        "kind": "crystal",
+        "x": 6583,
+        "y": 318,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_39",
+        "kind": "crystal",
+        "x": 6266,
+        "y": 218,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_40",
+        "kind": "crystal",
+        "x": 6393,
+        "y": 218,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_41",
+        "kind": "crystal",
+        "x": 6472,
+        "y": 218,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_42",
+        "kind": "crystal",
+        "x": 6532,
+        "y": 200,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L2_43",
+        "kind": "crystal",
+        "x": 6592,
+        "y": 218,
         "value": 1
       },
       {
         "id": "item_W7_L2_heal_2",
         "kind": "heal",
-        "x": 1389,
-        "y": 329,
+        "x": 1496,
+        "y": 413,
         "amount": 35
       },
       {
-        "id": "item_W7_L2_heal_x",
+        "id": "item_W7_L2_heal_2",
         "kind": "heal",
-        "x": 1840,
-        "y": 329,
+        "x": 3097,
+        "y": 413,
+        "amount": 35
+      },
+      {
+        "id": "item_W7_L2_heal_3",
+        "kind": "heal",
+        "x": 3933,
+        "y": 413,
         "amount": 35
       },
       {
         "id": "shield_W7_L2",
         "kind": "shield",
-        "x": 2784,
-        "y": 238
+        "x": 1801,
+        "y": 223
       }
     ],
     "secrets": [
@@ -885,8 +1625,15 @@ export const WORLD_7_LEVELS = [
         "id": "SEC_W7_L2",
         "name": "Registro de Natal / Nova York Futurista #2",
         "lore": "Registro Equilíbrio #2 (provisório): Superfícies geladas ampliam o deslize — use pulos curtos e Dash para controlar paradas.",
-        "x": 3154,
-        "y": 149
+        "x": 2167,
+        "y": 127
+      },
+      {
+        "id": "SEC_W7_L2_2",
+        "name": "Telemetria da Aurora Boreal (W7-L2)",
+        "lore": "Registro da estação orbital: o equilíbrio entre os sete universos depende da convergência simultânea dos fragmentos.",
+        "x": 6330,
+        "y": 212
       }
     ],
     "events": [
@@ -898,8 +1645,8 @@ export const WORLD_7_LEVELS = [
     },
     "visual_theme": "W7",
     "goalPortal": {
-      "x": 4514,
-      "y": 295,
+      "x": 7187,
+      "y": 493,
       "unlocked": true
     },
     "boss": null,
@@ -913,67 +1660,97 @@ export const WORLD_7_LEVELS = [
       {
         "kind": "W7_tree",
         "x": 120,
-        "y": 380
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 342,
-        "y": 380
+        "x": 340,
+        "y": 440
       },
       {
         "kind": "W7_tree",
-        "x": 1283,
-        "y": 283
+        "x": 6093,
+        "y": 481
       },
       {
         "kind": "W7_tree",
-        "x": 2720,
-        "y": 283
+        "x": 5496,
+        "y": 606
       },
       {
         "kind": "W7_tree",
-        "x": 2540,
-        "y": 283
-      },
-      {
-        "kind": "W7_tree",
-        "x": 3961,
-        "y": 283
+        "x": 3864,
+        "y": 367
       },
       {
         "kind": "W7_lamp",
-        "x": 3582,
-        "y": 283
-      },
-      {
-        "kind": "W7_lamp",
-        "x": 722,
-        "y": 283
-      },
-      {
-        "kind": "W7_lamp",
-        "x": 1823,
-        "y": 283
+        "x": 1441,
+        "y": 367
       },
       {
         "kind": "W7_tree",
-        "x": 3454,
-        "y": 283
+        "x": 3018,
+        "y": 367
       },
       {
         "kind": "W7_tree",
-        "x": 3749,
-        "y": 283
-      },
-      {
-        "kind": "W7_tree",
-        "x": 1483,
-        "y": 283
+        "x": 5324,
+        "y": 606
       },
       {
         "kind": "W7_lamp",
-        "x": 1633,
-        "y": 283
+        "x": 6413,
+        "y": 481
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4244,
+        "y": 367
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 3300,
+        "y": 367
+      },
+      {
+        "kind": "W7_tree",
+        "x": 5744,
+        "y": 606
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4398,
+        "y": 367
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 1587,
+        "y": 367
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4034,
+        "y": 367
+      },
+      {
+        "kind": "W7_tree",
+        "x": 6569,
+        "y": 481
+      },
+      {
+        "kind": "W7_tree",
+        "x": 6243,
+        "y": 481
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 3179,
+        "y": 367
+      },
+      {
+        "kind": "W7_tree",
+        "x": 5978,
+        "y": 481
       }
     ]
   },
@@ -996,308 +1773,542 @@ export const WORLD_7_LEVELS = [
       "Troca Tática de Arsenal",
       "Superfícies Congeladas de Baixo Atrito e Síntese dos Mundos"
     ],
-    "par_time_sec": 95,
+    "par_time_sec": 150,
     "bounds": {
-      "width": 4976,
-      "height": 620
+      "width": 8589,
+      "height": 880
     },
     "spawn": {
       "x": 64,
-      "y": 410
+      "y": 470
     },
     "solids": [
       {
         "x": 0,
-        "y": 460,
+        "y": 520,
         "w": 440,
-        "h": 160
+        "h": 360
       },
       {
         "x": 440,
-        "y": 411,
-        "w": 188,
-        "h": 209
+        "y": 670,
+        "w": 180,
+        "h": 210
       },
       {
-        "x": 628,
-        "y": 371,
-        "w": 168,
-        "h": 249
+        "x": 620,
+        "y": 610,
+        "w": 183,
+        "h": 270
       },
       {
-        "x": 796,
-        "y": 371,
-        "w": 554,
-        "h": 249
+        "x": 968,
+        "y": 529,
+        "w": 157,
+        "h": 351
       },
       {
-        "x": 1350,
-        "y": 371,
-        "w": 820,
-        "h": 249
+        "x": 1265,
+        "y": 456,
+        "w": 170,
+        "h": 424
       },
       {
-        "x": 2493,
-        "y": 371,
-        "w": 287,
-        "h": 249
+        "x": 1435,
+        "y": 456,
+        "w": 988,
+        "h": 424
       },
       {
-        "x": 2780,
-        "y": 371,
-        "w": 637,
-        "h": 249
+        "x": 2423,
+        "y": 456,
+        "w": 374,
+        "h": 424
       },
       {
-        "x": 3417,
-        "y": 448,
+        "x": 3047,
+        "y": 456,
+        "w": 289,
+        "h": 424
+      },
+      {
+        "x": 3336,
+        "y": 456,
+        "w": 740,
+        "h": 424
+      },
+      {
+        "x": 4076,
+        "y": 456,
+        "w": 490,
+        "h": 424
+      },
+      {
+        "x": 4892,
+        "y": 456,
+        "w": 285,
+        "h": 424
+      },
+      {
+        "x": 5293,
+        "y": 542,
+        "w": 178,
+        "h": 338
+      },
+      {
+        "x": 5600,
+        "y": 611,
         "w": 204,
-        "h": 172
+        "h": 269
       },
       {
-        "x": 3621,
-        "y": 486,
-        "w": 166,
-        "h": 134
+        "x": 5920,
+        "y": 684,
+        "w": 190,
+        "h": 196
       },
       {
-        "x": 4102,
-        "y": 486,
-        "w": 254,
-        "h": 134
+        "x": 6110,
+        "y": 684,
+        "w": 398,
+        "h": 196
       },
       {
-        "x": 4356,
-        "y": 486,
-        "w": 600,
-        "h": 134
+        "x": 6639,
+        "y": 559,
+        "w": 250,
+        "h": 321
+      },
+      {
+        "x": 6889,
+        "y": 560,
+        "w": 480,
+        "h": 320
+      },
+      {
+        "x": 7369,
+        "y": 560,
+        "w": 560,
+        "h": 320
+      },
+      {
+        "x": 7929,
+        "y": 560,
+        "w": 640,
+        "h": 320
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 4956,
+        "x": 8569,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 4498,
+        "x": 8081,
         "y": 0,
         "w": 40,
-        "h": 356
+        "h": 430
       }
     ],
     "oneWay": [
       {
-        "x": 1440,
-        "y": 286,
-        "w": 130,
+        "x": 978,
+        "y": 433,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 1590,
-        "y": 201,
-        "w": 130,
+        "x": 1275,
+        "y": 360,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 1790,
-        "y": 201,
+        "x": 1520,
+        "y": 364,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1665,
+        "y": 272,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1810,
+        "y": 180,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2014,
+        "y": 180,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 2833,
+        "y": 316,
+        "w": 195,
+        "h": 14
+      },
+      {
+        "x": 3446,
+        "y": 348,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 3781,
+        "y": 348,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 3626,
+        "y": 252,
         "w": 160,
+        "h": 14
+      },
+      {
+        "x": 6160,
+        "y": 579,
+        "w": 150,
+        "h": 14
+      },
+      {
+        "x": 6934,
+        "y": 455,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 7144,
+        "y": 355,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 6944,
+        "y": 255,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 7149,
+        "y": 255,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 7439,
+        "y": 450,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 7679,
+        "y": 430,
+        "w": 170,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 2232,
-        "y": 363,
-        "w": 96,
+        "x": 4628,
+        "y": 446,
+        "w": 98,
         "h": 16,
-        "rangeX": 103,
-        "rangeY": 24,
-        "speed": 1.39
-      },
-      {
-        "x": 3849,
-        "y": 478,
-        "w": 96,
-        "h": 16,
-        "rangeX": 95,
-        "rangeY": -24,
-        "speed": 1.39
+        "rangeX": 104,
+        "rangeY": -20,
+        "speed": 1.4
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W7_L3_ice_1",
-        "kind": "ice",
-        "x": 2900,
-        "y": 361,
-        "w": 341,
-        "h": 10,
-        "frictionScale": 0.24
+        "id": "sp_W7_L3_bounce_1",
+        "kind": "bounce",
+        "x": 2721,
+        "y": 442,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 695
+      },
+      {
+        "id": "sp_W7_L3_bounce_2",
+        "kind": "bounce",
+        "x": 6432,
+        "y": 670,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
     "energyGates": [
       {
-        "x": 1032,
-        "y": 259,
+        "x": 4321,
+        "y": 344,
         "w": 22,
         "h": 112,
         "period": 3.8,
-        "openDuration": 1.95,
-        "offset": 1.7
+        "openDuration": 2.0,
+        "offset": 1.45
+      },
+      {
+        "x": 7644,
+        "y": 448,
+        "w": 22,
+        "h": 112,
+        "period": 3.8,
+        "openDuration": 2.0,
+        "offset": 0.4
       }
     ],
     "lockedDoors": [
       {
         "id": "DOOR_W7_L3",
         "keyId": "KEY_W7_L3",
-        "x": 4506,
-        "y": 356,
+        "x": 8089,
+        "y": 430,
         "w": 24,
         "h": 130
       }
     ],
     "hazards": [
       {
-        "x": 1625,
-        "y": 355,
-        "w": 58,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 1821,
-        "y": 355,
-        "w": 57,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2007,
-        "y": 355,
-        "w": 74,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2170,
-        "y": 556,
-        "w": 323,
+        "x": 803,
+        "y": 816,
+        "w": 165,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
       },
       {
-        "x": 3311,
-        "y": 355,
-        "w": 54,
+        "x": 1125,
+        "y": 816,
+        "w": 140,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 1782,
+        "y": 440,
+        "w": 60,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 3787,
-        "y": 556,
-        "w": 315,
+        "x": 1985,
+        "y": 440,
+        "w": 65,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2215,
+        "y": 440,
+        "w": 66,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2797,
+        "y": 816,
+        "w": 250,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
+      },
+      {
+        "x": 4566,
+        "y": 816,
+        "w": 326,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5177,
+        "y": 816,
+        "w": 116,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5471,
+        "y": 816,
+        "w": 129,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5804,
+        "y": 816,
+        "w": 116,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6508,
+        "y": 816,
+        "w": 131,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 7104,
+        "y": 544,
+        "w": 56,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
       }
     ],
     "enemies": [
       {
         "id": "en_W7_L3_1",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 2871,
-        "y": 331,
-        "patrolWidth": 70
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 3913,
+        "y": 408,
+        "patrolWidth": 150
       },
       {
         "id": "en_W7_L3_2",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 4268,
-        "y": 438,
+        "archetypeId": "w7_cryo_trooper",
+        "x": 6336,
+        "y": 644,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L3_3",
         "archetypeId": "w7_metro_striker",
-        "x": 2332,
-        "y": 241,
+        "x": 4729,
+        "y": 328,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L3_4",
-        "archetypeId": "w7_metro_striker",
-        "x": 3480,
-        "y": 318,
-        "patrolWidth": 180
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 4498,
+        "y": 408,
+        "patrolWidth": 150
       },
       {
         "id": "en_W7_L3_5",
-        "archetypeId": "w7_aurora_drone",
-        "x": 3945,
-        "y": 356,
-        "patrolWidth": 180
+        "archetypeId": "w7_cryo_trooper",
+        "x": 1545,
+        "y": 416,
+        "patrolWidth": 130
       },
       {
         "id": "en_W7_L3_6",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 2098,
-        "y": 323,
-        "patrolWidth": 100
+        "archetypeId": "w7_metro_striker",
+        "x": 886,
+        "y": 482,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L3_7",
         "archetypeId": "w7_cryo_trooper",
-        "x": 1250,
-        "y": 331,
-        "patrolWidth": 150
+        "x": 3413,
+        "y": 416,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L3_8",
         "archetypeId": "w7_cryo_trooper",
-        "x": 746,
-        "y": 331,
-        "patrolWidth": 98
+        "x": 6827,
+        "y": 519,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L3_9",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 2648,
-        "y": 323,
+        "archetypeId": "w7_cryo_trooper",
+        "x": 3154,
+        "y": 416,
         "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L3_10",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 7653,
+        "y": 520,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L3_11",
+        "archetypeId": "w7_metro_striker",
+        "x": 5235,
+        "y": 328,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L3_12",
+        "archetypeId": "w7_aurora_drone",
+        "x": 7444,
+        "y": 432,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L3_13",
+        "archetypeId": "w7_aurora_drone",
+        "x": 2922,
+        "y": 328,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L3_14",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 2307,
+        "y": 416,
+        "patrolWidth": 110
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W7_L3_1",
-        "x": 1056,
-        "y": 317
+        "x": 1333,
+        "y": 402
       },
       {
         "id": "CP_W7_L3_2",
-        "x": 1428,
-        "y": 317
+        "x": 2593,
+        "y": 402
       },
       {
         "id": "CP_W7_L3_3",
-        "x": 3082,
-        "y": 317
+        "x": 3689,
+        "y": 402
       },
       {
         "id": "CP_W7_L3_4",
-        "x": 3687,
-        "y": 432
+        "x": 5018,
+        "y": 402
+      },
+      {
+        "id": "CP_W7_L3_5",
+        "x": 5998,
+        "y": 630
+      },
+      {
+        "id": "CP_W7_L3_6",
+        "x": 7112,
+        "y": 506
       }
     ],
     "npcs": [
@@ -1305,7 +2316,7 @@ export const WORLD_7_LEVELS = [
         "id": "npc_w7_l3",
         "name": "Guia da Aurora (Provisório)",
         "x": 215,
-        "y": 416,
+        "y": 476,
         "status": "PROVISIONAL",
         "lines": [
           "Você está na metade de Natal / Nova York Futurista. O tema 'Equilíbrio' deste setor recompensa quem explora as rotas superiores.",
@@ -1317,184 +2328,393 @@ export const WORLD_7_LEVELS = [
       {
         "id": "cryst_W7_L3_1",
         "kind": "crystal",
-        "x": 534,
-        "y": 363,
+        "x": 635,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_2",
         "kind": "crystal",
-        "x": 712,
-        "y": 323,
+        "x": 788,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_3",
         "kind": "crystal",
-        "x": 952,
-        "y": 331,
+        "x": 983,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_4",
         "kind": "crystal",
-        "x": 1112,
-        "y": 331,
+        "x": 1110,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_5",
         "kind": "crystal",
-        "x": 1505,
-        "y": 246,
+        "x": 1044,
+        "y": 395,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_6",
         "kind": "crystal",
-        "x": 1655,
-        "y": 161,
+        "x": 1280,
+        "y": 412,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_7",
         "kind": "crystal",
-        "x": 1810,
-        "y": 161,
+        "x": 1420,
+        "y": 412,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_8",
         "kind": "crystal",
-        "x": 1870,
-        "y": 137,
+        "x": 1341,
+        "y": 322,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_9",
         "kind": "crystal",
-        "x": 1930,
-        "y": 161,
+        "x": 1588,
+        "y": 324,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_10",
         "kind": "crystal",
-        "x": 2240,
-        "y": 271,
+        "x": 1733,
+        "y": 232,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_11",
         "kind": "crystal",
-        "x": 2301,
-        "y": 248,
+        "x": 1878,
+        "y": 140,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_12",
         "kind": "crystal",
-        "x": 2362,
-        "y": 248,
+        "x": 2034,
+        "y": 140,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_13",
         "kind": "crystal",
-        "x": 2423,
-        "y": 271,
+        "x": 2096,
+        "y": 116,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_14",
         "kind": "crystal",
-        "x": 2920,
-        "y": 309,
+        "x": 2159,
+        "y": 140,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_15",
         "kind": "crystal",
-        "x": 3020,
-        "y": 290,
+        "x": 2863,
+        "y": 274,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_16",
         "kind": "crystal",
-        "x": 3121,
-        "y": 290,
+        "x": 2930,
+        "y": 256,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_17",
         "kind": "crystal",
-        "x": 3221,
-        "y": 309,
+        "x": 2998,
+        "y": 274,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_18",
         "kind": "crystal",
-        "x": 3519,
-        "y": 400,
+        "x": 3466,
+        "y": 306,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_19",
         "kind": "crystal",
-        "x": 3704,
-        "y": 438,
+        "x": 3534,
+        "y": 294,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_20",
         "kind": "crystal",
-        "x": 3857,
-        "y": 386,
+        "x": 3601,
+        "y": 306,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_21",
         "kind": "crystal",
-        "x": 3915,
-        "y": 363,
+        "x": 4241,
+        "y": 416,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_22",
         "kind": "crystal",
-        "x": 3974,
-        "y": 363,
+        "x": 4401,
+        "y": 416,
         "value": 1
       },
       {
         "id": "cryst_W7_L3_23",
         "kind": "crystal",
-        "x": 4032,
-        "y": 386,
+        "x": 4636,
+        "y": 352,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_24",
+        "kind": "crystal",
+        "x": 4698,
+        "y": 329,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_25",
+        "kind": "crystal",
+        "x": 4760,
+        "y": 329,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_26",
+        "kind": "crystal",
+        "x": 4822,
+        "y": 352,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_27",
+        "kind": "crystal",
+        "x": 5167,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_28",
+        "kind": "crystal",
+        "x": 5235,
+        "y": 392,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_29",
+        "kind": "crystal",
+        "x": 5303,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_30",
+        "kind": "crystal",
+        "x": 5461,
+        "y": 506,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_31",
+        "kind": "crystal",
+        "x": 5536,
+        "y": 478,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_32",
+        "kind": "crystal",
+        "x": 5610,
+        "y": 506,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_33",
+        "kind": "crystal",
+        "x": 5794,
+        "y": 575,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_34",
+        "kind": "crystal",
+        "x": 5862,
+        "y": 547,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_35",
+        "kind": "crystal",
+        "x": 5930,
+        "y": 575,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_36",
+        "kind": "crystal",
+        "x": 6205,
+        "y": 543,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_37",
+        "kind": "crystal",
+        "x": 6255,
+        "y": 543,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_38",
+        "kind": "crystal",
+        "x": 6958,
+        "y": 417,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_39",
+        "kind": "crystal",
+        "x": 7075,
+        "y": 417,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_40",
+        "kind": "crystal",
+        "x": 7168,
+        "y": 317,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_41",
+        "kind": "crystal",
+        "x": 7285,
+        "y": 317,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_42",
+        "kind": "crystal",
+        "x": 6968,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_43",
+        "kind": "crystal",
+        "x": 7095,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_44",
+        "kind": "crystal",
+        "x": 7174,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_45",
+        "kind": "crystal",
+        "x": 7234,
+        "y": 199,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_46",
+        "kind": "crystal",
+        "x": 7294,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_47",
+        "kind": "crystal",
+        "x": 7454,
+        "y": 412,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_48",
+        "kind": "crystal",
+        "x": 7524,
+        "y": 396,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_49",
+        "kind": "crystal",
+        "x": 7594,
+        "y": 412,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_50",
+        "kind": "crystal",
+        "x": 7574,
+        "y": 522,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L3_51",
+        "kind": "crystal",
+        "x": 7714,
+        "y": 522,
         "value": 1
       },
       {
         "id": "item_W7_L3_heal_5",
         "kind": "heal",
-        "x": 1176,
-        "y": 337,
+        "x": 1428,
+        "y": 422,
         "amount": 35
       },
       {
-        "id": "item_W7_L3_heal_x",
+        "id": "item_W7_L3_heal_2",
         "kind": "heal",
-        "x": 1548,
-        "y": 337,
+        "x": 2688,
+        "y": 422,
+        "amount": 35
+      },
+      {
+        "id": "item_W7_L3_heal_3",
+        "kind": "heal",
+        "x": 3784,
+        "y": 422,
         "amount": 35
       },
       {
         "id": "item_KEY_W7_L3",
         "kind": "key",
         "keyId": "KEY_W7_L3",
-        "x": 1650,
-        "y": 161
+        "x": 1875,
+        "y": 140
+      },
+      {
+        "id": "shield_W7_L3_bonus",
+        "kind": "shield",
+        "x": 1317,
+        "y": 322
       }
     ],
     "secrets": [
@@ -1502,8 +2722,15 @@ export const WORLD_7_LEVELS = [
         "id": "SEC_W7_L3",
         "name": "Registro de Natal / Nova York Futurista #3",
         "lore": "Registro Equilíbrio #3 (provisório): Todos os mecanismos encontrados na jornada convergem nos arranha-céus finais.",
-        "x": 1870,
-        "y": 157
+        "x": 2096,
+        "y": 136
+      },
+      {
+        "id": "SEC_W7_L3_2",
+        "name": "Telemetria da Aurora Boreal (W7-L3)",
+        "lore": "Registro da estação orbital: o equilíbrio entre os sete universos depende da convergência simultânea dos fragmentos.",
+        "x": 7764,
+        "y": 386
       }
     ],
     "events": [
@@ -1515,8 +2742,8 @@ export const WORLD_7_LEVELS = [
     },
     "visual_theme": "W7",
     "goalPortal": {
-      "x": 4836,
-      "y": 418,
+      "x": 8449,
+      "y": 492,
       "unlocked": true
     },
     "boss": null,
@@ -1530,77 +2757,117 @@ export const WORLD_7_LEVELS = [
       {
         "kind": "W7_tree",
         "x": 120,
-        "y": 380
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 342,
-        "y": 380
+        "x": 340,
+        "y": 440
       },
       {
         "kind": "W7_tree",
-        "x": 3527,
-        "y": 368
+        "x": 6181,
+        "y": 604
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 7455,
+        "y": 480
       },
       {
         "kind": "W7_tree",
-        "x": 2697,
-        "y": 291
+        "x": 7651,
+        "y": 480
       },
       {
         "kind": "W7_lamp",
-        "x": 2880,
-        "y": 291
-      },
-      {
-        "kind": "W7_lamp",
-        "x": 1384,
-        "y": 291
-      },
-      {
-        "kind": "W7_lamp",
-        "x": 1257,
-        "y": 291
+        "x": 3221,
+        "y": 376
       },
       {
         "kind": "W7_tree",
-        "x": 4209,
-        "y": 406
-      },
-      {
-        "kind": "W7_lamp",
-        "x": 684,
-        "y": 291
-      },
-      {
-        "kind": "W7_lamp",
-        "x": 2054,
-        "y": 291
+        "x": 6769,
+        "y": 479
       },
       {
         "kind": "W7_tree",
-        "x": 892,
-        "y": 291
-      },
-      {
-        "kind": "W7_tree",
-        "x": 3205,
-        "y": 291
+        "x": 3420,
+        "y": 376
       },
       {
         "kind": "W7_lamp",
-        "x": 3658,
-        "y": 406
+        "x": 1465,
+        "y": 376
       },
       {
         "kind": "W7_lamp",
-        "x": 3064,
-        "y": 291
+        "x": 5101,
+        "y": 376
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 3768,
+        "y": 376
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4945,
+        "y": 376
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4124,
+        "y": 376
       },
       {
         "kind": "W7_tree",
-        "x": 1031,
-        "y": 291
+        "x": 2341,
+        "y": 376
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4009,
+        "y": 376
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 5979,
+        "y": 604
+      },
+      {
+        "kind": "W7_tree",
+        "x": 6396,
+        "y": 604
+      },
+      {
+        "kind": "W7_tree",
+        "x": 2595,
+        "y": 376
+      },
+      {
+        "kind": "W7_tree",
+        "x": 2459,
+        "y": 376
+      },
+      {
+        "kind": "W7_tree",
+        "x": 3080,
+        "y": 376
+      },
+      {
+        "kind": "W7_tree",
+        "x": 7281,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4483,
+        "y": 376
+      },
+      {
+        "kind": "W7_tree",
+        "x": 7845,
+        "y": 480
       }
     ]
   },
@@ -1623,300 +2890,651 @@ export const WORLD_7_LEVELS = [
       "Troca Tática de Arsenal",
       "Superfícies Congeladas de Baixo Atrito e Síntese dos Mundos"
     ],
-    "par_time_sec": 105,
+    "par_time_sec": 190,
     "bounds": {
-      "width": 5515,
-      "height": 620
+      "width": 10676,
+      "height": 880
     },
     "spawn": {
       "x": 64,
-      "y": 410
+      "y": 470
     },
     "solids": [
       {
         "x": 0,
-        "y": 460,
+        "y": 520,
         "w": 440,
-        "h": 160
+        "h": 360
       },
       {
         "x": 440,
-        "y": 401,
-        "w": 162,
-        "h": 219
-      },
-      {
-        "x": 602,
-        "y": 343,
+        "y": 670,
         "w": 180,
-        "h": 277
+        "h": 210
       },
       {
-        "x": 782,
-        "y": 347,
-        "w": 206,
-        "h": 273
+        "x": 620,
+        "y": 608,
+        "w": 188,
+        "h": 272
       },
       {
-        "x": 988,
-        "y": 353,
+        "x": 987,
+        "y": 540,
+        "w": 184,
+        "h": 340
+      },
+      {
+        "x": 1318,
+        "y": 480,
+        "w": 149,
+        "h": 400
+      },
+      {
+        "x": 1638,
+        "y": 419,
+        "w": 152,
+        "h": 461
+      },
+      {
+        "x": 1790,
+        "y": 419,
+        "w": 974,
+        "h": 461
+      },
+      {
+        "x": 3120,
+        "y": 419,
+        "w": 270,
+        "h": 461
+      },
+      {
+        "x": 3390,
+        "y": 420,
+        "w": 560,
+        "h": 460
+      },
+      {
+        "x": 4093,
+        "y": 438,
+        "w": 92,
+        "h": 442
+      },
+      {
+        "x": 4395,
+        "y": 382,
+        "w": 102,
+        "h": 498
+      },
+      {
+        "x": 4657,
+        "y": 384,
+        "w": 138,
+        "h": 496
+      },
+      {
+        "x": 4901,
+        "y": 329,
+        "w": 258,
+        "h": 551
+      },
+      {
+        "x": 5159,
+        "y": 329,
+        "w": 493,
+        "h": 551
+      },
+      {
+        "x": 5758,
+        "y": 401,
+        "w": 193,
+        "h": 479
+      },
+      {
+        "x": 6053,
+        "y": 487,
+        "w": 171,
+        "h": 393
+      },
+      {
+        "x": 6326,
+        "y": 563,
         "w": 162,
-        "h": 267
+        "h": 317
       },
       {
-        "x": 1150,
-        "y": 353,
-        "w": 507,
-        "h": 267
+        "x": 6488,
+        "y": 563,
+        "w": 397,
+        "h": 317
       },
       {
-        "x": 2020,
-        "y": 353,
-        "w": 286,
-        "h": 267
+        "x": 7026,
+        "y": 438,
+        "w": 250,
+        "h": 442
       },
       {
-        "x": 2306,
-        "y": 353,
-        "w": 664,
-        "h": 267
+        "x": 7276,
+        "y": 438,
+        "w": 739,
+        "h": 442
       },
       {
-        "x": 2970,
-        "y": 353,
-        "w": 852,
-        "h": 267
+        "x": 8015,
+        "y": 560,
+        "w": 480,
+        "h": 320
       },
       {
-        "x": 3822,
-        "y": 353,
-        "w": 481,
-        "h": 267
+        "x": 8495,
+        "y": 560,
+        "w": 334,
+        "h": 320
       },
       {
-        "x": 4626,
-        "y": 353,
-        "w": 269,
-        "h": 267
+        "x": 9079,
+        "y": 560,
+        "w": 326,
+        "h": 320
       },
       {
-        "x": 4895,
-        "y": 353,
-        "w": 600,
-        "h": 267
+        "x": 9405,
+        "y": 560,
+        "w": 611,
+        "h": 320
+      },
+      {
+        "x": 10016,
+        "y": 560,
+        "w": 640,
+        "h": 320
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 5495,
+        "x": 10656,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       }
     ],
     "oneWay": [
       {
-        "x": 3060,
-        "y": 268,
-        "w": 130,
+        "x": 997,
+        "y": 444,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 3210,
-        "y": 183,
-        "w": 130,
+        "x": 1328,
+        "y": 384,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 3410,
-        "y": 183,
+        "x": 1875,
+        "y": 327,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2020,
+        "y": 235,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2165,
+        "y": 143,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2369,
+        "y": 143,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 3460,
+        "y": 310,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 3700,
+        "y": 290,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 6538,
+        "y": 458,
+        "w": 150,
+        "h": 14
+      },
+      {
+        "x": 7386,
+        "y": 330,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 7720,
+        "y": 330,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 7566,
+        "y": 234,
         "w": 160,
+        "h": 14
+      },
+      {
+        "x": 8060,
+        "y": 455,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 8270,
+        "y": 355,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 8070,
+        "y": 255,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 8275,
+        "y": 255,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 8865,
+        "y": 420,
+        "w": 195,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 1719,
-        "y": 345,
-        "w": 96,
+        "x": 2826,
+        "y": 409,
+        "w": 98,
         "h": 16,
-        "rangeX": 143,
-        "rangeY": 0,
-        "speed": 1.45
-      },
-      {
-        "x": 4365,
-        "y": 345,
-        "w": 96,
-        "h": 16,
-        "rangeX": 103,
-        "rangeY": 0,
+        "rangeX": 134,
+        "rangeY": -36,
         "speed": 1.45
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W7_L4_ice_1",
-        "kind": "ice",
-        "x": 2426,
-        "y": 343,
-        "w": 399,
-        "h": 10,
-        "frictionScale": 0.24
+        "id": "sp_W7_L4_bounce_1",
+        "kind": "bounce",
+        "x": 6809,
+        "y": 549,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W7_L4_bounce_2",
+        "kind": "bounce",
+        "x": 8753,
+        "y": 546,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 695
       }
     ],
     "energyGates": [
       {
-        "x": 1359,
-        "y": 241,
+        "x": 3665,
+        "y": 308,
         "w": 22,
         "h": 112,
         "period": 3.8,
-        "openDuration": 1.95,
-        "offset": 2.41
+        "openDuration": 2.0,
+        "offset": 0.4
       },
       {
-        "x": 4104,
-        "y": 241,
+        "x": 5420,
+        "y": 217,
         "w": 22,
         "h": 112,
         "period": 3.8,
-        "openDuration": 1.95,
-        "offset": 2.9
+        "openDuration": 2.0,
+        "offset": 0.04
       }
     ],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 1657,
-        "y": 556,
-        "w": 363,
+        "x": 808,
+        "y": 816,
+        "w": 179,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
       },
       {
-        "x": 2895,
-        "y": 337,
-        "w": 54,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 3261,
-        "y": 337,
-        "w": 69,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 3450,
-        "y": 337,
-        "w": 60,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 4303,
-        "y": 556,
-        "w": 323,
+        "x": 1171,
+        "y": 816,
+        "w": 147,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
+      },
+      {
+        "x": 1467,
+        "y": 816,
+        "w": 171,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 2125,
+        "y": 403,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2337,
+        "y": 403,
+        "w": 55,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2547,
+        "y": 403,
+        "w": 71,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 2764,
+        "y": 816,
+        "w": 356,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3950,
+        "y": 816,
+        "w": 143,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4185,
+        "y": 816,
+        "w": 210,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4497,
+        "y": 816,
+        "w": 160,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4795,
+        "y": 816,
+        "w": 106,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5652,
+        "y": 816,
+        "w": 106,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5951,
+        "y": 816,
+        "w": 102,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6224,
+        "y": 816,
+        "w": 102,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6885,
+        "y": 816,
+        "w": 141,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 8230,
+        "y": 544,
+        "w": 56,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 8829,
+        "y": 816,
+        "w": 250,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 9619,
+        "y": 468,
+        "w": 18,
+        "h": 92,
+        "kind": "pulse_laser",
+        "damage": 16,
+        "period": 3.4,
+        "activeDuration": 1.25,
+        "offset": 1.5
+      },
+      {
+        "x": 9802,
+        "y": 468,
+        "w": 18,
+        "h": 92,
+        "kind": "pulse_laser",
+        "damage": 16,
+        "period": 3.4,
+        "activeDuration": 1.25,
+        "offset": 1.6
       }
     ],
     "enemies": [
       {
         "id": "en_W7_L4_1",
-        "archetypeId": "w7_chrono_sentinel",
-        "x": 4672,
-        "y": 311,
-        "patrolWidth": 180
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 7601,
+        "y": 390,
+        "patrolWidth": 150
       },
       {
         "id": "en_W7_L4_2",
         "archetypeId": "w7_nutcracker_vanguard",
-        "x": 1506,
-        "y": 305,
+        "x": 7852,
+        "y": 390,
         "patrolWidth": 150
       },
       {
         "id": "en_W7_L4_3",
-        "archetypeId": "w7_metro_striker",
-        "x": 1839,
-        "y": 223,
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 8071,
+        "y": 512,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L4_4",
-        "archetypeId": "w7_metro_striker",
-        "x": 4465,
-        "y": 223,
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 8640,
+        "y": 512,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L4_5",
-        "archetypeId": "w7_chrono_sentinel",
-        "x": 865,
-        "y": 305,
-        "patrolWidth": 136
+        "archetypeId": "w7_aurora_drone",
+        "x": 1244,
+        "y": 412,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L4_6",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 2358,
-        "y": 313,
-        "patrolWidth": 70
+        "archetypeId": "w7_chrono_sentinel",
+        "x": 9472,
+        "y": 518,
+        "patrolWidth": 95
       },
       {
         "id": "en_W7_L4_7",
-        "archetypeId": "w7_chrono_sentinel",
-        "x": 4230,
-        "y": 311,
-        "patrolWidth": 150
+        "archetypeId": "w7_metro_striker",
+        "x": 4022,
+        "y": 292,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L4_8",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 3727,
-        "y": 313,
-        "patrolWidth": 100
+        "archetypeId": "w7_metro_striker",
+        "x": 6002,
+        "y": 273,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L4_9",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 721,
-        "y": 303,
+        "archetypeId": "w7_aurora_drone",
+        "x": 2942,
+        "y": 291,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L4_10",
+        "archetypeId": "w7_aurora_drone",
+        "x": 5705,
+        "y": 201,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L4_11",
+        "archetypeId": "w7_chrono_sentinel",
+        "x": 2678,
+        "y": 377,
         "patrolWidth": 110
+      },
+      {
+        "id": "en_W7_L4_12",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 1713,
+        "y": 371,
+        "patrolWidth": 82
+      },
+      {
+        "id": "en_W7_L4_13",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 7111,
+        "y": 390,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L4_14",
+        "archetypeId": "w7_metro_striker",
+        "x": 4577,
+        "y": 254,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L4_15",
+        "archetypeId": "w7_aurora_drone",
+        "x": 4290,
+        "y": 310,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L4_16",
+        "archetypeId": "w7_cryo_trooper",
+        "x": 7409,
+        "y": 398,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L4_17",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 6425,
+        "y": 515,
+        "patrolWidth": 92
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W7_L4_1",
-        "x": 1052,
-        "y": 299
+        "x": 1868,
+        "y": 365
       },
       {
         "id": "CP_W7_L4_2",
-        "x": 2146,
-        "y": 299
+        "x": 3238,
+        "y": 365
       },
       {
         "id": "CP_W7_L4_3",
-        "x": 3048,
-        "y": 299
+        "x": 3653,
+        "y": 366
       },
       {
         "id": "CP_W7_L4_4",
-        "x": 4046,
-        "y": 299
+        "x": 5388,
+        "y": 275
+      },
+      {
+        "id": "CP_W7_L4_5",
+        "x": 6670,
+        "y": 509
+      },
+      {
+        "id": "CP_W7_L4_6",
+        "x": 8238,
+        "y": 506
+      },
+      {
+        "id": "CP_W7_L4_7",
+        "x": 9225,
+        "y": 506
       }
     ],
     "npcs": [],
@@ -1924,197 +3542,442 @@ export const WORLD_7_LEVELS = [
       {
         "id": "cryst_W7_L4_1",
         "kind": "crystal",
-        "x": 521,
-        "y": 353,
+        "x": 635,
+        "y": 564,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_2",
         "kind": "crystal",
-        "x": 692,
-        "y": 295,
+        "x": 793,
+        "y": 564,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_3",
         "kind": "crystal",
-        "x": 885,
-        "y": 299,
+        "x": 1002,
+        "y": 496,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_4",
         "kind": "crystal",
-        "x": 1069,
-        "y": 305,
+        "x": 1156,
+        "y": 496,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_5",
         "kind": "crystal",
-        "x": 1279,
-        "y": 313,
+        "x": 1063,
+        "y": 406,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_6",
         "kind": "crystal",
-        "x": 1439,
-        "y": 313,
+        "x": 1333,
+        "y": 436,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_7",
         "kind": "crystal",
-        "x": 1727,
-        "y": 253,
+        "x": 1452,
+        "y": 436,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_8",
         "kind": "crystal",
-        "x": 1801,
-        "y": 230,
+        "x": 1394,
+        "y": 346,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_9",
         "kind": "crystal",
-        "x": 1876,
-        "y": 230,
+        "x": 1653,
+        "y": 375,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_10",
         "kind": "crystal",
-        "x": 1950,
-        "y": 253,
+        "x": 1775,
+        "y": 375,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_11",
         "kind": "crystal",
-        "x": 2446,
-        "y": 291,
+        "x": 1943,
+        "y": 287,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_12",
         "kind": "crystal",
-        "x": 2566,
-        "y": 272,
+        "x": 2088,
+        "y": 195,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_13",
         "kind": "crystal",
-        "x": 2685,
-        "y": 272,
+        "x": 2233,
+        "y": 103,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_14",
         "kind": "crystal",
-        "x": 2805,
-        "y": 291,
+        "x": 2389,
+        "y": 103,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_15",
         "kind": "crystal",
-        "x": 3125,
-        "y": 228,
+        "x": 2452,
+        "y": 79,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_16",
         "kind": "crystal",
-        "x": 3275,
-        "y": 143,
+        "x": 2514,
+        "y": 103,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_17",
         "kind": "crystal",
-        "x": 3430,
-        "y": 143,
+        "x": 2834,
+        "y": 315,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_18",
         "kind": "crystal",
-        "x": 3490,
-        "y": 119,
+        "x": 2906,
+        "y": 292,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_19",
         "kind": "crystal",
-        "x": 3550,
-        "y": 143,
+        "x": 2978,
+        "y": 292,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_20",
         "kind": "crystal",
-        "x": 4024,
-        "y": 313,
+        "x": 3050,
+        "y": 315,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_21",
         "kind": "crystal",
-        "x": 4184,
-        "y": 313,
+        "x": 3475,
+        "y": 272,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_22",
         "kind": "crystal",
-        "x": 4373,
-        "y": 253,
+        "x": 3545,
+        "y": 256,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_23",
         "kind": "crystal",
-        "x": 4434,
-        "y": 230,
+        "x": 3615,
+        "y": 272,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_24",
         "kind": "crystal",
-        "x": 4495,
-        "y": 230,
+        "x": 3595,
+        "y": 382,
         "value": 1
       },
       {
         "id": "cryst_W7_L4_25",
         "kind": "crystal",
-        "x": 4556,
-        "y": 253,
+        "x": 3735,
+        "y": 382,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_26",
+        "kind": "crystal",
+        "x": 4139,
+        "y": 376,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_27",
+        "kind": "crystal",
+        "x": 4446,
+        "y": 320,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_28",
+        "kind": "crystal",
+        "x": 4726,
+        "y": 322,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_29",
+        "kind": "crystal",
+        "x": 5030,
+        "y": 267,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_30",
+        "kind": "crystal",
+        "x": 5340,
+        "y": 289,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_31",
+        "kind": "crystal",
+        "x": 5500,
+        "y": 289,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_32",
+        "kind": "crystal",
+        "x": 5642,
+        "y": 293,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_33",
+        "kind": "crystal",
+        "x": 5705,
+        "y": 265,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_34",
+        "kind": "crystal",
+        "x": 5768,
+        "y": 293,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_35",
+        "kind": "crystal",
+        "x": 5941,
+        "y": 365,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_36",
+        "kind": "crystal",
+        "x": 6002,
+        "y": 337,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_37",
+        "kind": "crystal",
+        "x": 6063,
+        "y": 365,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_38",
+        "kind": "crystal",
+        "x": 6214,
+        "y": 451,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_39",
+        "kind": "crystal",
+        "x": 6275,
+        "y": 423,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_40",
+        "kind": "crystal",
+        "x": 6336,
+        "y": 451,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_41",
+        "kind": "crystal",
+        "x": 6583,
+        "y": 422,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_42",
+        "kind": "crystal",
+        "x": 6633,
+        "y": 422,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_43",
+        "kind": "crystal",
+        "x": 7406,
+        "y": 288,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_44",
+        "kind": "crystal",
+        "x": 7474,
+        "y": 276,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_45",
+        "kind": "crystal",
+        "x": 7541,
+        "y": 288,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_46",
+        "kind": "crystal",
+        "x": 8084,
+        "y": 417,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_47",
+        "kind": "crystal",
+        "x": 8201,
+        "y": 417,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_48",
+        "kind": "crystal",
+        "x": 8294,
+        "y": 317,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_49",
+        "kind": "crystal",
+        "x": 8411,
+        "y": 317,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_50",
+        "kind": "crystal",
+        "x": 8094,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_51",
+        "kind": "crystal",
+        "x": 8221,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_52",
+        "kind": "crystal",
+        "x": 8300,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_53",
+        "kind": "crystal",
+        "x": 8360,
+        "y": 199,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_54",
+        "kind": "crystal",
+        "x": 8420,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_55",
+        "kind": "crystal",
+        "x": 8895,
+        "y": 378,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_56",
+        "kind": "crystal",
+        "x": 8962,
+        "y": 360,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_57",
+        "kind": "crystal",
+        "x": 9030,
+        "y": 378,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_58",
+        "kind": "crystal",
+        "x": 9681,
+        "y": 516,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L4_59",
+        "kind": "crystal",
+        "x": 9864,
+        "y": 516,
         "value": 1
       },
       {
         "id": "item_W7_L4_heal_5",
         "kind": "heal",
-        "x": 1172,
-        "y": 319,
+        "x": 1963,
+        "y": 385,
         "amount": 35
       },
       {
-        "id": "item_W7_L4_heal_x",
+        "id": "item_W7_L4_heal_2",
         "kind": "heal",
-        "x": 2266,
-        "y": 319,
+        "x": 3333,
+        "y": 385,
+        "amount": 35
+      },
+      {
+        "id": "item_W7_L4_heal_3",
+        "kind": "heal",
+        "x": 3748,
+        "y": 386,
         "amount": 35
       },
       {
         "id": "shield_W7_L4",
         "kind": "shield",
-        "x": 3120,
-        "y": 228
+        "x": 2085,
+        "y": 195
       }
     ],
     "secrets": [
@@ -2122,8 +3985,15 @@ export const WORLD_7_LEVELS = [
         "id": "SEC_W7_L4",
         "name": "Registro de Natal / Nova York Futurista #4",
         "lore": "Registro Equilíbrio #4 (provisório): NEXO confirma: com o sétimo fragmento, o portal ao Núcleo da Eternidade abrirá.",
-        "x": 3490,
-        "y": 139
+        "x": 2451,
+        "y": 99
+      },
+      {
+        "id": "SEC_W7_L4_2",
+        "name": "Telemetria da Aurora Boreal (W7-L4)",
+        "lore": "Registro da estação orbital: o equilíbrio entre os sete universos depende da convergência simultânea dos fragmentos.",
+        "x": 8158,
+        "y": 211
       }
     ],
     "events": [
@@ -2135,8 +4005,8 @@ export const WORLD_7_LEVELS = [
     },
     "visual_theme": "W7",
     "goalPortal": {
-      "x": 5375,
-      "y": 285,
+      "x": 10536,
+      "y": 492,
       "unlocked": true
     },
     "boss": null,
@@ -2150,77 +4020,142 @@ export const WORLD_7_LEVELS = [
       {
         "kind": "W7_tree",
         "x": 120,
-        "y": 380
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 342,
-        "y": 380
+        "x": 340,
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 4024,
-        "y": 273
+        "x": 5039,
+        "y": 249
       },
       {
         "kind": "W7_tree",
-        "x": 1310,
-        "y": 273
+        "x": 9291,
+        "y": 480
       },
       {
         "kind": "W7_lamp",
-        "x": 1544,
-        "y": 273
+        "x": 8057,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 9470,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 7072,
+        "y": 358
+      },
+      {
+        "kind": "W7_tree",
+        "x": 1693,
+        "y": 339
+      },
+      {
+        "kind": "W7_tree",
+        "x": 7940,
+        "y": 358
+      },
+      {
+        "kind": "W7_tree",
+        "x": 3303,
+        "y": 339
       },
       {
         "kind": "W7_lamp",
-        "x": 868,
-        "y": 267
+        "x": 9824,
+        "y": 480
       },
       {
         "kind": "W7_lamp",
-        "x": 3079,
-        "y": 273
+        "x": 6366,
+        "y": 483
       },
       {
         "kind": "W7_tree",
-        "x": 3698,
-        "y": 273
+        "x": 5517,
+        "y": 249
       },
       {
         "kind": "W7_tree",
-        "x": 670,
-        "y": 263
+        "x": 6548,
+        "y": 483
       },
       {
         "kind": "W7_tree",
-        "x": 3866,
-        "y": 273
-      },
-      {
-        "kind": "W7_tree",
-        "x": 2155,
-        "y": 273
-      },
-      {
-        "kind": "W7_tree",
-        "x": 4736,
-        "y": 273
+        "x": 1820,
+        "y": 339
       },
       {
         "kind": "W7_lamp",
-        "x": 2383,
-        "y": 273
+        "x": 5284,
+        "y": 249
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 8190,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 6787,
+        "y": 483
       },
       {
         "kind": "W7_tree",
-        "x": 4180,
-        "y": 273
+        "x": 9120,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 7564,
+        "y": 358
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 8651,
+        "y": 480
       },
       {
         "kind": "W7_tree",
-        "x": 1039,
-        "y": 273
+        "x": 3824,
+        "y": 340
+      },
+      {
+        "kind": "W7_tree",
+        "x": 3474,
+        "y": 340
+      },
+      {
+        "kind": "W7_tree",
+        "x": 8417,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 3696,
+        "y": 340
+      },
+      {
+        "kind": "W7_tree",
+        "x": 2669,
+        "y": 339
+      },
+      {
+        "kind": "W7_tree",
+        "x": 7704,
+        "y": 358
+      },
+      {
+        "kind": "W7_tree",
+        "x": 7188,
+        "y": 358
       }
     ]
   },
@@ -2243,174 +4178,339 @@ export const WORLD_7_LEVELS = [
       "Troca Tática de Arsenal",
       "Superfícies Congeladas de Baixo Atrito e Síntese dos Mundos"
     ],
-    "par_time_sec": 130,
+    "par_time_sec": 210,
     "bounds": {
-      "width": 6631,
-      "height": 620
+      "width": 11921,
+      "height": 880
     },
     "spawn": {
       "x": 64,
-      "y": 410
+      "y": 470
     },
     "solids": [
       {
         "x": 0,
-        "y": 460,
+        "y": 520,
         "w": 440,
-        "h": 160
+        "h": 360
       },
       {
         "x": 440,
-        "y": 460,
-        "w": 301,
-        "h": 160
+        "y": 670,
+        "w": 180,
+        "h": 210
       },
       {
-        "x": 1082,
-        "y": 460,
-        "w": 300,
-        "h": 160
+        "x": 620,
+        "y": 594,
+        "w": 178,
+        "h": 286
       },
       {
-        "x": 1382,
-        "y": 460,
-        "w": 1031,
-        "h": 160
+        "x": 925,
+        "y": 521,
+        "w": 173,
+        "h": 359
       },
       {
-        "x": 2413,
-        "y": 460,
-        "w": 304,
-        "h": 160
+        "x": 1266,
+        "y": 454,
+        "w": 172,
+        "h": 426
       },
       {
-        "x": 2967,
-        "y": 460,
-        "w": 305,
-        "h": 160
+        "x": 1438,
+        "y": 454,
+        "w": 1035,
+        "h": 426
       },
       {
-        "x": 3637,
-        "y": 460,
-        "w": 231,
-        "h": 160
+        "x": 2594,
+        "y": 534,
+        "w": 177,
+        "h": 346
       },
       {
-        "x": 3868,
-        "y": 460,
-        "w": 561,
-        "h": 160
+        "x": 2879,
+        "y": 607,
+        "w": 166,
+        "h": 273
       },
       {
-        "x": 4429,
-        "y": 460,
-        "w": 1003,
-        "h": 160
+        "x": 3156,
+        "y": 678,
+        "w": 191,
+        "h": 202
       },
       {
-        "x": 5432,
-        "y": 460,
-        "w": 579,
-        "h": 160
+        "x": 3347,
+        "y": 678,
+        "w": 426,
+        "h": 202
       },
       {
-        "x": 6011,
-        "y": 460,
-        "w": 600,
-        "h": 160
+        "x": 3887,
+        "y": 553,
+        "w": 250,
+        "h": 327
+      },
+      {
+        "x": 4464,
+        "y": 553,
+        "w": 241,
+        "h": 327
+      },
+      {
+        "x": 4705,
+        "y": 553,
+        "w": 776,
+        "h": 327
+      },
+      {
+        "x": 5481,
+        "y": 553,
+        "w": 1032,
+        "h": 327
+      },
+      {
+        "x": 6694,
+        "y": 559,
+        "w": 98,
+        "h": 321
+      },
+      {
+        "x": 6980,
+        "y": 605,
+        "w": 94,
+        "h": 275
+      },
+      {
+        "x": 7282,
+        "y": 560,
+        "w": 262,
+        "h": 320
+      },
+      {
+        "x": 7544,
+        "y": 560,
+        "w": 626,
+        "h": 320
+      },
+      {
+        "x": 8170,
+        "y": 560,
+        "w": 560,
+        "h": 320
+      },
+      {
+        "x": 8730,
+        "y": 560,
+        "w": 645,
+        "h": 320
+      },
+      {
+        "x": 9375,
+        "y": 560,
+        "w": 515,
+        "h": 320
+      },
+      {
+        "x": 9890,
+        "y": 560,
+        "w": 379,
+        "h": 320
+      },
+      {
+        "x": 10519,
+        "y": 560,
+        "w": 262,
+        "h": 320
+      },
+      {
+        "x": 10781,
+        "y": 560,
+        "w": 480,
+        "h": 320
+      },
+      {
+        "x": 11261,
+        "y": 560,
+        "w": 640,
+        "h": 320
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 6611,
+        "x": 11901,
         "y": 0,
         "w": 20,
-        "h": 620
+        "h": 880
       },
       {
-        "x": 6153,
+        "x": 11413,
         "y": 0,
         "w": 40,
-        "h": 330
+        "h": 430
       }
     ],
     "oneWay": [
       {
-        "x": 1472,
-        "y": 375,
-        "w": 130,
+        "x": 935,
+        "y": 425,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 1622,
-        "y": 290,
-        "w": 130,
+        "x": 1276,
+        "y": 358,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 1772,
-        "y": 205,
-        "w": 130,
+        "x": 1523,
+        "y": 362,
+        "w": 136,
         "h": 14
       },
       {
-        "x": 1972,
-        "y": 205,
+        "x": 1668,
+        "y": 270,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 1813,
+        "y": 178,
+        "w": 136,
+        "h": 14
+      },
+      {
+        "x": 2017,
+        "y": 178,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 3397,
+        "y": 573,
+        "w": 150,
+        "h": 14
+      },
+      {
+        "x": 4815,
+        "y": 445,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 5186,
+        "y": 445,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 5013,
+        "y": 349,
         "w": 160,
         "h": 14
       },
       {
-        "x": 2753,
-        "y": 320,
-        "w": 190,
+        "x": 5566,
+        "y": 461,
+        "w": 136,
         "h": 14
       },
       {
-        "x": 4519,
-        "y": 375,
-        "w": 130,
+        "x": 5711,
+        "y": 369,
+        "w": 136,
         "h": 14
       },
       {
-        "x": 4669,
-        "y": 290,
-        "w": 130,
+        "x": 5856,
+        "y": 277,
+        "w": 136,
         "h": 14
       },
       {
-        "x": 4819,
-        "y": 205,
-        "w": 130,
+        "x": 6060,
+        "y": 277,
+        "w": 165,
         "h": 14
       },
       {
-        "x": 5019,
-        "y": 205,
+        "x": 8240,
+        "y": 450,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 8480,
+        "y": 430,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "x": 8840,
+        "y": 452,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 9080,
+        "y": 452,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 8972,
+        "y": 356,
         "w": 160,
+        "h": 14
+      },
+      {
+        "x": 10305,
+        "y": 420,
+        "w": 195,
+        "h": 14
+      },
+      {
+        "x": 10826,
+        "y": 455,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 11036,
+        "y": 355,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 10836,
+        "y": 255,
+        "w": 175,
+        "h": 14
+      },
+      {
+        "x": 11041,
+        "y": 255,
+        "w": 170,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 803,
-        "y": 452,
-        "w": 96,
+        "x": 4199,
+        "y": 543,
+        "w": 98,
         "h": 16,
-        "rangeX": 121,
-        "rangeY": 16,
-        "speed": 1.5
-      },
-      {
-        "x": 3334,
-        "y": 452,
-        "w": 96,
-        "h": 16,
-        "rangeX": 145,
-        "rangeY": -12,
+        "rangeX": 105,
+        "rangeY": 36,
         "speed": 1.5
       }
     ],
@@ -2418,96 +4518,207 @@ export const WORLD_7_LEVELS = [
       {
         "id": "sp_W7_L5_bounce_1",
         "kind": "bounce",
-        "x": 2641,
-        "y": 446,
+        "x": 3697,
+        "y": 664,
         "w": 56,
         "h": 14,
-        "launchSpeed": 690
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W7_L5_bounce_2",
+        "kind": "bounce",
+        "x": 10193,
+        "y": 546,
+        "w": 56,
+        "h": 14,
+        "launchSpeed": 695
       }
     ],
     "energyGates": [
       {
-        "x": 4164,
-        "y": 348,
+        "x": 8445,
+        "y": 448,
         "w": 22,
         "h": 112,
         "period": 3.8,
-        "openDuration": 1.95,
-        "offset": 1.35
+        "openDuration": 2.0,
+        "offset": 0.4
       },
       {
-        "x": 5681,
-        "y": 348,
+        "x": 9622,
+        "y": 448,
         "w": 22,
         "h": 112,
         "period": 3.8,
-        "openDuration": 1.95,
-        "offset": 0.26
+        "openDuration": 2.0,
+        "offset": 1.1
       }
     ],
     "lockedDoors": [
       {
         "id": "DOOR_W7_L5",
         "keyId": "KEY_W7_L5",
-        "x": 6161,
-        "y": 330,
+        "x": 11421,
+        "y": 430,
         "w": 24,
         "h": 130
       }
     ],
     "hazards": [
       {
-        "x": 741,
-        "y": 556,
-        "w": 341,
+        "x": 798,
+        "y": 816,
+        "w": 127,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
       },
       {
-        "x": 1747,
-        "y": 444,
-        "w": 64,
+        "x": 1098,
+        "y": 816,
+        "w": 168,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 1788,
+        "y": 438,
+        "w": 68,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 1977,
-        "y": 444,
-        "w": 69,
+        "x": 2010,
+        "y": 438,
+        "w": 54,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 2717,
-        "y": 556,
+        "x": 2473,
+        "y": 816,
+        "w": 121,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 2771,
+        "y": 816,
+        "w": 108,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3045,
+        "y": 816,
+        "w": 111,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3773,
+        "y": 816,
+        "w": 114,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4137,
+        "y": 816,
+        "w": 327,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5844,
+        "y": 537,
+        "w": 60,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 6073,
+        "y": 537,
+        "w": 61,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 6286,
+        "y": 537,
+        "w": 65,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 6513,
+        "y": 816,
+        "w": 181,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6792,
+        "y": 816,
+        "w": 188,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 7074,
+        "y": 816,
+        "w": 208,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 7763,
+        "y": 468,
+        "w": 18,
+        "h": 92,
+        "kind": "pulse_laser",
+        "damage": 16,
+        "period": 3.4,
+        "activeDuration": 1.25,
+        "offset": 0.6
+      },
+      {
+        "x": 7951,
+        "y": 468,
+        "w": 18,
+        "h": 92,
+        "kind": "pulse_laser",
+        "damage": 16,
+        "period": 3.4,
+        "activeDuration": 1.25,
+        "offset": 0.8
+      },
+      {
+        "x": 10269,
+        "y": 816,
         "w": 250,
         "h": 64,
         "kind": "plasma",
-        "damage": 24
+        "damage": 22
       },
       {
-        "x": 3272,
-        "y": 556,
-        "w": 365,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 24
-      },
-      {
-        "x": 4771,
-        "y": 444,
-        "w": 59,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 4997,
-        "y": 444,
-        "w": 72,
+        "x": 10996,
+        "y": 544,
+        "w": 56,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -2517,106 +4728,177 @@ export const WORLD_7_LEVELS = [
       {
         "id": "en_W7_L5_1",
         "archetypeId": "w7_cryo_trooper",
-        "x": 5375,
-        "y": 420,
-        "patrolWidth": 100
+        "x": 5310,
+        "y": 513,
+        "patrolWidth": 150
       },
       {
         "id": "en_W7_L5_2",
-        "archetypeId": "w7_chrono_sentinel",
-        "x": 2327,
-        "y": 418,
-        "patrolWidth": 100
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 9014,
+        "y": 512,
+        "patrolWidth": 150
       },
       {
         "id": "en_W7_L5_3",
-        "archetypeId": "w7_aurora_drone",
-        "x": 2842,
-        "y": 330,
-        "patrolWidth": 180
+        "archetypeId": "w7_cryo_trooper",
+        "x": 9233,
+        "y": 520,
+        "patrolWidth": 150
       },
       {
         "id": "en_W7_L5_4",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 4357,
-        "y": 420,
-        "patrolWidth": 150
+        "archetypeId": "w7_aurora_drone",
+        "x": 4584,
+        "y": 425,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L5_5",
         "archetypeId": "w7_aurora_drone",
-        "x": 912,
-        "y": 330,
+        "x": 6886,
+        "y": 431,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L5_6",
-        "archetypeId": "w7_aurora_drone",
-        "x": 3455,
-        "y": 330,
+        "archetypeId": "w7_metro_striker",
+        "x": 5627,
+        "y": 425,
         "patrolWidth": 180
       },
       {
         "id": "en_W7_L5_7",
         "archetypeId": "w7_nutcracker_vanguard",
-        "x": 1453,
-        "y": 412,
-        "patrolWidth": 130
+        "x": 9940,
+        "y": 512,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L5_8",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 5914,
-        "y": 412,
-        "patrolWidth": 150
+        "archetypeId": "w7_aurora_drone",
+        "x": 4300,
+        "y": 425,
+        "patrolWidth": 180
       },
       {
         "id": "en_W7_L5_9",
-        "archetypeId": "w7_cryo_trooper",
-        "x": 3815,
-        "y": 420,
-        "patrolWidth": 161
+        "archetypeId": "w7_chrono_sentinel",
+        "x": 8048,
+        "y": 518,
+        "patrolWidth": 105
       },
       {
         "id": "en_W7_L5_10",
-        "archetypeId": "w7_nutcracker_vanguard",
-        "x": 2669,
-        "y": 412,
-        "patrolWidth": 180
+        "archetypeId": "w7_cryo_trooper",
+        "x": 1570,
+        "y": 414,
+        "patrolWidth": 130
       },
       {
         "id": "en_W7_L5_11",
-        "archetypeId": "w7_chrono_sentinel",
-        "x": 3219,
-        "y": 418,
+        "archetypeId": "w7_cryo_trooper",
+        "x": 6412,
+        "y": 513,
+        "patrolWidth": 110
+      },
+      {
+        "id": "en_W7_L5_12",
+        "archetypeId": "w7_aurora_drone",
+        "x": 3830,
+        "y": 550,
         "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_13",
+        "archetypeId": "w7_aurora_drone",
+        "x": 2825,
+        "y": 406,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_14",
+        "archetypeId": "w7_aurora_drone",
+        "x": 2389,
+        "y": 326,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_15",
+        "archetypeId": "w7_metro_striker",
+        "x": 7178,
+        "y": 477,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_16",
+        "archetypeId": "w7_metro_striker",
+        "x": 1182,
+        "y": 393,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_17",
+        "archetypeId": "w7_aurora_drone",
+        "x": 862,
+        "y": 466,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_18",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 10888,
+        "y": 512,
+        "patrolWidth": 180
+      },
+      {
+        "id": "en_W7_L5_19",
+        "archetypeId": "w7_nutcracker_vanguard",
+        "x": 9733,
+        "y": 512,
+        "patrolWidth": 150
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W7_L5_1",
-        "x": 1215,
-        "y": 406
+        "x": 1335,
+        "y": 400
       },
       {
         "id": "CP_W7_L5_2",
-        "x": 2548,
-        "y": 406
+        "x": 3234,
+        "y": 624
       },
       {
         "id": "CP_W7_L5_3",
-        "x": 3103,
-        "y": 406
+        "x": 3995,
+        "y": 499
       },
       {
         "id": "CP_W7_L5_4",
-        "x": 4507,
-        "y": 406
+        "x": 5076,
+        "y": 499
       },
       {
         "id": "CP_W7_L5_5",
-        "x": 5500,
-        "y": 406
+        "x": 7396,
+        "y": 506
+      },
+      {
+        "id": "CP_W7_L5_6",
+        "x": 7840,
+        "y": 506
+      },
+      {
+        "id": "CP_W7_L5_7",
+        "x": 9446,
+        "y": 506
+      },
+      {
+        "id": "CP_W7_L5_8",
+        "x": 10633,
+        "y": 506
       }
     ],
     "npcs": [],
@@ -2624,240 +4906,491 @@ export const WORLD_7_LEVELS = [
       {
         "id": "cryst_W7_L5_1",
         "kind": "crystal",
-        "x": 500,
-        "y": 420,
+        "x": 635,
+        "y": 550,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_2",
         "kind": "crystal",
-        "x": 560,
-        "y": 420,
+        "x": 783,
+        "y": 550,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_3",
         "kind": "crystal",
-        "x": 621,
-        "y": 420,
+        "x": 940,
+        "y": 477,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_4",
         "kind": "crystal",
-        "x": 681,
-        "y": 420,
+        "x": 1083,
+        "y": 477,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_5",
         "kind": "crystal",
-        "x": 811,
-        "y": 360,
+        "x": 1001,
+        "y": 387,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_6",
         "kind": "crystal",
-        "x": 878,
-        "y": 337,
+        "x": 1281,
+        "y": 410,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_7",
         "kind": "crystal",
-        "x": 945,
-        "y": 337,
+        "x": 1423,
+        "y": 410,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_8",
         "kind": "crystal",
-        "x": 1012,
-        "y": 360,
+        "x": 1342,
+        "y": 320,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_9",
         "kind": "crystal",
-        "x": 1537,
-        "y": 335,
+        "x": 1591,
+        "y": 322,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_10",
         "kind": "crystal",
-        "x": 1687,
-        "y": 250,
+        "x": 1736,
+        "y": 230,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_11",
         "kind": "crystal",
-        "x": 1837,
-        "y": 165,
+        "x": 1881,
+        "y": 138,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_12",
         "kind": "crystal",
-        "x": 1992,
-        "y": 165,
+        "x": 2037,
+        "y": 138,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_13",
         "kind": "crystal",
-        "x": 2052,
-        "y": 141,
+        "x": 2100,
+        "y": 114,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_14",
         "kind": "crystal",
-        "x": 2112,
-        "y": 165,
+        "x": 2162,
+        "y": 138,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_15",
         "kind": "crystal",
-        "x": 2783,
-        "y": 278,
+        "x": 2463,
+        "y": 418,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_16",
         "kind": "crystal",
-        "x": 2848,
-        "y": 260,
+        "x": 2534,
+        "y": 390,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_17",
         "kind": "crystal",
-        "x": 2913,
-        "y": 278,
+        "x": 2604,
+        "y": 418,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_18",
         "kind": "crystal",
-        "x": 3342,
-        "y": 360,
+        "x": 2761,
+        "y": 498,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_19",
         "kind": "crystal",
-        "x": 3417,
-        "y": 337,
+        "x": 2825,
+        "y": 470,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_20",
         "kind": "crystal",
-        "x": 3492,
-        "y": 337,
+        "x": 2889,
+        "y": 498,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_21",
         "kind": "crystal",
-        "x": 3567,
-        "y": 360,
+        "x": 3035,
+        "y": 571,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_22",
         "kind": "crystal",
-        "x": 4084,
-        "y": 420,
+        "x": 3100,
+        "y": 543,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_23",
         "kind": "crystal",
-        "x": 4244,
-        "y": 420,
+        "x": 3166,
+        "y": 571,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_24",
         "kind": "crystal",
-        "x": 4584,
-        "y": 335,
+        "x": 3442,
+        "y": 537,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_25",
         "kind": "crystal",
-        "x": 4734,
-        "y": 250,
+        "x": 3492,
+        "y": 537,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_26",
         "kind": "crystal",
-        "x": 4884,
-        "y": 165,
+        "x": 4207,
+        "y": 449,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_27",
         "kind": "crystal",
-        "x": 5039,
-        "y": 165,
+        "x": 4269,
+        "y": 426,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_28",
         "kind": "crystal",
-        "x": 5099,
-        "y": 141,
+        "x": 4332,
+        "y": 426,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_29",
         "kind": "crystal",
-        "x": 5159,
-        "y": 165,
+        "x": 4394,
+        "y": 449,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_30",
         "kind": "crystal",
-        "x": 5601,
-        "y": 420,
+        "x": 4835,
+        "y": 403,
         "value": 1
       },
       {
         "id": "cryst_W7_L5_31",
         "kind": "crystal",
-        "x": 5761,
-        "y": 420,
+        "x": 4902,
+        "y": 391,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_32",
+        "kind": "crystal",
+        "x": 4970,
+        "y": 403,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_33",
+        "kind": "crystal",
+        "x": 5634,
+        "y": 421,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_34",
+        "kind": "crystal",
+        "x": 5779,
+        "y": 329,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_35",
+        "kind": "crystal",
+        "x": 5924,
+        "y": 237,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_36",
+        "kind": "crystal",
+        "x": 6080,
+        "y": 237,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_37",
+        "kind": "crystal",
+        "x": 6142,
+        "y": 213,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_38",
+        "kind": "crystal",
+        "x": 6205,
+        "y": 237,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_39",
+        "kind": "crystal",
+        "x": 6743,
+        "y": 497,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_40",
+        "kind": "crystal",
+        "x": 7027,
+        "y": 543,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_41",
+        "kind": "crystal",
+        "x": 7413,
+        "y": 498,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_42",
+        "kind": "crystal",
+        "x": 7825,
+        "y": 516,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_43",
+        "kind": "crystal",
+        "x": 8013,
+        "y": 516,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_44",
+        "kind": "crystal",
+        "x": 8255,
+        "y": 412,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_45",
+        "kind": "crystal",
+        "x": 8325,
+        "y": 396,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_46",
+        "kind": "crystal",
+        "x": 8395,
+        "y": 412,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_47",
+        "kind": "crystal",
+        "x": 8375,
+        "y": 522,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_48",
+        "kind": "crystal",
+        "x": 8515,
+        "y": 522,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_49",
+        "kind": "crystal",
+        "x": 8860,
+        "y": 410,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_50",
+        "kind": "crystal",
+        "x": 8928,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_51",
+        "kind": "crystal",
+        "x": 8995,
+        "y": 410,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_52",
+        "kind": "crystal",
+        "x": 9542,
+        "y": 520,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_53",
+        "kind": "crystal",
+        "x": 9702,
+        "y": 520,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_54",
+        "kind": "crystal",
+        "x": 10335,
+        "y": 378,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_55",
+        "kind": "crystal",
+        "x": 10402,
+        "y": 360,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_56",
+        "kind": "crystal",
+        "x": 10470,
+        "y": 378,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_57",
+        "kind": "crystal",
+        "x": 10850,
+        "y": 417,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_58",
+        "kind": "crystal",
+        "x": 10967,
+        "y": 417,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_59",
+        "kind": "crystal",
+        "x": 11060,
+        "y": 317,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_60",
+        "kind": "crystal",
+        "x": 11177,
+        "y": 317,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_61",
+        "kind": "crystal",
+        "x": 10860,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_62",
+        "kind": "crystal",
+        "x": 10987,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_63",
+        "kind": "crystal",
+        "x": 11066,
+        "y": 217,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_64",
+        "kind": "crystal",
+        "x": 11126,
+        "y": 199,
+        "value": 1
+      },
+      {
+        "id": "cryst_W7_L5_65",
+        "kind": "crystal",
+        "x": 11186,
+        "y": 217,
         "value": 1
       },
       {
         "id": "item_W7_L5_heal_6",
         "kind": "heal",
-        "x": 1335,
-        "y": 426,
+        "x": 1430,
+        "y": 420,
         "amount": 35
       },
       {
-        "id": "item_W7_L5_heal_x",
+        "id": "item_W7_L5_heal_2",
         "kind": "heal",
-        "x": 2668,
-        "y": 426,
+        "x": 3329,
+        "y": 644,
+        "amount": 35
+      },
+      {
+        "id": "item_W7_L5_heal_3",
+        "kind": "heal",
+        "x": 4090,
+        "y": 519,
         "amount": 35
       },
       {
         "id": "item_KEY_W7_L5",
         "kind": "key",
         "keyId": "KEY_W7_L5",
-        "x": 1832,
-        "y": 165
+        "x": 1878,
+        "y": 138
+      },
+      {
+        "id": "shield_W7_L5_bonus",
+        "kind": "shield",
+        "x": 1318,
+        "y": 320
       }
     ],
     "secrets": [
@@ -2865,8 +5398,15 @@ export const WORLD_7_LEVELS = [
         "id": "SEC_W7_L5",
         "name": "Registro de Natal / Nova York Futurista #5",
         "lore": "Registro Equilíbrio #5 (provisório): O Titã da Aurora é o último guardião antes do confronto com o Arquiteto.",
-        "x": 5099,
-        "y": 161
+        "x": 6142,
+        "y": 233
+      },
+      {
+        "id": "SEC_W7_L5_2",
+        "name": "Telemetria da Aurora Boreal (W7-L5)",
+        "lore": "Registro da estação orbital: o equilíbrio entre os sete universos depende da convergência simultânea dos fragmentos.",
+        "x": 10924,
+        "y": 211
       }
     ],
     "events": [
@@ -2878,8 +5418,8 @@ export const WORLD_7_LEVELS = [
     },
     "visual_theme": "W7",
     "goalPortal": {
-      "x": 6491,
-      "y": 392,
+      "x": 11781,
+      "y": 492,
       "unlocked": true
     },
     "boss": null,
@@ -2893,87 +5433,157 @@ export const WORLD_7_LEVELS = [
       {
         "kind": "W7_tree",
         "x": 120,
-        "y": 380
+        "y": 440
       },
       {
         "kind": "W7_lamp",
-        "x": 342,
-        "y": 380
+        "x": 340,
+        "y": 440
       },
       {
         "kind": "W7_tree",
-        "x": 3728,
-        "y": 380
+        "x": 7654,
+        "y": 480
       },
       {
         "kind": "W7_tree",
-        "x": 1483,
-        "y": 380
+        "x": 8403,
+        "y": 480
       },
       {
         "kind": "W7_tree",
-        "x": 3022,
-        "y": 380
-      },
-      {
-        "kind": "W7_tree",
-        "x": 5312,
-        "y": 380
+        "x": 6387,
+        "y": 473
       },
       {
         "kind": "W7_lamp",
-        "x": 4103,
-        "y": 380
+        "x": 7989,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 9270,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 3916,
+        "y": 473
+      },
+      {
+        "kind": "W7_tree",
+        "x": 11026,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4540,
+        "y": 473
+      },
+      {
+        "kind": "W7_tree",
+        "x": 1476,
+        "y": 374
       },
       {
         "kind": "W7_lamp",
-        "x": 5894,
-        "y": 380
-      },
-      {
-        "kind": "W7_tree",
-        "x": 1317,
-        "y": 380
-      },
-      {
-        "kind": "W7_tree",
-        "x": 4355,
-        "y": 380
-      },
-      {
-        "kind": "W7_tree",
-        "x": 1124,
-        "y": 380
+        "x": 7314,
+        "y": 480
       },
       {
         "kind": "W7_lamp",
-        "x": 2616,
-        "y": 380
+        "x": 4769,
+        "y": 473
+      },
+      {
+        "kind": "W7_tree",
+        "x": 4994,
+        "y": 473
+      },
+      {
+        "kind": "W7_tree",
+        "x": 9061,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 1336,
+        "y": 374
       },
       {
         "kind": "W7_lamp",
-        "x": 2303,
-        "y": 380
+        "x": 3261,
+        "y": 598
       },
       {
         "kind": "W7_tree",
-        "x": 5651,
-        "y": 380
+        "x": 10101,
+        "y": 480
       },
       {
         "kind": "W7_tree",
-        "x": 4550,
-        "y": 380
+        "x": 3401,
+        "y": 598
       },
       {
         "kind": "W7_tree",
-        "x": 3958,
-        "y": 380
+        "x": 8566,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 9794,
+        "y": 480
       },
       {
         "kind": "W7_tree",
-        "x": 3200,
-        "y": 380
+        "x": 9428,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 10642,
+        "y": 480
+      },
+      {
+        "kind": "W7_tree",
+        "x": 5390,
+        "y": 473
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 7467,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 8209,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 5528,
+        "y": 473
+      },
+      {
+        "kind": "W7_tree",
+        "x": 3552,
+        "y": 598
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 4044,
+        "y": 473
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 9623,
+        "y": 480
+      },
+      {
+        "kind": "W7_lamp",
+        "x": 10891,
+        "y": 480
       }
     ]
   },
@@ -2997,71 +5607,61 @@ export const WORLD_7_LEVELS = [
     ],
     "par_time_sec": 115,
     "bounds": {
-      "width": 1120,
-      "height": 600
+      "width": 1280,
+      "height": 680
     },
     "spawn": {
-      "x": 100,
-      "y": 410
+      "x": 84,
+      "y": 490
     },
     "solids": [
       {
         "x": 0,
-        "y": 470,
-        "w": 1120,
-        "h": 130
+        "y": 540,
+        "w": 1280,
+        "h": 140
       },
       {
         "x": 0,
         "y": 0,
-        "w": 24,
-        "h": 600
+        "w": 20,
+        "h": 680
       },
       {
-        "x": 1096,
+        "x": 1260,
         "y": 0,
-        "w": 24,
-        "h": 600
+        "w": 20,
+        "h": 680
       }
     ],
     "oneWay": [
       {
-        "x": 160,
-        "y": 370,
-        "w": 175,
+        "x": 140,
+        "y": 425,
+        "w": 190,
         "h": 14
       },
       {
-        "x": 785,
-        "y": 370,
-        "w": 175,
+        "x": 950,
+        "y": 425,
+        "w": 190,
         "h": 14
       },
       {
-        "x": 450,
-        "y": 275,
-        "w": 220,
+        "x": 510,
+        "y": 325,
+        "w": 260,
         "h": 14
       }
     ],
-    "moving": [
-      {
-        "x": 380,
-        "y": 350,
-        "w": 96,
-        "h": 14,
-        "rangeX": 260,
-        "rangeY": 0,
-        "speed": 1.45
-      }
-    ],
+    "moving": [],
     "specialPlatforms": [
       {
-        "id": "b_w7_ice",
+        "id": "sp_W7_L6_ice",
         "kind": "ice",
         "x": 380,
-        "y": 460,
-        "w": 360,
+        "y": 530,
+        "w": 520,
         "h": 10,
         "frictionScale": 0.28
       }
@@ -3080,17 +5680,24 @@ export const WORLD_7_LEVELS = [
     "npcs": [],
     "items": [
       {
-        "id": "item_W7_boss_heal",
+        "id": "heal_W7_L6_l",
         "kind": "heal",
-        "x": 548,
-        "y": 235,
+        "x": 225,
+        "y": 390,
         "amount": 40
       },
       {
-        "id": "item_W7_boss_shield",
+        "id": "heal_W7_L6_r",
+        "kind": "heal",
+        "x": 1035,
+        "y": 390,
+        "amount": 40
+      },
+      {
+        "id": "shield_W7_L6_top",
         "kind": "shield",
-        "x": 225,
-        "y": 325
+        "x": 630,
+        "y": 290
       }
     ],
     "secrets": [],
@@ -3105,18 +5712,18 @@ export const WORLD_7_LEVELS = [
     },
     "visual_theme": "W7",
     "goalPortal": {
-      "x": 1015,
-      "y": 402,
+      "x": 1140,
+      "y": 472,
       "unlocked": false
     },
     "boss": {
       "id": "boss_w7_guardian",
-      "x": 820,
-      "y": 385,
+      "x": 960,
+      "y": 458,
       "arena": {
-        "minX": 36,
-        "maxX": 1084,
-        "floorY": 470
+        "minX": 40,
+        "maxX": 1240,
+        "floorY": 540
       }
     },
     "completion_criteria": "Derrotar boss_w7_guardian e atravessar o portal com o Fragmento de Equilíbrio.",
@@ -3128,23 +5735,23 @@ export const WORLD_7_LEVELS = [
     "props": [
       {
         "kind": "W7_tree",
-        "x": 64,
-        "y": 390
+        "x": 85,
+        "y": 460
       },
       {
         "kind": "W7_lamp",
-        "x": 972,
-        "y": 390
+        "x": 360,
+        "y": 460
       },
       {
         "kind": "W7_lamp",
-        "x": 370,
-        "y": 390
+        "x": 860,
+        "y": 460
       },
       {
         "kind": "W7_tree",
-        "x": 690,
-        "y": 390
+        "x": 1130,
+        "y": 460
       }
     ]
   }

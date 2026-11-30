@@ -1,6 +1,7 @@
 import { ACTIONS } from '../../core/constants.js';
 import { PLAYER_CONFIG } from './PlayerConfig.js';
 import { HealthComponent } from '../combat/HealthComponent.js';
+import { BoltAnimator } from '../../animation/BoltAnimator.js';
 
 export class BoltController {
   constructor(x = 64, y = 360) {
@@ -26,6 +27,14 @@ export class BoltController {
 
     this.coyoteTimer = 0;
     this.airJumpsRemaining = 1;
+    this.isWallSliding = false;
+    this.wallSlideDir = 0;
+    this.wallCoyoteTimer = 0;
+    this.wallCoyoteDir = 0;
+    this.wallJumpLockTimer = 0;
+    this._wallSlideFxTimer = 0;
+    this.wallJumpableLeft = false;
+    this.wallJumpableRight = false;
 
     // ADR-001 Approved Dash state
     this.dashTimer = 0;
@@ -45,6 +54,8 @@ export class BoltController {
     this.landTimer = 0;
     this.animTime = 0;
     this.state = 'idle';
+    this.animator = new BoltAnimator();
+    this.animator.reset(x, y, 1);
     this.health = new HealthComponent(PLAYER_CONFIG.maxHp, PLAYER_CONFIG.invulnerabilitySec);
   }
 
@@ -64,6 +75,14 @@ export class BoltController {
     this.triggeredBounce = 0;
     this.coyoteTimer = 0;
     this.airJumpsRemaining = 1;
+    this.isWallSliding = false;
+    this.wallSlideDir = 0;
+    this.wallCoyoteTimer = 0;
+    this.wallCoyoteDir = 0;
+    this.wallJumpLockTimer = 0;
+    this._wallSlideFxTimer = 0;
+    this.wallJumpableLeft = false;
+    this.wallJumpableRight = false;
     this.dashTimer = 0;
     this.dashCooldown = 0;
     this.dashAfterimages.length = 0;
@@ -74,6 +93,7 @@ export class BoltController {
     this.recoilTimer = 0;
     this.expression = 'normal';
     this.state = 'idle';
+    this.animator.reset(x, y, 1);
     if (restoreHp) {
       this.health.reset(PLAYER_CONFIG.maxHp);
     }
@@ -95,9 +115,10 @@ export class BoltController {
     this.hasOverchargeShield = true;
   }
 
-  triggerFireRecoil() {
+  triggerFireRecoil(weaponId = 'pistol') {
     this.recoilTimer = 0.14;
     this.expression = 'focused';
+    this.animator.triggerWeaponFire(weaponId);
   }
 
   get isDashing() {
@@ -148,6 +169,8 @@ export class BoltController {
     if (this.hurtTimer > 0) this.hurtTimer = Math.max(0, this.hurtTimer - dt);
     if (this.landTimer > 0) this.landTimer = Math.max(0, this.landTimer - dt);
     if (this.recoilTimer > 0) this.recoilTimer = Math.max(0, this.recoilTimer - dt);
+    if (this.wallCoyoteTimer > 0) this.wallCoyoteTimer = Math.max(0, this.wallCoyoteTimer - dt);
+    if (this.wallJumpLockTimer > 0) this.wallJumpLockTimer = Math.max(0, this.wallJumpLockTimer - dt);
 
     const spring = Math.min(1, dt * 14);
     this.scaleX += (1 - this.scaleX) * spring;
@@ -164,6 +187,7 @@ export class BoltController {
       this.vy = Math.min(PLAYER_CONFIG.maxFallSpeed, this.vy + PLAYER_CONFIG.gravity * dt);
       this.vx *= 0.9;
       physicsWorld.moveAndCollide(this, dt, events);
+      this.animator.update(dt, this, 0, events);
       return;
     }
 
@@ -203,6 +227,7 @@ export class BoltController {
       } else {
         this._updateGroundCounters(dt, events);
       }
+      this.animator.update(dt, this, moveAxis, events);
       return;
     }
 
@@ -212,12 +237,16 @@ export class BoltController {
       const decel = (this.onGround ? PLAYER_CONFIG.groundDecel : PLAYER_CONFIG.airDecel) * friction;
       const conveyorOffset = this.onGround ? this.surfaceConveyorVx : 0;
 
-      if (moveAxis !== 0) {
+      if (this.wallJumpLockTimer > 0) {
+        // Mantém trajetória de afastamento do Wall Jump por 130ms
+      } else if (moveAxis !== 0) {
         const target = moveAxis * PLAYER_CONFIG.maxRunSpeed + conveyorOffset;
+        const turningAround = (this.vx - conveyorOffset) !== 0 && Math.sign(moveAxis) !== Math.sign(this.vx - conveyorOffset);
+        const effectiveAccel = turningAround ? accel * 1.45 : accel;
         if (this.vx < target) {
-          this.vx = Math.min(target, this.vx + accel * dt);
+          this.vx = Math.min(target, this.vx + effectiveAccel * dt);
         } else {
-          this.vx = Math.max(target, this.vx - accel * dt);
+          this.vx = Math.max(target, this.vx - effectiveAccel * dt);
         }
       } else {
         const restTarget = conveyorOffset;
@@ -240,6 +269,21 @@ export class BoltController {
           this.scaleY = 1.24;
           this.state = 'jump';
           events?.emit('player:jump', { x: this.x + this.w * 0.5, y: this.y + this.h, double: false });
+        } else if (this.isWallSliding || this.wallCoyoteTimer > 0) {
+          input.consumeBuffered(ACTIONS.JUMP);
+          const wallDir = this.isWallSliding ? this.wallSlideDir : this.wallCoyoteDir; // -1 = parede à esquerda, +1 = parede à direita
+          const pushDir = wallDir === 0 ? -this.facing : -wallDir;
+          this.facing = pushDir;
+          this.vx = pushDir * 335;
+          this.vy = -515;
+          this.isWallSliding = false;
+          this.wallCoyoteTimer = 0;
+          this.wallJumpLockTimer = 0.13;
+          this.airJumpsRemaining = 1;
+          this.scaleX = 0.80;
+          this.scaleY = 1.24;
+          this.state = 'wall_jump';
+          events?.emit('player:wallJump', { x: this.x + this.w * 0.5, y: this.y + this.h * 0.5, dir: pushDir });
         } else if (this.airJumpsRemaining > 0) {
           input.consumeBuffered(ACTIONS.JUMP);
           this.airJumpsRemaining--;
@@ -256,8 +300,29 @@ export class BoltController {
       }
     }
 
-    this.vy = Math.min(PLAYER_CONFIG.maxFallSpeed, this.vy + PLAYER_CONFIG.gravity * dt);
+    const maxFall = this.isWallSliding ? 145 : PLAYER_CONFIG.maxFallSpeed;
+    this.vy = Math.min(maxFall, this.vy + PLAYER_CONFIG.gravity * dt);
     physicsWorld.moveAndCollide(this, dt, events);
+
+    // Atualização do estado de Wall Slide e Wall Coyote Time (apenas em paredes elegíveis)
+    const pushingLeftWall = !this.onGround && this.wallJumpableLeft && (moveAxis < 0 || this.vy > 0);
+    const pushingRightWall = !this.onGround && this.wallJumpableRight && (moveAxis > 0 || this.vy > 0);
+    if (!this.onGround && this.hurtTimer <= 0 && this.wallJumpLockTimer <= 0 && (pushingLeftWall || pushingRightWall)) {
+      const nextWallDir = pushingRightWall ? 1 : -1;
+      this._wallSlideFxTimer -= dt;
+      if (!this.isWallSliding || this._wallSlideFxTimer <= 0) {
+        this._wallSlideFxTimer = 0.14;
+        events?.emit('player:wallSlide', { x: nextWallDir > 0 ? this.x + this.w : this.x, y: this.y + this.h * 0.5, dir: nextWallDir });
+      }
+      this.isWallSliding = true;
+      this.wallSlideDir = nextWallDir;
+      this.wallCoyoteTimer = 0.11;
+      this.wallCoyoteDir = nextWallDir;
+      if (this.vy > 145) this.vy = 145;
+    } else {
+      this.isWallSliding = false;
+      this.wallSlideDir = 0;
+    }
 
     if (this.triggeredBounce > 0) {
       this.airJumpsRemaining = 1;
@@ -267,6 +332,7 @@ export class BoltController {
 
     this._updateGroundCounters(dt, events);
     this._resolveState();
+    this.animator.update(dt, this, moveAxis, events);
   }
 
   _updateGroundCounters(dt, events) {
@@ -296,7 +362,13 @@ export class BoltController {
       this.state = 'dash';
       this.expression = 'focused';
     } else if (!this.onGround) {
-      this.state = this.vy < 0 ? (this.airJumpsRemaining === 0 ? 'double_jump' : 'jump') : 'fall';
+      if (this.isWallSliding) {
+        this.state = 'wall_slide';
+      } else if (this.wallJumpLockTimer > 0 && this.vy < 0) {
+        this.state = 'wall_jump';
+      } else {
+        this.state = this.vy < 0 ? (this.airJumpsRemaining === 0 ? 'double_jump' : 'jump') : 'fall';
+      }
       this.expression = this.recoilTimer > 0 ? 'focused' : 'normal';
     } else if (this.landTimer > 0 && Math.abs(this.vx) < 20) {
       this.state = 'land';
