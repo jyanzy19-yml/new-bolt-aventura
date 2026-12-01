@@ -101,11 +101,15 @@ async function exerciseTouchControls(page) {
 
 async function playLevel(page, id, tap, shotPath) {
   await page.evaluate((lid) => { window.__BOLT_GAME__.loadAndPlayLevel(lid, { ignoreSavedCheckpoint: true }); }, id);
-  await page.waitForTimeout(1200);
+  // Esperas por CONDIÇÃO (não fixas): em máquina lenta (CI) o carregamento/diálogo demora mais e o smoke dava falso negativo.
   // Regressão rc46: o overlay de carregamento não pode ficar por cima do diálogo de introdução.
-  const loadingStuck = await page.evaluate(() => { const l = document.getElementById('loading-layer'); return !!l && !l.classList.contains('hidden'); });
-  if (loadingStuck) fail(id, 'overlay de carregamento continua visível sobre o diálogo/jogo');
-  await skipDialogue(page, tap);
+  await page.waitForFunction(() => { const l = document.getElementById('loading-layer'); return !l || l.classList.contains('hidden'); }, null, { timeout: 30000 })
+    .catch(() => fail(id, 'overlay de carregamento continua visível sobre o diálogo/jogo'));
+  for (let i = 0; i < 40; i++) {
+    const stNow = await page.evaluate(() => window.__BOLT_GAME__.state);
+    if (stNow === 'playing') break;
+    await skipDialogue(page, tap);
+  }
   const startX = await page.evaluate(() => window.__BOLT_GAME__.player.x);
   await exerciseTouchControls(page);
   const st = await page.evaluate(() => {

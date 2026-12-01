@@ -26,6 +26,7 @@ O Gemini corrigiu por conta própria o `safeY` do construtor de `BoltController`
 | `tests/unit/rc50EnemyMultiFrameAnim.test.js` | `vx=110` > 1,35× a velocidade do arquétipo (68) → "dash" por design | usa `enemy.def.speed` |
 | `tests/unit/touchMultitouch.test.js` | mock sem `querySelector` | mock completado |
 | `tests/unit/rc52BossMultiFrameAnim.test.js` | mock de ctx sem `fill` | mock completado |
+| `scripts/smoke.mjs` | Falso negativo no CI ("jogador não se moveu via controles touch"): esperas fixas; em máquina lenta o diálogo ainda estava ativo e a simulação pausada. | Esperas por condição (overlay de carregamento escondido, estado `playing`). Validado sob carga de 6 navegadores paralelos. |
 | `docs/LEVEL_INVENTORY.md` | desatualizado | regenerado (`gen_inventory.mjs`) |
 
 ## Verificação local (sandbox Node 22 / Chromium headless)
