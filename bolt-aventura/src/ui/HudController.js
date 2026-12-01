@@ -113,8 +113,10 @@ export class HudController {
     }
     if (this.dom.nexoLabel) {
       const abName = nexoAbility === 'phase_shield' ? 'FASE' : (nexoAbility === 'chrono_overcharge' ? 'CRONO' : 'EMP');
-      const readyMark = nexoReadyRatio >= 0.99 ? '●' : `${Math.round(nexoReadyRatio * 100)}%`;
-      this.dom.nexoLabel.textContent = `NEXO: ${abName} ${readyMark}`;
+      this.dom.nexoLabel.textContent = nexoReadyRatio >= 0.99 ? `NEXO: ${abName}` : `NEXO: ${abName} ${Math.round(nexoReadyRatio * 100)}%`;
+    }
+    if (this.dom.nexoPill) {
+      this.dom.nexoPill.classList.toggle('is-ready', nexoReadyRatio >= 0.99);
     }
     if (this.dom.touchShootBtn) {
       this.dom.touchShootBtn.classList.toggle('is-autofire-active', Boolean(autoFire));

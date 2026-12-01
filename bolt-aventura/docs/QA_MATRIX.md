@@ -1,4 +1,4 @@
-# Matriz de QA — BOLT · AVENTURA (`1.0.0-rc46`)
+# Matriz de QA — BOLT · AVENTURA (`1.0.0-rc48`)
 
 | Sistema | Verificação | Resultado | Status | Evidência / Limitação |
 |---|---|---|---|---|

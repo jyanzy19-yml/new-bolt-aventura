@@ -1,4 +1,4 @@
-# BOLT · AVENTURA — Release 1.0 RC (`1.0.0-rc46`)
+# BOLT · AVENTURA — Release 1.0 RC (`1.0.0-rc48`)
 
 Jogo 2D de plataforma, ação e aventura em **HTML5, CSS3, JavaScript ES Modules, HTML5 Canvas 2D, Web Audio API e IndexedDB/LocalStorage**, sem engine de jogos, voltado para **Android em orientação paisagem 16:9**.
 

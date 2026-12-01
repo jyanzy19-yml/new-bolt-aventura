@@ -22,6 +22,8 @@ export class PerformanceMonitor {
     this.p99FrameMs = 16.67;
     this.heapMb = null;
     this.lowParticleMode = false;
+    this.loadTimeMs = 0;
+    this.spikeCount = 0;
   }
 
   recordFrame(frameMs, updateMs, renderMs) {
@@ -31,6 +33,7 @@ export class PerformanceMonitor {
 
     this.updateMs = updateMs;
     this.renderMs = renderMs;
+    if (frameMs > 33.4) this.spikeCount++;
     this._framesSinceSort++;
 
     if (this._count >= 10 && this._framesSinceSort >= 12) {
@@ -67,6 +70,10 @@ export class PerformanceMonitor {
     }
   }
 
+  recordLoadTime(ms) {
+    if (Number.isFinite(ms) && ms >= 0) this.loadTimeMs = Number(ms.toFixed(1));
+  }
+
   setSceneCounts({ entities = 0, particles = 0, projectiles = 0, drawCalls = 0 }) {
     this.entityCount = entities;
     this.particleCount = particles;
@@ -88,7 +95,9 @@ export class PerformanceMonitor {
       projectiles: this.projectileCount,
       drawCalls: this.drawCalls,
       heapMb: this.heapMb !== null ? Number(this.heapMb.toFixed(1)) : null,
-      lowParticleMode: this.lowParticleMode
+      lowParticleMode: this.lowParticleMode,
+      loadTimeMs: this.loadTimeMs,
+      spikeCount: this.spikeCount
     };
   }
 

@@ -1,0 +1,53 @@
+{
+  "image": "./assets/sprites/hazards/hazards_and_doors.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 6,
+  "rows": 4,
+  "clips": {
+    "spikes": {
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "pulse_laser": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "locked_door": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "energy_gate": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "image": "./assets/sprites/objects/world_props_anim.png",
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "cols": 21,
+  "rows": 4,
+  "framesPerClip": 4
+}

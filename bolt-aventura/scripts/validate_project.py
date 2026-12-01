@@ -233,6 +233,8 @@ def audit_assets_and_manifest():
         items.extend(manifest.get(section, []))
     for wid, bundle in manifest.get("worlds", {}).items():
         items.extend(bundle)
+    for sid, skin_item in (manifest.get("skins") or {}).items():
+        items.append(skin_item)
 
     if world_bundles != 8:
         errors.append(f"Expected 8 world bundles (W1..W7 + FINAL), found {world_bundles}")

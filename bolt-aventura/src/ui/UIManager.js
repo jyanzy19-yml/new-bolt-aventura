@@ -1,30 +1,29 @@
 import { COSMETICS, getCosmeticById } from '../gameplay/player/Cosmetics.js';
 import { CAMPAIGN_WORLDS, ALL_LEVELS } from '../levels/LevelRegistry.js';
-import { TUTORIAL_LEVEL_ID } from '../core/constants.js';
 import {
   WORLD_UI_PROFILES,
   getWorldUiProfile,
-  renderCrystalSvg,
-  renderCompassSvg,
-  renderMenuIconSvg,
   renderWorldLandmarkSvg,
-  renderBoltNexoHeroDiorama
 } from './MenuVisuals.js';
-import { buildCentralHubHtml, buildExpeditionsHtml, buildEquipmentHtml, buildEncyclopediaHtml } from './HubScreens.js';
+import { buildExpeditionsHtml, buildEquipmentHtml, buildEncyclopediaHtml } from './HubScreens.js';
+import { WorldSelectScreen } from './WorldSelectScreen.js';
 import { PuzzleModal } from './PuzzleModal.js';
 import { buildSaveSlotsHtml, buildWeaponShopHtml } from './SlotAndShopScreens.js';
 import { isQaModeAvailable, buildSettingsHtml, buildPauseHtml, buildVictoryHtml, buildDefeatHtml, buildCreditsHtml, buildConfirmModalHtml } from './SettingsAndUtilityViews.js';
 import { HudController } from './HudController.js';
 
-const SKIN_POSES = Object.freeze([
-  { id: 'idle', label: 'Parado', col: 0 },
-  { id: 'run', label: 'Corrida', col: 2 },
-  { id: 'jump', label: 'Salto', col: 4 },
-  { id: 'wall_slide', label: 'Wall Slide', col: 18 },
-  { id: 'wall_jump', label: 'Wall Jump', col: 19 },
-  { id: 'dash', label: 'Dash', col: 7 },
-  { id: 'shoot', label: 'Disparo', col: 8 },
-  { id: 'victory', label: 'Vitória', col: 10 }
+const SKIN_PREVIEW_MOVEMENTS = Object.freeze([
+  { id: 'idle',        label: 'Repouso',       row: 0,  cols: [0, 1, 2, 3, 4, 5],       fps: 6 },
+  { id: 'run',         label: 'Correr',        row: 1,  cols: [1, 2, 3, 4, 5, 6], fps: 14 },
+  { id: 'run_shoot',   label: 'Correr Atir.',  row: 2,  cols: [1, 2, 3, 4, 5, 6], fps: 14 },
+  { id: 'jump',        label: 'Pulo',          row: 3,  cols: [0, 1, 2, 3, 4],          fps: 11 },
+  { id: 'double_jump', label: 'Pulo Duplo',    row: 4,  cols: [0, 1, 2, 3, 4, 5],       fps: 13 },
+  { id: 'fall',        label: 'Queda',         row: 5,  cols: [0, 1, 2, 3],             fps: 9 },
+  { id: 'land',        label: 'Aterrissar',    row: 6,  cols: [0, 1, 2, 3],             fps: 10 },
+  { id: 'air_control', label: 'Contr. Aéreo',  row: 7,  cols: [0, 1, 2, 3],             fps: 8 },
+  { id: 'dash',        label: 'Dash',          row: 8,  cols: [0, 1, 2, 3, 4],          fps: 15 },
+  { id: 'wall_jump',   label: 'Wall Jump',     row: 9,  cols: [0, 1, 2, 3, 4, 5],       fps: 10 },
+  { id: 'victory',     label: 'Vitória',       row: 10, cols: [4, 5],                   fps: 5 }
 ]);
 
 export class UIManager {
@@ -35,7 +34,9 @@ export class UIManager {
     this._lastActionAt = 0;
     this._selectedWorldId = 'W1';
     this._inspectedSkinId = null;
-    this._skinPoseCol = 0;
+    this._skinPreviewMoveId = 'run';
+    this._skinPreviewRaf = null;
+    this._skinPreviewImgCache = new Map();
     this._encyclopediaTab = 'chronicles';
     this._encyclopediaReturnTo = 'menu';
     this._selectedMenuIndex = 0;
@@ -45,6 +46,15 @@ export class UIManager {
       onUiClick: (cue) => this.actions.onUiClick?.(cue || 'ui'),
       onSolved: (puzzle) => this.actions.onPuzzleSolved?.(puzzle),
       onClose: () => this.actions.onPuzzleClosed?.()
+    });
+
+    this.worldSelectScreen = new WorldSelectScreen({
+      getAssets: () => this.actions.getAssets?.(),
+      onUiSound: (cue) => this.actions.onUiClick?.(cue || 'ui'),
+      onShowToast: (msg, ms) => this.showToast(msg, ms),
+      onBackToMenu: () => this.actions.onReturnToMenu?.(),
+      onStartLevel: (id) => this._guardedCall(() => this.actions.onStartLevel?.(id)),
+      onTalkHubNpc: () => this.actions.onTalkHubNpc?.()
     });
   }
 
@@ -60,7 +70,9 @@ export class UIManager {
 
   hideScreens() {
     this._activeScreenType = 'none';
-    this.dom.screenLayer?.classList.remove('main-menu-mode');
+    this._stopSkinPreviewLoop();
+    this.worldSelectScreen?.unmount();
+    this.dom.screenLayer?.classList.remove('main-menu-mode', 'world-select-mode');
     this.dom.screenLayer?.classList.add('hidden');
     if (this.dom.screenLayer) this.dom.screenLayer.innerHTML = '';
   }
@@ -71,92 +83,60 @@ export class UIManager {
   renderMainMenu(progress, { hasAnySave = null } = {}) {
     this._activeScreenType = 'main_menu';
     const hasSave = hasAnySave !== null ? Boolean(hasAnySave) : progress.hasSavedCampaign();
-    const completed = progress.state.completed_level_ids.length;
+    const completed = (progress.state.completed_level_ids || []).filter((id) => /^W[1-7]-L[1-6]$/.test(id)).length;
+    const totalCampaignLevels = 42;
     const totalLevels = ALL_LEVELS.length;
-    const campaignPct = Math.min(100, Math.round((completed / Math.max(1, totalLevels)) * 100));
-    const frags = progress.state.fragments.length;
-    const crystals = progress.state.chrono_crystals || 0;
-    const currentSkin = progress.state.selected_cosmetic || 'bolt_original';
+    const campaignPct = Math.min(100, Math.round(((progress.state.completed_level_ids || []).length / Math.max(1, totalLevels)) * 100));
 
     this._selectedMenuIndex = hasSave ? 0 : 1;
 
     this._mountScreen(`
-      <div class="main-menu-stage">
-        <div class="menu-left-column">
-          <div class="hero-logo-block">
-            <div class="hero-title-plate">
-              <h1 class="hero-game-title">
-                <span class="title-bolt">B<span class="title-bolt-o" aria-label="O">⚡</span>LT</span><span class="title-dot">·</span><span class="title-aventura">AVENTURA</span>
-              </h1>
-            </div>
-            <div class="hero-subtitle-ribbon">
-              <span>O DESPERTAR DOS SETE UNIVERSOS</span>
-            </div>
-          </div>
+      <div class="main-menu-stage main-menu-png-stage">
+        <header class="menu-logo-header">
+          <img
+            src="./assets/ui/menu/menu_logo.png"
+            alt="BOLT AVENTURA — Sete Universos. Sete Fragmentos. Uma Última Esperança."
+            class="menu-hero-logo-img"
+            draggable="false"
+          />
+        </header>
 
-          ${renderBoltNexoHeroDiorama(currentSkin)}
-
-          <div class="hero-footer-bar">
-            <span class="hero-touch-prompt">TOQUE PARA SELECIONAR</span>
-            <span class="hero-controls-hint hud-mono">◈ ${crystals} · ★ ${progress.state.collected_secrets.length}</span>
-          </div>
-        </div>
-
-        <div class="menu-right-column">
-          <div class="campaign-hud-card" aria-label="Progresso da campanha">
-            ${renderCrystalSvg('#00e5ff', 30)}
-            <div class="campaign-hud-info">
-              <div class="campaign-hud-top">
-                <span>CAMPANHA</span>
-                <span class="campaign-hud-pct">${campaignPct}%</span>
-              </div>
-              <div class="campaign-progress-track">
-                <div class="campaign-progress-fill" style="width:${campaignPct}%"></div>
-              </div>
-              <div class="campaign-hud-sub">Fragmentos: ${frags}/7 · Fases: ${completed}/${totalLevels}</div>
-            </div>
-            ${renderCompassSvg()}
-          </div>
-
-          <nav class="holo-menu-stack" aria-label="Menu Principal">
-            <button id="menu-continue" class="holo-menu-btn btn-gold-featured ${hasSave ? 'is-selected' : ''}" type="button" ${hasSave ? '' : 'disabled'}>
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('continue')}<span>CONTINUAR</span></span>
-              <span class="holo-menu-tag">${hasSave ? `SLOT 0${progress.activeSlotId || 1}` : 'SEM SAVE'}</span>
+        <div class="menu-columns-grid">
+          <nav class="menu-side-col menu-side-left" aria-label="Atalhos da Campanha">
+            <button id="menu-achievements" class="menu-png-btn menu-png-left menu-btn-conquistas" type="button" aria-label="Conquistas ${completed} de ${totalCampaignLevels}">
+              <span class="sr-only">CONQUISTAS</span>
+              <span class="menu-btn-counter hud-mono">${completed}/${totalCampaignLevels}</span>
             </button>
 
-            <button id="menu-new-game" class="holo-menu-btn ${!hasSave ? 'is-selected' : ''}" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('new_game')}<span>NOVO JOGO</span></span>
-              <span class="holo-menu-tag">3 SLOTS</span>
+            <button id="menu-archive" class="menu-png-btn menu-png-left menu-btn-historia" type="button" aria-label="História e Registros">
+              <span class="sr-only">HISTÓRIA · REGISTROS</span>
             </button>
 
-            <button id="menu-shop" class="holo-menu-btn" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('shop')}<span>LOJA DE MELHORIAS</span></span>
-              <span class="holo-menu-tag">◈ ${crystals}</span>
+            <button id="menu-progress" class="menu-png-btn menu-png-left menu-btn-progresso" type="button" aria-label="Progresso ${campaignPct}%">
+              <span class="sr-only">PROGRESSO</span>
+              <span class="menu-btn-counter hud-mono">${campaignPct}%</span>
             </button>
 
-            <button id="menu-tutorial" class="holo-menu-btn" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('tutorial')}<span>TUTORIAL</span></span>
-              <span class="holo-menu-tag">NEXO</span>
+            <button id="menu-settings" class="menu-png-btn menu-png-left menu-btn-configuracoes" type="button" aria-label="Configurações de Áudio, Gráfico e Controles">
+              <span class="sr-only">CONFIGURAÇÕES</span>
+            </button>
+          </nav>
+
+          <nav class="menu-side-col menu-side-right" aria-label="Menu Principal">
+            <button id="menu-continue" class="menu-png-btn menu-png-right menu-btn-continue ${hasSave ? 'is-selected' : 'is-disabled-look'}" type="button" ${hasSave ? '' : 'disabled'} aria-label="Continuar a aventura">
+              <span class="sr-only">CONTINUE</span>
             </button>
 
-            <button id="menu-cosmetics" class="holo-menu-btn" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('skins')}<span>SKINS</span></span>
-              <span class="holo-menu-tag">${progress.state.unlocked_cosmetics.length}/9</span>
+            <button id="menu-new-game" class="menu-png-btn menu-png-right menu-btn-novo-jogo ${!hasSave ? 'is-selected' : ''}" type="button" aria-label="Novo Jogo">
+              <span class="sr-only">NOVO JOGO</span>
             </button>
 
-            <button id="menu-archive" class="holo-menu-btn" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('archive')}<span>ARQUIVO E BESTIÁRIO</span></span>
-              <span class="holo-menu-tag">${frags}/7 ◆</span>
+            <button id="menu-cosmetics" class="menu-png-btn menu-png-right menu-btn-skins" type="button" aria-label="Skins">
+              <span class="sr-only">SKINS</span>
             </button>
 
-            <button id="menu-settings" class="holo-menu-btn" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('settings')}<span>CONFIGURAÇÕES</span></span>
-              <span class="holo-menu-tag">UX/ÁUDIO</span>
-            </button>
-
-            <button id="menu-credits" class="holo-menu-btn" type="button">
-              <span class="holo-menu-btn-left">${renderMenuIconSvg('credits')}<span>CRÉDITOS</span></span>
-              <span class="holo-menu-tag">JUANZY10</span>
+            <button id="menu-shop" class="menu-png-btn menu-png-right menu-btn-loja" type="button" aria-label="Loja">
+              <span class="sr-only">LOJA</span>
             </button>
           </nav>
         </div>
@@ -165,12 +145,21 @@ export class UIManager {
 
     this._bind('menu-continue', () => this.actions.onContinue());
     this._bind('menu-new-game', () => this.actions.onOpenNewGameSlots());
-    this._bind('menu-shop', () => this.actions.onOpenWeaponShop());
-    this._bind('menu-tutorial', () => this.actions.onStartLevel(TUTORIAL_LEVEL_ID));
     this._bind('menu-cosmetics', () => this.actions.onOpenCosmetics());
+    this._bind('menu-shop', () => this.actions.onOpenWeaponShop());
+    this._bind('menu-achievements', () => this.actions.onOpenArchive());
     this._bind('menu-archive', () => this.actions.onOpenArchive());
+    this._bind('menu-progress', () => this.actions.onOpenArchive());
     this._bind('menu-settings', () => this.actions.onOpenSettings('menu'));
-    this._bind('menu-credits', () => this.actions.onOpenCredits());
+
+    // Feedback tátil instantâneo em dispositivos Android touch
+    this.dom.screenLayer?.querySelectorAll('.menu-png-btn').forEach((btn) => {
+      btn.addEventListener('pointerdown', () => { if (!btn.disabled) btn.classList.add('is-pressed'); });
+      const release = () => btn.classList.remove('is-pressed');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -271,32 +260,16 @@ export class UIManager {
       this._selectedWorldId = selectedWorldId;
     }
 
-    this._mountScreen(buildCentralHubHtml(progress, settings));
+    this.worldSelectScreen.callbacks.onEnterWorld = (wid) => {
+      this._selectedWorldId = wid;
+      this.renderWorldStages(wid, progress, settings);
+    };
+    this.worldSelectScreen.callbacks.onOpenExpeditions = () => this.renderExpeditions(progress, settings);
+    this.worldSelectScreen.callbacks.onOpenEquipment = () => this.renderEquipment(progress, settings);
+    this.worldSelectScreen.callbacks.onOpenEncyclopedia = () => this.renderArchive(progress, 'chronicles', null, 'hub', settings);
+    this.worldSelectScreen.callbacks.onOpenSkins = () => this.actions.onOpenCosmetics({ returnTo: 'hub' });
 
-    this._bind('btn-back-menu', () => this.actions.onReturnToMenu());
-    this._bind('hub-open-expeditions', () => this.renderExpeditions(progress, settings));
-    this._bind('hub-open-equipment', () => this.renderEquipment(progress, settings));
-    this._bind('hub-open-encyclopedia', () => this.renderArchive(progress, 'chronicles', null, 'hub', settings));
-    this._bind('hub-open-skins', () => this.actions.onOpenCosmetics({ returnTo: 'hub' }));
-    this._bind('hub-talk-nexo', () => this.actions.onTalkHubNpc?.());
-
-    this.dom.screenLayer?.querySelectorAll('[data-open-world]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.disabled) return;
-        const wid = btn.getAttribute('data-open-world');
-        if (wid) {
-          this.actions.onUiClick?.();
-          this.renderWorldStages(wid, progress, settings);
-        }
-      });
-    });
-    this.dom.screenLayer?.querySelectorAll('[data-level-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.disabled) return;
-        const id = btn.getAttribute('data-level-id');
-        if (id) this._guardedCall(() => this.actions.onStartLevel(id));
-      });
-    });
+    this.worldSelectScreen.mount(this.dom.screenLayer, progress, settings, this._selectedWorldId || 'W1');
   }
 
   renderExpeditions(progress, settings) {
@@ -542,6 +515,64 @@ export class UIManager {
   // ---------------------------------------------------------------------------
   // 6. GALERIA DE SKINS (9 Skins, Visualização do Personagem, Estados e Equipada)
   // ---------------------------------------------------------------------------
+  _stopSkinPreviewLoop() {
+    if (this._skinPreviewRaf !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(this._skinPreviewRaf);
+      this._skinPreviewRaf = null;
+    }
+  }
+
+  _startSkinPreviewLoop(skinId, moveDef) {
+    this._stopSkinPreviewLoop();
+    const canvas = document.getElementById('skin-preview-canvas');
+    const ctx = canvas?.getContext?.('2d');
+    if (!canvas || !ctx) return;
+    ctx.imageSmoothingEnabled = false;
+
+    const getPreviewImage = () => {
+      const fromLoader = this.actions.getAssets?.()?.getSkinSpritesheet?.(skinId);
+      if (fromLoader) return fromLoader;
+      if (this._skinPreviewImgCache.has(skinId)) return this._skinPreviewImgCache.get(skinId);
+      if (typeof Image !== 'undefined') {
+        const img = new Image();
+        img.src = `./assets/sprites/skins/${skinId}.png`;
+        this._skinPreviewImgCache.set(skinId, img);
+        return img;
+      }
+      return null;
+    };
+
+    const img = getPreviewImage();
+    const fw = 96;
+    const fh = 128;
+    const cols = moveDef.cols || [0];
+    const fps = moveDef.fps || 10;
+    const row = moveDef.row || 0;
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+
+    const drawFrame = (now) => {
+      if (!document.getElementById('skin-preview-canvas')) {
+        this._skinPreviewRaf = null;
+        return;
+      }
+      const elapsed = Math.max(0, (now - t0) / 1000);
+      const col = cols[Math.floor(elapsed * fps) % cols.length] ?? 0;
+      ctx.clearRect(0, 0, fw, fh);
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, col * fw, row * fh, fw, fh, 0, 0, fw, fh);
+      }
+      if (typeof requestAnimationFrame === 'function') {
+        this._skinPreviewRaf = requestAnimationFrame(drawFrame);
+      }
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      this._skinPreviewRaf = requestAnimationFrame(drawFrame);
+    } else {
+      drawFrame(t0);
+    }
+  }
+
   renderCosmetics(progress, inspectedSkinId = null, { continueFlow = false, returnTo = 'menu' } = {}) {
     this._activeScreenType = 'cosmetics';
     const equippedId = progress.state.selected_cosmetic || 'bolt_original';
@@ -552,16 +583,16 @@ export class UIManager {
     }
 
     const activeSkin = getCosmeticById(this._inspectedSkinId);
-    const activeIdx = Math.max(0, COSMETICS.findIndex((s) => s.id === activeSkin.id));
     const activeUnlocked = progress.state.unlocked_cosmetics.includes(activeSkin.id);
     const activeEquipped = equippedId === activeSkin.id;
     const voiceInfo = this.actions.getSkinVoiceInfo?.(activeSkin.id) || { name: 'Voz Exclusiva', label: '“Hup!”' };
+    const activeMove = SKIN_PREVIEW_MOVEMENTS.find((m) => m.id === this._skinPreviewMoveId) || SKIN_PREVIEW_MOVEMENTS[1];
 
-    const poseButtons = SKIN_POSES.map((p) => `
-      <button class="pose-chip ${this._skinPoseCol === p.col ? 'active' : ''}" data-pose-col="${p.col}" type="button">${p.label}</button>
+    const poseButtons = SKIN_PREVIEW_MOVEMENTS.map((m) => `
+      <button class="pose-chip ${activeMove.id === m.id ? 'active' : ''}" data-preview-move="${m.id}" type="button">${m.label}</button>
     `).join('');
 
-    const cards = COSMETICS.map((skin, skinIdx) => {
+    const cards = COSMETICS.map((skin) => {
       const unlocked = progress.state.unlocked_cosmetics.includes(skin.id);
       const selected = equippedId === skin.id;
       const inspecting = activeSkin.id === skin.id;
@@ -569,7 +600,7 @@ export class UIManager {
       return `
         <div class="skin-card ${selected ? 'selected' : ''}" data-inspect-skin="${skin.id}" style="cursor:pointer;${inspecting ? 'background:rgba(24,44,82,0.96)' : ''}">
           ${isNew ? '<div class="hud-mono" style="color:#ffca28;font-size:0.64rem;font-weight:900">★ NOVA!</div>' : ''}
-          <div class="skin-sprite-preview" style="background-position: 0px -${skinIdx * 64}px;${unlocked ? '' : 'filter:grayscale(0.85) brightness(0.6)'}" aria-hidden="true"></div>
+          <div class="skin-sprite-preview" style="background-image:url('./assets/sprites/skins/${skin.id}.png');background-position:0px 0px;${unlocked ? '' : 'filter:grayscale(0.85) brightness(0.6)'}" aria-hidden="true"></div>
           <div style="font-weight:800;font-size:0.82rem;margin-bottom:3px">${skin.name}</div>
           <div style="font-size:0.7rem;color:#9eb3d4;margin-bottom:8px">${skin.unlockHint}</div>
           <button class="btn btn-sm ${selected ? 'btn-primary' : ''}" data-skin-id="${skin.id}" type="button" ${unlocked ? '' : 'disabled'}>
@@ -587,7 +618,7 @@ export class UIManager {
               ${continueFlow ? `SLOT 0${progress.activeSlotId || 1} · ESCOLHA SUA SKIN ANTES DE CONTINUAR` : `SLOT 0${progress.activeSlotId || 1} · GALERIA COSMÉTICA`}
             </div>
             <h2 style="margin:2px 0 0">Seleção de Skins de BOLT (${progress.state.unlocked_cosmetics.length}/9)</h2>
-            <p class="brand-subtitle">100% cosméticas (sem vantagens de atributo) · Equipada: <strong style="color:#00e5ff">${getCosmeticById(equippedId).name}</strong></p>
+            <p class="brand-subtitle">9 spritesheets individuais · 10 movimentos animados · Equipada: <strong style="color:#00e5ff">${getCosmeticById(equippedId).name}</strong></p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             ${continueFlow
@@ -602,15 +633,18 @@ export class UIManager {
             <div class="hud-mono" style="font-size:0.7rem;color:${activeSkin.trim};font-weight:800">
               ${activeEquipped ? '★ SKIN EQUIPADA' : (recentSet.has(activeSkin.id) ? '★ DESBLOQUEADA RECENTEMENTE' : (activeUnlocked ? '✓ DISPONÍVEL' : '🔒 BLOQUEADA'))}
             </div>
-            <div
+            <canvas
+              id="skin-preview-canvas"
               class="skin-sprite-large"
-              style="background-position: -${this._skinPoseCol * 96}px -${activeIdx * 128}px;${activeUnlocked ? '' : 'filter:grayscale(0.85) brightness(0.62)'}"
-              aria-hidden="true"
-            ></div>
-            <h3 style="margin:4px 0">${activeSkin.name}</h3>
-            <p style="margin:0 0 6px;font-size:0.76rem;color:#9eb3d4">${activeSkin.unlockHint}</p>
-            <div class="hud-mono" style="font-size:0.7rem;color:#bae6fd;margin-bottom:8px">
-              Voz: ${voiceInfo.name} (${voiceInfo.label})
+              width="96"
+              height="128"
+              style="${activeUnlocked ? '' : 'filter:grayscale(0.85) brightness(0.62)'}"
+              aria-label="Prévia animada de ${activeSkin.name}"
+            ></canvas>
+            <h3 style="margin:2px 0">${activeSkin.name}</h3>
+            <p style="margin:0 0 4px;font-size:0.74rem;color:#9eb3d4">${activeSkin.unlockHint}</p>
+            <div class="hud-mono" style="font-size:0.68rem;color:#bae6fd;margin-bottom:6px">
+              Voz: ${voiceInfo.name} · Animação: ${activeMove.label} (${activeMove.cols.length}q)
             </div>
             <div class="pose-switcher-row">${poseButtons}</div>
             <div style="display:flex;gap:6px;margin-top:6px">
@@ -626,6 +660,8 @@ export class UIManager {
       </div>
     `);
 
+    this._startSkinPreviewLoop(activeSkin.id, activeMove);
+
     this._bind('btn-back-menu', () => {
       if (continueFlow) this.actions.onContinue?.();
       else if (returnTo === 'hub') this.actions.onOpenWorldSelect?.();
@@ -638,9 +674,9 @@ export class UIManager {
         this.actions.onSelectCosmetic(activeSkin.id, { continueFlow, returnTo });
       }
     });
-    this.dom.screenLayer?.querySelectorAll('[data-pose-col]').forEach((btn) => {
+    this.dom.screenLayer?.querySelectorAll('[data-preview-move]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this._skinPoseCol = Number(btn.getAttribute('data-pose-col')) || 0;
+        this._skinPreviewMoveId = btn.getAttribute('data-preview-move') || 'run';
         this.actions.onUiClick?.();
         this.renderCosmetics(progress, activeSkin.id, { continueFlow, returnTo });
       });
@@ -650,7 +686,7 @@ export class UIManager {
         if (e.target.closest('[data-skin-id]')) return;
         const sid = card.getAttribute('data-inspect-skin');
         if (sid) {
-          this.actions.onUiClick?.();
+          this.actions.onUiClick?.('ui_skin');
           this.renderCosmetics(progress, sid, { continueFlow, returnTo });
         }
       });
@@ -758,6 +794,9 @@ export class UIManager {
   // ---------------------------------------------------------------------------
   _mountScreen(html, { fullBleedMain = false } = {}) {
     if (!this.dom.screenLayer) return;
+    this._stopSkinPreviewLoop();
+    this.worldSelectScreen?.unmount();
+    this.dom.screenLayer.classList.remove('world-select-mode');
     this.dom.screenLayer.classList.toggle('main-menu-mode', fullBleedMain);
     this.dom.screenLayer.innerHTML = html;
     this.dom.screenLayer.classList.remove('hidden');

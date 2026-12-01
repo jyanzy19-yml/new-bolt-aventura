@@ -1,0 +1,216 @@
+{
+  "version": "1.0.0-rc49",
+  "frameWidth": 96,
+  "frameHeight": 128,
+  "cols": 8,
+  "rows": 11,
+  "sheetWidth": 768,
+  "sheetHeight": 1408,
+  "pivot": {
+    "x": 0.5,
+    "y": 0.94
+  },
+  "skins": [
+    "bolt_original",
+    "skin_w1_cybercore",
+    "skin_w2_egito",
+    "skin_w3_segredos",
+    "skin_w4_dark",
+    "skin_w5_medieval",
+    "skin_w6_vaporwave",
+    "skin_w7_natal",
+    "skin_legendary_eternity"
+  ],
+  "skinFiles": {
+    "bolt_original": "./assets/sprites/skins/bolt_original.png",
+    "skin_w1_cybercore": "./assets/sprites/skins/skin_w1_cybercore.png",
+    "skin_w2_egito": "./assets/sprites/skins/skin_w2_egito.png",
+    "skin_w3_segredos": "./assets/sprites/skins/skin_w3_segredos.png",
+    "skin_w4_dark": "./assets/sprites/skins/skin_w4_dark.png",
+    "skin_w5_medieval": "./assets/sprites/skins/skin_w5_medieval.png",
+    "skin_w6_vaporwave": "./assets/sprites/skins/skin_w6_vaporwave.png",
+    "skin_w7_natal": "./assets/sprites/skins/skin_w7_natal.png",
+    "skin_legendary_eternity": "./assets/sprites/skins/skin_legendary_eternity.png"
+  },
+  "clips": {
+    "idle": {
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 5.5,
+      "mode": "loop",
+      "priority": 10
+    },
+    "decel": {
+      "row": 0,
+      "cols": [
+        4,
+        5
+      ],
+      "fps": 10.0,
+      "mode": "hold_last",
+      "priority": 25
+    },
+    "run": {
+      "row": 1,
+      "cols": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fps": 14.0,
+      "mode": "loop",
+      "priority": 20
+    },
+    "run_shoot": {
+      "row": 2,
+      "cols": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fps": 14.0,
+      "mode": "loop",
+      "priority": 24,
+      "syncGroup": "locomotion"
+    },
+    "jump": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fps": 13.0,
+      "mode": "hold_last",
+      "priority": 40
+    },
+    "double_jump": {
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fps": 16.0,
+      "mode": "once",
+      "priority": 45
+    },
+    "fall": {
+      "row": 5,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 10.0,
+      "mode": "loop",
+      "priority": 35
+    },
+    "land": {
+      "row": 6,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 16.0,
+      "mode": "once",
+      "priority": 30
+    },
+    "air_control": {
+      "row": 7,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 11.0,
+      "mode": "loop",
+      "priority": 38
+    },
+    "dash": {
+      "row": 8,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fps": 20.0,
+      "mode": "hold_last",
+      "priority": 60
+    },
+    "wall_slide": {
+      "row": 9,
+      "cols": [
+        0,
+        1,
+        2
+      ],
+      "fps": 10.0,
+      "mode": "loop",
+      "priority": 50
+    },
+    "wall_jump": {
+      "row": 9,
+      "cols": [
+        3,
+        4,
+        5
+      ],
+      "fps": 15.0,
+      "mode": "hold_last",
+      "priority": 55
+    },
+    "shoot_idle": {
+      "row": 10,
+      "cols": [
+        0,
+        1
+      ],
+      "fps": 12.0,
+      "mode": "once",
+      "priority": 22
+    },
+    "hurt": {
+      "row": 10,
+      "cols": [
+        2,
+        3
+      ],
+      "fps": 12.0,
+      "mode": "hold_last",
+      "priority": 80
+    },
+    "victory": {
+      "row": 10,
+      "cols": [
+        4,
+        5
+      ],
+      "fps": 6.0,
+      "mode": "loop",
+      "priority": 90
+    }
+  }
+}

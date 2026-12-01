@@ -19,6 +19,7 @@ import { evaluateExpeditions } from '../systems/ExpeditionSystem.js';
 import { getUpgradeDef, getNextUpgradeCost, computeWeaponModifiers, computeNexoModifiers } from '../gameplay/equipment/EquipmentUpgradeSystem.js';
 import { WorldMomentsSystem } from '../systems/WorldMomentsSystem.js';
 import { SynergySystem } from '../gameplay/combat/SynergySystem.js';
+import { ComboSystem } from '../gameplay/combat/ComboSystem.js';
 import { NexoBanterSystem } from '../narrative/NexoBanterSystem.js';
 import { CinematicDirector } from '../rendering/CinematicDirector.js';
 import { TouchCustomizer } from '../ui/TouchCustomizer.js';
@@ -71,6 +72,7 @@ export class Game {
     this.touchControls = new TouchControls({ container: dom.touchLayer, inputManager: this.input });
     this.renderer = new CanvasRenderer(dom.canvas);
     this.camera = new Camera2D();
+    this.camera.setViewportAspect(this.renderer.viewportAspect);
     this.immersive = new ImmersiveAndroid();
     this.physics = new PhysicsWorld();
     this.player = new BoltController();
@@ -97,6 +99,7 @@ export class Game {
     this.ecosystem.onCreatureDiscovered = (kind) => this.progress.recordCreatureDiscovered(kind);
     this.worldMoments = new WorldMomentsSystem();
     this.synergy = new SynergySystem();
+    this.combo = new ComboSystem();
     this.encounters = new EncounterCoordinator();
     this.session = new SessionCoordinator(this);
     this.banter = new NexoBanterSystem();
@@ -148,6 +151,7 @@ export class Game {
       onSettingsChanged: (patch) => this.applySettingsPatch(patch),
       onResetSettings: () => this.resetSettingsToDefault(),
       getSettings: () => this.settingsStore.values,
+      getAssets: () => this.assets,
       onOpenCredits: () => this.openCredits(),
       onReturnToMenu: () => this.enterMenu(),
       onTogglePause: () => this.togglePause(),
@@ -267,6 +271,7 @@ export class Game {
 
       this.ui.setLoadingProgress(0.92, 'Validando progresso salvo...');
       await this.progress.load();
+      await this.assets.loadSkinSpritesheet(this.progress.state.selected_cosmetic || 'bolt_original', { evictOthers: true });
       this._syncEquipmentModifiers();
 
       if (this.progress.lastLoadMeta.recovered) {
@@ -361,6 +366,7 @@ export class Game {
   async selectCosmetic(skinId, opts = {}) {
     if (this.progress.selectCosmetic(skinId)) {
       await this.progress.persist();
+      await this.assets.loadSkinSpritesheet(skinId, { evictOthers: true });
       this.audio.playBoltVoice?.(skinId, 'jump', { force: true });
       this.ui.renderCosmetics(this.progress, skinId, opts);
     }
@@ -409,7 +415,7 @@ export class Game {
       const level = getLevelById(levelId);
       if (!level) throw new Error(`Fase inexistente: ${levelId}`);
 
-      await this.assets.prepareLevelAssets(level, onProgress, { audioContext: this.audio.ctx });
+      await this.assets.prepareLevelAssets(level, onProgress, { audioContext: this.audio.ctx, skinId: this.progress.state.selected_cosmetic || 'bolt_original' });
       this.assets.disposeLevelCache(level.world_id);
 
       this.currentLevel = level;
@@ -462,7 +468,7 @@ export class Game {
       this.encounters.reset();
       this.particles.clear();
 
-      this.player.spawnAt(this.checkpoints.respawnPoint.x, this.checkpoints.respawnPoint.y, true, { resetStats: true });
+      this.player.spawnAt(this.checkpoints.respawnPoint.x, this.checkpoints.respawnPoint.y, true, { resetStats: true, physicsWorld: this.physics });
       this.nexo.snapToPlayer(this.player);
       this.nexo.clearSpeech();
       this.tutorialDirector.start(level, this.player, this.nexo, this.physics, this.interactions, this.touchControls);
@@ -543,6 +549,7 @@ export class Game {
         await document.exitFullscreen();
       }
       this.renderer.resize();
+      this.camera?.setViewportAspect?.(this.renderer.viewportAspect);
     } catch (_) {
       this.ui.showToast('Não foi possível alternar tela cheia.', 1600);
     }
@@ -606,13 +613,14 @@ export class Game {
     this.fadeAlpha = 0;
 
     const rp = this.checkpoints.respawnPoint;
-    this.player.spawnAt(rp.x, rp.y, true);
+    this.player.spawnAt(rp.x, rp.y, true, { physicsWorld: this.physics });
     this.nexo.snapToPlayer(this.player);
     this.nexo.clearSpeech();
     this.banter.resetForLevel();
     this.cinematic.reset();
     this.synergy.postDashTimer = 0;
     this.synergy.empMarked.clear();
+    this.combo.reset();
 
     // Prevent spawn-trapping by returning any enemy standing too close to checkpoint back to its home point
     this.hazards.resetTimers();
@@ -764,9 +772,27 @@ export class Game {
       } else {
         npc.interacted = true;
         this.progress.recordNpcMet(npc.name);
+        const extraLines = [];
+        if (npc.blessing && !npc.blessingGranted) {
+          npc.blessingGranted = true;
+          const b = npc.blessing;
+          if (b.kind === 'heal') {
+            this.player.health.heal(b.amount || 35);
+          } else if (b.kind === 'shield') {
+            this.player.grantOverchargeShield();
+          } else if (b.kind === 'crystals') {
+            const amt = b.amount || 10;
+            this.progress.addCrystals(amt);
+            this.collectibles?.recordBonusCrystals?.(amt);
+          }
+          this.audio.playSfx('collect');
+          this.particles.burst(npc.x + npc.w * 0.5, npc.y + 12, { count: 16, color: '#2ee59d', speed: 150 });
+          this.particles.spawnText(npc.x + npc.w * 0.5, npc.y - 14, b.label || 'BÊNÇÃO!', '#2ee59d');
+          extraLines.push(`★ ${b.label || 'Bênção recebida!'}`);
+        }
         this.audio.setAdaptiveContext?.({ narrative: 0.75 });
         this.state = GAME_STATES.DIALOGUE;
-        this.dialogue.open({ speaker: npc.name, status: npc.status, lines: npc.lines });
+        this.dialogue.open({ speaker: npc.name, status: npc.status, lines: [...(npc.lines || []), ...extraLines] });
       }
     }
 
@@ -777,6 +803,7 @@ export class Game {
     this.ecosystem.update(dt, this.player, this.camera);
     this.worldMoments.update(dt, { player: this.player, events: this.events });
     this.synergy.update(dt, this.player, this.events);
+    this.combo.update(dt);
     this.banter.update(dt, {
       player: this.player,
       nexo: this.nexo,

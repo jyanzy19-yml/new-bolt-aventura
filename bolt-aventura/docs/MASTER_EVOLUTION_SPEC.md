@@ -1,4 +1,4 @@
-# BOLT · AVENTURA — Especificação Mestra de Evolução e Excelência Arquitetural (`1.0.0-rc46`)
+# BOLT · AVENTURA — Especificação Mestra de Evolução e Excelência Arquitetural (`1.0.0-rc48`)
 
 > Consolida os Entregáveis A–J da Diretiva Mestra, separando explicitamente o que está `[COMPROVADO-RC40]` (implementado e auditado estaticamente), `[PROVISIONAL]`, `[PROPOSTA-NOVA]` e `[APROVAÇÃO]`.
 
@@ -9,7 +9,7 @@
 - **9 aparências cosméticas** estritamente visuais; **ADR-001 Dash** preservado; **sem voo**, **sem parry**, **sem 8º mundo** e **sem conteúdo jogável pós-campanha**.
 - **Plataforma exclusiva:** Android em orientação paisagem, tela cheia imersiva e controles multitouch customizáveis.
 
-## 2. Evoluções Implementadas na `1.0.0-rc46` (`[COMPROVADO-RC40]`)
+## 2. Evoluções Implementadas na `1.0.0-rc48` (`[COMPROVADO-RC40]`)
 - **Movimentação & Game Feel:** *Ceiling Corner Nudge* (`<= 6 px`) em `PhysicsWorld.js` preservando impulso vertical em raspões de quina no touch; `surfaceMaterial` e `dustColor` temáticos em `WorldThemes.js` para passos e aterrissagens.
 - **Combate & Complementaridade do Arsenal:** `EncounterCoordinator` (`src/gameplay/enemies/EncounterCoordinator.js`) limitando rajadas simultâneas injustas (`maxSimultaneous = 2`, `stagger = 0.32s`); orbes lentos (`homing_orb_caster`, `arc_mortar`) marcados como `interceptable: true`, destrutíveis no ar pela **Tríplice Prisma** ou pelo **Pulso EMP Temporal** de NEXO (`combat:intercept`).
 - **Chefes com Mutação de Arena:** `BossArenaMutator.js` aplica mutações mecânicas temáticas nas arenas dos 7 Guardiões e do Arquiteto ao entrar nas Fases 2 e 3.

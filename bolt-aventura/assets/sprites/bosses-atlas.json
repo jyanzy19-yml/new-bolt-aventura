@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0-rc52",
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "cols": 16,
+  "rows": 1,
+  "pivot": {
+    "x": 0.5,
+    "y": 1.0
+  },
+  "frames": [
+    "idle0",
+    "idle1",
+    "intro",
+    "move0",
+    "move1",
+    "dash",
+    "jump",
+    "fall",
+    "land",
+    "telegraph0",
+    "telegraph1",
+    "attack0",
+    "attack1",
+    "phase_shift",
+    "vulnerable0",
+    "vulnerable1"
+  ],
+  "bosses": [
+    "boss_w1_guardian",
+    "boss_w2_guardian",
+    "boss_w3_guardian",
+    "boss_w4_guardian",
+    "boss_w5_guardian",
+    "boss_w6_guardian",
+    "boss_w7_guardian",
+    "boss_final_architect"
+  ],
+  "states": {
+    "intro": {
+      "clip": "intro",
+      "cols": [
+        2,
+        10,
+        0
+      ],
+      "fps": 6.0,
+      "mode": "hold_last",
+      "loop": false,
+      "priority": 75
+    },
+    "idle": {
+      "clip": "idle",
+      "cols": [
+        0,
+        1
+      ],
+      "fps": 4.5,
+      "mode": "loop",
+      "loop": true,
+      "priority": 10
+    },
+    "reposition": {
+      "clip": "move",
+      "cols": [
+        3,
+        4
+      ],
+      "fps": 8.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 20
+    },
+    "dash": {
+      "clip": "dash",
+      "cols": [
+        5,
+        12,
+        5
+      ],
+      "fps": 16.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 55
+    },
+    "jump": {
+      "clip": "jump",
+      "cols": [
+        6,
+        7
+      ],
+      "fps": 11.0,
+      "mode": "hold_last",
+      "loop": false,
+      "priority": 45
+    },
+    "fall": {
+      "clip": "fall",
+      "cols": [
+        7,
+        1
+      ],
+      "fps": 9.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 40
+    },
+    "land": {
+      "clip": "land",
+      "cols": [
+        8,
+        0
+      ],
+      "fps": 14.0,
+      "mode": "once",
+      "loop": false,
+      "priority": 35
+    },
+    "telegraph": {
+      "clip": "telegraph",
+      "cols": [
+        9,
+        10
+      ],
+      "fps": 10.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 65
+    },
+    "attack": {
+      "clip": "attack",
+      "cols": [
+        11,
+        12
+      ],
+      "fps": 13.0,
+      "mode": "hold_last",
+      "loop": false,
+      "priority": 70
+    },
+    "signature_cast": {
+      "clip": "signature_cast",
+      "cols": [
+        10,
+        11,
+        12
+      ],
+      "fps": 14.0,
+      "mode": "hold_last",
+      "loop": false,
+      "priority": 72
+    },
+    "phase_shift": {
+      "clip": "phase_shift",
+      "cols": [
+        13,
+        10,
+        13
+      ],
+      "fps": 12.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 88
+    },
+    "vulnerable": {
+      "clip": "vulnerable",
+      "cols": [
+        14,
+        15
+      ],
+      "fps": 6.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 60
+    },
+    "vulnerable_recover": {
+      "clip": "vulnerable_recover",
+      "cols": [
+        15,
+        0
+      ],
+      "fps": 8.0,
+      "mode": "once",
+      "loop": false,
+      "priority": 58
+    },
+    "hurt": {
+      "clip": "hurt",
+      "cols": [
+        15,
+        14
+      ],
+      "fps": 14.0,
+      "mode": "hold_last",
+      "loop": false,
+      "priority": 82
+    },
+    "defeated": {
+      "clip": "defeated",
+      "cols": [
+        15,
+        8
+      ],
+      "fps": 6.0,
+      "mode": "hold_last",
+      "loop": false,
+      "priority": 100
+    },
+    "victory_pose": {
+      "clip": "victory_pose",
+      "cols": [
+        2,
+        13
+      ],
+      "fps": 5.0,
+      "mode": "loop",
+      "loop": true,
+      "priority": 90
+    }
+  }
+}

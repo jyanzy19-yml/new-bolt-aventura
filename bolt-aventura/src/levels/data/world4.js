@@ -20,316 +20,371 @@ export const WORLD_4_LEVELS = [
     ],
     "par_time_sec": 115,
     "bounds": {
-      "width": 6113,
-      "height": 880
+      "width": 8573,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 424
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
+        "y": 472,
+        "w": 401,
+        "h": 448
+      },
+      {
+        "x": 401,
+        "y": 546,
+        "w": 247,
+        "h": 374
+      },
+      {
+        "x": 648,
+        "y": 636,
+        "w": 184,
+        "h": 284
+      },
+      {
+        "x": 832,
+        "y": 720,
+        "w": 251,
+        "h": 200
+      },
+      {
+        "x": 1083,
+        "y": 720,
+        "w": 191,
+        "h": 200
+      },
+      {
+        "x": 1274,
+        "y": 652,
+        "w": 225,
+        "h": 268
+      },
+      {
+        "x": 1499,
+        "y": 602,
+        "w": 187,
+        "h": 318
+      },
+      {
+        "x": 1686,
+        "y": 545,
+        "w": 260,
+        "h": 375
+      },
+      {
+        "x": 1946,
+        "y": 470,
+        "w": 214,
+        "h": 450
+      },
+      {
+        "x": 2279,
+        "y": 530,
+        "w": 171,
+        "h": 390
+      },
+      {
+        "x": 2589,
+        "y": 562,
+        "w": 142,
+        "h": 358
+      },
+      {
+        "x": 2884,
+        "y": 504,
+        "w": 176,
+        "h": 416
+      },
+      {
+        "x": 3209,
+        "y": 468,
+        "w": 318,
+        "h": 452
+      },
+      {
+        "x": 3527,
+        "y": 560,
+        "w": 725,
         "h": 360
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 4374,
+        "y": 557,
+        "w": 176,
+        "h": 363
       },
       {
-        "x": 620,
-        "y": 608,
-        "w": 163,
-        "h": 272
+        "x": 4675,
+        "y": 540,
+        "w": 169,
+        "h": 380
       },
       {
-        "x": 918,
-        "y": 543,
-        "w": 195,
-        "h": 337
+        "x": 4984,
+        "y": 524,
+        "w": 272,
+        "h": 396
       },
       {
-        "x": 1229,
-        "y": 467,
-        "w": 170,
-        "h": 413
+        "x": 5781,
+        "y": 533,
+        "w": 348,
+        "h": 387
       },
       {
-        "x": 1399,
-        "y": 467,
-        "w": 1032,
-        "h": 413
+        "x": 6129,
+        "y": 533,
+        "w": 623,
+        "h": 387
       },
       {
-        "x": 2551,
-        "y": 544,
-        "w": 153,
-        "h": 336
+        "x": 6752,
+        "y": 533,
+        "w": 210,
+        "h": 387
       },
       {
-        "x": 2826,
+        "x": 6962,
         "y": 630,
-        "w": 165,
-        "h": 250
+        "w": 681,
+        "h": 290
       },
       {
-        "x": 3123,
-        "y": 708,
-        "w": 177,
-        "h": 172
+        "x": 7643,
+        "y": 543,
+        "w": 240,
+        "h": 377
       },
       {
-        "x": 3300,
-        "y": 708,
-        "w": 382,
-        "h": 172
+        "x": 7883,
+        "y": 505,
+        "w": 210,
+        "h": 415
       },
       {
-        "x": 3814,
-        "y": 583,
-        "w": 250,
-        "h": 297
-      },
-      {
-        "x": 4686,
-        "y": 634,
-        "w": 287,
-        "h": 246
-      },
-      {
-        "x": 4973,
-        "y": 634,
-        "w": 480,
-        "h": 246
-      },
-      {
-        "x": 5453,
-        "y": 634,
-        "w": 640,
-        "h": 246
+        "x": 8093,
+        "y": 468,
+        "w": 440,
+        "h": 452
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 6093,
+        "x": 8553,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 928,
-        "y": 447,
+        "x": 140,
+        "y": 388,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1239,
-        "y": 371,
+        "x": 2589,
+        "y": 478,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1484,
-        "y": 375,
-        "w": 136,
+        "x": 3714,
+        "y": 474,
+        "w": 158,
         "h": 14
       },
       {
-        "x": 1629,
-        "y": 283,
-        "w": 136,
+        "x": 3814,
+        "y": 392,
+        "w": 156,
         "h": 14
       },
       {
-        "x": 1774,
-        "y": 191,
-        "w": 136,
+        "x": 3719,
+        "y": 306,
+        "w": 159,
         "h": 14
       },
       {
-        "x": 1978,
-        "y": 191,
-        "w": 165,
+        "x": 3823,
+        "y": 226,
+        "w": 169,
         "h": 14
       },
       {
-        "x": 3350,
-        "y": 603,
-        "w": 150,
+        "x": 4675,
+        "y": 456,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 5018,
-        "y": 529,
-        "w": 165,
+        "x": 6224,
+        "y": 449,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 5228,
-        "y": 429,
-        "w": 165,
+        "x": 6512,
+        "y": 449,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 5028,
-        "y": 329,
-        "w": 175,
+        "x": 6360,
+        "y": 367,
+        "w": 160,
         "h": 14
       },
       {
-        "x": 5233,
-        "y": 329,
-        "w": 170,
+        "x": 6922,
+        "y": 454,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 7137,
+        "y": 432,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 7352,
+        "y": 454,
+        "w": 154,
         "h": 14
       }
     ],
     "moving": [],
     "specialPlatforms": [
       {
-        "id": "sp_W4_L1_bounce_1",
+        "id": "sp_W4_L1_b_1",
         "kind": "bounce",
-        "x": 3606,
-        "y": 694,
-        "w": 56,
+        "x": 3622,
+        "y": 546,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       },
       {
-        "id": "sp_W4_L1_phasi_2",
-        "kind": "phasing",
-        "x": 4175,
-        "y": 614,
-        "w": 116,
+        "id": "sp_W4_L1_crum_2",
+        "kind": "crumbling",
+        "x": 5348,
+        "y": 513,
+        "w": 126,
         "h": 16,
-        "period": 3.8,
-        "solidDuration": 2.25,
-        "offset": 0.0
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
       },
       {
-        "id": "sp_W4_L1_phasi_3",
-        "kind": "phasing",
-        "x": 4451,
-        "y": 616,
-        "w": 116,
+        "id": "sp_W4_L1_crum_3",
+        "kind": "crumbling",
+        "x": 5558,
+        "y": 531,
+        "w": 126,
         "h": 16,
-        "period": 3.8,
-        "solidDuration": 2.25,
-        "offset": 0.9
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L1_cb_4",
+        "kind": "bounce",
+        "x": 7551,
+        "y": 616,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
     "energyGates": [],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 783,
-        "y": 816,
-        "w": 135,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1113,
-        "y": 816,
-        "w": 116,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1752,
-        "y": 451,
-        "w": 74,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 1975,
-        "y": 451,
-        "w": 73,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2199,
-        "y": 451,
-        "w": 70,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2431,
-        "y": 816,
-        "w": 120,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 2704,
-        "y": 816,
-        "w": 122,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 2991,
-        "y": 816,
-        "w": 132,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3682,
-        "y": 816,
-        "w": 132,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4064,
-        "y": 816,
-        "w": 111,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4291,
-        "y": 816,
-        "w": 160,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4567,
-        "y": 816,
+        "x": 2160,
+        "y": 856,
         "w": 119,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 5188,
-        "y": 618,
-        "w": 56,
+        "x": 2450,
+        "y": 856,
+        "w": 139,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 2731,
+        "y": 856,
+        "w": 153,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3060,
+        "y": 856,
+        "w": 149,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3802,
+        "y": 544,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 4252,
+        "y": 856,
+        "w": 122,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4550,
+        "y": 856,
+        "w": 125,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4844,
+        "y": 856,
+        "w": 140,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 5256,
+        "y": 856,
+        "w": 525,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 7112,
+        "y": 614,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -339,102 +394,133 @@ export const WORLD_4_LEVELS = [
       {
         "id": "en_W4_L1_1",
         "archetypeId": "w4_gloom_hound",
-        "x": 2342,
-        "y": 441,
-        "patrolWidth": 110
+        "x": 970,
+        "y": 674,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L1_2",
-        "archetypeId": "w4_gloom_hound",
-        "x": 5031,
-        "y": 608,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 1829,
+        "y": 435,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L1_3",
         "archetypeId": "w4_gloom_hound",
-        "x": 1455,
-        "y": 441,
-        "patrolWidth": 130
+        "x": 3383,
+        "y": 422,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L1_4",
-        "archetypeId": "w4_gloom_hound",
-        "x": 5274,
-        "y": 608,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 3892,
+        "y": 282,
+        "patrolWidth": 100
       },
       {
         "id": "en_W4_L1_5",
         "archetypeId": "w4_gloom_hound",
-        "x": 3963,
-        "y": 557,
-        "patrolWidth": 180
+        "x": 4082,
+        "y": 514,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L1_6",
-        "archetypeId": "w4_gloom_hound",
-        "x": 3595,
-        "y": 682,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 5133,
+        "y": 414,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L1_7",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 4371,
-        "y": 455,
-        "patrolWidth": 180
+        "archetypeId": "w4_gloom_hound",
+        "x": 5972,
+        "y": 487,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L1_8",
         "archetypeId": "w4_wraith_lantern",
-        "x": 1171,
-        "y": 415,
-        "patrolWidth": 180
+        "x": 6328,
+        "y": 423,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L1_9",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 4626,
-        "y": 455,
-        "patrolWidth": 180
+        "archetypeId": "w4_gloom_hound",
+        "x": 6552,
+        "y": 487,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L1_10",
         "archetypeId": "w4_wraith_lantern",
-        "x": 850,
-        "y": 480,
-        "patrolWidth": 180
+        "x": 6279,
+        "y": 339,
+        "patrolWidth": 95
+      },
+      {
+        "id": "en_W4_L1_11",
+        "archetypeId": "w4_gloom_hound",
+        "x": 7292,
+        "y": 584,
+        "patrolWidth": 170
+      },
+      {
+        "id": "en_W4_L1_12",
+        "archetypeId": "w4_wraith_lantern",
+        "x": 7482,
+        "y": 520,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W4_L1_13",
+        "archetypeId": "w4_gloom_hound",
+        "x": 8243,
+        "y": 422,
+        "patrolWidth": 130
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W4_L1_1",
-        "x": 1297,
-        "y": 413
+        "x": 2020,
+        "y": 416
       },
       {
         "id": "CP_W4_L1_2",
-        "x": 3194,
-        "y": 654
+        "x": 3289,
+        "y": 414
       },
       {
         "id": "CP_W4_L1_3",
-        "x": 3474,
-        "y": 654
+        "x": 5064,
+        "y": 470
       },
       {
         "id": "CP_W4_L1_4",
-        "x": 4812,
-        "y": 580
+        "x": 6209,
+        "y": 479
+      },
+      {
+        "id": "CP_W4_L1_5",
+        "x": 7943,
+        "y": 451
+      },
+      {
+        "id": "CP_W4_L1_6",
+        "x": 932,
+        "y": 666
       }
     ],
     "npcs": [
       {
         "id": "npc_w4_l1",
         "name": "Vigia da Lanterna (Provisório)",
-        "x": 215,
-        "y": 476,
+        "x": 185,
+        "y": 428,
         "status": "PROVISIONAL",
         "lines": [
           "As plataformas arcanas alternam entre sólidas e etéreas; quando piscarem em dourado, prepare seu pulo duplo ou Dash!",
@@ -446,281 +532,449 @@ export const WORLD_4_LEVELS = [
       {
         "id": "cryst_W4_L1_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 564,
+        "x": 155,
+        "y": 354,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_2",
         "kind": "crystal",
-        "x": 768,
-        "y": 564,
+        "x": 205,
+        "y": 336,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_3",
         "kind": "crystal",
-        "x": 933,
-        "y": 499,
+        "x": 255,
+        "y": 354,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_4",
         "kind": "crystal",
-        "x": 1098,
-        "y": 499,
+        "x": 524,
+        "y": 502,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_5",
         "kind": "crystal",
-        "x": 994,
-        "y": 409,
+        "x": 740,
+        "y": 592,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_6",
         "kind": "crystal",
-        "x": 1244,
-        "y": 423,
+        "x": 957,
+        "y": 676,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_7",
         "kind": "crystal",
-        "x": 1384,
-        "y": 423,
+        "x": 1178,
+        "y": 676,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_8",
         "kind": "crystal",
-        "x": 1305,
-        "y": 333,
+        "x": 1386,
+        "y": 608,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_9",
         "kind": "crystal",
-        "x": 1552,
-        "y": 335,
+        "x": 1592,
+        "y": 558,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_10",
         "kind": "crystal",
-        "x": 1697,
-        "y": 243,
+        "x": 1816,
+        "y": 501,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_11",
         "kind": "crystal",
-        "x": 1842,
-        "y": 151,
+        "x": 2053,
+        "y": 426,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_12",
         "kind": "crystal",
-        "x": 1998,
-        "y": 151,
+        "x": 2150,
+        "y": 418,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_13",
         "kind": "crystal",
-        "x": 2060,
-        "y": 127,
+        "x": 2219,
+        "y": 382,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_14",
         "kind": "crystal",
-        "x": 2123,
-        "y": 151,
+        "x": 2289,
+        "y": 418,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_15",
         "kind": "crystal",
-        "x": 2421,
-        "y": 431,
+        "x": 2440,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_16",
         "kind": "crystal",
-        "x": 2491,
-        "y": 403,
+        "x": 2519,
+        "y": 442,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_17",
         "kind": "crystal",
-        "x": 2561,
-        "y": 431,
+        "x": 2599,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_18",
         "kind": "crystal",
-        "x": 2694,
-        "y": 508,
+        "x": 2721,
+        "y": 452,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_19",
         "kind": "crystal",
-        "x": 2765,
-        "y": 480,
+        "x": 2807,
+        "y": 416,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_20",
         "kind": "crystal",
-        "x": 2836,
-        "y": 508,
+        "x": 2894,
+        "y": 452,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_21",
         "kind": "crystal",
-        "x": 2981,
-        "y": 594,
+        "x": 3050,
+        "y": 416,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_22",
         "kind": "crystal",
-        "x": 3057,
-        "y": 566,
+        "x": 3134,
+        "y": 380,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_23",
         "kind": "crystal",
-        "x": 3133,
-        "y": 594,
+        "x": 3219,
+        "y": 416,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_24",
         "kind": "crystal",
-        "x": 3395,
-        "y": 567,
+        "x": 3730,
+        "y": 440,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_25",
         "kind": "crystal",
-        "x": 3445,
-        "y": 567,
+        "x": 3793,
+        "y": 422,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_26",
         "kind": "crystal",
-        "x": 4233,
-        "y": 562,
+        "x": 3856,
+        "y": 440,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_27",
         "kind": "crystal",
-        "x": 4509,
-        "y": 564,
+        "x": 3830,
+        "y": 358,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_28",
         "kind": "crystal",
-        "x": 5042,
-        "y": 491,
+        "x": 3892,
+        "y": 340,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_29",
         "kind": "crystal",
-        "x": 5159,
-        "y": 491,
+        "x": 3954,
+        "y": 358,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_30",
         "kind": "crystal",
-        "x": 5252,
-        "y": 391,
+        "x": 3735,
+        "y": 272,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_31",
         "kind": "crystal",
-        "x": 5369,
-        "y": 391,
+        "x": 3798,
+        "y": 254,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_32",
         "kind": "crystal",
-        "x": 5052,
-        "y": 291,
+        "x": 3862,
+        "y": 272,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_33",
         "kind": "crystal",
-        "x": 5179,
-        "y": 291,
+        "x": 3839,
+        "y": 192,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_34",
         "kind": "crystal",
-        "x": 5258,
-        "y": 291,
+        "x": 3907,
+        "y": 174,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_35",
         "kind": "crystal",
-        "x": 5318,
-        "y": 273,
+        "x": 3976,
+        "y": 192,
         "value": 1
       },
       {
         "id": "cryst_W4_L1_36",
         "kind": "crystal",
-        "x": 5378,
-        "y": 291,
+        "x": 4242,
+        "y": 505,
         "value": 1
       },
       {
-        "id": "item_W4_L1_heal_2",
+        "id": "cryst_W4_L1_37",
+        "kind": "crystal",
+        "x": 4313,
+        "y": 469,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_38",
+        "kind": "crystal",
+        "x": 4384,
+        "y": 505,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_39",
+        "kind": "crystal",
+        "x": 4540,
+        "y": 488,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_40",
+        "kind": "crystal",
+        "x": 4612,
+        "y": 452,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_41",
+        "kind": "crystal",
+        "x": 4685,
+        "y": 488,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_42",
+        "kind": "crystal",
+        "x": 4834,
+        "y": 472,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_43",
+        "kind": "crystal",
+        "x": 4914,
+        "y": 436,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_44",
+        "kind": "crystal",
+        "x": 4994,
+        "y": 472,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_45",
+        "kind": "crystal",
+        "x": 5358,
+        "y": 471,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_46",
+        "kind": "crystal",
+        "x": 5411,
+        "y": 447,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_47",
+        "kind": "crystal",
+        "x": 5464,
+        "y": 471,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_48",
+        "kind": "crystal",
+        "x": 5568,
+        "y": 489,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_49",
+        "kind": "crystal",
+        "x": 5621,
+        "y": 465,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_50",
+        "kind": "crystal",
+        "x": 5674,
+        "y": 489,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_51",
+        "kind": "crystal",
+        "x": 6385,
+        "y": 333,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_52",
+        "kind": "crystal",
+        "x": 6440,
+        "y": 313,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_53",
+        "kind": "crystal",
+        "x": 6495,
+        "y": 333,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_54",
+        "kind": "crystal",
+        "x": 6938,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_55",
+        "kind": "crystal",
+        "x": 6999,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_56",
+        "kind": "crystal",
+        "x": 7060,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_57",
+        "kind": "crystal",
+        "x": 7153,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_58",
+        "kind": "crystal",
+        "x": 7214,
+        "y": 376,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_59",
+        "kind": "crystal",
+        "x": 7275,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_60",
+        "kind": "crystal",
+        "x": 7368,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_61",
+        "kind": "crystal",
+        "x": 7429,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L1_62",
+        "kind": "crystal",
+        "x": 7490,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "heal_W4_L1_1",
         "kind": "heal",
-        "x": 1392,
-        "y": 433,
+        "x": 7222,
+        "y": 596,
         "amount": 35
       },
       {
-        "id": "item_W4_L1_heal_2",
-        "kind": "heal",
-        "x": 3289,
-        "y": 674,
-        "amount": 35
-      },
-      {
-        "id": "item_W4_L1_heal_3",
-        "kind": "heal",
-        "x": 3569,
-        "y": 674,
-        "amount": 35
-      },
-      {
-        "id": "shield_W4_L1_bonus",
+        "id": "shield_W4_L1_1",
         "kind": "shield",
-        "x": 1281,
-        "y": 333
+        "x": 2655,
+        "y": 448
       }
     ],
     "secrets": [
@@ -728,15 +982,15 @@ export const WORLD_4_LEVELS = [
         "id": "SEC_W4_L1",
         "name": "Registro de Dark Fantasy #1",
         "lore": "Registro Medo #1 (provisório): A bruma violeta oscila em sincronia com fendas de energia deixadas pelo Colapso.",
-        "x": 2060,
-        "y": 147
+        "x": 3907,
+        "y": 194
       },
       {
         "id": "SEC_W4_L1_2",
         "name": "Grimório das Sombras Instáveis (W4-L1)",
         "lore": "Registro encontrado nas catedrais de obsidiana: as plataformas espectrais oscilam entre dimensões onde o medo se materializa.",
-        "x": 5116,
-        "y": 285
+        "x": 7214,
+        "y": 398
       }
     ],
     "events": [
@@ -748,8 +1002,8 @@ export const WORLD_4_LEVELS = [
     },
     "visual_theme": "W4",
     "goalPortal": {
-      "x": 5973,
-      "y": 566,
+      "x": 8423,
+      "y": 400,
       "unlocked": true
     },
     "boss": null,
@@ -761,69 +1015,79 @@ export const WORLD_4_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W4_arch",
+        "kind": "W4_gate",
         "x": 120,
-        "y": 440
+        "y": 392
+      },
+      {
+        "kind": "W4_crystals",
+        "x": 311,
+        "y": 392
+      },
+      {
+        "kind": "W4_crystals",
+        "x": 684,
+        "y": 556
+      },
+      {
+        "kind": "W4_crystals",
+        "x": 1535,
+        "y": 522
       },
       {
         "kind": "W4_brazier",
-        "x": 340,
-        "y": 440
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 3387,
-        "y": 628
+        "x": 3244,
+        "y": 388
       },
       {
         "kind": "W4_arch",
-        "x": 3951,
-        "y": 503
+        "x": 3575,
+        "y": 480
       },
       {
         "kind": "W4_brazier",
-        "x": 1520,
-        "y": 387
+        "x": 4142,
+        "y": 480
       },
       {
         "kind": "W4_arch",
-        "x": 2367,
-        "y": 387
+        "x": 5019,
+        "y": 444
+      },
+      {
+        "kind": "W4_brazier",
+        "x": 5823,
+        "y": 453
       },
       {
         "kind": "W4_arch",
-        "x": 4800,
-        "y": 554
+        "x": 6169,
+        "y": 453
       },
       {
         "kind": "W4_brazier",
-        "x": 5054,
-        "y": 554
+        "x": 6647,
+        "y": 453
       },
       {
-        "kind": "W4_arch",
-        "x": 1299,
-        "y": 387
+        "kind": "W4_statue",
+        "x": 6792,
+        "y": 453
       },
       {
-        "kind": "W4_brazier",
-        "x": 3617,
-        "y": 628
+        "kind": "W4_banner",
+        "x": 7703,
+        "y": 463
       },
       {
-        "kind": "W4_brazier",
-        "x": 5312,
-        "y": 554
+        "kind": "W4_statue",
+        "x": 8139,
+        "y": 388
       },
       {
-        "kind": "W4_brazier",
-        "x": 3233,
-        "y": 628
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5175,
-        "y": 554
+        "kind": "W4_banner",
+        "x": 8423,
+        "y": 388
       }
     ]
   },
@@ -848,491 +1112,507 @@ export const WORLD_4_LEVELS = [
     ],
     "par_time_sec": 135,
     "bounds": {
-      "width": 7721,
-      "height": 880
+      "width": 8464,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 636
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
-        "h": 360
+        "y": 684,
+        "w": 396,
+        "h": 236
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
-      },
-      {
-        "x": 620,
-        "y": 598,
-        "w": 192,
+        "x": 396,
+        "y": 638,
+        "w": 189,
         "h": 282
       },
       {
-        "x": 961,
-        "y": 537,
-        "w": 154,
-        "h": 343
+        "x": 585,
+        "y": 568,
+        "w": 198,
+        "h": 352
       },
       {
-        "x": 1249,
-        "y": 458,
-        "w": 151,
-        "h": 422
+        "x": 783,
+        "y": 513,
+        "w": 186,
+        "h": 407
       },
       {
-        "x": 1565,
-        "y": 393,
-        "w": 170,
-        "h": 487
+        "x": 1269,
+        "y": 478,
+        "w": 349,
+        "h": 442
       },
       {
-        "x": 1735,
-        "y": 393,
-        "w": 872,
-        "h": 487
+        "x": 1618,
+        "y": 478,
+        "w": 651,
+        "h": 442
       },
       {
-        "x": 2736,
-        "y": 471,
-        "w": 155,
-        "h": 409
+        "x": 2794,
+        "y": 455,
+        "w": 349,
+        "h": 465
       },
       {
-        "x": 3023,
-        "y": 544,
-        "w": 163,
-        "h": 336
+        "x": 3143,
+        "y": 455,
+        "w": 210,
+        "h": 465
       },
       {
-        "x": 3319,
-        "y": 618,
-        "w": 176,
-        "h": 262
+        "x": 3353,
+        "y": 620,
+        "w": 689,
+        "h": 300
       },
       {
-        "x": 3495,
-        "y": 618,
-        "w": 402,
-        "h": 262
+        "x": 4042,
+        "y": 528,
+        "w": 240,
+        "h": 392
       },
       {
-        "x": 4015,
-        "y": 493,
-        "w": 250,
-        "h": 387
+        "x": 4807,
+        "y": 552,
+        "w": 328,
+        "h": 368
       },
       {
-        "x": 4265,
-        "y": 493,
-        "w": 562,
-        "h": 387
+        "x": 5275,
+        "y": 521,
+        "w": 159,
+        "h": 399
       },
       {
-        "x": 4827,
+        "x": 5577,
+        "y": 519,
+        "w": 145,
+        "h": 401
+      },
+      {
+        "x": 5859,
+        "y": 508,
+        "w": 185,
+        "h": 412
+      },
+      {
+        "x": 6195,
+        "y": 525,
+        "w": 304,
+        "h": 395
+      },
+      {
+        "x": 6499,
         "y": 560,
-        "w": 480,
-        "h": 320
+        "w": 681,
+        "h": 360
       },
       {
-        "x": 5638,
-        "y": 560,
-        "w": 276,
-        "h": 320
+        "x": 7180,
+        "y": 504,
+        "w": 187,
+        "h": 416
       },
       {
-        "x": 6808,
-        "y": 501,
-        "w": 253,
-        "h": 379
+        "x": 7367,
+        "y": 435,
+        "w": 195,
+        "h": 485
       },
       {
-        "x": 7061,
-        "y": 501,
-        "w": 640,
-        "h": 379
+        "x": 7562,
+        "y": 370,
+        "w": 212,
+        "h": 550
+      },
+      {
+        "x": 7774,
+        "y": 385,
+        "w": 210,
+        "h": 535
+      },
+      {
+        "x": 7984,
+        "y": 400,
+        "w": 440,
+        "h": 520
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 7701,
+        "x": 8444,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 971,
-        "y": 441,
+        "x": 231,
+        "y": 600,
+        "w": 140,
+        "h": 14
+      },
+      {
+        "x": 1344,
+        "y": 394,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 1713,
+        "y": 394,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 2029,
+        "y": 394,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 1863,
+        "y": 312,
+        "w": 160,
+        "h": 14
+      },
+      {
+        "x": 3313,
+        "y": 382,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 3528,
+        "y": 360,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 3743,
+        "y": 382,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 5577,
+        "y": 435,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1259,
-        "y": 362,
-        "w": 135,
+        "x": 6686,
+        "y": 474,
+        "w": 167,
         "h": 14
       },
       {
-        "x": 1820,
-        "y": 301,
-        "w": 136,
+        "x": 6797,
+        "y": 396,
+        "w": 158,
         "h": 14
       },
       {
-        "x": 1965,
-        "y": 209,
-        "w": 136,
+        "x": 6684,
+        "y": 310,
+        "w": 164,
         "h": 14
       },
       {
-        "x": 2169,
-        "y": 209,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 3545,
-        "y": 513,
-        "w": 150,
-        "h": 14
-      },
-      {
-        "x": 4872,
-        "y": 455,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 5082,
-        "y": 355,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 4882,
-        "y": 255,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 5087,
-        "y": 255,
-        "w": 170,
+        "x": 6788,
+        "y": 225,
+        "w": 162,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 5369,
-        "y": 550,
-        "w": 98,
+        "x": 1017,
+        "y": 486,
+        "w": 110,
         "h": 16,
-        "rangeX": 109,
-        "rangeY": -36,
-        "speed": 1.28
+        "rangeX": 100,
+        "rangeY": -14,
+        "speed": 1.41
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W4_L2_bounce_1",
-        "kind": "bounce",
-        "x": 3821,
-        "y": 604,
-        "w": 56,
-        "h": 14,
-        "launchSpeed": 700
-      },
-      {
-        "id": "sp_W4_L2_phasi_2",
+        "id": "sp_W4_L2_phas_1",
         "kind": "phasing",
-        "x": 6047,
-        "y": 539,
-        "w": 116,
+        "x": 2361,
+        "y": 466,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
         "offset": 0.0
       },
       {
-        "id": "sp_W4_L2_phasi_3",
+        "id": "sp_W4_L2_phas_2",
         "kind": "phasing",
-        "x": 6293,
-        "y": 531,
-        "w": 116,
+        "x": 2571,
+        "y": 442,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
-        "offset": 0.9
+        "offset": 0.75
       },
       {
-        "id": "sp_W4_L2_phasi_4",
-        "kind": "phasing",
-        "x": 6533,
-        "y": 493,
-        "w": 116,
-        "h": 16,
-        "period": 3.8,
-        "solidDuration": 2.25,
-        "offset": 1.8
-      }
-    ],
-    "energyGates": [
+        "id": "sp_W4_L2_cb_3",
+        "kind": "bounce",
+        "x": 3950,
+        "y": 606,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
       {
-        "x": 4560,
-        "y": 381,
-        "w": 22,
-        "h": 112,
-        "period": 3.8,
-        "openDuration": 2.0,
-        "offset": 0.79
+        "id": "sp_W4_L2_crum_4",
+        "kind": "crumbling",
+        "x": 4374,
+        "y": 511,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L2_crum_5",
+        "kind": "crumbling",
+        "x": 4584,
+        "y": 544,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L2_b_6",
+        "kind": "bounce",
+        "x": 6594,
+        "y": 546,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
+    "energyGates": [],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 812,
-        "y": 816,
-        "w": 149,
+        "x": 969,
+        "y": 856,
+        "w": 300,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1115,
-        "y": 816,
-        "w": 134,
+        "x": 2269,
+        "y": 856,
+        "w": 525,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1400,
-        "y": 816,
-        "w": 165,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 2017,
-        "y": 377,
-        "w": 71,
+        "x": 3503,
+        "y": 604,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 2226,
-        "y": 377,
-        "w": 68,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2607,
-        "y": 816,
-        "w": 129,
+        "x": 4282,
+        "y": 856,
+        "w": 525,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 2891,
-        "y": 816,
-        "w": 132,
+        "x": 5135,
+        "y": 856,
+        "w": 140,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3186,
-        "y": 816,
-        "w": 133,
+        "x": 5434,
+        "y": 856,
+        "w": 143,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3897,
-        "y": 816,
-        "w": 118,
+        "x": 5722,
+        "y": 856,
+        "w": 137,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 5042,
+        "x": 6044,
+        "y": 856,
+        "w": 151,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6774,
         "y": 544,
-        "w": 56,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
-      },
-      {
-        "x": 5307,
-        "y": 816,
-        "w": 331,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5914,
-        "y": 816,
-        "w": 133,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6163,
-        "y": 816,
-        "w": 130,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6409,
-        "y": 816,
-        "w": 124,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6649,
-        "y": 816,
-        "w": 159,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
       }
     ],
     "enemies": [
       {
         "id": "en_W4_L2_1",
-        "archetypeId": "w4_thorn_knight",
-        "x": 4730,
-        "y": 447,
-        "patrolWidth": 150
+        "archetypeId": "w4_wraith_lantern",
+        "x": 693,
+        "y": 458,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L2_2",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 5472,
+        "archetypeId": "w4_thorn_knight",
+        "x": 1443,
         "y": 432,
-        "patrolWidth": 180
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L2_3",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 6471,
+        "archetypeId": "w4_gloom_hound",
+        "x": 1826,
         "y": 432,
-        "patrolWidth": 180
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L2_4",
         "archetypeId": "w4_wraith_lantern",
-        "x": 6728,
-        "y": 432,
-        "patrolWidth": 180
+        "x": 2060,
+        "y": 368,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L2_5",
-        "archetypeId": "w4_gloom_hound",
-        "x": 2487,
-        "y": 367,
-        "patrolWidth": 110
+        "archetypeId": "w4_thorn_knight",
+        "x": 1768,
+        "y": 348,
+        "patrolWidth": 95
       },
       {
         "id": "en_W4_L2_6",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 1182,
+        "archetypeId": "w4_gloom_hound",
+        "x": 2985,
         "y": 409,
-        "patrolWidth": 180
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L2_7",
-        "archetypeId": "w4_gloom_hound",
-        "x": 3846,
-        "y": 592,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 3683,
+        "y": 510,
+        "patrolWidth": 170
       },
       {
         "id": "en_W4_L2_8",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 5980,
-        "y": 432,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 3873,
+        "y": 574,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L2_9",
         "archetypeId": "w4_gloom_hound",
-        "x": 6929,
-        "y": 475,
-        "patrolWidth": 180
+        "x": 4987,
+        "y": 506,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L2_10",
         "archetypeId": "w4_wraith_lantern",
-        "x": 886,
-        "y": 470,
-        "patrolWidth": 180
+        "x": 6362,
+        "y": 415,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L2_11",
         "archetypeId": "w4_thorn_knight",
-        "x": 3444,
-        "y": 572,
-        "patrolWidth": 106
+        "x": 6876,
+        "y": 350,
+        "patrolWidth": 100
       },
       {
         "id": "en_W4_L2_12",
+        "archetypeId": "w4_gloom_hound",
+        "x": 7010,
+        "y": 514,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W4_L2_13",
+        "archetypeId": "w4_wraith_lantern",
+        "x": 7474,
+        "y": 325,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W4_L2_14",
         "archetypeId": "w4_thorn_knight",
-        "x": 4133,
-        "y": 447,
-        "patrolWidth": 180
+        "x": 8134,
+        "y": 354,
+        "patrolWidth": 130
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W4_L2_1",
-        "x": 1633,
-        "y": 339
+        "x": 1349,
+        "y": 424
       },
       {
         "id": "CP_W4_L2_2",
-        "x": 1813,
-        "y": 339
+        "x": 2874,
+        "y": 401
       },
       {
         "id": "CP_W4_L2_3",
-        "x": 3679,
-        "y": 564
+        "x": 4122,
+        "y": 474
       },
       {
         "id": "CP_W4_L2_4",
-        "x": 5050,
-        "y": 506
+        "x": 6275,
+        "y": 471
       },
       {
         "id": "CP_W4_L2_5",
-        "x": 5759,
-        "y": 506
+        "x": 7834,
+        "y": 331
       }
     ],
     "npcs": [],
@@ -1340,337 +1620,442 @@ export const WORLD_4_LEVELS = [
       {
         "id": "cryst_W4_L2_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 554,
+        "x": 246,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_2",
         "kind": "crystal",
-        "x": 797,
-        "y": 554,
+        "x": 301,
+        "y": 546,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_3",
         "kind": "crystal",
-        "x": 976,
-        "y": 493,
+        "x": 356,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_4",
         "kind": "crystal",
-        "x": 1100,
-        "y": 493,
+        "x": 490,
+        "y": 594,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_5",
         "kind": "crystal",
-        "x": 1037,
-        "y": 403,
+        "x": 684,
+        "y": 524,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_6",
         "kind": "crystal",
-        "x": 1264,
-        "y": 414,
+        "x": 876,
+        "y": 469,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_7",
         "kind": "crystal",
-        "x": 1385,
-        "y": 414,
+        "x": 1009,
+        "y": 424,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_8",
         "kind": "crystal",
-        "x": 1325,
-        "y": 324,
+        "x": 1082,
+        "y": 394,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_9",
         "kind": "crystal",
-        "x": 1580,
-        "y": 349,
+        "x": 1155,
+        "y": 394,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_10",
         "kind": "crystal",
-        "x": 1720,
-        "y": 349,
+        "x": 1229,
+        "y": 424,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_11",
         "kind": "crystal",
         "x": 1888,
-        "y": 261,
+        "y": 278,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_12",
         "kind": "crystal",
-        "x": 2033,
-        "y": 169,
+        "x": 1943,
+        "y": 258,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_13",
         "kind": "crystal",
-        "x": 2189,
-        "y": 169,
+        "x": 1998,
+        "y": 278,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_14",
         "kind": "crystal",
-        "x": 2252,
-        "y": 145,
+        "x": 2371,
+        "y": 424,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_15",
         "kind": "crystal",
-        "x": 2314,
-        "y": 169,
+        "x": 2424,
+        "y": 400,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_16",
         "kind": "crystal",
-        "x": 2597,
-        "y": 357,
+        "x": 2477,
+        "y": 424,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_17",
         "kind": "crystal",
-        "x": 2672,
-        "y": 329,
+        "x": 2581,
+        "y": 400,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_18",
         "kind": "crystal",
-        "x": 2746,
-        "y": 357,
+        "x": 2634,
+        "y": 376,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_19",
         "kind": "crystal",
-        "x": 2881,
-        "y": 435,
+        "x": 2687,
+        "y": 400,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_20",
         "kind": "crystal",
-        "x": 2957,
-        "y": 407,
+        "x": 3329,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_21",
         "kind": "crystal",
-        "x": 3033,
-        "y": 435,
+        "x": 3390,
+        "y": 326,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_22",
         "kind": "crystal",
-        "x": 3176,
-        "y": 508,
+        "x": 3451,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_23",
         "kind": "crystal",
-        "x": 3252,
-        "y": 480,
+        "x": 3544,
+        "y": 326,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_24",
         "kind": "crystal",
-        "x": 3329,
-        "y": 508,
+        "x": 3605,
+        "y": 304,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_25",
         "kind": "crystal",
-        "x": 3590,
-        "y": 477,
+        "x": 3666,
+        "y": 326,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_26",
         "kind": "crystal",
-        "x": 3640,
-        "y": 477,
+        "x": 3759,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_27",
         "kind": "crystal",
-        "x": 4480,
-        "y": 453,
+        "x": 3820,
+        "y": 326,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_28",
         "kind": "crystal",
-        "x": 4640,
-        "y": 453,
+        "x": 3881,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_29",
         "kind": "crystal",
-        "x": 4896,
-        "y": 417,
+        "x": 4384,
+        "y": 469,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_30",
         "kind": "crystal",
-        "x": 5013,
-        "y": 417,
+        "x": 4437,
+        "y": 445,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_31",
         "kind": "crystal",
-        "x": 5106,
-        "y": 317,
+        "x": 4490,
+        "y": 469,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_32",
         "kind": "crystal",
-        "x": 5223,
-        "y": 317,
+        "x": 4594,
+        "y": 502,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_33",
         "kind": "crystal",
-        "x": 4906,
-        "y": 217,
+        "x": 4647,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_34",
         "kind": "crystal",
-        "x": 5033,
-        "y": 217,
+        "x": 4700,
+        "y": 502,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_35",
         "kind": "crystal",
-        "x": 5112,
-        "y": 217,
+        "x": 5125,
+        "y": 469,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_36",
         "kind": "crystal",
-        "x": 5172,
-        "y": 199,
+        "x": 5205,
+        "y": 433,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_37",
         "kind": "crystal",
-        "x": 5232,
-        "y": 217,
+        "x": 5285,
+        "y": 469,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_38",
         "kind": "crystal",
-        "x": 5377,
-        "y": 456,
+        "x": 5424,
+        "y": 467,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_39",
         "kind": "crystal",
-        "x": 5441,
-        "y": 433,
+        "x": 5505,
+        "y": 431,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_40",
         "kind": "crystal",
-        "x": 5504,
-        "y": 433,
+        "x": 5587,
+        "y": 467,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_41",
         "kind": "crystal",
-        "x": 5568,
+        "x": 5712,
         "y": 456,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_42",
         "kind": "crystal",
-        "x": 6105,
-        "y": 487,
+        "x": 5790,
+        "y": 420,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_43",
         "kind": "crystal",
-        "x": 6351,
-        "y": 479,
+        "x": 5869,
+        "y": 456,
         "value": 1
       },
       {
         "id": "cryst_W4_L2_44",
         "kind": "crystal",
-        "x": 6591,
-        "y": 441,
+        "x": 6034,
+        "y": 456,
         "value": 1
       },
       {
-        "id": "item_W4_L2_heal_2",
+        "id": "cryst_W4_L2_45",
+        "kind": "crystal",
+        "x": 6119,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_46",
+        "kind": "crystal",
+        "x": 6205,
+        "y": 456,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_47",
+        "kind": "crystal",
+        "x": 6702,
+        "y": 440,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_48",
+        "kind": "crystal",
+        "x": 6769,
+        "y": 422,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_49",
+        "kind": "crystal",
+        "x": 6837,
+        "y": 440,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_50",
+        "kind": "crystal",
+        "x": 6813,
+        "y": 362,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_51",
+        "kind": "crystal",
+        "x": 6876,
+        "y": 344,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_52",
+        "kind": "crystal",
+        "x": 6939,
+        "y": 362,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_53",
+        "kind": "crystal",
+        "x": 6700,
+        "y": 276,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_54",
+        "kind": "crystal",
+        "x": 6766,
+        "y": 258,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_55",
+        "kind": "crystal",
+        "x": 6832,
+        "y": 276,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_56",
+        "kind": "crystal",
+        "x": 6804,
+        "y": 191,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_57",
+        "kind": "crystal",
+        "x": 6869,
+        "y": 173,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_58",
+        "kind": "crystal",
+        "x": 6934,
+        "y": 191,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_59",
+        "kind": "crystal",
+        "x": 7273,
+        "y": 460,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_60",
+        "kind": "crystal",
+        "x": 7464,
+        "y": 391,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L2_61",
+        "kind": "crystal",
+        "x": 7668,
+        "y": 326,
+        "value": 1
+      },
+      {
+        "id": "heal_W4_L2_1",
         "kind": "heal",
-        "x": 1728,
-        "y": 359,
+        "x": 3613,
+        "y": 586,
         "amount": 35
       },
       {
-        "id": "item_W4_L2_heal_2",
-        "kind": "heal",
-        "x": 1908,
-        "y": 359,
-        "amount": 35
-      },
-      {
-        "id": "item_W4_L2_heal_3",
-        "kind": "heal",
-        "x": 3774,
-        "y": 584,
-        "amount": 35
-      },
-      {
-        "id": "shield_W4_L2_bonus",
+        "id": "shield_W4_L2_1",
         "kind": "shield",
-        "x": 1301,
-        "y": 324
+        "x": 5643,
+        "y": 405
       }
     ],
     "secrets": [
@@ -1678,15 +2063,15 @@ export const WORLD_4_LEVELS = [
         "id": "SEC_W4_L2",
         "name": "Registro de Dark Fantasy #2",
         "lore": "Registro Medo #2 (provisório): Plataformas espectrais piscam antes de desmaterializar — leia o ritmo antes do salto.",
-        "x": 2251,
-        "y": 165
+        "x": 1943,
+        "y": 278
       },
       {
         "id": "SEC_W4_L2_2",
         "name": "Grimório das Sombras Instáveis (W4-L2)",
         "lore": "Registro encontrado nas catedrais de obsidiana: as plataformas espectrais oscilam entre dimensões onde o medo se materializa.",
-        "x": 4970,
-        "y": 211
+        "x": 6869,
+        "y": 193
       }
     ],
     "events": [
@@ -1698,8 +2083,8 @@ export const WORLD_4_LEVELS = [
     },
     "visual_theme": "W4",
     "goalPortal": {
-      "x": 7581,
-      "y": 433,
+      "x": 8314,
+      "y": 332,
       "unlocked": true
     },
     "boss": null,
@@ -1711,104 +2096,84 @@ export const WORLD_4_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W4_arch",
+        "kind": "W4_crystals",
         "x": 120,
-        "y": 440
+        "y": 604
+      },
+      {
+        "kind": "W4_arch",
+        "x": 306,
+        "y": 604
+      },
+      {
+        "kind": "W4_arch",
+        "x": 621,
+        "y": 488
+      },
+      {
+        "kind": "W4_gate",
+        "x": 1532,
+        "y": 398
       },
       {
         "kind": "W4_brazier",
-        "x": 340,
-        "y": 440
+        "x": 1658,
+        "y": 398
+      },
+      {
+        "kind": "W4_statue",
+        "x": 2164,
+        "y": 398
       },
       {
         "kind": "W4_brazier",
-        "x": 5818,
+        "x": 2836,
+        "y": 375
+      },
+      {
+        "kind": "W4_banner",
+        "x": 3183,
+        "y": 375
+      },
+      {
+        "kind": "W4_tree",
+        "x": 4102,
+        "y": 448
+      },
+      {
+        "kind": "W4_tree",
+        "x": 4849,
+        "y": 472
+      },
+      {
+        "kind": "W4_statue",
+        "x": 6230,
+        "y": 445
+      },
+      {
+        "kind": "W4_brazier",
+        "x": 6547,
         "y": 480
       },
       {
-        "kind": "W4_brazier",
-        "x": 5037,
-        "y": 480
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 1848,
-        "y": 313
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 3364,
-        "y": 538
-      },
-      {
-        "kind": "W4_arch",
-        "x": 4638,
-        "y": 413
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 4357,
-        "y": 413
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 1613,
-        "y": 313
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 2462,
-        "y": 313
-      },
-      {
-        "kind": "W4_arch",
-        "x": 6885,
-        "y": 421
-      },
-      {
-        "kind": "W4_arch",
-        "x": 3652,
-        "y": 538
-      },
-      {
-        "kind": "W4_arch",
-        "x": 4758,
-        "y": 413
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5177,
+        "kind": "W4_statue",
+        "x": 7070,
         "y": 480
       },
       {
         "kind": "W4_arch",
-        "x": 5677,
-        "y": 480
+        "x": 7403,
+        "y": 355
       },
       {
-        "kind": "W4_arch",
-        "x": 4089,
-        "y": 413
+        "kind": "W4_banner",
+        "x": 8030,
+        "y": 320
       },
       {
-        "kind": "W4_arch",
-        "x": 4485,
-        "y": 413
-      },
-      {
-        "kind": "W4_arch",
-        "x": 4887,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 3818,
-        "y": 538
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 3529,
-        "y": 538
+        "kind": "W4_tree",
+        "x": 8314,
+        "y": 320
       }
     ]
   },
@@ -1833,586 +2198,617 @@ export const WORLD_4_LEVELS = [
     ],
     "par_time_sec": 160,
     "bounds": {
-      "width": 9065,
-      "height": 880
+      "width": 9500,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 495
     },
     "solids": [
       {
         "x": 0,
+        "y": 543,
+        "w": 410,
+        "h": 377
+      },
+      {
+        "x": 554,
         "y": 520,
-        "w": 440,
+        "w": 158,
+        "h": 400
+      },
+      {
+        "x": 846,
+        "y": 546,
+        "w": 163,
+        "h": 374
+      },
+      {
+        "x": 1162,
+        "y": 511,
+        "w": 164,
+        "h": 409
+      },
+      {
+        "x": 1485,
+        "y": 446,
+        "w": 328,
+        "h": 474
+      },
+      {
+        "x": 2548,
+        "y": 427,
+        "w": 280,
+        "h": 493
+      },
+      {
+        "x": 2828,
+        "y": 427,
+        "w": 584,
+        "h": 493
+      },
+      {
+        "x": 3530,
+        "y": 390,
+        "w": 191,
+        "h": 530
+      },
+      {
+        "x": 3853,
+        "y": 400,
+        "w": 163,
+        "h": 520
+      },
+      {
+        "x": 4136,
+        "y": 390,
+        "w": 327,
+        "h": 530
+      },
+      {
+        "x": 4463,
+        "y": 560,
+        "w": 680,
         "h": 360
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 5143,
+        "y": 625,
+        "w": 738,
+        "h": 295
       },
       {
-        "x": 620,
-        "y": 588,
-        "w": 146,
-        "h": 292
-      },
-      {
-        "x": 879,
-        "y": 530,
-        "w": 169,
-        "h": 350
-      },
-      {
-        "x": 1200,
-        "y": 463,
-        "w": 173,
-        "h": 417
-      },
-      {
-        "x": 1556,
-        "y": 396,
-        "w": 155,
-        "h": 484
-      },
-      {
-        "x": 1711,
-        "y": 396,
-        "w": 883,
-        "h": 484
-      },
-      {
-        "x": 2594,
-        "y": 396,
-        "w": 769,
-        "h": 484
-      },
-      {
-        "x": 3363,
-        "y": 560,
-        "w": 480,
+        "x": 6163,
+        "y": 600,
+        "w": 371,
         "h": 320
       },
       {
-        "x": 4551,
-        "y": 513,
-        "w": 251,
-        "h": 367
+        "x": 6534,
+        "y": 600,
+        "w": 505,
+        "h": 320
       },
       {
-        "x": 5152,
-        "y": 513,
-        "w": 297,
-        "h": 367
-      },
-      {
-        "x": 5449,
-        "y": 470,
-        "w": 180,
-        "h": 410
-      },
-      {
-        "x": 5752,
-        "y": 541,
+        "x": 7039,
+        "y": 600,
         "w": 210,
-        "h": 339
+        "h": 320
       },
       {
-        "x": 6072,
-        "y": 617,
-        "w": 159,
-        "h": 263
+        "x": 7249,
+        "y": 675,
+        "w": 718,
+        "h": 245
       },
       {
-        "x": 6332,
-        "y": 701,
-        "w": 161,
-        "h": 179
+        "x": 7967,
+        "y": 593,
+        "w": 240,
+        "h": 327
       },
       {
-        "x": 6493,
-        "y": 701,
-        "w": 379,
-        "h": 179
+        "x": 8207,
+        "y": 593,
+        "w": 483,
+        "h": 327
       },
       {
-        "x": 7008,
-        "y": 576,
-        "w": 250,
-        "h": 304
+        "x": 8690,
+        "y": 593,
+        "w": 210,
+        "h": 327
       },
       {
-        "x": 7258,
-        "y": 576,
-        "w": 587,
-        "h": 304
-      },
-      {
-        "x": 7845,
-        "y": 560,
+        "x": 8900,
+        "y": 593,
         "w": 560,
-        "h": 320
+        "h": 327
       },
       {
-        "x": 8405,
-        "y": 560,
-        "w": 640,
-        "h": 320
+        "x": 9062,
+        "y": 0,
+        "w": 40,
+        "h": 465
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 9045,
+        "x": 9480,
         "y": 0,
         "w": 20,
-        "h": 880
-      },
-      {
-        "x": 8557,
-        "y": 0,
-        "w": 40,
-        "h": 430
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 889,
-        "y": 434,
+        "x": 846,
+        "y": 462,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1210,
-        "y": 367,
-        "w": 135,
+        "x": 2923,
+        "y": 343,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1796,
-        "y": 304,
-        "w": 136,
+        "x": 3172,
+        "y": 343,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1941,
-        "y": 212,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 2145,
-        "y": 212,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 2704,
-        "y": 288,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 3068,
-        "y": 288,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 2898,
-        "y": 192,
+        "x": 3040,
+        "y": 261,
         "w": 160,
         "h": 14
       },
       {
-        "x": 3408,
-        "y": 455,
+        "x": 3853,
+        "y": 316,
+        "w": 135,
+        "h": 14
+      },
+      {
+        "x": 4658,
+        "y": 475,
+        "w": 155,
+        "h": 14
+      },
+      {
+        "x": 4756,
+        "y": 395,
+        "w": 156,
+        "h": 14
+      },
+      {
+        "x": 4665,
+        "y": 317,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 4750,
+        "y": 238,
+        "w": 158,
+        "h": 14
+      },
+      {
+        "x": 5344,
+        "y": 547,
         "w": 165,
         "h": 14
       },
       {
-        "x": 3618,
-        "y": 355,
+        "x": 5440,
+        "y": 468,
+        "w": 152,
+        "h": 14
+      },
+      {
+        "x": 5331,
+        "y": 390,
         "w": 165,
         "h": 14
       },
       {
-        "x": 3418,
-        "y": 255,
-        "w": 175,
+        "x": 5440,
+        "y": 306,
+        "w": 165,
         "h": 14
       },
       {
-        "x": 3623,
-        "y": 255,
-        "w": 170,
+        "x": 6238,
+        "y": 516,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 6543,
-        "y": 596,
-        "w": 150,
+        "x": 7209,
+        "y": 528,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 7915,
-        "y": 450,
-        "w": 170,
+        "x": 7424,
+        "y": 506,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 8155,
-        "y": 430,
-        "w": 170,
+        "x": 7639,
+        "y": 528,
+        "w": 154,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 4864,
-        "y": 503,
-        "w": 98,
+        "x": 5929,
+        "y": 608,
+        "w": 110,
         "h": 16,
-        "rangeX": 128,
-        "rangeY": 36,
-        "speed": 1.32
+        "rangeX": 82,
+        "rangeY": 15,
+        "speed": 1.49
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W4_L3_phasi_1",
+        "id": "sp_W4_L3_phas_1",
         "kind": "phasing",
-        "x": 4012,
-        "y": 548,
-        "w": 116,
+        "x": 1905,
+        "y": 467,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
         "offset": 0.0
       },
       {
-        "id": "sp_W4_L3_phasi_2",
+        "id": "sp_W4_L3_phas_2",
         "kind": "phasing",
-        "x": 4254,
-        "y": 514,
-        "w": 116,
+        "x": 2115,
+        "y": 481,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
-        "offset": 0.9
+        "offset": 0.75
       },
       {
-        "id": "sp_W4_L3_bounce_3",
+        "id": "sp_W4_L3_phas_3",
+        "kind": "phasing",
+        "x": 2325,
+        "y": 456,
+        "w": 126,
+        "h": 16,
+        "period": 3.8,
+        "solidDuration": 2.25,
+        "offset": 1.5
+      },
+      {
+        "id": "sp_W4_L3_b_4",
         "kind": "bounce",
-        "x": 6796,
-        "y": 687,
-        "w": 56,
+        "x": 4558,
+        "y": 546,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W4_L3_b_5",
+        "kind": "bounce",
+        "x": 5238,
+        "y": 611,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W4_L3_cb_6",
+        "kind": "bounce",
+        "x": 7875,
+        "y": 661,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       }
     ],
     "energyGates": [
       {
-        "x": 7514,
-        "y": 464,
+        "x": 6761,
+        "y": 484,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.56
+        "offset": 1.08
       },
       {
-        "x": 8120,
-        "y": 448,
+        "x": 8424,
+        "y": 477,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.4
+        "offset": 1.08
       }
     ],
     "lockedDoors": [
       {
         "id": "DOOR_W4_L3",
         "keyId": "KEY_W4_L3",
-        "x": 8565,
-        "y": 430,
+        "x": 9070,
+        "y": 463,
         "w": 24,
         "h": 130
       }
     ],
     "hazards": [
       {
-        "x": 766,
-        "y": 816,
-        "w": 113,
+        "x": 410,
+        "y": 856,
+        "w": 144,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1048,
-        "y": 816,
-        "w": 152,
+        "x": 712,
+        "y": 856,
+        "w": 134,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1373,
-        "y": 816,
-        "w": 183,
+        "x": 1009,
+        "y": 856,
+        "w": 153,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 2010,
-        "y": 380,
-        "w": 55,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
+        "x": 1326,
+        "y": 856,
+        "w": 159,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
       },
       {
-        "x": 2197,
-        "y": 380,
-        "w": 57,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
+        "x": 1813,
+        "y": 856,
+        "w": 735,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
       },
       {
-        "x": 2388,
-        "y": 380,
-        "w": 57,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
+        "x": 3412,
+        "y": 856,
+        "w": 118,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
       },
       {
-        "x": 3578,
+        "x": 3721,
+        "y": 856,
+        "w": 132,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4016,
+        "y": 856,
+        "w": 120,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4738,
         "y": 544,
-        "w": 56,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 3843,
-        "y": 816,
-        "w": 169,
+        "x": 5418,
+        "y": 609,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 5881,
+        "y": 856,
+        "w": 282,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 4128,
-        "y": 816,
-        "w": 126,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4370,
-        "y": 816,
-        "w": 181,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4802,
-        "y": 816,
-        "w": 350,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5629,
-        "y": 816,
-        "w": 123,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5962,
-        "y": 816,
-        "w": 110,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6231,
-        "y": 816,
-        "w": 101,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6872,
-        "y": 816,
-        "w": 136,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
+        "x": 7399,
+        "y": 659,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
       }
     ],
     "enemies": [
       {
         "id": "en_W4_L3_1",
-        "archetypeId": "w4_thorn_knight",
-        "x": 3194,
-        "y": 350,
+        "archetypeId": "w4_gloom_hound",
+        "x": 1665,
+        "y": 400,
         "patrolWidth": 150
       },
       {
         "id": "en_W4_L3_2",
-        "archetypeId": "w4_thorn_knight",
-        "x": 4635,
-        "y": 467,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 2702,
+        "y": 317,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L3_3",
-        "archetypeId": "w4_gloom_hound",
-        "x": 5550,
-        "y": 444,
-        "patrolWidth": 110
-      },
-      {
-        "id": "en_W4_L3_4",
-        "archetypeId": "w4_gloom_hound",
-        "x": 7196,
-        "y": 550,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L3_5",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 6017,
-        "y": 413,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L3_6",
         "archetypeId": "w4_thorn_knight",
-        "x": 2527,
-        "y": 350,
-        "patrolWidth": 110
-      },
-      {
-        "id": "en_W4_L3_7",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 3928,
-        "y": 432,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L3_8",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 4977,
-        "y": 385,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L3_9",
-        "archetypeId": "w4_thorn_knight",
-        "x": 6426,
-        "y": 655,
-        "patrolWidth": 91
-      },
-      {
-        "id": "en_W4_L3_10",
-        "archetypeId": "w4_gloom_hound",
-        "x": 1658,
-        "y": 370,
-        "patrolWidth": 85
-      },
-      {
-        "id": "en_W4_L3_11",
-        "archetypeId": "w4_gloom_hound",
-        "x": 8160,
-        "y": 534,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L3_12",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 4191,
-        "y": 432,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L3_13",
-        "archetypeId": "w4_thorn_knight",
-        "x": 7758,
-        "y": 530,
+        "x": 3014,
+        "y": 381,
         "patrolWidth": 150
       },
       {
-        "id": "en_W4_L3_14",
+        "id": "en_W4_L3_4",
         "archetypeId": "w4_gargoyle_diver",
-        "x": 1124,
-        "y": 402,
-        "patrolWidth": 180
+        "x": 3225,
+        "y": 317,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W4_L3_5",
+        "archetypeId": "w4_gloom_hound",
+        "x": 2978,
+        "y": 297,
+        "patrolWidth": 95
+      },
+      {
+        "id": "en_W4_L3_6",
+        "archetypeId": "w4_wraith_lantern",
+        "x": 4315,
+        "y": 280,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W4_L3_7",
+        "archetypeId": "w4_thorn_knight",
+        "x": 4834,
+        "y": 349,
+        "patrolWidth": 100
+      },
+      {
+        "id": "en_W4_L3_8",
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 4973,
+        "y": 450,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W4_L3_9",
+        "archetypeId": "w4_gloom_hound",
+        "x": 5516,
+        "y": 422,
+        "patrolWidth": 100
+      },
+      {
+        "id": "en_W4_L3_10",
+        "archetypeId": "w4_wraith_lantern",
+        "x": 5711,
+        "y": 515,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W4_L3_11",
+        "archetypeId": "w4_thorn_knight",
+        "x": 6348,
+        "y": 554,
+        "patrolWidth": 160
+      },
+      {
+        "id": "en_W4_L3_12",
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 6645,
+        "y": 490,
+        "patrolWidth": 110
+      },
+      {
+        "id": "en_W4_L3_13",
+        "archetypeId": "w4_gloom_hound",
+        "x": 6917,
+        "y": 554,
+        "patrolWidth": 120
+      },
+      {
+        "id": "en_W4_L3_14",
+        "archetypeId": "w4_wraith_lantern",
+        "x": 7579,
+        "y": 565,
+        "patrolWidth": 170
       },
       {
         "id": "en_W4_L3_15",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 822,
-        "y": 460,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 7769,
+        "y": 629,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W4_L3_16",
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 8313,
+        "y": 483,
+        "patrolWidth": 110
+      },
+      {
+        "id": "en_W4_L3_17",
+        "archetypeId": "w4_gloom_hound",
+        "x": 8574,
+        "y": 547,
+        "patrolWidth": 120
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W4_L3_1",
-        "x": 1789,
-        "y": 342
+        "x": 1565,
+        "y": 392
       },
       {
         "id": "CP_W4_L3_2",
-        "x": 2962,
-        "y": 342
+        "x": 2908,
+        "y": 373
       },
       {
         "id": "CP_W4_L3_3",
-        "x": 3586,
-        "y": 506
+        "x": 4216,
+        "y": 336
       },
       {
         "id": "CP_W4_L3_4",
-        "x": 5284,
-        "y": 459
+        "x": 5223,
+        "y": 571
       },
       {
         "id": "CP_W4_L3_5",
-        "x": 6666,
-        "y": 647
+        "x": 6243,
+        "y": 546
       },
       {
         "id": "CP_W4_L3_6",
-        "x": 7534,
-        "y": 522
+        "x": 8047,
+        "y": 539
       }
     ],
     "npcs": [
       {
         "id": "npc_w4_l3",
         "name": "Vigia da Lanterna (Provisório)",
-        "x": 215,
-        "y": 476,
+        "x": 185,
+        "y": 499,
         "status": "PROVISIONAL",
         "lines": [
           "Você está na metade de Dark Fantasy. O tema 'Medo' deste setor recompensa quem explora as rotas superiores.",
@@ -2424,393 +2820,533 @@ export const WORLD_4_LEVELS = [
       {
         "id": "cryst_W4_L3_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 544,
+        "x": 170,
+        "y": 499,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_2",
         "kind": "crystal",
-        "x": 751,
-        "y": 544,
+        "x": 270,
+        "y": 475,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_3",
         "kind": "crystal",
-        "x": 894,
-        "y": 486,
+        "x": 370,
+        "y": 499,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_4",
         "kind": "crystal",
-        "x": 1033,
-        "y": 486,
+        "x": 400,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_5",
         "kind": "crystal",
-        "x": 955,
-        "y": 396,
+        "x": 482,
+        "y": 432,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_6",
         "kind": "crystal",
-        "x": 1215,
-        "y": 419,
+        "x": 564,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_7",
         "kind": "crystal",
-        "x": 1358,
-        "y": 419,
+        "x": 702,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_8",
         "kind": "crystal",
-        "x": 1276,
-        "y": 329,
+        "x": 779,
+        "y": 432,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_9",
         "kind": "crystal",
-        "x": 1571,
-        "y": 352,
+        "x": 856,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_10",
         "kind": "crystal",
-        "x": 1696,
-        "y": 352,
+        "x": 999,
+        "y": 459,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_11",
         "kind": "crystal",
-        "x": 1864,
-        "y": 264,
+        "x": 1085,
+        "y": 423,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_12",
         "kind": "crystal",
-        "x": 2009,
-        "y": 172,
+        "x": 1172,
+        "y": 459,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_13",
         "kind": "crystal",
-        "x": 2165,
-        "y": 172,
+        "x": 1316,
+        "y": 394,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_14",
         "kind": "crystal",
-        "x": 2228,
-        "y": 148,
+        "x": 1405,
+        "y": 358,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_15",
         "kind": "crystal",
-        "x": 2290,
-        "y": 172,
+        "x": 1495,
+        "y": 394,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_16",
         "kind": "crystal",
-        "x": 2724,
-        "y": 246,
+        "x": 1915,
+        "y": 425,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_17",
         "kind": "crystal",
-        "x": 2792,
-        "y": 234,
+        "x": 1968,
+        "y": 401,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_18",
         "kind": "crystal",
-        "x": 2859,
-        "y": 246,
+        "x": 2021,
+        "y": 425,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_19",
         "kind": "crystal",
-        "x": 3432,
-        "y": 417,
+        "x": 2125,
+        "y": 439,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_20",
         "kind": "crystal",
-        "x": 3549,
-        "y": 417,
+        "x": 2178,
+        "y": 415,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_21",
         "kind": "crystal",
-        "x": 3642,
-        "y": 317,
+        "x": 2231,
+        "y": 439,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_22",
         "kind": "crystal",
-        "x": 3759,
-        "y": 317,
+        "x": 2335,
+        "y": 414,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_23",
         "kind": "crystal",
-        "x": 3442,
-        "y": 217,
+        "x": 2388,
+        "y": 390,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_24",
         "kind": "crystal",
-        "x": 3569,
-        "y": 217,
+        "x": 2441,
+        "y": 414,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_25",
         "kind": "crystal",
-        "x": 3648,
-        "y": 217,
+        "x": 3065,
+        "y": 227,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_26",
         "kind": "crystal",
-        "x": 3708,
-        "y": 199,
+        "x": 3120,
+        "y": 207,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_27",
         "kind": "crystal",
-        "x": 3768,
-        "y": 217,
+        "x": 3175,
+        "y": 227,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_28",
         "kind": "crystal",
-        "x": 4070,
-        "y": 496,
+        "x": 3402,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_29",
         "kind": "crystal",
-        "x": 4312,
-        "y": 462,
+        "x": 3471,
+        "y": 302,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_30",
         "kind": "crystal",
-        "x": 4872,
-        "y": 409,
+        "x": 3540,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_31",
         "kind": "crystal",
-        "x": 4942,
-        "y": 386,
+        "x": 3711,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_32",
         "kind": "crystal",
-        "x": 5012,
-        "y": 386,
+        "x": 3787,
+        "y": 302,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_33",
         "kind": "crystal",
-        "x": 5082,
-        "y": 409,
+        "x": 3863,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_34",
         "kind": "crystal",
-        "x": 5619,
-        "y": 434,
+        "x": 4006,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_35",
         "kind": "crystal",
-        "x": 5690,
-        "y": 406,
+        "x": 4076,
+        "y": 302,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_36",
         "kind": "crystal",
-        "x": 5762,
-        "y": 434,
+        "x": 4146,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_37",
         "kind": "crystal",
-        "x": 5952,
-        "y": 505,
+        "x": 4674,
+        "y": 441,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_38",
         "kind": "crystal",
-        "x": 6017,
-        "y": 477,
+        "x": 4735,
+        "y": 423,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_39",
         "kind": "crystal",
-        "x": 6082,
-        "y": 505,
+        "x": 4797,
+        "y": 441,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_40",
         "kind": "crystal",
-        "x": 6221,
-        "y": 581,
+        "x": 4772,
+        "y": 361,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_41",
         "kind": "crystal",
-        "x": 6282,
-        "y": 553,
+        "x": 4834,
+        "y": 343,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_42",
         "kind": "crystal",
-        "x": 6342,
-        "y": 581,
+        "x": 4896,
+        "y": 361,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_43",
         "kind": "crystal",
-        "x": 6588,
-        "y": 560,
+        "x": 4681,
+        "y": 283,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_44",
         "kind": "crystal",
-        "x": 6638,
-        "y": 560,
+        "x": 4742,
+        "y": 265,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_45",
         "kind": "crystal",
-        "x": 7434,
-        "y": 536,
+        "x": 4803,
+        "y": 283,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_46",
         "kind": "crystal",
-        "x": 7594,
-        "y": 536,
+        "x": 4766,
+        "y": 204,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_47",
         "kind": "crystal",
-        "x": 7930,
-        "y": 412,
+        "x": 4829,
+        "y": 186,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_48",
         "kind": "crystal",
-        "x": 8000,
-        "y": 396,
+        "x": 4892,
+        "y": 204,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_49",
         "kind": "crystal",
-        "x": 8070,
-        "y": 412,
+        "x": 5360,
+        "y": 513,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_50",
         "kind": "crystal",
-        "x": 8050,
-        "y": 522,
+        "x": 5426,
+        "y": 495,
         "value": 1
       },
       {
         "id": "cryst_W4_L3_51",
         "kind": "crystal",
-        "x": 8190,
-        "y": 522,
+        "x": 5493,
+        "y": 513,
         "value": 1
       },
       {
-        "id": "item_W4_L3_heal_5",
-        "kind": "heal",
-        "x": 1884,
-        "y": 362,
-        "amount": 35
+        "id": "cryst_W4_L3_52",
+        "kind": "crystal",
+        "x": 5456,
+        "y": 434,
+        "value": 1
       },
       {
-        "id": "item_W4_L3_heal_2",
-        "kind": "heal",
-        "x": 3057,
-        "y": 362,
-        "amount": 35
+        "id": "cryst_W4_L3_53",
+        "kind": "crystal",
+        "x": 5516,
+        "y": 416,
+        "value": 1
       },
       {
-        "id": "item_W4_L3_heal_3",
-        "kind": "heal",
-        "x": 3681,
-        "y": 526,
-        "amount": 35
+        "id": "cryst_W4_L3_54",
+        "kind": "crystal",
+        "x": 5576,
+        "y": 434,
+        "value": 1
       },
       {
-        "id": "item_KEY_W4_L3",
+        "id": "cryst_W4_L3_55",
+        "kind": "crystal",
+        "x": 5347,
+        "y": 356,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_56",
+        "kind": "crystal",
+        "x": 5413,
+        "y": 338,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_57",
+        "kind": "crystal",
+        "x": 5480,
+        "y": 356,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_58",
+        "kind": "crystal",
+        "x": 5456,
+        "y": 272,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_59",
+        "kind": "crystal",
+        "x": 5522,
+        "y": 254,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_60",
+        "kind": "crystal",
+        "x": 5589,
+        "y": 272,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_61",
+        "kind": "crystal",
+        "x": 5921,
+        "y": 546,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_62",
+        "kind": "crystal",
+        "x": 5988,
+        "y": 516,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_63",
+        "kind": "crystal",
+        "x": 6055,
+        "y": 516,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_64",
+        "kind": "crystal",
+        "x": 6123,
+        "y": 546,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_65",
+        "kind": "crystal",
+        "x": 7225,
+        "y": 494,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_66",
+        "kind": "crystal",
+        "x": 7286,
+        "y": 472,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_67",
+        "kind": "crystal",
+        "x": 7347,
+        "y": 494,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_68",
+        "kind": "crystal",
+        "x": 7440,
+        "y": 472,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_69",
+        "kind": "crystal",
+        "x": 7501,
+        "y": 450,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_70",
+        "kind": "crystal",
+        "x": 7562,
+        "y": 472,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_71",
+        "kind": "crystal",
+        "x": 7655,
+        "y": 494,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_72",
+        "kind": "crystal",
+        "x": 7716,
+        "y": 472,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L3_73",
+        "kind": "crystal",
+        "x": 7777,
+        "y": 494,
+        "value": 1
+      },
+      {
+        "id": "key_W4_L3",
         "kind": "key",
         "keyId": "KEY_W4_L3",
-        "x": 2006,
-        "y": 172
+        "x": 5522,
+        "y": 274
       },
       {
-        "id": "shield_W4_L3_bonus",
+        "id": "heal_W4_L3_1",
+        "kind": "heal",
+        "x": 7509,
+        "y": 641,
+        "amount": 35
+      },
+      {
+        "id": "shield_W4_L3_1",
         "kind": "shield",
-        "x": 1252,
-        "y": 329
+        "x": 912,
+        "y": 432
       }
     ],
     "secrets": [
@@ -2818,15 +3354,15 @@ export const WORLD_4_LEVELS = [
         "id": "SEC_W4_L3",
         "name": "Registro de Dark Fantasy #3",
         "lore": "Registro Medo #3 (provisório): As catacumbas guardam armaduras animadas por ecos de incerteza.",
-        "x": 2227,
-        "y": 168
+        "x": 3120,
+        "y": 227
       },
       {
         "id": "SEC_W4_L3_2",
         "name": "Grimório das Sombras Instáveis (W4-L3)",
         "lore": "Registro encontrado nas catedrais de obsidiana: as plataformas espectrais oscilam entre dimensões onde o medo se materializa.",
-        "x": 8240,
-        "y": 386
+        "x": 7501,
+        "y": 472
       }
     ],
     "events": [
@@ -2838,8 +3374,8 @@ export const WORLD_4_LEVELS = [
     },
     "visual_theme": "W4",
     "goalPortal": {
-      "x": 8925,
-      "y": 492,
+      "x": 9350,
+      "y": 525,
       "unlocked": true
     },
     "boss": null,
@@ -2853,122 +3389,102 @@ export const WORLD_4_LEVELS = [
       {
         "kind": "W4_arch",
         "x": 120,
-        "y": 440
+        "y": 463
       },
       {
         "kind": "W4_brazier",
-        "x": 340,
-        "y": 440
+        "x": 320,
+        "y": 463
       },
       {
-        "kind": "W4_brazier",
-        "x": 6553,
-        "y": 621
+        "kind": "W4_banner",
+        "x": 1520,
+        "y": 366
       },
       {
-        "kind": "W4_brazier",
-        "x": 3523,
+        "kind": "W4_banner",
+        "x": 2590,
+        "y": 347
+      },
+      {
+        "kind": "W4_statue",
+        "x": 2868,
+        "y": 347
+      },
+      {
+        "kind": "W4_banner",
+        "x": 3307,
+        "y": 347
+      },
+      {
+        "kind": "W4_statue",
+        "x": 4171,
+        "y": 310
+      },
+      {
+        "kind": "W4_statue",
+        "x": 4511,
         "y": 480
       },
       {
-        "kind": "W4_brazier",
-        "x": 2497,
-        "y": 316
-      },
-      {
-        "kind": "W4_arch",
-        "x": 7773,
-        "y": 496
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 4722,
-        "y": 433
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 6691,
-        "y": 621
-      },
-      {
-        "kind": "W4_arch",
-        "x": 1805,
-        "y": 316
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 5199,
-        "y": 433
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5555,
-        "y": 390
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 7595,
-        "y": 496
-      },
-      {
-        "kind": "W4_arch",
-        "x": 8123,
+        "kind": "W4_banner",
+        "x": 5033,
         "y": 480
       },
       {
-        "kind": "W4_brazier",
-        "x": 1627,
-        "y": 316
+        "kind": "W4_statue",
+        "x": 5191,
+        "y": 545
       },
       {
-        "kind": "W4_brazier",
-        "x": 7167,
-        "y": 496
+        "kind": "W4_banner",
+        "x": 5771,
+        "y": 545
       },
       {
-        "kind": "W4_arch",
-        "x": 3162,
-        "y": 316
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 2635,
-        "y": 316
+        "kind": "W4_crystals",
+        "x": 6448,
+        "y": 520
       },
       {
         "kind": "W4_arch",
-        "x": 7962,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 7368,
-        "y": 496
+        "x": 6566,
+        "y": 520
       },
       {
         "kind": "W4_brazier",
-        "x": 3021,
-        "y": 316
+        "x": 6947,
+        "y": 520
+      },
+      {
+        "kind": "W4_tree",
+        "x": 7079,
+        "y": 520
+      },
+      {
+        "kind": "W4_gate",
+        "x": 8027,
+        "y": 513
       },
       {
         "kind": "W4_arch",
-        "x": 8248,
-        "y": 480
+        "x": 8239,
+        "y": 513
       },
       {
         "kind": "W4_brazier",
-        "x": 2805,
-        "y": 316
+        "x": 8598,
+        "y": 513
       },
       {
-        "kind": "W4_brazier",
-        "x": 5331,
-        "y": 433
+        "kind": "W4_tree",
+        "x": 8946,
+        "y": 513
       },
       {
-        "kind": "W4_arch",
-        "x": 6412,
-        "y": 621
+        "kind": "W4_gate",
+        "x": 9350,
+        "y": 513
       }
     ]
   },
@@ -2993,697 +3509,611 @@ export const WORLD_4_LEVELS = [
     ],
     "par_time_sec": 205,
     "bounds": {
-      "width": 11208,
-      "height": 880
+      "width": 10227,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 358
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
-        "h": 360
+        "y": 406,
+        "w": 434,
+        "h": 514
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
-      },
-      {
-        "x": 620,
-        "y": 596,
-        "w": 172,
-        "h": 284
-      },
-      {
-        "x": 964,
-        "y": 534,
-        "w": 176,
-        "h": 346
-      },
-      {
-        "x": 1311,
-        "y": 455,
-        "w": 186,
-        "h": 425
-      },
-      {
-        "x": 1497,
-        "y": 455,
-        "w": 1040,
-        "h": 425
-      },
-      {
-        "x": 2661,
-        "y": 541,
-        "w": 151,
-        "h": 339
-      },
-      {
-        "x": 2933,
-        "y": 611,
-        "w": 209,
-        "h": 269
-      },
-      {
-        "x": 3250,
-        "y": 696,
+        "x": 434,
+        "y": 485,
         "w": 188,
-        "h": 184
+        "h": 435
       },
       {
-        "x": 3438,
-        "y": 696,
-        "w": 428,
-        "h": 184
+        "x": 622,
+        "y": 568,
+        "w": 199,
+        "h": 352
       },
       {
-        "x": 3997,
-        "y": 571,
-        "w": 250,
-        "h": 309
+        "x": 821,
+        "y": 634,
+        "w": 259,
+        "h": 286
       },
       {
-        "x": 4247,
-        "y": 571,
-        "w": 538,
-        "h": 309
+        "x": 1080,
+        "y": 713,
+        "w": 199,
+        "h": 207
       },
       {
-        "x": 4785,
-        "y": 560,
-        "w": 560,
-        "h": 320
+        "x": 1279,
+        "y": 700,
+        "w": 622,
+        "h": 220
       },
       {
-        "x": 5345,
-        "y": 560,
-        "w": 667,
-        "h": 320
+        "x": 1901,
+        "y": 700,
+        "w": 517,
+        "h": 220
       },
       {
-        "x": 6012,
-        "y": 560,
-        "w": 480,
-        "h": 320
+        "x": 2418,
+        "y": 700,
+        "w": 210,
+        "h": 220
       },
       {
-        "x": 7735,
-        "y": 533,
-        "w": 294,
-        "h": 347
+        "x": 2628,
+        "y": 735,
+        "w": 760,
+        "h": 185
       },
       {
-        "x": 8136,
-        "y": 588,
-        "w": 111,
-        "h": 292
+        "x": 3388,
+        "y": 654,
+        "w": 240,
+        "h": 266
       },
       {
-        "x": 8449,
-        "y": 639,
-        "w": 92,
-        "h": 241
+        "x": 4363,
+        "y": 586,
+        "w": 281,
+        "h": 334
       },
       {
-        "x": 8730,
-        "y": 662,
-        "w": 103,
-        "h": 218
+        "x": 4644,
+        "y": 517,
+        "w": 235,
+        "h": 403
       },
       {
-        "x": 8968,
-        "y": 598,
-        "w": 280,
-        "h": 282
+        "x": 4879,
+        "y": 466,
+        "w": 253,
+        "h": 454
       },
       {
-        "x": 9656,
-        "y": 598,
-        "w": 264,
-        "h": 282
+        "x": 5132,
+        "y": 394,
+        "w": 248,
+        "h": 526
       },
       {
-        "x": 9920,
-        "y": 598,
-        "w": 628,
-        "h": 282
+        "x": 5380,
+        "y": 360,
+        "w": 215,
+        "h": 560
       },
       {
-        "x": 10548,
-        "y": 598,
-        "w": 640,
-        "h": 282
+        "x": 5715,
+        "y": 390,
+        "w": 180,
+        "h": 530
+      },
+      {
+        "x": 6027,
+        "y": 390,
+        "w": 146,
+        "h": 530
+      },
+      {
+        "x": 6306,
+        "y": 432,
+        "w": 310,
+        "h": 488
+      },
+      {
+        "x": 7351,
+        "y": 505,
+        "w": 355,
+        "h": 415
+      },
+      {
+        "x": 7706,
+        "y": 505,
+        "w": 582,
+        "h": 415
+      },
+      {
+        "x": 8567,
+        "y": 488,
+        "w": 378,
+        "h": 432
+      },
+      {
+        "x": 8945,
+        "y": 488,
+        "w": 592,
+        "h": 432
+      },
+      {
+        "x": 9537,
+        "y": 460,
+        "w": 210,
+        "h": 460
+      },
+      {
+        "x": 9747,
+        "y": 433,
+        "w": 440,
+        "h": 487
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 11188,
+        "x": 10207,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 974,
-        "y": 438,
+        "x": 140,
+        "y": 322,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1321,
-        "y": 359,
-        "w": 135,
+        "x": 1467,
+        "y": 620,
+        "w": 156,
         "h": 14
       },
       {
-        "x": 1582,
-        "y": 363,
-        "w": 136,
+        "x": 1579,
+        "y": 542,
+        "w": 156,
         "h": 14
       },
       {
-        "x": 1727,
-        "y": 271,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 1872,
-        "y": 179,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 2076,
-        "y": 179,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 3488,
-        "y": 591,
+        "x": 1481,
+        "y": 463,
         "w": 150,
         "h": 14
       },
       {
-        "x": 4855,
-        "y": 450,
-        "w": 170,
+        "x": 1566,
+        "y": 384,
+        "w": 153,
         "h": 14
       },
       {
-        "x": 5095,
-        "y": 430,
-        "w": 170,
+        "x": 2588,
+        "y": 616,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 5455,
-        "y": 452,
-        "w": 175,
+        "x": 2803,
+        "y": 594,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 5717,
-        "y": 452,
-        "w": 175,
+        "x": 3018,
+        "y": 616,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 5598,
-        "y": 356,
+        "x": 6027,
+        "y": 306,
+        "w": 135,
+        "h": 14
+      },
+      {
+        "x": 7801,
+        "y": 421,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 8048,
+        "y": 421,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 7917,
+        "y": 339,
         "w": 160,
         "h": 14
       },
       {
-        "x": 6057,
-        "y": 455,
-        "w": 165,
+        "x": 8642,
+        "y": 404,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 6267,
-        "y": 355,
-        "w": 165,
+        "x": 9040,
+        "y": 404,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 6067,
-        "y": 255,
-        "w": 175,
+        "x": 9297,
+        "y": 404,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 6272,
-        "y": 255,
-        "w": 170,
+        "x": 9161,
+        "y": 322,
+        "w": 160,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 9310,
-        "y": 588,
-        "w": 98,
+        "x": 8336,
+        "y": 496,
+        "w": 110,
         "h": 16,
-        "rangeX": 186,
-        "rangeY": -20,
-        "speed": 1.37
+        "rangeX": 79,
+        "rangeY": 23,
+        "speed": 1.57
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W4_L4_bounce_1",
+        "id": "sp_W4_L4_b_1",
         "kind": "bounce",
-        "x": 3790,
-        "y": 682,
-        "w": 56,
+        "x": 1374,
+        "y": 686,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       },
       {
-        "id": "sp_W4_L4_phasi_2",
+        "id": "sp_W4_L4_cb_2",
+        "kind": "bounce",
+        "x": 3296,
+        "y": 721,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W4_L4_phas_3",
         "kind": "phasing",
-        "x": 6642,
-        "y": 543,
-        "w": 116,
+        "x": 3720,
+        "y": 620,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
         "offset": 0.0
       },
       {
-        "id": "sp_W4_L4_phasi_3",
+        "id": "sp_W4_L4_phas_4",
         "kind": "phasing",
-        "x": 6887,
-        "y": 562,
-        "w": 116,
+        "x": 3930,
+        "y": 592,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
-        "offset": 0.9
+        "offset": 0.75
       },
       {
-        "id": "sp_W4_L4_phasi_4",
+        "id": "sp_W4_L4_phas_5",
         "kind": "phasing",
-        "x": 7193,
-        "y": 560,
-        "w": 116,
+        "x": 4140,
+        "y": 559,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
-        "offset": 1.8
+        "offset": 1.5
       },
       {
-        "id": "sp_W4_L4_phasi_5",
-        "kind": "phasing",
-        "x": 7445,
-        "y": 537,
-        "w": 116,
+        "id": "sp_W4_L4_crum_6",
+        "kind": "crumbling",
+        "x": 6708,
+        "y": 427,
+        "w": 126,
         "h": 16,
-        "period": 3.8,
-        "solidDuration": 2.25,
-        "offset": 2.7
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L4_crum_7",
+        "kind": "crumbling",
+        "x": 6918,
+        "y": 457,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L4_crum_8",
+        "kind": "crumbling",
+        "x": 7128,
+        "y": 482,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
       }
     ],
     "energyGates": [
       {
-        "x": 4476,
-        "y": 459,
+        "x": 2133,
+        "y": 584,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.63
-      },
-      {
-        "x": 5060,
-        "y": 448,
-        "w": 22,
-        "h": 112,
-        "period": 3.8,
-        "openDuration": 2.0,
-        "offset": 0.4
+        "offset": 1.08
       }
     ],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 792,
-        "y": 816,
-        "w": 172,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1140,
-        "y": 816,
-        "w": 171,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1841,
-        "y": 439,
-        "w": 76,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2090,
-        "y": 439,
-        "w": 59,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2303,
-        "y": 439,
+        "x": 1554,
+        "y": 684,
         "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 2537,
-        "y": 816,
-        "w": 124,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 2812,
-        "y": 816,
-        "w": 121,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3142,
-        "y": 816,
-        "w": 108,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3866,
-        "y": 816,
-        "w": 131,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6227,
-        "y": 544,
-        "w": 56,
+        "x": 2778,
+        "y": 719,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 6492,
-        "y": 816,
-        "w": 150,
+        "x": 3628,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 6758,
-        "y": 816,
-        "w": 129,
+        "x": 5595,
+        "y": 856,
+        "w": 120,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 7003,
-        "y": 816,
-        "w": 190,
+        "x": 5895,
+        "y": 856,
+        "w": 132,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 7309,
-        "y": 816,
-        "w": 136,
+        "x": 6173,
+        "y": 856,
+        "w": 133,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 7561,
-        "y": 816,
-        "w": 174,
+        "x": 6616,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 8029,
-        "y": 816,
-        "w": 107,
+        "x": 8288,
+        "y": 856,
+        "w": 279,
         "h": 64,
         "kind": "plasma",
         "damage": 22
-      },
-      {
-        "x": 8247,
-        "y": 816,
-        "w": 202,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 8541,
-        "y": 816,
-        "w": 189,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 8833,
-        "y": 816,
-        "w": 135,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 9248,
-        "y": 816,
-        "w": 408,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 10140,
-        "y": 506,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 0.6
-      },
-      {
-        "x": 10328,
-        "y": 506,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 1.5
       }
     ],
     "enemies": [
       {
         "id": "en_W4_L4_1",
-        "archetypeId": "w4_thorn_knight",
-        "x": 5865,
-        "y": 514,
-        "patrolWidth": 150
+        "archetypeId": "w4_hex_weaver",
+        "x": 963,
+        "y": 588,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L4_2",
-        "archetypeId": "w4_thorn_knight",
-        "x": 9979,
-        "y": 552,
-        "patrolWidth": 95
+        "archetypeId": "w4_gloom_hound",
+        "x": 1657,
+        "y": 496,
+        "patrolWidth": 100
       },
       {
         "id": "en_W4_L4_3",
         "archetypeId": "w4_wraith_lantern",
-        "x": 7377,
-        "y": 432,
-        "patrolWidth": 180
+        "x": 1731,
+        "y": 590,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L4_4",
-        "archetypeId": "w4_gloom_hound",
-        "x": 4835,
-        "y": 534,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 2014,
+        "y": 654,
+        "patrolWidth": 110
       },
       {
         "id": "en_W4_L4_5",
         "archetypeId": "w4_gargoyle_diver",
-        "x": 6822,
-        "y": 432,
-        "patrolWidth": 180
+        "x": 2293,
+        "y": 590,
+        "patrolWidth": 120
       },
       {
         "id": "en_W4_L4_6",
-        "archetypeId": "w4_thorn_knight",
-        "x": 10447,
-        "y": 552,
-        "patrolWidth": 105
+        "archetypeId": "w4_hex_weaver",
+        "x": 2958,
+        "y": 689,
+        "patrolWidth": 170
       },
       {
         "id": "en_W4_L4_7",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 8636,
-        "y": 511,
-        "patrolWidth": 180
+        "archetypeId": "w4_gloom_hound",
+        "x": 3148,
+        "y": 689,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L4_8",
-        "archetypeId": "w4_hex_weaver",
-        "x": 2454,
-        "y": 413,
-        "patrolWidth": 110
+        "archetypeId": "w4_wraith_lantern",
+        "x": 4517,
+        "y": 476,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L4_9",
-        "archetypeId": "w4_hex_weaver",
-        "x": 3680,
-        "y": 654,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 5268,
+        "y": 348,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L4_10",
-        "archetypeId": "w4_thorn_knight",
-        "x": 5469,
-        "y": 514,
-        "patrolWidth": 180
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 6476,
+        "y": 322,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L4_11",
-        "archetypeId": "w4_gloom_hound",
-        "x": 9022,
-        "y": 572,
-        "patrolWidth": 180
+        "archetypeId": "w4_hex_weaver",
+        "x": 7546,
+        "y": 459,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L4_12",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 9452,
-        "y": 470,
-        "patrolWidth": 180
+        "archetypeId": "w4_gloom_hound",
+        "x": 7892,
+        "y": 459,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L4_13",
-        "archetypeId": "w4_gloom_hound",
-        "x": 1553,
-        "y": 429,
-        "patrolWidth": 130
+        "archetypeId": "w4_wraith_lantern",
+        "x": 8101,
+        "y": 395,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L4_14",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 7098,
-        "y": 432,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 7856,
+        "y": 375,
+        "patrolWidth": 95
       },
       {
         "id": "en_W4_L4_15",
         "archetypeId": "w4_gargoyle_diver",
-        "x": 1226,
-        "y": 406,
-        "patrolWidth": 180
+        "x": 8756,
+        "y": 378,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L4_16",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 878,
-        "y": 468,
-        "patrolWidth": 180
+        "archetypeId": "w4_hex_weaver",
+        "x": 9134,
+        "y": 442,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L4_17",
         "archetypeId": "w4_gloom_hound",
-        "x": 5051,
-        "y": 534,
-        "patrolWidth": 180
+        "x": 9347,
+        "y": 442,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L4_18",
-        "archetypeId": "w4_gloom_hound",
-        "x": 6066,
-        "y": 534,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 9095,
+        "y": 294,
+        "patrolWidth": 95
+      },
+      {
+        "id": "en_W4_L4_19",
+        "archetypeId": "w4_thorn_knight",
+        "x": 9897,
+        "y": 387,
+        "patrolWidth": 130
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W4_L4_1",
-        "x": 1387,
-        "y": 401
+        "x": 1359,
+        "y": 646
       },
       {
         "id": "CP_W4_L4_2",
-        "x": 3327,
-        "y": 642
+        "x": 3468,
+        "y": 600
       },
       {
         "id": "CP_W4_L4_3",
-        "x": 4105,
-        "y": 517
+        "x": 5455,
+        "y": 306
       },
       {
         "id": "CP_W4_L4_4",
-        "x": 5662,
-        "y": 506
+        "x": 7431,
+        "y": 451
       },
       {
         "id": "CP_W4_L4_5",
-        "x": 6235,
-        "y": 506
+        "x": 8647,
+        "y": 434
       },
       {
         "id": "CP_W4_L4_6",
-        "x": 7865,
-        "y": 479
+        "x": 924,
+        "y": 580
       },
       {
         "id": "CP_W4_L4_7",
-        "x": 9771,
-        "y": 544
+        "x": 2107,
+        "y": 646
       }
     ],
     "npcs": [],
@@ -3691,435 +4121,498 @@ export const WORLD_4_LEVELS = [
       {
         "id": "cryst_W4_L4_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 552,
+        "x": 155,
+        "y": 288,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_2",
         "kind": "crystal",
-        "x": 777,
-        "y": 552,
+        "x": 205,
+        "y": 270,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_3",
         "kind": "crystal",
-        "x": 979,
-        "y": 490,
+        "x": 255,
+        "y": 288,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_4",
         "kind": "crystal",
-        "x": 1125,
-        "y": 490,
+        "x": 528,
+        "y": 441,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_5",
         "kind": "crystal",
-        "x": 1040,
-        "y": 400,
+        "x": 721,
+        "y": 524,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_6",
         "kind": "crystal",
-        "x": 1326,
-        "y": 411,
+        "x": 950,
+        "y": 590,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_7",
         "kind": "crystal",
-        "x": 1482,
-        "y": 411,
+        "x": 1179,
+        "y": 669,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_8",
         "kind": "crystal",
-        "x": 1387,
-        "y": 321,
+        "x": 1483,
+        "y": 586,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_9",
         "kind": "crystal",
-        "x": 1650,
-        "y": 323,
+        "x": 1545,
+        "y": 568,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_10",
         "kind": "crystal",
-        "x": 1795,
-        "y": 231,
+        "x": 1607,
+        "y": 586,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_11",
         "kind": "crystal",
-        "x": 1940,
-        "y": 139,
+        "x": 1595,
+        "y": 508,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_12",
         "kind": "crystal",
-        "x": 2096,
-        "y": 139,
+        "x": 1657,
+        "y": 490,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_13",
         "kind": "crystal",
-        "x": 2158,
-        "y": 115,
+        "x": 1719,
+        "y": 508,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_14",
         "kind": "crystal",
-        "x": 2221,
-        "y": 139,
+        "x": 1497,
+        "y": 429,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_15",
         "kind": "crystal",
-        "x": 2527,
-        "y": 419,
+        "x": 1556,
+        "y": 411,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_16",
         "kind": "crystal",
-        "x": 2599,
-        "y": 391,
+        "x": 1615,
+        "y": 429,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_17",
         "kind": "crystal",
-        "x": 2671,
-        "y": 419,
+        "x": 1582,
+        "y": 350,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_18",
         "kind": "crystal",
-        "x": 2802,
-        "y": 505,
+        "x": 1642,
+        "y": 332,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_19",
         "kind": "crystal",
-        "x": 2872,
-        "y": 477,
+        "x": 1703,
+        "y": 350,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_20",
         "kind": "crystal",
-        "x": 2943,
-        "y": 505,
+        "x": 2604,
+        "y": 582,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_21",
         "kind": "crystal",
-        "x": 3132,
-        "y": 575,
+        "x": 2665,
+        "y": 560,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_22",
         "kind": "crystal",
-        "x": 3196,
-        "y": 547,
+        "x": 2726,
+        "y": 582,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_23",
         "kind": "crystal",
-        "x": 3260,
-        "y": 575,
+        "x": 2819,
+        "y": 560,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_24",
         "kind": "crystal",
-        "x": 3533,
-        "y": 555,
+        "x": 2880,
+        "y": 538,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_25",
         "kind": "crystal",
-        "x": 3583,
-        "y": 555,
+        "x": 2941,
+        "y": 560,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_26",
         "kind": "crystal",
-        "x": 4396,
-        "y": 531,
+        "x": 3034,
+        "y": 582,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_27",
         "kind": "crystal",
-        "x": 4556,
-        "y": 531,
+        "x": 3095,
+        "y": 560,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_28",
         "kind": "crystal",
-        "x": 4870,
-        "y": 412,
+        "x": 3156,
+        "y": 582,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_29",
         "kind": "crystal",
-        "x": 4940,
-        "y": 396,
+        "x": 3730,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_30",
         "kind": "crystal",
-        "x": 5010,
-        "y": 412,
+        "x": 3783,
+        "y": 554,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_31",
         "kind": "crystal",
-        "x": 4990,
-        "y": 522,
+        "x": 3836,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_32",
         "kind": "crystal",
-        "x": 5130,
-        "y": 522,
+        "x": 3940,
+        "y": 550,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_33",
         "kind": "crystal",
-        "x": 5475,
-        "y": 410,
+        "x": 3993,
+        "y": 526,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_34",
         "kind": "crystal",
-        "x": 5542,
-        "y": 398,
+        "x": 4046,
+        "y": 550,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_35",
         "kind": "crystal",
-        "x": 5610,
-        "y": 410,
+        "x": 4150,
+        "y": 517,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_36",
         "kind": "crystal",
-        "x": 6081,
-        "y": 417,
+        "x": 4203,
+        "y": 493,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_37",
         "kind": "crystal",
-        "x": 6198,
-        "y": 417,
+        "x": 4256,
+        "y": 517,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_38",
         "kind": "crystal",
-        "x": 6291,
-        "y": 317,
+        "x": 4761,
+        "y": 473,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_39",
         "kind": "crystal",
-        "x": 6408,
-        "y": 317,
+        "x": 5005,
+        "y": 422,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_40",
         "kind": "crystal",
-        "x": 6091,
-        "y": 217,
+        "x": 5256,
+        "y": 350,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_41",
         "kind": "crystal",
-        "x": 6218,
-        "y": 217,
+        "x": 5487,
+        "y": 316,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_42",
         "kind": "crystal",
-        "x": 6297,
-        "y": 217,
+        "x": 5585,
+        "y": 308,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_43",
         "kind": "crystal",
-        "x": 6357,
-        "y": 199,
+        "x": 5655,
+        "y": 272,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_44",
         "kind": "crystal",
-        "x": 6417,
-        "y": 217,
+        "x": 5725,
+        "y": 308,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_45",
         "kind": "crystal",
-        "x": 6700,
-        "y": 491,
+        "x": 5885,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_46",
         "kind": "crystal",
-        "x": 6945,
-        "y": 510,
+        "x": 5961,
+        "y": 302,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_47",
         "kind": "crystal",
-        "x": 7251,
-        "y": 508,
+        "x": 6037,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_48",
         "kind": "crystal",
-        "x": 7503,
-        "y": 485,
+        "x": 6163,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_49",
         "kind": "crystal",
-        "x": 8192,
-        "y": 526,
+        "x": 6239,
+        "y": 302,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_50",
         "kind": "crystal",
-        "x": 8495,
-        "y": 577,
+        "x": 6316,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_51",
         "kind": "crystal",
-        "x": 8782,
-        "y": 600,
+        "x": 6718,
+        "y": 385,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_52",
         "kind": "crystal",
-        "x": 9108,
-        "y": 536,
+        "x": 6771,
+        "y": 361,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_53",
         "kind": "crystal",
-        "x": 9318,
-        "y": 494,
+        "x": 6824,
+        "y": 385,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_54",
         "kind": "crystal",
-        "x": 9407,
-        "y": 471,
+        "x": 6928,
+        "y": 415,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_55",
         "kind": "crystal",
-        "x": 9497,
-        "y": 471,
+        "x": 6981,
+        "y": 391,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_56",
         "kind": "crystal",
-        "x": 9586,
-        "y": 494,
+        "x": 7034,
+        "y": 415,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_57",
         "kind": "crystal",
-        "x": 10202,
-        "y": 554,
+        "x": 7138,
+        "y": 440,
         "value": 1
       },
       {
         "id": "cryst_W4_L4_58",
         "kind": "crystal",
-        "x": 10390,
-        "y": 554,
+        "x": 7191,
+        "y": 416,
         "value": 1
       },
       {
-        "id": "item_W4_L4_heal_5",
+        "id": "cryst_W4_L4_59",
+        "kind": "crystal",
+        "x": 7244,
+        "y": 440,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_60",
+        "kind": "crystal",
+        "x": 7942,
+        "y": 305,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_61",
+        "kind": "crystal",
+        "x": 7997,
+        "y": 285,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_62",
+        "kind": "crystal",
+        "x": 8052,
+        "y": 305,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_63",
+        "kind": "crystal",
+        "x": 8328,
+        "y": 434,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_64",
+        "kind": "crystal",
+        "x": 8394,
+        "y": 404,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_65",
+        "kind": "crystal",
+        "x": 8460,
+        "y": 404,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_66",
+        "kind": "crystal",
+        "x": 8527,
+        "y": 434,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_67",
+        "kind": "crystal",
+        "x": 9186,
+        "y": 288,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_68",
+        "kind": "crystal",
+        "x": 9241,
+        "y": 268,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L4_69",
+        "kind": "crystal",
+        "x": 9296,
+        "y": 288,
+        "value": 1
+      },
+      {
+        "id": "heal_W4_L4_1",
         "kind": "heal",
-        "x": 1482,
-        "y": 421,
+        "x": 2888,
+        "y": 701,
         "amount": 35
       },
       {
-        "id": "item_W4_L4_heal_2",
-        "kind": "heal",
-        "x": 3422,
-        "y": 662,
-        "amount": 35
-      },
-      {
-        "id": "item_W4_L4_heal_3",
-        "kind": "heal",
-        "x": 4200,
-        "y": 537,
-        "amount": 35
-      },
-      {
-        "id": "shield_W4_L4_bonus",
+        "id": "shield_W4_L4_1",
         "kind": "shield",
-        "x": 1363,
-        "y": 321
+        "x": 6093,
+        "y": 276
       }
     ],
     "secrets": [
@@ -4127,15 +4620,15 @@ export const WORLD_4_LEVELS = [
         "id": "SEC_W4_L4",
         "name": "Registro de Dark Fantasy #4",
         "lore": "Registro Medo #4 (provisório): Nem toda sombra é hostil; os registros preservam caminhos seguros nas alturas.",
-        "x": 2158,
-        "y": 135
+        "x": 1642,
+        "y": 352
       },
       {
         "id": "SEC_W4_L4_2",
         "name": "Grimório das Sombras Instáveis (W4-L4)",
         "lore": "Registro encontrado nas catedrais de obsidiana: as plataformas espectrais oscilam entre dimensões onde o medo se materializa.",
-        "x": 6154,
-        "y": 211
+        "x": 9241,
+        "y": 288
       }
     ],
     "events": [
@@ -4147,8 +4640,8 @@ export const WORLD_4_LEVELS = [
     },
     "visual_theme": "W4",
     "goalPortal": {
-      "x": 11068,
-      "y": 530,
+      "x": 10077,
+      "y": 365,
       "unlocked": true
     },
     "boss": null,
@@ -4160,149 +4653,104 @@ export const WORLD_4_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W4_arch",
+        "kind": "W4_brazier",
         "x": 120,
-        "y": 440
+        "y": 326
+      },
+      {
+        "kind": "W4_statue",
+        "x": 344,
+        "y": 326
+      },
+      {
+        "kind": "W4_statue",
+        "x": 658,
+        "y": 488
+      },
+      {
+        "kind": "W4_banner",
+        "x": 1327,
+        "y": 620
+      },
+      {
+        "kind": "W4_tree",
+        "x": 1791,
+        "y": 620
       },
       {
         "kind": "W4_brazier",
-        "x": 340,
-        "y": 440
+        "x": 1933,
+        "y": 620
       },
       {
-        "kind": "W4_brazier",
-        "x": 4287,
-        "y": 491
+        "kind": "W4_statue",
+        "x": 2326,
+        "y": 620
       },
       {
-        "kind": "W4_brazier",
-        "x": 2441,
-        "y": 375
+        "kind": "W4_gate",
+        "x": 2458,
+        "y": 620
       },
       {
-        "kind": "W4_brazier",
-        "x": 9758,
-        "y": 518
+        "kind": "W4_crystals",
+        "x": 3448,
+        "y": 574
       },
       {
-        "kind": "W4_brazier",
-        "x": 4681,
-        "y": 491
+        "kind": "W4_crystals",
+        "x": 4405,
+        "y": 506
       },
       {
-        "kind": "W4_brazier",
-        "x": 10337,
-        "y": 518
+        "kind": "W4_statue",
+        "x": 4915,
+        "y": 386
+      },
+      {
+        "kind": "W4_banner",
+        "x": 6341,
+        "y": 352
+      },
+      {
+        "kind": "W4_statue",
+        "x": 7393,
+        "y": 425
+      },
+      {
+        "kind": "W4_banner",
+        "x": 7746,
+        "y": 425
+      },
+      {
+        "kind": "W4_tree",
+        "x": 8183,
+        "y": 425
       },
       {
         "kind": "W4_arch",
-        "x": 1419,
-        "y": 375
+        "x": 8859,
+        "y": 408
       },
       {
-        "kind": "W4_arch",
-        "x": 1605,
-        "y": 375
+        "kind": "W4_banner",
+        "x": 8985,
+        "y": 408
       },
       {
-        "kind": "W4_brazier",
-        "x": 6163,
-        "y": 480
+        "kind": "W4_tree",
+        "x": 9432,
+        "y": 408
       },
       {
-        "kind": "W4_brazier",
-        "x": 3292,
-        "y": 616
+        "kind": "W4_gate",
+        "x": 9793,
+        "y": 353
       },
       {
-        "kind": "W4_arch",
-        "x": 4890,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 7951,
-        "y": 453
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 6310,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5711,
-        "y": 480
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 9993,
-        "y": 518
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5394,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 3692,
-        "y": 616
-      },
-      {
-        "kind": "W4_arch",
-        "x": 4076,
-        "y": 491
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 5833,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 7809,
-        "y": 453
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 9109,
-        "y": 518
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 5057,
-        "y": 480
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 3479,
-        "y": 616
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 10472,
-        "y": 518
-      },
-      {
-        "kind": "W4_arch",
-        "x": 4427,
-        "y": 491
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 10202,
-        "y": 518
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5520,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 6044,
-        "y": 480
+        "kind": "W4_crystals",
+        "x": 10077,
+        "y": 353
       }
     ]
   },
@@ -4327,601 +4775,532 @@ export const WORLD_4_LEVELS = [
     ],
     "par_time_sec": 230,
     "bounds": {
-      "width": 12900,
-      "height": 880
+      "width": 11799,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 544
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
+        "y": 592,
+        "w": 416,
+        "h": 328
+      },
+      {
+        "x": 416,
+        "y": 547,
+        "w": 260,
+        "h": 373
+      },
+      {
+        "x": 676,
+        "y": 471,
+        "w": 257,
+        "h": 449
+      },
+      {
+        "x": 933,
+        "y": 413,
+        "w": 226,
+        "h": 507
+      },
+      {
+        "x": 1159,
+        "y": 360,
+        "w": 185,
+        "h": 560
+      },
+      {
+        "x": 1344,
+        "y": 360,
+        "w": 475,
+        "h": 560
+      },
+      {
+        "x": 2138,
+        "y": 400,
+        "w": 350,
+        "h": 520
+      },
+      {
+        "x": 2488,
+        "y": 400,
+        "w": 640,
+        "h": 520
+      },
+      {
+        "x": 3128,
+        "y": 560,
+        "w": 652,
         "h": 360
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 4515,
+        "y": 533,
+        "w": 332,
+        "h": 387
       },
       {
-        "x": 620,
-        "y": 591,
-        "w": 167,
-        "h": 289
+        "x": 4847,
+        "y": 533,
+        "w": 560,
+        "h": 387
       },
       {
-        "x": 945,
-        "y": 519,
-        "w": 153,
-        "h": 361
+        "x": 5407,
+        "y": 533,
+        "w": 210,
+        "h": 387
       },
       {
-        "x": 1241,
-        "y": 450,
-        "w": 144,
-        "h": 430
+        "x": 5617,
+        "y": 620,
+        "w": 705,
+        "h": 300
       },
       {
-        "x": 1385,
-        "y": 450,
-        "w": 1021,
-        "h": 430
-      },
-      {
-        "x": 2406,
-        "y": 450,
-        "w": 680,
-        "h": 430
-      },
-      {
-        "x": 3086,
-        "y": 450,
-        "w": 554,
-        "h": 430
-      },
-      {
-        "x": 3640,
-        "y": 560,
-        "w": 480,
-        "h": 320
-      },
-      {
-        "x": 4314,
-        "y": 524,
-        "w": 108,
-        "h": 356
-      },
-      {
-        "x": 4607,
-        "y": 484,
-        "w": 137,
-        "h": 396
-      },
-      {
-        "x": 4908,
-        "y": 452,
-        "w": 124,
-        "h": 428
-      },
-      {
-        "x": 5237,
-        "y": 495,
-        "w": 124,
+        "x": 6322,
+        "y": 535,
+        "w": 240,
         "h": 385
       },
       {
-        "x": 5569,
-        "y": 540,
-        "w": 270,
-        "h": 340
+        "x": 6562,
+        "y": 581,
+        "w": 711,
+        "h": 339
       },
       {
-        "x": 6771,
-        "y": 489,
-        "w": 306,
-        "h": 391
+        "x": 8008,
+        "y": 628,
+        "w": 331,
+        "h": 292
       },
       {
-        "x": 7178,
-        "y": 557,
-        "w": 164,
-        "h": 323
+        "x": 8493,
+        "y": 574,
+        "w": 195,
+        "h": 346
       },
       {
-        "x": 7467,
-        "y": 625,
-        "w": 168,
-        "h": 255
+        "x": 8817,
+        "y": 525,
+        "w": 153,
+        "h": 395
       },
       {
-        "x": 7744,
-        "y": 698,
-        "w": 161,
-        "h": 182
+        "x": 9130,
+        "y": 537,
+        "w": 194,
+        "h": 383
       },
       {
-        "x": 7905,
-        "y": 698,
-        "w": 434,
-        "h": 182
+        "x": 9480,
+        "y": 503,
+        "w": 329,
+        "h": 417
       },
       {
-        "x": 8447,
-        "y": 573,
-        "w": 250,
-        "h": 307
+        "x": 9809,
+        "y": 503,
+        "w": 210,
+        "h": 417
       },
       {
-        "x": 9065,
-        "y": 573,
-        "w": 319,
-        "h": 307
+        "x": 10019,
+        "y": 620,
+        "w": 730,
+        "h": 300
       },
       {
-        "x": 9384,
-        "y": 573,
-        "w": 687,
-        "h": 307
+        "x": 10749,
+        "y": 542,
+        "w": 240,
+        "h": 378
       },
       {
-        "x": 10071,
-        "y": 560,
+        "x": 10989,
+        "y": 497,
+        "w": 210,
+        "h": 423
+      },
+      {
+        "x": 11199,
+        "y": 452,
         "w": 560,
-        "h": 320
+        "h": 468
       },
       {
-        "x": 10631,
-        "y": 560,
-        "w": 620,
-        "h": 320
-      },
-      {
-        "x": 11251,
-        "y": 560,
-        "w": 989,
-        "h": 320
-      },
-      {
-        "x": 12240,
-        "y": 560,
-        "w": 640,
-        "h": 320
+        "x": 11361,
+        "y": 0,
+        "w": 40,
+        "h": 324
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 12880,
+        "x": 11779,
         "y": 0,
         "w": 20,
-        "h": 880
-      },
-      {
-        "x": 12392,
-        "y": 0,
-        "w": 40,
-        "h": 430
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 955,
-        "y": 423,
-        "w": 135,
+        "x": 251,
+        "y": 508,
+        "w": 140,
         "h": 14
       },
       {
-        "x": 1251,
-        "y": 354,
-        "w": 135,
+        "x": 2213,
+        "y": 316,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1470,
-        "y": 358,
-        "w": 136,
+        "x": 2583,
+        "y": 316,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1615,
-        "y": 266,
-        "w": 136,
+        "x": 2888,
+        "y": 316,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1760,
-        "y": 174,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 1964,
-        "y": 174,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 2516,
-        "y": 342,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 2791,
-        "y": 342,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 2666,
-        "y": 246,
+        "x": 2728,
+        "y": 234,
         "w": 160,
         "h": 14
       },
       {
-        "x": 3685,
+        "x": 3315,
+        "y": 479,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 3420,
+        "y": 400,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 3331,
+        "y": 319,
+        "w": 160,
+        "h": 14
+      },
+      {
+        "x": 3418,
+        "y": 235,
+        "w": 168,
+        "h": 14
+      },
+      {
+        "x": 5577,
         "y": 455,
-        "w": 165,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 3895,
-        "y": 355,
-        "w": 165,
+        "x": 5792,
+        "y": 433,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 3695,
-        "y": 255,
-        "w": 175,
+        "x": 6007,
+        "y": 455,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 3900,
-        "y": 255,
-        "w": 170,
+        "x": 6751,
+        "y": 495,
+        "w": 161,
         "h": 14
       },
       {
-        "x": 7955,
-        "y": 593,
-        "w": 150,
+        "x": 6863,
+        "y": 417,
+        "w": 163,
         "h": 14
       },
       {
-        "x": 9494,
-        "y": 465,
-        "w": 175,
+        "x": 6748,
+        "y": 334,
+        "w": 156,
         "h": 14
       },
       {
-        "x": 9776,
-        "y": 465,
-        "w": 175,
+        "x": 6857,
+        "y": 250,
+        "w": 157,
         "h": 14
       },
       {
-        "x": 9648,
-        "y": 369,
-        "w": 160,
+        "x": 8817,
+        "y": 441,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 10141,
-        "y": 450,
-        "w": 170,
+        "x": 9979,
+        "y": 419,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 10381,
-        "y": 430,
-        "w": 170,
+        "x": 10194,
+        "y": 397,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 11336,
-        "y": 468,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 11481,
-        "y": 376,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 11626,
-        "y": 284,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 11830,
-        "y": 284,
-        "w": 165,
+        "x": 10409,
+        "y": 419,
+        "w": 154,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 8759,
-        "y": 563,
-        "w": 98,
+        "x": 1867,
+        "y": 368,
+        "w": 110,
         "h": 16,
-        "rangeX": 146,
-        "rangeY": 0,
-        "speed": 1.42
+        "rangeX": 119,
+        "rangeY": 16,
+        "speed": 1.65
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W4_L5_phasi_1",
+        "id": "sp_W4_L5_b_1",
+        "kind": "bounce",
+        "x": 3223,
+        "y": 546,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W4_L5_crum_2",
+        "kind": "crumbling",
+        "x": 3872,
+        "y": 522,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L5_crum_3",
+        "kind": "crumbling",
+        "x": 4082,
+        "y": 501,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L5_crum_4",
+        "kind": "crumbling",
+        "x": 4292,
+        "y": 488,
+        "w": 126,
+        "h": 16,
+        "shakeDuration": 0.58,
+        "respawnDuration": 2.4
+      },
+      {
+        "id": "sp_W4_L5_cb_5",
+        "kind": "bounce",
+        "x": 6230,
+        "y": 606,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W4_L5_b_6",
+        "kind": "bounce",
+        "x": 6657,
+        "y": 567,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W4_L5_phas_7",
         "kind": "phasing",
-        "x": 5970,
-        "y": 509,
-        "w": 116,
+        "x": 7365,
+        "y": 601,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
         "offset": 0.0
       },
       {
-        "id": "sp_W4_L5_phasi_2",
+        "id": "sp_W4_L5_phas_8",
         "kind": "phasing",
-        "x": 6258,
-        "y": 488,
-        "w": 116,
+        "x": 7575,
+        "y": 608,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
-        "offset": 0.9
+        "offset": 0.75
       },
       {
-        "id": "sp_W4_L5_phasi_3",
+        "id": "sp_W4_L5_phas_9",
         "kind": "phasing",
-        "x": 6546,
-        "y": 473,
-        "w": 116,
+        "x": 7785,
+        "y": 620,
+        "w": 126,
         "h": 16,
         "period": 3.8,
         "solidDuration": 2.25,
-        "offset": 1.8
+        "offset": 1.5
       },
       {
-        "id": "sp_W4_L5_bounce_4",
+        "id": "sp_W4_L5_cb_10",
         "kind": "bounce",
-        "x": 8263,
-        "y": 684,
-        "w": 56,
+        "x": 10657,
+        "y": 606,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       }
     ],
     "energyGates": [
       {
-        "x": 3356,
-        "y": 338,
+        "x": 1557,
+        "y": 244,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.64
+        "offset": 1.08
       },
       {
-        "x": 10346,
-        "y": 448,
+        "x": 5099,
+        "y": 417,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.4
+        "offset": 1.08
       }
     ],
     "lockedDoors": [
       {
         "id": "DOOR_W4_L5",
         "keyId": "KEY_W4_L5",
-        "x": 12400,
-        "y": 430,
+        "x": 11369,
+        "y": 322,
         "w": 24,
         "h": 130
       }
     ],
     "hazards": [
       {
-        "x": 787,
-        "y": 816,
-        "w": 158,
+        "x": 1819,
+        "y": 856,
+        "w": 319,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1098,
-        "y": 816,
-        "w": 143,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1727,
-        "y": 434,
-        "w": 62,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 1964,
-        "y": 434,
-        "w": 75,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 3855,
+        "x": 3403,
         "y": 544,
-        "w": 56,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 4120,
-        "y": 816,
-        "w": 194,
+        "x": 3780,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 4422,
-        "y": 816,
-        "w": 185,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
+        "x": 5767,
+        "y": 604,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
       },
       {
-        "x": 4744,
-        "y": 816,
-        "w": 164,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
+        "x": 6837,
+        "y": 565,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
       },
       {
-        "x": 5032,
-        "y": 816,
-        "w": 205,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5361,
-        "y": 816,
-        "w": 208,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5839,
-        "y": 816,
-        "w": 131,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6086,
-        "y": 816,
-        "w": 172,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6374,
-        "y": 816,
-        "w": 172,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6662,
-        "y": 816,
-        "w": 109,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 7077,
-        "y": 816,
-        "w": 101,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 7342,
-        "y": 816,
-        "w": 125,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 7635,
-        "y": 816,
-        "w": 109,
+        "x": 7273,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
         "x": 8339,
-        "y": 816,
-        "w": 108,
+        "y": 856,
+        "w": 154,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 8697,
-        "y": 816,
-        "w": 368,
+        "x": 8688,
+        "y": 856,
+        "w": 129,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 10848,
-        "y": 468,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 0.9
+        "x": 8970,
+        "y": 856,
+        "w": 160,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
       },
       {
-        "x": 11034,
-        "y": 468,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 2.8
+        "x": 9324,
+        "y": 856,
+        "w": 156,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
       },
       {
-        "x": 11580,
-        "y": 544,
-        "w": 66,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 11819,
-        "y": 544,
-        "w": 59,
+        "x": 10169,
+        "y": 604,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -4930,192 +5309,180 @@ export const WORLD_4_LEVELS = [
     "enemies": [
       {
         "id": "en_W4_L5_1",
-        "archetypeId": "w4_thorn_knight",
-        "x": 2936,
-        "y": 404,
-        "patrolWidth": 150
+        "archetypeId": "w4_gloom_hound",
+        "x": 1057,
+        "y": 367,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L5_2",
-        "archetypeId": "w4_gloom_hound",
-        "x": 9920,
-        "y": 547,
-        "patrolWidth": 150
+        "archetypeId": "w4_wraith_lantern",
+        "x": 1448,
+        "y": 250,
+        "patrolWidth": 110
       },
       {
         "id": "en_W4_L5_3",
-        "archetypeId": "w4_gloom_hound",
-        "x": 10123,
-        "y": 534,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 1705,
+        "y": 314,
+        "patrolWidth": 120
       },
       {
         "id": "en_W4_L5_4",
-        "archetypeId": "w4_gloom_hound",
-        "x": 7801,
-        "y": 672,
-        "patrolWidth": 91
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 2313,
+        "y": 290,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L5_5",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 8881,
-        "y": 445,
-        "patrolWidth": 180
+        "archetypeId": "w4_hex_weaver",
+        "x": 2692,
+        "y": 354,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L5_6",
         "archetypeId": "w4_gloom_hound",
-        "x": 1331,
-        "y": 424,
-        "patrolWidth": 74
+        "x": 2923,
+        "y": 354,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L5_7",
-        "archetypeId": "w4_hex_weaver",
-        "x": 10703,
-        "y": 518,
+        "archetypeId": "w4_wraith_lantern",
+        "x": 2638,
+        "y": 206,
         "patrolWidth": 95
       },
       {
         "id": "en_W4_L5_8",
-        "archetypeId": "w4_gloom_hound",
-        "x": 10414,
-        "y": 534,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 3502,
+        "y": 354,
+        "patrolWidth": 100
       },
       {
         "id": "en_W4_L5_9",
-        "archetypeId": "w4_gloom_hound",
-        "x": 2278,
-        "y": 424,
-        "patrolWidth": 110
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 3610,
+        "y": 450,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L5_10",
-        "archetypeId": "w4_gloom_hound",
-        "x": 11166,
-        "y": 534,
-        "patrolWidth": 105
+        "archetypeId": "w4_hex_weaver",
+        "x": 4697,
+        "y": 487,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L5_11",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 5465,
-        "y": 367,
-        "patrolWidth": 180
+        "archetypeId": "w4_gloom_hound",
+        "x": 4970,
+        "y": 487,
+        "patrolWidth": 110
       },
       {
         "id": "en_W4_L5_12",
-        "archetypeId": "w4_thorn_knight",
-        "x": 8148,
-        "y": 652,
-        "patrolWidth": 180
+        "archetypeId": "w4_wraith_lantern",
+        "x": 5272,
+        "y": 423,
+        "patrolWidth": 120
       },
       {
         "id": "en_W4_L5_13",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 4514,
-        "y": 396,
-        "patrolWidth": 180
+        "archetypeId": "w4_thorn_knight",
+        "x": 5947,
+        "y": 574,
+        "patrolWidth": 170
       },
       {
         "id": "en_W4_L5_14",
-        "archetypeId": "w4_wraith_lantern",
-        "x": 4022,
-        "y": 432,
-        "patrolWidth": 180
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 6137,
+        "y": 510,
+        "patrolWidth": 140
       },
       {
         "id": "en_W4_L5_15",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 5904,
-        "y": 412,
-        "patrolWidth": 180
+        "archetypeId": "w4_hex_weaver",
+        "x": 6944,
+        "y": 371,
+        "patrolWidth": 100
       },
       {
         "id": "en_W4_L5_16",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 9232,
-        "y": 445,
-        "patrolWidth": 180
+        "archetypeId": "w4_gloom_hound",
+        "x": 7103,
+        "y": 535,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L5_17",
         "archetypeId": "w4_wraith_lantern",
-        "x": 6460,
-        "y": 412,
-        "patrolWidth": 180
+        "x": 8190,
+        "y": 518,
+        "patrolWidth": 160
       },
       {
         "id": "en_W4_L5_18",
         "archetypeId": "w4_thorn_knight",
-        "x": 2498,
-        "y": 404,
-        "patrolWidth": 180
+        "x": 9660,
+        "y": 457,
+        "patrolWidth": 150
       },
       {
         "id": "en_W4_L5_19",
-        "archetypeId": "w4_gloom_hound",
-        "x": 9551,
-        "y": 547,
-        "patrolWidth": 180
+        "archetypeId": "w4_gargoyle_diver",
+        "x": 10349,
+        "y": 510,
+        "patrolWidth": 170
       },
       {
         "id": "en_W4_L5_20",
-        "archetypeId": "w4_gargoyle_diver",
-        "x": 5134,
-        "y": 324,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W4_L5_21",
         "archetypeId": "w4_hex_weaver",
-        "x": 12146,
-        "y": 518,
-        "patrolWidth": 110
+        "x": 10539,
+        "y": 574,
+        "patrolWidth": 140
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W4_L5_1",
-        "x": 1463,
-        "y": 396
+        "x": 1424,
+        "y": 306
       },
       {
         "id": "CP_W4_L5_2",
-        "x": 2729,
-        "y": 396
+        "x": 2568,
+        "y": 346
       },
       {
         "id": "CP_W4_L5_3",
-        "x": 3863,
-        "y": 506
+        "x": 4595,
+        "y": 479
       },
       {
         "id": "CP_W4_L5_4",
-        "x": 5687,
-        "y": 486
+        "x": 6402,
+        "y": 481
       },
       {
         "id": "CP_W4_L5_5",
-        "x": 6907,
-        "y": 435
+        "x": 8088,
+        "y": 574
       },
       {
         "id": "CP_W4_L5_6",
-        "x": 8555,
-        "y": 519
+        "x": 9560,
+        "y": 449
       },
       {
         "id": "CP_W4_L5_7",
-        "x": 9710,
-        "y": 519
-      },
-      {
-        "id": "CP_W4_L5_8",
-        "x": 11329,
-        "y": 506
+        "x": 11049,
+        "y": 443
       }
     ],
     "npcs": [],
@@ -5123,505 +5490,624 @@ export const WORLD_4_LEVELS = [
       {
         "id": "cryst_W4_L5_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 547,
+        "x": 266,
+        "y": 474,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_2",
         "kind": "crystal",
-        "x": 772,
-        "y": 547,
+        "x": 321,
+        "y": 454,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_3",
         "kind": "crystal",
-        "x": 960,
-        "y": 475,
+        "x": 376,
+        "y": 474,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_4",
         "kind": "crystal",
-        "x": 1083,
-        "y": 475,
+        "x": 546,
+        "y": 503,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_5",
         "kind": "crystal",
-        "x": 1021,
-        "y": 385,
+        "x": 804,
+        "y": 427,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_6",
         "kind": "crystal",
-        "x": 1256,
-        "y": 406,
+        "x": 1046,
+        "y": 369,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_7",
         "kind": "crystal",
-        "x": 1370,
-        "y": 406,
+        "x": 1251,
+        "y": 316,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_8",
         "kind": "crystal",
-        "x": 1317,
-        "y": 316,
+        "x": 1859,
+        "y": 306,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_9",
         "kind": "crystal",
-        "x": 1538,
-        "y": 318,
+        "x": 1938,
+        "y": 276,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_10",
         "kind": "crystal",
-        "x": 1683,
-        "y": 226,
+        "x": 2018,
+        "y": 276,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_11",
         "kind": "crystal",
-        "x": 1828,
-        "y": 134,
+        "x": 2098,
+        "y": 306,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_12",
         "kind": "crystal",
-        "x": 1984,
-        "y": 134,
+        "x": 2753,
+        "y": 200,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_13",
         "kind": "crystal",
-        "x": 2046,
-        "y": 110,
+        "x": 2808,
+        "y": 180,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_14",
         "kind": "crystal",
-        "x": 2109,
-        "y": 134,
+        "x": 2863,
+        "y": 200,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_15",
         "kind": "crystal",
-        "x": 2536,
-        "y": 300,
+        "x": 3331,
+        "y": 445,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_16",
         "kind": "crystal",
-        "x": 2604,
-        "y": 288,
+        "x": 3392,
+        "y": 427,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_17",
         "kind": "crystal",
-        "x": 2671,
-        "y": 300,
+        "x": 3453,
+        "y": 445,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_18",
         "kind": "crystal",
-        "x": 3276,
-        "y": 410,
+        "x": 3436,
+        "y": 366,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_19",
         "kind": "crystal",
-        "x": 3436,
-        "y": 410,
+        "x": 3502,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_20",
         "kind": "crystal",
-        "x": 3709,
-        "y": 417,
+        "x": 3569,
+        "y": 366,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_21",
         "kind": "crystal",
-        "x": 3826,
-        "y": 417,
+        "x": 3347,
+        "y": 285,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_22",
         "kind": "crystal",
-        "x": 3919,
-        "y": 317,
+        "x": 3411,
+        "y": 267,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_23",
         "kind": "crystal",
-        "x": 4036,
-        "y": 317,
+        "x": 3475,
+        "y": 285,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_24",
         "kind": "crystal",
-        "x": 3719,
-        "y": 217,
+        "x": 3434,
+        "y": 201,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_25",
         "kind": "crystal",
-        "x": 3846,
-        "y": 217,
+        "x": 3502,
+        "y": 183,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_26",
         "kind": "crystal",
-        "x": 3925,
-        "y": 217,
+        "x": 3570,
+        "y": 201,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_27",
         "kind": "crystal",
-        "x": 3985,
-        "y": 199,
+        "x": 3882,
+        "y": 480,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_28",
         "kind": "crystal",
-        "x": 4045,
-        "y": 217,
+        "x": 3935,
+        "y": 456,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_29",
         "kind": "crystal",
-        "x": 4368,
-        "y": 462,
+        "x": 3988,
+        "y": 480,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_30",
         "kind": "crystal",
-        "x": 4676,
-        "y": 422,
+        "x": 4092,
+        "y": 459,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_31",
         "kind": "crystal",
-        "x": 4970,
-        "y": 390,
+        "x": 4145,
+        "y": 435,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_32",
         "kind": "crystal",
-        "x": 5299,
-        "y": 433,
+        "x": 4198,
+        "y": 459,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_33",
         "kind": "crystal",
-        "x": 5704,
-        "y": 478,
+        "x": 4302,
+        "y": 446,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_34",
         "kind": "crystal",
-        "x": 6028,
-        "y": 457,
+        "x": 4355,
+        "y": 422,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_35",
         "kind": "crystal",
-        "x": 6316,
-        "y": 436,
+        "x": 4408,
+        "y": 446,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_36",
         "kind": "crystal",
-        "x": 6604,
+        "x": 5593,
         "y": 421,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_37",
         "kind": "crystal",
-        "x": 7067,
-        "y": 453,
+        "x": 5654,
+        "y": 399,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_38",
         "kind": "crystal",
-        "x": 7128,
-        "y": 425,
+        "x": 5715,
+        "y": 421,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_39",
         "kind": "crystal",
-        "x": 7188,
-        "y": 453,
+        "x": 5808,
+        "y": 399,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_40",
         "kind": "crystal",
-        "x": 7332,
-        "y": 521,
+        "x": 5869,
+        "y": 377,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_41",
         "kind": "crystal",
-        "x": 7404,
-        "y": 493,
+        "x": 5930,
+        "y": 399,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_42",
         "kind": "crystal",
-        "x": 7477,
-        "y": 521,
+        "x": 6023,
+        "y": 421,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_43",
         "kind": "crystal",
-        "x": 7625,
-        "y": 589,
+        "x": 6084,
+        "y": 399,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_44",
         "kind": "crystal",
-        "x": 7690,
-        "y": 561,
+        "x": 6145,
+        "y": 421,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_45",
         "kind": "crystal",
-        "x": 7754,
-        "y": 589,
+        "x": 6767,
+        "y": 461,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_46",
         "kind": "crystal",
-        "x": 8000,
-        "y": 557,
+        "x": 6831,
+        "y": 443,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_47",
         "kind": "crystal",
-        "x": 8050,
-        "y": 557,
+        "x": 6896,
+        "y": 461,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_48",
         "kind": "crystal",
-        "x": 8767,
-        "y": 469,
+        "x": 6879,
+        "y": 383,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_49",
         "kind": "crystal",
-        "x": 8843,
-        "y": 446,
+        "x": 6944,
+        "y": 365,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_50",
         "kind": "crystal",
-        "x": 8919,
-        "y": 446,
+        "x": 7010,
+        "y": 383,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_51",
         "kind": "crystal",
-        "x": 8995,
-        "y": 469,
+        "x": 6764,
+        "y": 300,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_52",
         "kind": "crystal",
-        "x": 9514,
-        "y": 423,
+        "x": 6826,
+        "y": 282,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_53",
         "kind": "crystal",
-        "x": 9582,
-        "y": 411,
+        "x": 6888,
+        "y": 300,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_54",
         "kind": "crystal",
-        "x": 9649,
-        "y": 423,
+        "x": 6873,
+        "y": 216,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_55",
         "kind": "crystal",
-        "x": 10156,
-        "y": 412,
+        "x": 6935,
+        "y": 198,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_56",
         "kind": "crystal",
-        "x": 10226,
-        "y": 396,
+        "x": 6998,
+        "y": 216,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_57",
         "kind": "crystal",
-        "x": 10296,
-        "y": 412,
+        "x": 7375,
+        "y": 559,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_58",
         "kind": "crystal",
-        "x": 10276,
-        "y": 522,
+        "x": 7428,
+        "y": 535,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_59",
         "kind": "crystal",
-        "x": 10416,
-        "y": 522,
+        "x": 7481,
+        "y": 559,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_60",
         "kind": "crystal",
-        "x": 10910,
-        "y": 516,
+        "x": 7585,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_61",
         "kind": "crystal",
-        "x": 11096,
-        "y": 516,
+        "x": 7638,
+        "y": 542,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_62",
         "kind": "crystal",
-        "x": 11404,
-        "y": 428,
+        "x": 7691,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_63",
         "kind": "crystal",
-        "x": 11549,
-        "y": 336,
+        "x": 7795,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_64",
         "kind": "crystal",
-        "x": 11694,
-        "y": 244,
+        "x": 7848,
+        "y": 554,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_65",
         "kind": "crystal",
-        "x": 11850,
-        "y": 244,
+        "x": 7901,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_66",
         "kind": "crystal",
-        "x": 11912,
-        "y": 220,
+        "x": 8329,
+        "y": 522,
         "value": 1
       },
       {
         "id": "cryst_W4_L5_67",
         "kind": "crystal",
-        "x": 11975,
-        "y": 244,
+        "x": 8416,
+        "y": 486,
         "value": 1
       },
       {
-        "id": "item_W4_L5_heal_6",
-        "kind": "heal",
-        "x": 1558,
-        "y": 416,
-        "amount": 35
+        "id": "cryst_W4_L5_68",
+        "kind": "crystal",
+        "x": 8503,
+        "y": 522,
+        "value": 1
       },
       {
-        "id": "item_W4_L5_heal_2",
-        "kind": "heal",
-        "x": 2824,
-        "y": 416,
-        "amount": 35
+        "id": "cryst_W4_L5_69",
+        "kind": "crystal",
+        "x": 8678,
+        "y": 473,
+        "value": 1
       },
       {
-        "id": "item_W4_L5_heal_3",
-        "kind": "heal",
-        "x": 3958,
-        "y": 526,
-        "amount": 35
+        "id": "cryst_W4_L5_70",
+        "kind": "crystal",
+        "x": 8752,
+        "y": 437,
+        "value": 1
       },
       {
-        "id": "item_KEY_W4_L5",
+        "id": "cryst_W4_L5_71",
+        "kind": "crystal",
+        "x": 8827,
+        "y": 473,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_72",
+        "kind": "crystal",
+        "x": 8960,
+        "y": 473,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_73",
+        "kind": "crystal",
+        "x": 9050,
+        "y": 437,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_74",
+        "kind": "crystal",
+        "x": 9140,
+        "y": 473,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_75",
+        "kind": "crystal",
+        "x": 9314,
+        "y": 451,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_76",
+        "kind": "crystal",
+        "x": 9402,
+        "y": 415,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_77",
+        "kind": "crystal",
+        "x": 9490,
+        "y": 451,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_78",
+        "kind": "crystal",
+        "x": 9995,
+        "y": 385,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_79",
+        "kind": "crystal",
+        "x": 10056,
+        "y": 363,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_80",
+        "kind": "crystal",
+        "x": 10117,
+        "y": 385,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_81",
+        "kind": "crystal",
+        "x": 10210,
+        "y": 363,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_82",
+        "kind": "crystal",
+        "x": 10271,
+        "y": 341,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_83",
+        "kind": "crystal",
+        "x": 10332,
+        "y": 363,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_84",
+        "kind": "crystal",
+        "x": 10425,
+        "y": 385,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_85",
+        "kind": "crystal",
+        "x": 10486,
+        "y": 363,
+        "value": 1
+      },
+      {
+        "id": "cryst_W4_L5_86",
+        "kind": "crystal",
+        "x": 10547,
+        "y": 385,
+        "value": 1
+      },
+      {
+        "id": "key_W4_L5",
         "kind": "key",
         "keyId": "KEY_W4_L5",
-        "x": 1825,
-        "y": 134
+        "x": 2283,
+        "y": 284
       },
       {
-        "id": "shield_W4_L5",
+        "id": "heal_W4_L5_1",
+        "kind": "heal",
+        "x": 5877,
+        "y": 586,
+        "amount": 35
+      },
+      {
+        "id": "shield_W4_L5_1",
         "kind": "shield",
-        "x": 1680,
-        "y": 226
+        "x": 8883,
+        "y": 411
       }
     ],
     "secrets": [
@@ -5629,15 +6115,15 @@ export const WORLD_4_LEVELS = [
         "id": "SEC_W4_L5",
         "name": "Registro de Dark Fantasy #5",
         "lore": "Registro Medo #5 (provisório): O Soberano das Sombras aguarda no Altar para o teste de coragem.",
-        "x": 11912,
-        "y": 240
+        "x": 2808,
+        "y": 200
       },
       {
         "id": "SEC_W4_L5_2",
         "name": "Grimório das Sombras Instáveis (W4-L5)",
         "lore": "Registro encontrado nas catedrais de obsidiana: as plataformas espectrais oscilam entre dimensões onde o medo se materializa.",
-        "x": 10466,
-        "y": 386
+        "x": 10271,
+        "y": 363
       }
     ],
     "events": [
@@ -5649,8 +6135,8 @@ export const WORLD_4_LEVELS = [
     },
     "visual_theme": "W4",
     "goalPortal": {
-      "x": 12760,
-      "y": 492,
+      "x": 11649,
+      "y": 384,
       "unlocked": true
     },
     "boss": null,
@@ -5662,174 +6148,119 @@ export const WORLD_4_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W4_arch",
+        "kind": "W4_statue",
         "x": 120,
-        "y": 440
+        "y": 512
+      },
+      {
+        "kind": "W4_banner",
+        "x": 326,
+        "y": 512
+      },
+      {
+        "kind": "W4_banner",
+        "x": 712,
+        "y": 391
+      },
+      {
+        "kind": "W4_statue",
+        "x": 1376,
+        "y": 280
+      },
+      {
+        "kind": "W4_banner",
+        "x": 1727,
+        "y": 280
       },
       {
         "kind": "W4_brazier",
-        "x": 340,
-        "y": 440
+        "x": 2402,
+        "y": 320
       },
       {
-        "kind": "W4_brazier",
-        "x": 11331,
+        "kind": "W4_tree",
+        "x": 2528,
+        "y": 320
+      },
+      {
+        "kind": "W4_gate",
+        "x": 3023,
+        "y": 320
+      },
+      {
+        "kind": "W4_tree",
+        "x": 3176,
         "y": 480
       },
       {
-        "kind": "W4_arch",
-        "x": 9236,
-        "y": 493
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 3152,
-        "y": 370
-      },
-      {
-        "kind": "W4_arch",
-        "x": 6812,
-        "y": 409
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5620,
-        "y": 460
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 2281,
-        "y": 370
-      },
-      {
-        "kind": "W4_arch",
-        "x": 7999,
-        "y": 618
-      },
-      {
-        "kind": "W4_arch",
-        "x": 10130,
+        "kind": "W4_gate",
+        "x": 3670,
         "y": 480
       },
       {
-        "kind": "W4_arch",
-        "x": 2787,
-        "y": 370
+        "kind": "W4_crystals",
+        "x": 4557,
+        "y": 453
+      },
+      {
+        "kind": "W4_statue",
+        "x": 4879,
+        "y": 453
+      },
+      {
+        "kind": "W4_banner",
+        "x": 5315,
+        "y": 453
+      },
+      {
+        "kind": "W4_crystals",
+        "x": 5447,
+        "y": 453
       },
       {
         "kind": "W4_arch",
-        "x": 3388,
-        "y": 370
+        "x": 6382,
+        "y": 455
       },
       {
-        "kind": "W4_brazier",
-        "x": 1467,
-        "y": 370
+        "kind": "W4_tree",
+        "x": 6610,
+        "y": 501
       },
       {
-        "kind": "W4_arch",
-        "x": 10694,
-        "y": 480
+        "kind": "W4_gate",
+        "x": 7163,
+        "y": 501
       },
       {
-        "kind": "W4_arch",
-        "x": 7811,
-        "y": 618
+        "kind": "W4_tree",
+        "x": 8050,
+        "y": 548
       },
       {
-        "kind": "W4_brazier",
-        "x": 3680,
-        "y": 480
+        "kind": "W4_gate",
+        "x": 9515,
+        "y": 423
       },
       {
-        "kind": "W4_arch",
-        "x": 9440,
-        "y": 493
-      },
-      {
-        "kind": "W4_arch",
-        "x": 3850,
-        "y": 480
+        "kind": "W4_crystals",
+        "x": 9849,
+        "y": 423
       },
       {
         "kind": "W4_arch",
-        "x": 2448,
-        "y": 370
+        "x": 10809,
+        "y": 462
       },
       {
-        "kind": "W4_brazier",
-        "x": 10981,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 9608,
-        "y": 493
+        "kind": "W4_crystals",
+        "x": 11245,
+        "y": 372
       },
       {
         "kind": "W4_arch",
-        "x": 8532,
-        "y": 493
-      },
-      {
-        "kind": "W4_arch",
-        "x": 8184,
-        "y": 618
-      },
-      {
-        "kind": "W4_arch",
-        "x": 2651,
-        "y": 370
-      },
-      {
-        "kind": "W4_arch",
-        "x": 5767,
-        "y": 460
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 9095,
-        "y": 493
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 10477,
-        "y": 480
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 3563,
-        "y": 370
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 10346,
-        "y": 480
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 11164,
-        "y": 480
-      },
-      {
-        "kind": "W4_arch",
-        "x": 4030,
-        "y": 480
-      },
-      {
-        "kind": "W4_brazier",
-        "x": 9899,
-        "y": 493
-      },
-      {
-        "kind": "W4_arch",
-        "x": 3020,
-        "y": 370
-      },
-      {
-        "kind": "W4_arch",
-        "x": 12135,
-        "y": 480
+        "x": 11649,
+        "y": 372
       }
     ]
   },
@@ -5982,22 +6413,22 @@ export const WORLD_4_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W4_arch",
+        "kind": "W4_banner",
         "x": 85,
         "y": 460
       },
       {
-        "kind": "W4_brazier",
+        "kind": "W4_tree",
         "x": 360,
         "y": 460
       },
       {
-        "kind": "W4_brazier",
+        "kind": "W4_gate",
         "x": 860,
         "y": 460
       },
       {
-        "kind": "W4_arch",
+        "kind": "W4_crystals",
         "x": 1130,
         "y": 460
       }

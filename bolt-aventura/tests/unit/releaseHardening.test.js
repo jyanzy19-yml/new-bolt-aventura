@@ -58,7 +58,7 @@ test('PhysicsWorld cleanly pushes BOLT out if a TimedEnergyGate closes directly 
   world.update(1 / 60);
   assert.equal(world.energyGates[0].isOpen, false);
 
-  const bolt = new BoltController(296, 360); // Overlapping closed gate
+  const bolt = new BoltController(296, 350); // Overlapping closed gate
   bolt.vx = 0;
   bolt.vy = 0;
   world.moveAndCollide(bolt, 1 / 60);
@@ -69,7 +69,7 @@ test('BoltController resolves animation state immediately on the final tick of D
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 400, w: 1200, h: 200 }] });
   const input = new InputManager();
-  const bolt = new BoltController(100, 360);
+  const bolt = new BoltController(100, 350);
   for (let i = 0; i < 15; i++) bolt.update(1 / 60, input, world);
 
   input.setSourceAction('touch', ACTIONS.DASH, true);
@@ -93,7 +93,7 @@ test('blink_and_cast enemy never teleports inside a solid wall', () => {
       { x: 160, y: 260, w: 80, h: 140 } // Solid wall right where blink target would land
     ]
   });
-  const bolt = new BoltController(420, 360);
+  const bolt = new BoltController(420, 350);
   const combat = new CombatSystem();
   const caster = new EnemyEntity({ id: 'c1', archetypeId: 'w2_hieroglyph_caster', x: 300, y: 360, patrolWidth: 300 });
   caster._executeAttack(120, 0, 120, world, combat);

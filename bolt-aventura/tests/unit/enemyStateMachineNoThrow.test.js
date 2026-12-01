@@ -14,7 +14,7 @@ test('todo arquétipo percorre patrulha→alerta→ataque→recuperação e rese
   for (const id of ids) {
     const world = new PhysicsWorld({ width: 1600, height: 700 });
     world.loadGeometry({ solids: [{ x: 0, y: 500, w: 1600, h: 200 }] });
-    const bolt = new BoltController(400, 460);
+    const bolt = new BoltController(400, 450);
     const combat = new CombatSystem();
     const enemy = new EnemyEntity({ id: `t_${id}`, archetypeId: id, x: 700, y: ENEMY_ARCHETYPES[id].flying ? 380 : 460 });
     const seen = new Set();

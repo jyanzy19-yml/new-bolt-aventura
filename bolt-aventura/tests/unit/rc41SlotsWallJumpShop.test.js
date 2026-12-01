@@ -59,7 +59,7 @@ test('Wall Jump: BOLT desliza em parede elegível (wall_slide), impulsiona no se
     ]
   });
   const input = new InputManager();
-  const bolt = new BoltController(212, 260);
+  const bolt = new BoltController(206, 260);
   bolt.vy = 180;
   bolt.airJumpsRemaining = 0;
 

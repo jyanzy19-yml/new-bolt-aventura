@@ -3,6 +3,7 @@ import { HealthComponent } from '../combat/HealthComponent.js';
 import { BALANCE_CONFIG } from '../../config/BalanceConfig.js';
 import { getEnemyArchetype } from './EnemyArchetypes.js';
 import { getEnemyPersonality } from './EnemyAIProfiles.js';
+import { EnemyAnimator } from '../../animation/EnemyAnimator.js';
 
 export class EnemyEntity {
   constructor({ id, archetypeId, x, y, patrolWidth = 160 }) {
@@ -41,6 +42,7 @@ export class EnemyEntity {
     this.scaleX = 1;
     this.scaleY = 1;
     this.tiltRad = 0;
+    this.animator = new EnemyAnimator();
   }
 
   resetToHome() {
@@ -57,6 +59,23 @@ export class EnemyEntity {
     this.scaleX = 1;
     this.scaleY = 1;
     this.tiltRad = 0;
+    this.animator = new EnemyAnimator();
+  }
+
+  notifySquadAlert(playerX, alertX, alertY) {
+    if (this.dead || this.def.passive) return false;
+    if (this.state !== 'patrol' && this.state !== 'ambient' && this.state !== 'observe') return false;
+    const cx = this.x + this.w * 0.5;
+    const cy = this.y + this.h * 0.5;
+    if (Math.abs(cx - alertX) <= 240 && Math.abs(cy - alertY) <= 130) {
+      this.facing = playerX >= cx ? 1 : -1;
+      this.lastSeenX = playerX;
+      this.state = 'alert';
+      this.stateTimer = Math.max(0.14, this.personality.alertSec * 0.85);
+      this.alertTimer = 0.5;
+      return true;
+    }
+    return false;
   }
 
   takeDamage(amount, { armorBreak = false, sourceX = this.x } = {}, events) {
@@ -254,7 +273,13 @@ export class EnemyEntity {
           this.vx = Math.sign(dx) * pSpeed;
           this.vy = Math.max(-115, Math.min(115, (desiredY - cy) * 2.2));
         } else if (pSpeed > 0) {
-          if (this.onGround && !this._hasFloorAhead(physicsWorld, this.facing)) {
+          const canVault = (this.personality.id === 'aggressive' || this.personality.id === 'elite_commander') && this.onGround && dy < -56 && Math.abs(dx) < 170 && this.cooldown <= 0.1;
+          if (canVault) {
+            this.vy = -370;
+            this.vx = this.facing * (pSpeed * 1.08);
+            this.onGround = false;
+            this.cooldown = 0.9;
+          } else if (this.onGround && !this._hasFloorAhead(physicsWorld, this.facing)) {
             this.vx = 0;
           } else {
             this.vx = this.facing * pSpeed;
@@ -392,6 +417,8 @@ export class EnemyEntity {
     if (!this.def.passive && this.def.damage > 0 && !player.health.dead && intersects(this, player)) {
       player.applyDamage(this.def.damage, cx, events);
     }
+    this.animator.update(dt, this);
+    this.tiltRad = this.animator.tiltRad;
   }
 
   _hasFloorAhead(physicsWorld, dir) {

@@ -10,7 +10,7 @@ import { BossEntity, BOSS_DEFS } from '../../src/gameplay/enemies/BossSystem.js'
 test('Ground enemy respects ledge awareness and transitions through AI states cleanly', () => {
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 100, y: 400, w: 180, h: 100 }] });
-  const bolt = new BoltController(900, 360); // Far away so enemy patrols
+  const bolt = new BoltController(900, 350); // Far away so enemy patrols
   const combat = new CombatSystem();
   const enemy = new EnemyEntity({ id: 'ledge_test', archetypeId: 'w1_patrol_bot', x: 180, y: 360, patrolWidth: 400 });
 
@@ -26,7 +26,7 @@ test('All 8 bosses have unique signature patterns, 3-phase escalation, and criti
 
   const world = new PhysicsWorld({ width: 1120, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 470, w: 1120, h: 130 }] });
-  const bolt = new BoltController(140, 410);
+  const bolt = new BoltController(140, 420);
   const combat = new CombatSystem();
   const boss = new BossEntity('boss_final_architect', 820, 380, { minX: 40, maxX: 1080, floorY: 470 });
 

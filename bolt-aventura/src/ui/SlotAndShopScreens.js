@@ -1,4 +1,4 @@
-import { COSMETICS, getCosmeticById } from '../gameplay/player/Cosmetics.js';
+import { getCosmeticById } from '../gameplay/player/Cosmetics.js';
 import { WEAPON_LIST } from '../gameplay/combat/WeaponDefs.js';
 import {
   UPGRADE_CATALOG,
@@ -37,7 +37,6 @@ export function buildSaveSlotsHtml(summaries, mode = 'new_game') {
   const isContinue = mode === 'continue';
   const cards = summaries.map((slot) => {
     const skin = getCosmeticById(slot.skinId);
-    const skinIdx = Math.max(0, COSMETICS.findIndex((c) => c.id === skin.id));
     const prof = getWorldUiProfile(slot.currentWorldId || 'W1');
     const disabled = isContinue && !slot.occupied;
     const statusBadge = slot.status === 'completed'
@@ -55,7 +54,7 @@ export function buildSaveSlotsHtml(summaries, mode = 'new_game') {
 
         ${slot.occupied ? `
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <div class="skin-sprite-preview" style="margin:0;flex-shrink:0;background-position: 0px -${skinIdx * 64}px" aria-hidden="true"></div>
+            <div class="skin-sprite-preview" style="margin:0;flex-shrink:0;background-image:url('./assets/sprites/skins/${skin.id}.png');background-position:0px 0px" aria-hidden="true"></div>
             <div style="min-width:0;text-align:left">
               <div style="font-weight:800;font-size:0.88rem;color:#f8fafc">${prof.name} · ${slot.currentLevelId}</div>
               <div style="font-size:0.74rem;color:#7dd3fc">Skin: ${skin.name}</div>

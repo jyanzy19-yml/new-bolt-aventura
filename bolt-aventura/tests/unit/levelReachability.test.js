@@ -46,7 +46,7 @@ function makeWorld(a, b) {
 function attempt(a, b, startCx, dir, takeoffCx, doubleAt) {
   const world = makeWorld(a, b);
   const input = new InputManager();
-  const bolt = new BoltController(startCx - 14, a.top - 40 - 1);
+  const bolt = new BoltController(startCx - 17, a.top - 48 - 1);
   const press = (act, on) => input.setSourceAction('touch', act, on);
   for (let i = 0; i < 8; i++) bolt.update(DT, input, world);
   if (!bolt.onGround) return false;

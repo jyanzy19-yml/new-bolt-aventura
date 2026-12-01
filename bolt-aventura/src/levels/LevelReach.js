@@ -112,7 +112,7 @@ function reachableFrom(nodes, start) {
 export function checkLevelReachability(level) {
   const nodes = buildPlatformNodes(level);
   const problems = [];
-  const spawnNode = nodeUnder(nodes, level.spawn.x + 14, level.spawn.y + 40);
+  const spawnNode = nodeUnder(nodes, level.spawn.x + P.width * 0.5, level.spawn.y + P.height);
   if (!spawnNode) return { ok: false, problems: ['spawn sem plataforma abaixo'], nodes };
   const reach = reachableFrom(nodes, spawnNode);
   const goal = level.goalPortal && nodeUnder(nodes, level.goalPortal.x + 23, level.goalPortal.y + 60);
@@ -139,7 +139,7 @@ export function checkLevelReachability(level) {
 /** Rota mais curta (em nº de saltos) spawn → portal, como lista de nós; null se inalcançável. */
 export function findRoute(level, point = null) {
   const nodes = buildPlatformNodes(level);
-  const start = nodeUnder(nodes, level.spawn.x + 14, level.spawn.y + 40);
+  const start = nodeUnder(nodes, level.spawn.x + P.width * 0.5, level.spawn.y + P.height);
   const goal = point ? nodeUnder(nodes, point.x, point.y) : (level.goalPortal && nodeUnder(nodes, level.goalPortal.x + 23, level.goalPortal.y + 60));
   if (!start || !goal) return null;
   const parent = new Map([[start, null]]);

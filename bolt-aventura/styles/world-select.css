@@ -1,0 +1,707 @@
+/* ==========================================================================
+   BOLT · AVENTURA — TELA DE SELEÇÃO DE MUNDOS (Fidelidade Visual 16:9 Android)
+   ========================================================================== */
+
+.screen-layer.world-select-mode {
+  padding: 0;
+  background: #030816;
+  backdrop-filter: none;
+  overflow: hidden;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.ws-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #f8fafc;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: wsScreenFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ws-root.is-exiting {
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+@keyframes wsScreenFadeIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.ws-bg-layer {
+  position: absolute;
+  inset: -14px -24px;
+  background-image: url('../assets/ui/world-select-bg.png');
+  background-size: cover;
+  background-position: center;
+  transform: translate3d(var(--ws-parallax-x, 0px), 0, 0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ws-bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 34%, var(--ws-active-glow, rgba(0, 229, 255, 0.16)) 0%, transparent 52%),
+    linear-gradient(180deg, rgba(2, 7, 20, 0.55) 0%, rgba(2, 7, 20, 0.08) 35%, rgba(2, 7, 20, 0.22) 78%, rgba(2, 7, 20, 0.72) 100%);
+  transition: background 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ws-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ws-shell {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding:
+    calc(6px + var(--safe-top))
+    calc(12px + var(--safe-right))
+    calc(6px + var(--safe-bottom))
+    calc(12px + var(--safe-left));
+  gap: 2px;
+}
+
+/* ---------------- A. CABEÇALHO SUPERIOR ---------------- */
+.ws-header-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 58px;
+  flex-shrink: 0;
+  animation: wsHeaderDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wsHeaderDrop {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ws-header-frame-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: min(640px, 76vw);
+}
+
+.ws-header-wings {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.ws-header-wings span {
+  display: block;
+  width: 10px;
+  height: 12px;
+  background: linear-gradient(180deg, #67e8f9, #00e5ff);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.85);
+  transform: skewX(-24deg);
+  border-radius: 1px;
+}
+
+.ws-header-wings.right span {
+  transform: skewX(24deg);
+}
+
+.ws-header-plate {
+  position: relative;
+  padding: 5px 28px 6px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(10, 26, 56, 0.94) 0%, rgba(5, 14, 34, 0.96) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.85);
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 28%, 100% 72%, calc(100% - 16px) 100%, 16px 100%, 0% 72%, 0% 28%);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.38), inset 0 0 14px rgba(0, 229, 255, 0.2);
+}
+
+.ws-brand-top {
+  font-size: clamp(0.68rem, 1.35vw, 0.9rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: #f8fafc;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  line-height: 1.05;
+}
+
+.ws-main-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.35vw, 1.65rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #e0f9ff 0%, #38bdf8 55%, #00e5ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.7));
+  line-height: 1.05;
+}
+
+.ws-subtitle {
+  margin-top: 2px;
+  font-size: clamp(0.52rem, 0.95vw, 0.68rem);
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #cbd5e1;
+  line-height: 1.1;
+}
+
+.ws-subtitle strong {
+  color: #38bdf8;
+}
+
+.ws-hub-dock {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  z-index: 6;
+}
+
+.ws-hub-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(6, 18, 40, 0.84);
+  color: #e0f2fe;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ws-hub-chip:hover,
+.ws-hub-chip:active {
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.ws-hub-chip.is-architect {
+  border-color: #ffca28;
+  color: #fef08a;
+  background: rgba(82, 46, 10, 0.85);
+}
+
+.ws-slot-pill {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(6, 18, 40, 0.82);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #bae6fd;
+  pointer-events: none;
+}
+
+/* ---------------- B. NEXO ANIMADO CENTRAL ---------------- */
+.ws-nexo-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(74px, 18vh, 134px);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ws-nexo-canvas {
+  width: clamp(190px, 28vw, 310px);
+  height: 100%;
+  display: block;
+}
+
+.ws-nexo-tag {
+  position: absolute;
+  left: calc(50% + clamp(42px, 6.4vw, 68px));
+  top: 44%;
+  transform: translateY(-50%);
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.15vw, 0.85rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  color: #e0f9ff;
+  background: rgba(6, 22, 52, 0.82);
+  border: 1.5px solid #00e5ff;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+}
+
+.ws-nexo-speech {
+  position: absolute;
+  right: calc(50% + clamp(46px, 7vw, 76px));
+  top: 44%;
+  transform: translateY(-50%);
+  max-width: min(240px, 28vw);
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(5, 16, 38, 0.84);
+  border: 1px solid rgba(0, 229, 255, 0.48);
+  color: #dbeafe;
+  font-size: clamp(0.6rem, 0.92vw, 0.72rem);
+  line-height: 1.25;
+  text-align: right;
+  opacity: 0.94;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ---------------- C. FILEIRA HORIZONTAL DOS 7 CARTÕES ---------------- */
+.ws-cards-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 4px 6px;
+}
+
+.ws-cards-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(6px, 1.05vw, 13px);
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  height: clamp(142px, 39vh, 278px);
+  align-items: stretch;
+}
+
+.ws-world-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 2px solid var(--card-accent, #00e5ff);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(6, 15, 34, 0.94) 0%, rgba(4, 10, 24, 0.96) 100%);
+  color: #ffffff;
+  cursor: pointer;
+  overflow: visible;
+  text-align: center;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.65),
+    0 0 12px var(--card-glow, rgba(0, 229, 255, 0.35)),
+    inset 0 0 10px var(--card-glow, rgba(0, 229, 255, 0.18));
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease;
+  opacity: 0;
+  animation: wsCardEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--card-idx, 0) * 42ms);
+}
+
+@keyframes wsCardEnter {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ws-world-card:hover:not(.is-selected) {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.72),
+    0 0 18px var(--card-glow, rgba(0, 229, 255, 0.55));
+}
+
+.ws-world-card.is-selected {
+  z-index: 5;
+  transform: translateY(-6px) scale(1.045);
+  border-width: 2.5px;
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 2px var(--card-accent, #00e5ff),
+    0 0 26px var(--card-accent, #00e5ff),
+    0 14px 28px rgba(0, 0, 0, 0.78),
+    inset 0 0 18px var(--card-glow, rgba(0, 229, 255, 0.45));
+}
+
+.ws-world-card.is-locked {
+  filter: saturate(0.55) brightness(0.76);
+}
+
+.ws-world-card.is-locked.is-selected {
+  filter: saturate(0.72) brightness(0.9);
+}
+
+.ws-select-pointer {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 13px solid #ffffff;
+  filter: drop-shadow(0 0 8px var(--card-accent, #00e5ff));
+  opacity: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.ws-world-card.is-selected .ws-select-pointer {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  animation: wsPointerBob 1.15s ease-in-out infinite;
+}
+
+@keyframes wsPointerBob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-4px); }
+}
+
+.ws-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-card-art {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/ui/world-select-cards.png');
+  background-size: 700% 100%;
+  background-position: calc(var(--card-idx, 0) * 100% / 6) center;
+  background-repeat: no-repeat;
+  transition: transform 0.35s ease;
+}
+
+.ws-world-card.is-selected .ws-card-art {
+  transform: scale(1.06);
+}
+
+.ws-card-top-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 4px 10px;
+  background: linear-gradient(180deg, rgba(4, 10, 26, 0.92) 0%, rgba(4, 10, 26, 0.74) 68%, rgba(4, 10, 26, 0) 100%);
+}
+
+.ws-card-title {
+  font-size: clamp(0.56rem, 0.96vw, 0.78rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  line-height: 1.12;
+  color: #f8fafc;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 0 8px var(--card-glow, rgba(0, 229, 255, 0.5));
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ws-card-emblem {
+  width: clamp(22px, 3vw, 34px);
+  height: clamp(22px, 3vw, 34px);
+  margin-top: 2px;
+  color: var(--card-accent, #00e5ff);
+  filter: drop-shadow(0 0 8px var(--card-accent, #00e5ff));
+  transition: transform 0.22s ease;
+}
+
+.ws-world-card.is-selected .ws-card-emblem {
+  transform: scale(1.12);
+}
+
+.ws-card-bottom-bar {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 6px;
+  background: linear-gradient(180deg, rgba(4, 10, 26, 0) 0%, rgba(4, 10, 26, 0.88) 75%);
+  font-family: var(--font-mono);
+  font-size: clamp(0.52rem, 0.78vw, 0.64rem);
+  color: #e2e8f0;
+}
+
+.ws-card-lock-badge {
+  position: absolute;
+  bottom: 24px;
+  right: 6px;
+  z-index: 3;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: rgba(6, 12, 26, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  font-size: 0.68rem;
+  color: #cbd5e1;
+}
+
+.ws-deck-glow {
+  width: 100%;
+  max-width: 1460px;
+  height: 6px;
+  margin: 4px auto 0;
+  border-radius: 99px;
+  background: radial-gradient(
+    ellipse at var(--ws-glow-x, 7%) 50%,
+    var(--ws-active-color, #00e5ff) 0%,
+    rgba(0, 229, 255, 0.14) 24%,
+    transparent 55%
+  );
+  transition: background 0.25s ease;
+  pointer-events: none;
+}
+
+/* ---------------- D. PAINEL INFERIOR METÁLICO ---------------- */
+.ws-footer-panel {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.8vw, 22px);
+  padding: clamp(7px, 1.3vh, 12px) clamp(12px, 1.8vw, 22px);
+  background: linear-gradient(180deg, rgba(16, 36, 68, 0.94) 0%, rgba(6, 15, 34, 0.97) 58%, rgba(12, 26, 52, 0.96) 100%);
+  border: 2px solid rgba(56, 189, 248, 0.72);
+  border-radius: 12px;
+  box-shadow:
+    0 -4px 24px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(0, 229, 255, 0.24),
+    inset 0 1px 0 rgba(186, 230, 253, 0.45);
+}
+
+.ws-footer-left {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 18px);
+  min-width: 0;
+  flex: 1;
+}
+
+.ws-preview-thumb {
+  width: clamp(92px, 14vw, 156px);
+  height: clamp(50px, 9.5vh, 76px);
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 2px solid var(--ws-active-color, #00e5ff);
+  box-shadow: 0 0 14px var(--ws-active-glow, rgba(0, 229, 255, 0.45));
+  background-image: url('../assets/ui/world-select-cards.png');
+  background-size: 700% 100%;
+  background-position: calc(var(--ws-active-idx, 0) * 100% / 6) center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.ws-preview-thumb.is-pulse {
+  transform: scale(1.04);
+}
+
+.ws-info-divider {
+  width: 2px;
+  height: clamp(42px, 8vh, 64px);
+  background: linear-gradient(180deg, transparent, var(--ws-active-color, #00e5ff), transparent);
+  flex-shrink: 0;
+}
+
+.ws-info-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ws-info-num {
+  font-family: var(--font-mono);
+  font-size: clamp(0.64rem, 1.05vw, 0.84rem);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: #e2e8f0;
+}
+
+.ws-info-name {
+  font-size: clamp(1.02rem, 2.25vw, 1.65rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  color: var(--ws-active-color, #00e5ff);
+  text-shadow: 0 0 14px var(--ws-active-glow, rgba(0, 229, 255, 0.6));
+  line-height: 1.04;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-info-fragment {
+  font-size: clamp(0.68rem, 1.15vw, 0.92rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+}
+
+.ws-info-fragment strong {
+  color: #ffca28;
+  text-shadow: 0 0 8px rgba(255, 202, 40, 0.5);
+}
+
+.ws-info-meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 0.85vw, 0.68rem);
+  color: #93c5fd;
+  margin-top: 1px;
+}
+
+.ws-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  flex-shrink: 0;
+}
+
+.ws-btn-enter {
+  position: relative;
+  min-width: clamp(148px, 21vw, 240px);
+  min-height: clamp(44px, 8.6vh, 62px);
+  padding: 0 clamp(14px, 2vw, 26px);
+  border: 2.5px solid #fef08a;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 52%, #d97706 100%);
+  color: #1c1002;
+  font-size: clamp(0.95rem, 1.85vw, 1.38rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ws-btn-enter:hover:not(:disabled) {
+  transform: scale(1.035);
+  filter: brightness(1.08);
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.88);
+}
+
+.ws-btn-enter:active:not(:disabled),
+.ws-btn-enter.is-confirming {
+  transform: scale(0.96);
+  filter: brightness(1.18);
+}
+
+.ws-btn-enter.is-locked-btn {
+  background: linear-gradient(180deg, #475569 0%, #334155 100%);
+  border-color: #94a3b8;
+  color: #cbd5e1;
+  box-shadow: none;
+}
+
+.ws-btn-back {
+  min-width: clamp(104px, 14vw, 162px);
+  min-height: clamp(44px, 8.6vh, 62px);
+  padding: 0 clamp(12px, 1.6vw, 20px);
+  border: 2px solid #38bdf8;
+  background: linear-gradient(180deg, rgba(14, 48, 96, 0.92) 0%, rgba(7, 24, 54, 0.96) 100%);
+  color: #e0f9ff;
+  font-size: clamp(0.84rem, 1.45vw, 1.12rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.4), inset 0 1px 4px rgba(186, 230, 253, 0.3);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ws-btn-back:hover {
+  border-color: #ffffff;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.72);
+  transform: scale(1.03);
+}
+
+.ws-btn-back:active {
+  transform: scale(0.96);
+}
+
+@keyframes wsShake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+
+.ws-btn-enter.is-shake {
+  animation: wsShake 0.28s ease;
+}
+
+@media (max-height: 430px) {
+  .ws-header-row { min-height: 44px; }
+  .ws-header-plate { padding: 3px 18px 4px; }
+  .ws-header-wings { display: none; }
+  .ws-nexo-stage { height: 64px; }
+  .ws-nexo-speech { display: none; }
+  .ws-cards-stage { padding: 8px 2px 3px; }
+  .ws-cards-row { height: clamp(128px, 41vh, 178px); gap: 6px; }
+  .ws-card-top-overlay { padding: 4px 3px 6px; }
+  .ws-footer-panel { padding: 5px 10px; }
+  .ws-info-meta { display: none; }
+  .ws-slot-pill { display: none; }
+  .ws-hub-chip span.ws-chip-txt { display: none; }
+}
+
+@media (max-width: 660px) {
+  .ws-cards-row {
+    grid-template-columns: repeat(7, minmax(112px, 1fr));
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x proximity;
+    padding-top: 14px;
+    padding-bottom: 4px;
+  }
+  .ws-world-card {
+    scroll-snap-align: center;
+  }
+}

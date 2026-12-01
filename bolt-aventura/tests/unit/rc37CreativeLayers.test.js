@@ -32,7 +32,7 @@ test('Todos os 7 universos possuem Histórias Escondidas (14) e Momentos Especia
 test('Sinergias emergentes: EMP + Laser ativa Ressonância (+25%) e Dash + Tríplice ativa Impulso', () => {
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 440, w: 1200, h: 160 }] });
-  const bolt = new BoltController(100, 400);
+  const bolt = new BoltController(100, 390);
   bolt.facing = 1;
   const enemy = new EnemyEntity({ id: 'en_syn', archetypeId: 'w1_aegis_unit', x: 240, y: 398 });
   const synergy = new SynergySystem();

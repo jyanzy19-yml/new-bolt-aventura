@@ -78,7 +78,7 @@ test('Tutorial atualizado ensina Wall Jump, Disparo Contínuo (Toggle Fire) e 3 
   physics.loadGeometry({ solids: TUTORIAL_LEVEL.solids, oneWay: TUTORIAL_LEVEL.oneWay, energyGates: TUTORIAL_LEVEL.energyGates });
   const interactions = new InteractionSystem();
   interactions.load([], TUTORIAL_LEVEL.goalPortal);
-  const bolt = new BoltController(64, 420);
+  const bolt = new BoltController(64, 412);
   const nexo = new NexoCompanion();
   const dir = new TutorialDirector();
   dir.start(TUTORIAL_LEVEL, bolt, nexo, physics, interactions, null);

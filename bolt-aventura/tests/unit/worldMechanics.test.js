@@ -20,7 +20,7 @@ test('Special world platforms (bounce, crumbling, phasing, conveyor, ice) and lo
   });
 
   const input = new InputManager();
-  const bolt = new BoltController(110, 390);
+  const bolt = new BoltController(110, 382);
   // Fall onto bounce pad
   for (let i = 0; i < 8; i++) {
     world.update(1 / 60);
@@ -31,7 +31,7 @@ test('Special world platforms (bounce, crumbling, phasing, conveyor, ice) and lo
   // Key pickup unlocks locked door
   const col = new CollectibleSystem();
   col.load([{ id: 'k1', kind: 'key', keyId: 'KEY_A', x: 110, y: 390 }], [], []);
-  bolt.spawnAt(110, 390, true);
+  bolt.spawnAt(110, 382, true);
   col.update(bolt, world);
   assert.equal(world.lockedDoors[0].unlocked, true);
 

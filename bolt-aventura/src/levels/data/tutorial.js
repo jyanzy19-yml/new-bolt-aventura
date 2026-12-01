@@ -17,7 +17,7 @@ export const TUTORIAL_LEVEL = {
   mechanics_combined: ['Salto + Pulo Duplo', 'Desvio de laser + Dash', 'Pulso Crono NEXO + disparo'],
   par_time_sec: 75,
   bounds: { width: 3120, height: 600 },
-  spawn: { x: 64, y: 400 },
+  spawn: { x: 64, y: 412 },
   solids: [
     { x: 0, y: 460, w: 560, h: 140 },
     { x: 560, y: 385, w: 430, h: 215 },
@@ -28,8 +28,11 @@ export const TUTORIAL_LEVEL = {
     { x: 3100, y: 0, w: 20, h: 600 }
   ],
   oneWay: [
+    { x: 210, y: 375, w: 130, h: 14 },
     { x: 640, y: 295, w: 140, h: 14 },
-    { x: 2060, y: 330, w: 160, h: 14 }
+    { x: 1470, y: 280, w: 130, h: 14 },
+    { x: 2060, y: 330, w: 160, h: 14 },
+    { x: 2630, y: 335, w: 150, h: 14 }
   ],
   moving: [],
   specialPlatforms: [
@@ -62,7 +65,23 @@ export const TUTORIAL_LEVEL = {
   checkpoints: [
     { id: 'CP_TUT_1', x: 1935, y: 376 }
   ],
-  npcs: [],
+  npcs: [
+    {
+      id: 'npc_tut_mentor',
+      name: 'Instrutor Orion',
+      x: 165,
+      y: 416,
+      w: 34,
+      h: 44,
+      status: 'CANON',
+      blessing: { kind: 'crystals', amount: 8, label: '+8 Cristais de Boas-Vindas!' },
+      blessingGranted: false,
+      lines: [
+        'Bem-vindo ao Pátio de Calibração, BOLT! Explore tanto as passarelas altas quanto os corredores baixos.',
+        'Dica de veterano: segure BAIXO no ar + DASH para executar a Queda Sísmica e quebrar caixas e escudos!'
+      ]
+    }
+  ],
   items: [
     { id: 'tut_c1', kind: 'crystal', x: 240, y: 420, value: 1 },
     { id: 'tut_c2', kind: 'crystal', x: 695, y: 260, value: 1 },

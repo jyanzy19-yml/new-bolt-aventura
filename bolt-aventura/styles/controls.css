@@ -4,10 +4,10 @@
   pointer-events: none;
   z-index: 15;
   padding:
-    calc(12px + var(--safe-top))
-    calc(16px + var(--safe-right))
-    calc(14px + var(--safe-bottom))
-    calc(16px + var(--safe-left));
+    calc(10px + var(--safe-top))
+    calc(14px + var(--safe-right))
+    calc(12px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -16,7 +16,6 @@
 
 .touch-left-cluster {
   display: flex;
-  gap: 14px;
   align-items: flex-end;
 }
 
@@ -24,67 +23,159 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  gap: clamp(8px, 1.8vh, 14px);
 }
 
 .touch-secondary-row,
 .touch-primary-row {
   display: flex;
-  gap: 12px;
+  gap: clamp(8px, 1.5vw, 14px);
   align-items: center;
 }
 
+.touch-secondary-row {
+  justify-content: flex-end;
+  padding-right: 2px;
+}
+
+/* Base touch button */
 .touch-btn {
+  position: relative;
   pointer-events: auto;
   touch-action: none;
-  border-radius: 50%;
-  width: calc(64px * var(--touch-scale, 1));
-  height: calc(64px * var(--touch-scale, 1));
-  border: 2px solid rgba(0, 229, 255, 0.55);
-  background: rgba(8, 18, 36, var(--touch-opacity, 0.62));
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  border: none;
+  padding: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   color: #eef7ff;
   font-weight: 800;
-  font-size: 0.8rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  transition: transform 0.05s ease, background 0.06s ease, border-color 0.06s ease;
+  opacity: calc(var(--touch-opacity, 0.86) + 0.14);
+  transition: transform 0.06s ease, filter 0.08s ease, opacity 0.1s ease;
+  will-change: transform;
 }
 
-.touch-btn.touch-dir {
-  width: calc(70px * var(--touch-scale, 1));
-  height: calc(70px * var(--touch-scale, 1));
-  font-size: 1.35rem;
+/* Extracted PNG Buttons from Reference UI (Image 2) */
+.touch-btn.touch-small.touch-png-btn {
+  width: calc(clamp(64px, 8.6vw, 86px) * var(--touch-scale, 1));
+  height: calc(clamp(38px, 5.2vw, 52px) * var(--touch-scale, 1));
+  border-radius: 10px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
 }
 
-.touch-btn.touch-jump {
-  width: calc(72px * var(--touch-scale, 1));
-  height: calc(72px * var(--touch-scale, 1));
-  border-color: rgba(46, 229, 157, 0.72);
+.touch-btn-arma {
+  background-image: url('../assets/ui/controls/btn_arma.png');
 }
 
-.touch-btn.touch-dash {
-  border-color: rgba(255, 202, 40, 0.78);
-  color: #ffe57f;
+.touch-btn-nexo {
+  background-image: url('../assets/ui/controls/btn_nexo.png');
 }
 
-.touch-btn.touch-shoot {
-  border-color: rgba(255, 92, 138, 0.78);
-  color: #ffb3c6;
+.touch-btn-int {
+  background-image: url('../assets/ui/controls/btn_int.png');
 }
 
-.touch-btn.touch-small {
-  width: calc(54px * var(--touch-scale, 1));
-  height: calc(40px * var(--touch-scale, 1));
-  border-radius: 12px;
-  font-size: 0.72rem;
+.touch-btn.touch-dash.touch-png-btn {
+  width: calc(clamp(68px, 9.6vw, 90px) * var(--touch-scale, 1));
+  height: calc(clamp(68px, 9.6vw, 90px) * var(--touch-scale, 1));
+  border-radius: 50%;
+  background-image: url('../assets/ui/controls/btn_dash.png');
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 8px rgba(255, 198, 26, 0.35));
 }
 
+.touch-btn.touch-shoot.touch-png-btn {
+  width: calc(clamp(70px, 9.8vw, 92px) * var(--touch-scale, 1));
+  height: calc(clamp(70px, 9.8vw, 92px) * var(--touch-scale, 1));
+  border-radius: 50%;
+  background-image: url('../assets/ui/controls/btn_tiro.png');
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 8px rgba(217, 70, 239, 0.42));
+}
+
+.touch-btn.touch-jump.touch-png-btn {
+  width: calc(clamp(76px, 10.6vw, 98px) * var(--touch-scale, 1));
+  height: calc(clamp(76px, 10.6vw, 98px) * var(--touch-scale, 1));
+  border-radius: 50%;
+  background-image: url('../assets/ui/controls/btn_pulo.png');
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(0, 210, 255, 0.45));
+}
+
+/* Tactile Press Feedback */
 .touch-btn.is-pressed {
-  transform: scale(0.92);
-  background: rgba(0, 229, 255, 0.38);
-  border-color: #ffffff;
+  transform: scale(0.91);
+  filter: brightness(1.32) drop-shadow(0 0 14px rgba(0, 229, 255, 0.85));
+}
+
+.touch-btn.touch-dash.is-pressed {
+  filter: brightness(1.3) drop-shadow(0 0 16px rgba(255, 202, 40, 0.92));
+}
+
+.touch-btn.touch-shoot.is-pressed {
+  filter: brightness(1.3) drop-shadow(0 0 16px rgba(232, 121, 249, 0.92));
+}
+
+/* Auto-Fire Active Indicator on TIRO TOQUE Button */
+.touch-btn.touch-shoot .shoot-mode-tag {
+  display: none;
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e11d48, #c026d3);
+  border: 1px solid #fde047;
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(232, 121, 249, 0.85);
+  pointer-events: none;
+}
+
+@keyframes autoFirePulse {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(232, 121, 249, 0.78)) brightness(1.08); }
+  50%      { filter: drop-shadow(0 0 22px rgba(255, 202, 40, 0.95)) brightness(1.26); }
+}
+
+.touch-btn.touch-shoot.is-autofire-active {
+  animation: autoFirePulse 0.85s ease-in-out infinite;
+}
+
+.touch-btn.touch-shoot.is-autofire-active .shoot-mode-tag {
+  display: inline-block;
+}
+
+/* Cooldown Overlay on DASH & NEXO PNG Buttons (never overwrites PNG background-image) */
+.touch-png-btn.is-recharging {
+  opacity: 0.62;
+  filter: saturate(0.55) brightness(0.75) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+.touch-png-btn.is-recharging::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 229, 255, 0.24) 0%,
+    rgba(0, 229, 255, 0.24) var(--btn-ready-pct, 0%),
+    rgba(4, 10, 22, 0.58) var(--btn-ready-pct, 0%)
+  );
+  pointer-events: none;
+}
+
+/* Tutorial Highlight Ring */
+.touch-btn.tutorial-highlight {
+  filter: drop-shadow(0 0 16px rgba(255, 202, 40, 0.98)) brightness(1.22);
 }
 
 /* Left-handed ergonomic mirror option */
@@ -101,67 +192,12 @@
   flex-direction: row-reverse;
 }
 
-.touch-btn.touch-shoot {
-  flex-direction: column;
-  gap: 1px;
-  line-height: 1.05;
-}
-
-.touch-btn.touch-shoot .shoot-mode-tag {
-  font-size: 0.56rem;
-  letter-spacing: 0.06em;
-  opacity: 0.78;
-}
-
-@keyframes autoFirePulse {
-  0%, 100% { box-shadow: 0 0 12px rgba(255, 77, 109, 0.55), inset 0 0 10px rgba(255, 202, 40, 0.35); }
-  50%      { box-shadow: 0 0 24px rgba(255, 77, 109, 0.92), inset 0 0 16px rgba(255, 202, 40, 0.62); }
-}
-
-.touch-btn.touch-shoot.is-autofire-active {
-  background: radial-gradient(circle at center, rgba(225, 29, 72, 0.88) 0%, rgba(136, 19, 55, 0.92) 100%);
-  border-color: #ffca28;
-  color: #ffffff;
-  animation: autoFirePulse 0.9s infinite;
-}
-
-.touch-btn.touch-shoot.is-autofire-active .shoot-mode-tag {
-  color: #fde047;
-  opacity: 1;
-  font-weight: 900;
-}
-
-.hud-autofire-pill {
-  cursor: pointer;
-  border-color: rgba(158, 179, 212, 0.32);
-  color: #cbd5e1;
-  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-}
-
-.hud-autofire-pill.is-active {
-  background: rgba(225, 29, 72, 0.32);
-  border-color: #ffca28;
-  color: #fef08a;
-  box-shadow: 0 0 10px rgba(255, 77, 109, 0.35);
-}
-
-/* Visual Cooldown State on DASH & NEXO Touch Buttons */
-.touch-btn.is-recharging {
-  opacity: calc(var(--touch-opacity, 0.64) * 0.62);
-  border-color: rgba(148, 163, 184, 0.45);
-  background-image: linear-gradient(
-    0deg,
-    rgba(0, 229, 255, 0.28) 0%,
-    rgba(0, 229, 255, 0.28) var(--btn-ready-pct, 100%),
-    rgba(10, 18, 34, 0.78) var(--btn-ready-pct, 100%)
-  );
-}
-
-/* Subtle Low-HP Danger Vignette (only outer edges, never blocks gameplay or touch) */
+/* Low-HP Danger Vignette */
 @keyframes lowHpPulse {
   0%, 100% { opacity: 0.45; }
   50%      { opacity: 0.85; }
 }
+
 .low-hp-vignette {
   position: fixed;
   inset: 0;
@@ -169,4 +205,107 @@
   z-index: 9;
   box-shadow: inset 0 0 64px rgba(239, 68, 68, 0.65);
   animation: lowHpPulse 1.05s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   CIRCULAR TECH VIRTUAL ANALOG JOYSTICK (Extracted PNGs from Reference UI)
+   ========================================================================== */
+.touch-joystick-zone {
+  position: relative;
+  width: clamp(148px, 24vw, 210px);
+  height: clamp(140px, 32vh, 198px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 4px 4px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-joystick-base {
+  position: relative;
+  width: calc(clamp(116px, 16vw, 152px) * var(--touch-scale, 1));
+  height: calc(clamp(116px, 16vw, 152px) * var(--touch-scale, 1));
+  border-radius: 50%;
+  background-image: url('../assets/ui/controls/joy_base.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: calc(var(--touch-opacity, 0.82) + 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(0, 210, 255, 0.25));
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+.touch-joystick-zone.is-active .touch-joystick-base {
+  opacity: 1;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 16px rgba(0, 229, 255, 0.58));
+}
+
+.touch-joystick-zone.dir-left .touch-joystick-base {
+  filter: drop-shadow(-4px 0 14px rgba(0, 229, 255, 0.72)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.7));
+}
+
+.touch-joystick-zone.dir-right .touch-joystick-base {
+  filter: drop-shadow(4px 0 14px rgba(0, 229, 255, 0.72)) drop-shadow(0 4px 14px rgba(0, 0, 0, 0.7));
+}
+
+.touch-joystick-zone.tutorial-highlight .touch-joystick-base {
+  filter: drop-shadow(0 0 20px rgba(255, 202, 40, 0.92));
+}
+
+.touch-joystick-knob {
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  background-image: url('../assets/ui/controls/joy_knob.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  will-change: transform;
+  pointer-events: none;
+}
+
+.touch-joystick-zone:not(.is-active) .touch-joystick-knob {
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.touch-joystick-zone.is-active .touch-joystick-knob {
+  filter: brightness(1.16) drop-shadow(0 0 10px rgba(0, 229, 255, 0.75));
+}
+
+/* Custom Layout Support */
+.touch-layer.has-custom-layout .touch-joystick-zone {
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+
+/* Compact phone landscape ergonomics */
+@media (max-height: 410px) {
+  .touch-joystick-base {
+    width: calc(106px * var(--touch-scale, 1));
+    height: calc(106px * var(--touch-scale, 1));
+  }
+  .touch-btn.touch-small.touch-png-btn {
+    width: calc(62px * var(--touch-scale, 1));
+    height: calc(36px * var(--touch-scale, 1));
+  }
+  .touch-btn.touch-dash.touch-png-btn,
+  .touch-btn.touch-shoot.touch-png-btn {
+    width: calc(64px * var(--touch-scale, 1));
+    height: calc(64px * var(--touch-scale, 1));
+  }
+  .touch-btn.touch-jump.touch-png-btn {
+    width: calc(70px * var(--touch-scale, 1));
+    height: calc(70px * var(--touch-scale, 1));
+  }
 }

@@ -1,7 +1,7 @@
 {
   "name": "bolt-aventura",
-  "version": "1.0.0-rc46",
-  "description": "BOLT · AVENTURA — Release 1.0 RC46: Spritesheets Expandidas & Animações Fluidas (BOLT 20 Quadros x 9 Skins com Corrida 6-Frames, Wall Slide, Wall Jump, Decel e Land; Todas as 56 Famílias de Inimigos com 8 Quadros: Idle 2-Frames, Walk 3-Frames, Telegraph, Attack e Hurt).",
+  "version": "1.0.0-rc60",
+  "description": "BOLT · AVENTURA — Release 1.0 RC60: Novo Menu Principal com Cenário Fullscreen Limpo, Logo Flutuante em Loop, 8 Botões PNG Neon com Animação de Toque e Contadores Dinâmicos.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"

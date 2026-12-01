@@ -23,8 +23,8 @@ export const WORLD_ENVIRONMENT_SPECS = Object.freeze({
     tint: 'rgba(245, 158, 11, 0.04)'
   },
   W4: {
-    celestial: 'umbral_eclipse',
-    architecture: 'gothic_spires',
+    celestial: 'bg_baked',
+    architecture: 'bg_baked',
     floraKinds: ['glow_mushroom', 'twisted_root', 'rune_stone', 'thorn_bush'],
     ambientCue: 'subterranean_drip',
     tint: 'rgba(168, 85, 247, 0.05)'
@@ -142,6 +142,8 @@ export function drawCelestialAndArchitectureLayers(ctx, theme, camera, time, low
         ctx.lineTo(x + 170, baseY);
         ctx.closePath();
         ctx.fill();
+      } else if (spec.architecture === 'bg_baked') {
+        continue;
       } else if (spec.architecture === 'medieval_castles' || spec.architecture === 'gothic_spires') {
         ctx.fillRect(x + 40, baseY - 68, 44, 68);
         ctx.beginPath();
@@ -166,7 +168,8 @@ export function drawCelestialAndArchitectureLayers(ctx, theme, camera, time, low
 
 // Camada 5: Decoração cultural e flora animada específica por universo
 export function drawWorldFloraItem(ctx, item, time, assets = null) {
-  const decorSheet = assets?.get?.('world_decor_sheet');
+  const decorAnim = assets?.get?.('world_decor_anim');
+  const decorSheet = decorAnim || assets?.get?.('world_decor_sheet');
   const decorAtlas = assets?.get?.('world_decor_atlas');
   if (decorSheet && decorAtlas) {
     const idx = decorAtlas.frames.indexOf(item.kind);
@@ -174,10 +177,12 @@ export function drawWorldFloraItem(ctx, item, time, assets = null) {
       const sway = (Math.sin(time * 2.6 + item.phase) * 0.06) + ((item.bend || 0) * 0.02);
       const fw = decorAtlas.frameWidth || 40;
       const fh = decorAtlas.frameHeight || 48;
+      const rows = decorAnim ? 4 : 1;
+      const row = rows > 1 ? (Math.floor((time || 0) * 4.5 + (item.phase || 0)) % rows) : 0;
       ctx.save();
       ctx.translate(Math.round(item.x), Math.round(item.y));
       if (Math.abs(sway) > 0.005) ctx.rotate(sway);
-      ctx.drawImage(decorSheet, idx * fw, 0, fw, fh, -fw * 0.5, -fh + 2, fw, fh);
+      ctx.drawImage(decorSheet, idx * fw, row * fh, fw, fh, -fw * 0.5, -fh + 2, fw, fh);
       ctx.restore();
       return;
     }

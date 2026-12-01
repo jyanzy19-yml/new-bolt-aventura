@@ -19,7 +19,7 @@ test('PhysicsWorld aplica Ceiling Corner Nudge (<= 6px) preservando impulso vert
   });
 
   // BOLT sobe raspando apenas 4px da quina esquerda da plataforma acima (x+w = 204)
-  const bolt = new BoltController(176, 326);
+  const bolt = new BoltController(170, 326);
   bolt.vx = 0;
   bolt.vy = -300;
   world.moveAndCollide(bolt, 1 / 60);
@@ -49,7 +49,7 @@ test('EncounterCoordinator limita rajadas simultâneas e aplica defasagem rítmi
 test('Tríplice Prisma e NEXO Pulso EMP interceptam projéteis inimigos interceptáveis no ar', () => {
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 460, w: 1200, h: 140 }] });
-  const bolt = new BoltController(100, 420);
+  const bolt = new BoltController(100, 412);
   bolt.facing = 1;
   const combat = new CombatSystem();
   const intercepts = [];

@@ -520,10 +520,8 @@
 .skin-sprite-large {
   width: 96px;
   height: 128px;
-  margin: 4px auto 10px;
-  background-image: url('../assets/sprites/bolt-sheet.png');
-  background-repeat: no-repeat;
-  background-size: 1920px 1152px;
+  margin: 4px auto 8px;
+  display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
@@ -1077,4 +1075,195 @@
   border: 1px solid rgba(0, 229, 255, 0.32);
   font-size: 0.7rem;
   color: #cbd5e1;
+}
+
+
+/* ==========================================================================
+   RC60 MAIN MENU OVERHAUL — FULLSCREEN BACKDROP + PNG LOGO & 8 NEON BUTTONS
+   ========================================================================== */
+@keyframes menuLogoFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 12px rgba(0, 229, 255, 0.28));
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(0, 229, 255, 0.56));
+  }
+}
+
+.main-menu-stage.main-menu-png-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding:
+    calc(6px + var(--safe-top))
+    calc(14px + var(--safe-right))
+    calc(12px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+  background: url('../assets/ui/menu-backdrop.png') center center / cover no-repeat;
+  overflow: hidden;
+}
+
+.main-menu-stage.main-menu-png-stage::after {
+  display: none;
+}
+
+.menu-logo-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 2;
+  padding-top: 2px;
+}
+
+.menu-hero-logo-img {
+  width: clamp(240px, 44vw, 440px);
+  max-height: 36vh;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, filter;
+  animation: menuLogoFloat 4.6s ease-in-out infinite;
+}
+
+.menu-columns-grid {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: clamp(4px, 1.5vh, 14px);
+  z-index: 3;
+  min-height: 0;
+}
+
+.menu-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1.1vh, 9px);
+}
+
+.menu-side-left {
+  align-items: flex-start;
+}
+
+.menu-side-right {
+  align-items: flex-end;
+}
+
+/* Base PNG Button */
+.menu-png-btn {
+  position: relative;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform, filter;
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.14s ease,
+    opacity 0.14s ease;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+.menu-png-left {
+  width: clamp(148px, 21vw, 224px);
+  aspect-ratio: 402 / 122;
+}
+
+.menu-png-right {
+  width: clamp(220px, 34vw, 356px);
+  aspect-ratio: 650 / 123;
+}
+
+.menu-btn-conquistas    { background-image: url('../assets/ui/menu/btn_conquistas.png'); }
+.menu-btn-historia      { background-image: url('../assets/ui/menu/btn_historia.png'); }
+.menu-btn-progresso     { background-image: url('../assets/ui/menu/btn_progresso.png'); }
+.menu-btn-configuracoes { background-image: url('../assets/ui/menu/btn_configuracoes.png'); }
+
+.menu-btn-continue      { background-image: url('../assets/ui/menu/btn_continue.png'); }
+.menu-btn-novo-jogo     { background-image: url('../assets/ui/menu/btn_novo_jogo.png'); }
+.menu-btn-skins         { background-image: url('../assets/ui/menu/btn_skins.png'); }
+.menu-btn-loja          { background-image: url('../assets/ui/menu/btn_loja.png'); }
+
+/* Dynamic Save Counters (X/42 and X%) tucked cleanly below titles */
+.menu-btn-counter {
+  position: absolute;
+  left: 36%;
+  right: 12%;
+  bottom: 13%;
+  text-align: center;
+  font-size: clamp(0.62rem, 1.35vh, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #7ee8ff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.65);
+  pointer-events: none;
+}
+
+/* Tactile Press & Hover Animations (GPU-accelerated) */
+.menu-png-btn:hover:not(:disabled) {
+  transform: scale(1.025);
+  filter: brightness(1.12) drop-shadow(0 5px 14px rgba(0, 229, 255, 0.45));
+}
+
+.menu-png-btn:active:not(:disabled),
+.menu-png-btn.is-pressed:not(:disabled) {
+  transform: scale(0.94);
+  filter: brightness(1.24) drop-shadow(0 0 16px rgba(0, 229, 255, 0.82));
+}
+
+.menu-btn-continue:active:not(:disabled),
+.menu-btn-continue.is-pressed:not(:disabled) {
+  filter: brightness(1.24) drop-shadow(0 0 18px rgba(255, 196, 36, 0.92));
+}
+
+.menu-btn-skins:active:not(:disabled),
+.menu-btn-skins.is-pressed:not(:disabled) {
+  filter: brightness(1.24) drop-shadow(0 0 18px rgba(217, 70, 239, 0.92));
+}
+
+.menu-btn-loja:active:not(:disabled),
+.menu-btn-loja.is-pressed:not(:disabled) {
+  filter: brightness(1.24) drop-shadow(0 0 18px rgba(34, 197, 94, 0.92));
+}
+
+.menu-png-btn:disabled,
+.menu-png-btn.is-disabled-look {
+  opacity: 0.48;
+  filter: saturate(0.45) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
+  cursor: not-allowed;
+}
+
+/* Compact phone landscape screens */
+@media (max-height: 410px) {
+  .menu-hero-logo-img {
+    width: clamp(200px, 38vw, 320px);
+    max-height: 32vh;
+  }
+  .menu-png-left {
+    width: clamp(132px, 19.5vw, 182px);
+  }
+  .menu-png-right {
+    width: clamp(195px, 31vw, 285px);
+  }
+  .menu-side-col {
+    gap: 4px;
+  }
 }

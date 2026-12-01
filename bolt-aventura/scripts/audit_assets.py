@@ -41,23 +41,44 @@ def iter_manifest_images(m):
         for it in lst:
             if it.get('type') == 'image':
                 yield it
+    for sid, it in (m.get('skins') or {}).items():
+        if it.get('type') == 'image':
+            yield it
 
 
 def frame_layout(item_id, size):
     """(colunas, linhas) dos sprites conhecidos; None se não for folha de quadros."""
     W, H = size
-    if item_id == 'bolt_sheet' and W == 1920 and H == 1152:
-        return 20, 9
-    if item_id.startswith('boss_') and W == 576 and H == 192:
-        return 3, 1
-    if item_id.startswith('enemies_extra_') and W == 768 and H == 288:
-        return 8, 3
-    if item_id.startswith('enemies_') and W == 768 and H == 480:
-        return 8, 5
+    if item_id.startswith('bolt_skin_') and W == 768 and H == 1408:
+        return 8, 11
+    if item_id.startswith('boss_') and W == 3072 and H == 192:
+        return 16, 1
+    if item_id.startswith('enemies_extra_') and W == 1536 and H == 288:
+        return 16, 3
+    if item_id.startswith('enemies_') and W == 1536 and H == 480:
+        return 16, 5
     if item_id == 'interactables_sheet' and W == 384 and H == 64:
         return 6, 1
     if item_id == 'world_decor_sheet' and W == 1120 and H == 48:
         return 28, 1
+    if item_id == 'interactables_anim' and W == 384 and H == 384:
+        return 6, 6
+    if item_id == 'entities_world_anim' and W == 1056 and H == 768:
+        return 11, 6
+    if item_id == 'world_decor_anim' and W == 1120 and H == 192:
+        return 28, 4
+    if item_id == 'world_props_anim' and W == 1344 and H == 320:
+        return 21, 4
+    if item_id == 'special_platforms' and W == 512 and H == 384:
+        return 8, 6
+    if item_id == 'hazards_and_doors' and W == 384 and H == 256:
+        return 6, 4
+    if item_id == 'weapons_and_projectiles' and W == 384 and H == 384:
+        return 6, 6
+    if item_id == 'ambient_npcs_and_fauna' and W == 384 and H == 384:
+        return 6, 6
+    if item_id == 'particles_and_vfx' and W == 384 and H == 256:
+        return 6, 4
     # Qualquer outra folha de sprite: audita a imagem inteira como um único quadro (rc46: world-props.png tinha 27% de
     # caixa preta opaca e passava despercebida por não ter layout conhecido).
     return 1, 1

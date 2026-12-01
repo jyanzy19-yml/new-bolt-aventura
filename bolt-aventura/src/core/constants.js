@@ -27,6 +27,7 @@ export const GAME_STATES = Object.freeze({
 export const ACTIONS = Object.freeze({
   LEFT: 'left',
   RIGHT: 'right',
+  DOWN: 'down',
   JUMP: 'jump',
   DASH: 'dash',
   SHOOT: 'shoot',

@@ -1,8 +1,5 @@
-const DIR_ACTIONS = new Set(['left', 'right']);
-
 export const DEFAULT_TOUCH_LAYOUT = Object.freeze({
-  left:     { xPct: 0.032, yPct: 0.77, scale: 1.0, label: 'Esquerda (◀)' },
-  right:    { xPct: 0.132, yPct: 0.77, scale: 1.0, label: 'Direita (▶)' },
+  joystick: { xPct: 0.025, yPct: 0.64, scale: 1.0, label: 'Analógico Virtual' },
   weapon:   { xPct: 0.725, yPct: 0.62, scale: 1.0, label: 'Trocar Arma (ARMA)' },
   nexo:     { xPct: 0.815, yPct: 0.62, scale: 1.0, label: 'Pulso NEXO (NEXO)' },
   interact: { xPct: 0.905, yPct: 0.62, scale: 1.0, label: 'Interagir (INT)' },
@@ -12,9 +9,12 @@ export const DEFAULT_TOUCH_LAYOUT = Object.freeze({
 });
 
 export class TouchControls {
-  constructor({ container, inputManager }) {
+  constructor({ container, inputManager, deadzone = 0.14, maxRadiusPx = 42 }) {
     this.container = container;
     this.input = inputManager;
+    this.deadzone = Math.max(0.05, Math.min(0.4, Number(deadzone) || 0.14));
+    this.maxRadiusPx = Math.max(24, Number(maxRadiusPx) || 42);
+
     this._pointerToAction = new Map();
     this._actionCounts = new Map();
     this._actionButtons = new Map();
@@ -22,6 +22,20 @@ export class TouchControls {
     this._attached = false;
     this._customLayout = null;
     this._baseScale = 1.0;
+
+    // Virtual Analog Joystick state (isolated pointerId so second finger cannot steal control)
+    this._joyZoneEl = null;
+    this._joyBaseEl = null;
+    this._joyKnobEl = null;
+    this._joyDirEl = null;
+    this._joyPointerId = null;
+    this._joyOriginX = 0;
+    this._joyOriginY = 0;
+    this._joyAxisX = 0;
+  }
+
+  get analogAxisX() {
+    return this._joyAxisX;
   }
 
   attach() {
@@ -32,60 +46,102 @@ export class TouchControls {
       this._actionButtons.set(action, btn);
     }
 
+    this._joyZoneEl = this.container.querySelector('#touch-joystick-zone') || null;
+    this._joyBaseEl = this.container.querySelector('#touch-joystick-base') || null;
+    this._joyKnobEl = this.container.querySelector('#touch-joystick-knob') || null;
+    this._joyDirEl = this.container.querySelector('#touch-joystick-dir') || null;
+
     this._bound.down = (e) => {
+      const pid = e.pointerId;
+
+      // 1. Virtual Analog Joystick (large touch area in bottom-left corner)
+      const joyZone = e.target.closest?.('#touch-joystick-zone');
+      if (joyZone) {
+        e.preventDefault();
+        // Do NOT allow a second finger to steal an already-active joystick
+        if (this._joyPointerId !== null && this._joyPointerId !== pid) return;
+        this._joyPointerId = pid;
+        try {
+          joyZone.setPointerCapture?.(pid);
+        } catch (_) {}
+
+        const rect = this._joyBaseEl?.getBoundingClientRect?.() || joyZone.getBoundingClientRect?.();
+        if (rect && rect.width > 0) {
+          this._joyOriginX = rect.left + rect.width * 0.5;
+          this._joyOriginY = rect.top + rect.height * 0.5;
+        } else {
+          this._joyOriginX = e.clientX || 0;
+          this._joyOriginY = e.clientY || 0;
+        }
+        this._joyZoneEl?.classList?.add('is-active');
+        this._updateJoystickFromCoords(e.clientX, e.clientY);
+        return;
+      }
+
+      // 2. Action buttons (Jump, Shoot, Dash, Weapon, NEXO, Interact — full multitouch)
       const btn = e.target.closest?.('[data-action]');
       if (!btn) return;
       e.preventDefault();
       const action = btn.getAttribute('data-action');
-      const pid = e.pointerId;
       if (this._pointerToAction.has(pid)) {
         this._releasePointer(pid);
       }
-      if (!DIR_ACTIONS.has(action)) {
-        try {
-          btn.setPointerCapture?.(pid);
-        } catch (_) {}
-      }
+      try {
+        btn.setPointerCapture?.(pid);
+      } catch (_) {}
       this._pointerToAction.set(pid, action);
       this._incrementAction(action);
     };
 
     this._bound.move = (e) => {
-      const currentAction = this._pointerToAction.get(e.pointerId);
-      if (!currentAction || !DIR_ACTIONS.has(currentAction)) return;
-      const hitEl = typeof document !== 'undefined' && document.elementFromPoint
-        ? document.elementFromPoint(e.clientX, e.clientY)
-        : null;
-      const targetBtn = hitEl?.closest?.('[data-action]');
-      const nextAction = targetBtn?.getAttribute('data-action');
-      if (nextAction && DIR_ACTIONS.has(nextAction) && nextAction !== currentAction) {
-        this._switchPointerAction(e.pointerId, nextAction);
+      if (this._joyPointerId !== null && e.pointerId === this._joyPointerId) {
+        e.preventDefault?.();
+        this._updateJoystickFromCoords(e.clientX, e.clientY);
       }
     };
 
     this._bound.up = (e) => {
+      if (this._joyPointerId !== null && e.pointerId === this._joyPointerId) {
+        e.preventDefault?.();
+        this._resetJoystick();
+        return;
+      }
       if (this._pointerToAction.has(e.pointerId)) {
-        e.preventDefault();
+        e.preventDefault?.();
         this._releasePointer(e.pointerId);
       }
     };
 
     this._bound.cancel = (e) => {
+      if (this._joyPointerId !== null && e.pointerId === this._joyPointerId) {
+        this._resetJoystick();
+        return;
+      }
       if (this._pointerToAction.has(e.pointerId)) {
         this._releasePointer(e.pointerId);
       }
     };
+
+    this._bound.blur = () => this.resetAll();
+    this._bound.visibility = () => {
+      if (typeof document !== 'undefined' && document.hidden) this.resetAll();
+    };
     this._bound.contextmenu = (e) => e.preventDefault();
 
     this.container.addEventListener('pointerdown', this._bound.down, { passive: false });
-    this.container.addEventListener('pointermove', this._bound.move, { passive: true });
+    this.container.addEventListener('pointermove', this._bound.move, { passive: false });
     this.container.addEventListener('pointerup', this._bound.up, { passive: false });
     this.container.addEventListener('pointercancel', this._bound.cancel);
     this.container.addEventListener('lostpointercapture', this._bound.cancel);
     this.container.addEventListener('contextmenu', this._bound.contextmenu);
     if (typeof window !== 'undefined') {
+      window.addEventListener('pointermove', this._bound.move, { passive: false });
       window.addEventListener('pointerup', this._bound.up);
       window.addEventListener('pointercancel', this._bound.cancel);
+      window.addEventListener('blur', this._bound.blur);
+    }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', this._bound.visibility);
     }
     this._attached = true;
     this._applyButtonLayout();
@@ -100,15 +156,78 @@ export class TouchControls {
     this.container.removeEventListener('lostpointercapture', this._bound.cancel);
     this.container.removeEventListener('contextmenu', this._bound.contextmenu);
     if (typeof window !== 'undefined') {
+      window.removeEventListener('pointermove', this._bound.move);
       window.removeEventListener('pointerup', this._bound.up);
       window.removeEventListener('pointercancel', this._bound.cancel);
+      window.removeEventListener('blur', this._bound.blur);
+    }
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this._bound.visibility);
     }
     this.resetAll();
     this._attached = false;
   }
 
-  applyVisualSettings({ scale = 1, opacity = 0.64, leftHanded = false, customLayout = null }) {
+  _updateJoystickFromCoords(clientX, clientY) {
+    const dx = (Number(clientX) || 0) - this._joyOriginX;
+    const dy = (Number(clientY) || 0) - this._joyOriginY;
+    const baseRect = this._joyBaseEl?.getBoundingClientRect?.();
+    const visualRadius = baseRect && baseRect.width > 40
+      ? Math.max(26, baseRect.width * 0.30)
+      : this.maxRadiusPx * Math.max(0.75, this._baseScale);
+    const radius = visualRadius;
+    const dist = Math.hypot(dx, dy);
+    const clampedDist = Math.min(radius, dist);
+    const angle = dist > 0.001 ? Math.atan2(dy, dx) : 0;
+    const kx = Math.cos(angle) * clampedDist;
+    const ky = Math.sin(angle) * clampedDist * 0.72;
+
+    const rawX = radius > 0 ? Math.max(-1, Math.min(1, dx / radius)) : 0;
+    let axisX = 0;
+    if (Math.abs(rawX) > this.deadzone) {
+      const norm = (Math.abs(rawX) - this.deadzone) / (1 - this.deadzone);
+      axisX = Math.sign(rawX) * Math.min(1, norm);
+    }
+    this._joyAxisX = axisX;
+    this.input?.setAnalogAxis?.('touch_joystick', axisX);
+    const rawY = radius > 0 ? Math.max(-1, Math.min(1, dy / radius)) : 0;
+    this.input?.setSourceAction?.('touch_joystick', 'down', rawY > 0.62);
+
+    if (this._joyKnobEl?.style) {
+      this._joyKnobEl.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
+    }
+    if (this._joyZoneEl?.classList) {
+      this._joyZoneEl.classList.toggle('dir-left', axisX < -0.05);
+      this._joyZoneEl.classList.toggle('dir-right', axisX > 0.05);
+      this._joyZoneEl.classList.toggle('dir-up', rawY < -0.45);
+      this._joyZoneEl.classList.toggle('dir-down', rawY > 0.45);
+    }
+    if (this._joyDirEl) {
+      this._joyDirEl.textContent = axisX < -0.05 ? '◀' : (axisX > 0.05 ? '▶' : '•');
+    }
+  }
+
+  _resetJoystick() {
+    this._joyPointerId = null;
+    this._joyAxisX = 0;
+    this.input?.setAnalogAxis?.('touch_joystick', 0);
+    this.input?.setSourceAction?.('touch_joystick', 'down', false);
+    if (this._joyKnobEl?.style) {
+      this._joyKnobEl.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+    if (this._joyZoneEl?.classList) {
+      this._joyZoneEl.classList.remove('is-active', 'dir-left', 'dir-right', 'dir-up', 'dir-down');
+    }
+    if (this._joyDirEl) {
+      this._joyDirEl.textContent = '•';
+    }
+  }
+
+  applyVisualSettings({ scale = 1, opacity = 0.64, leftHanded = false, customLayout = null, deadzone = null }) {
     this._baseScale = Number(scale) || 1;
+    if (deadzone !== null && Number.isFinite(Number(deadzone))) {
+      this.deadzone = Math.max(0.05, Math.min(0.4, Number(deadzone)));
+    }
     this._customLayout = customLayout && typeof customLayout === 'object' ? customLayout : null;
     if (!this.container) return;
     this.container.style.setProperty('--touch-scale', String(this._baseScale));
@@ -122,6 +241,9 @@ export class TouchControls {
     const activeSet = new Set(actions || []);
     for (const [action, btn] of this._actionButtons.entries()) {
       btn.classList.toggle('tutorial-highlight', activeSet.has(action));
+    }
+    if (this._joyZoneEl?.classList) {
+      this._joyZoneEl.classList.toggle('tutorial-highlight', activeSet.has('left') || activeSet.has('right'));
     }
   }
 
@@ -138,51 +260,51 @@ export class TouchControls {
         const indScale = Number(entry.scale) || 1.0;
         btn.style.position = 'fixed';
         btn.style.left = `${Math.max(1, Math.min(92, entry.xPct * 100)).toFixed(2)}%`;
-        btn.style.top = `${Math.max(10, Math.min(90, entry.yPct * 100)).toFixed(2)}%`;
-        btn.style.setProperty('--btn-custom-scale', String(indScale));
+        btn.style.top = `${Math.max(8, Math.min(88, entry.yPct * 100)).toFixed(2)}%`;
+        btn.style.right = 'auto';
+        btn.style.bottom = 'auto';
+        btn.style.transform = `scale(${(this._baseScale * indScale).toFixed(2)})`;
+        btn.style.transformOrigin = 'center center';
       } else {
         btn.style.position = '';
         btn.style.left = '';
         btn.style.top = '';
-        btn.style.removeProperty('--btn-custom-scale');
+        btn.style.right = '';
+        btn.style.bottom = '';
+        btn.style.transform = '';
+        btn.style.transformOrigin = '';
       }
     }
   }
 
   resetAll() {
-    for (const pid of [...this._pointerToAction.keys()]) {
-      this._releasePointer(pid);
+    this._resetJoystick();
+    for (const action of this._actionCounts.keys()) {
+      this.input.setSourceAction('touch', action, false);
+      const btn = this._actionButtons.get(action);
+      btn?.classList.remove('active');
     }
     this._pointerToAction.clear();
     this._actionCounts.clear();
-    for (const btn of this._actionButtons.values()) {
-      btn.classList.remove('is-pressed');
-    }
-  }
-
-  _switchPointerAction(pointerId, newAction) {
-    const oldAction = this._pointerToAction.get(pointerId);
-    if (!oldAction || oldAction === newAction) return;
-    this._pointerToAction.set(pointerId, newAction);
-    this._decrementAction(oldAction);
-    this._incrementAction(newAction);
   }
 
   _incrementAction(action) {
     const next = (this._actionCounts.get(action) || 0) + 1;
     this._actionCounts.set(action, next);
     if (next === 1) {
-      this._actionButtons.get(action)?.classList.add('is-pressed');
       this.input.setSourceAction('touch', action, true);
+      this._actionButtons.get(action)?.classList.add('active');
     }
   }
 
   _decrementAction(action) {
-    const next = Math.max(0, (this._actionCounts.get(action) || 1) - 1);
-    this._actionCounts.set(action, next);
+    const next = Math.max(0, (this._actionCounts.get(action) || 0) - 1);
     if (next === 0) {
-      this._actionButtons.get(action)?.classList.remove('is-pressed');
+      this._actionCounts.delete(action);
       this.input.setSourceAction('touch', action, false);
+      this._actionButtons.get(action)?.classList.remove('active');
+    } else {
+      this._actionCounts.set(action, next);
     }
   }
 

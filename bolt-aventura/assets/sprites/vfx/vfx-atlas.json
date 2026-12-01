@@ -1,0 +1,53 @@
+{
+  "image": "./assets/sprites/vfx/particles_and_vfx.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 6,
+  "rows": 4,
+  "clips": {
+    "hit_spark": {
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "explosion": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "dust_puff": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "pickup_sparkle": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { drawCelestialAndArchitectureLayers } from '../worlds/WorldEnvironments.js';
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from '../core/constants.js';
+import { drawTiledPlatformClip, drawSheetFrame } from './SpriteSheetRegistry.js';
 
 const _bgGradCache = new Map();
 const _skyGradCache = new Map();
@@ -297,8 +298,12 @@ function _drawWallJumpEdgeMarkers(ctx, s, theme) {
   ctx.restore();
 }
 
-export function drawSpecialPlatform(ctx, sp, time) {
+export function drawSpecialPlatform(ctx, sp, time, assets = null) {
+  const t = time || 0;
   if (sp.kind === 'crumbling') {
+    const col = sp.state === 'broken' ? 6 + (Math.floor(t * 4) % 2)
+      : (sp.state === 'shaking' ? 3 + (Math.floor(t * 18) % 3) : (Math.floor(t * 4) % 3));
+    if (drawTiledPlatformClip(ctx, assets, 2, col, sp.x, sp.y, sp.w, sp.h)) return;
     if (sp.state === 'broken') {
       ctx.save();
       ctx.strokeStyle = 'rgba(251, 191, 36, 0.32)';
@@ -320,6 +325,10 @@ export function drawSpecialPlatform(ctx, sp, time) {
     ctx.lineTo(sp.x + jitter + sp.w * 0.64, sp.y + sp.h);
     ctx.stroke();
   } else if (sp.kind === 'phasing') {
+    const col = sp.isSolid
+      ? (sp.telegraphing ? 4 + (Math.floor(t * 16) % 2) : (Math.floor(t * 6) % 4))
+      : (sp.telegraphing ? 4 + (Math.floor(t * 14) % 2) : 6 + (Math.floor(t * 4) % 2));
+    if (drawTiledPlatformClip(ctx, assets, 3, col, sp.x, sp.y, sp.w, sp.h)) return;
     ctx.save();
     if (sp.isSolid) {
       ctx.globalAlpha = sp.telegraphing ? (Math.floor(time * 18) % 2 ? 0.45 : 0.9) : 0.92;
@@ -336,18 +345,23 @@ export function drawSpecialPlatform(ctx, sp, time) {
     }
     ctx.restore();
   } else if (sp.kind === 'conveyor') {
+    const dir = (sp.surfaceSpeed || 120) >= 0 ? 1 : -1;
+    const raw = Math.floor(t * 14) % 8;
+    const col = dir >= 0 ? raw : (7 - raw);
+    if (drawTiledPlatformClip(ctx, assets, 4, col, sp.x, sp.y, sp.w, sp.h)) return;
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(sp.x, sp.y, sp.w, sp.h);
     ctx.strokeStyle = '#00e5ff';
     ctx.lineWidth = 2;
     ctx.strokeRect(sp.x + 1, sp.y + 1, sp.w - 2, sp.h - 2);
-    const dir = (sp.surfaceSpeed || 120) >= 0 ? 1 : -1;
     const shift = ((time * 50 * dir) % 20 + 20) % 20;
     ctx.fillStyle = '#ffca28';
     for (let cx = sp.x + shift; cx < sp.x + sp.w - 6; cx += 20) {
       ctx.fillRect(cx, sp.y + 4, 8, sp.h - 8);
     }
   } else if (sp.kind === 'ice') {
+    const col = Math.floor(t * 5) % 4;
+    if (drawTiledPlatformClip(ctx, assets, 5, col, sp.x, sp.y, sp.w, sp.h)) return;
     ctx.fillStyle = '#bae6fd';
     ctx.fillRect(sp.x, sp.y, sp.w, sp.h);
     ctx.fillStyle = '#ffffff';
@@ -356,6 +370,8 @@ export function drawSpecialPlatform(ctx, sp, time) {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(sp.x + 1, sp.y + 1, sp.w - 2, sp.h - 2);
   } else if (sp.kind === 'bounce') {
+    const col = 4 + Math.min(3, Math.floor((sp.bounceAnim || 0) * 3.9));
+    if (drawTiledPlatformClip(ctx, assets, 5, col, sp.x, sp.y, sp.w, sp.h)) return;
     const lift = sp.bounceAnim * 6;
     ctx.fillStyle = '#7c2d12';
     ctx.fillRect(sp.x + 4, sp.y + 6, sp.w - 8, sp.h - 6);
@@ -367,8 +383,10 @@ export function drawSpecialPlatform(ctx, sp, time) {
   }
 }
 
-export function drawLockedDoor(ctx, door) {
+export function drawLockedDoor(ctx, door, assets = null, time = 0) {
   if (door.unlocked) return;
+  const col = Math.floor((time || 0) * 6) % 6;
+  if (drawSheetFrame(ctx, assets, 'hazards_and_doors', col, 2, door.x - 4, door.y - 2, door.w + 8, door.h + 4)) return;
   ctx.fillStyle = '#334155';
   ctx.fillRect(door.x, door.y, door.w, door.h);
   ctx.strokeStyle = '#fbbf24';

@@ -1,0 +1,75 @@
+{
+  "image": "./assets/sprites/npcs/ambient_npcs_and_fauna.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 6,
+  "rows": 6,
+  "clips": {
+    "citizen_hat": {
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "citizen_crown": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "puzzle_terminal": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "hidden_story_relic": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "fauna_ground": {
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "fauna_flying": {
+      "row": 5,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

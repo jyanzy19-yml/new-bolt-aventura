@@ -1,5 +1,103 @@
 # Changelog — BOLT · AVENTURA
 
+## [1.0.0-rc60] — 2026-12-01 (Novo Menu Principal Fullscreen com Logo Flutuante e 8 Botões PNG Neon)
+### Atualizado & Implementado
+- **Fundo do Menu Principal (`assets/ui/menu-backdrop.png`, `960×540`):** substituído pelo cenário limpo com BOLT (`106589_2.png`), configurado em preenchimento `cover` centralizado para telas Android `16:9` e `20:9` sem bordas e deixando o personagem 100% visível.
+- **9 Assets PNG Individuais do Menu (`assets/ui/menu/`):** extraídos de `106590_2.png` com transparência RGBA limpa (`menu_logo.png` + `btn_conquistas.png`, `btn_historia.png`, `btn_progresso.png`, `btn_configuracoes.png`, `btn_continue.png`, `btn_novo_jogo.png`, `btn_skins.png`, `btn_loja.png`), registrados em `assets/manifest.json` e `AssetLoader.FALLBACK_MANIFEST`.
+- **Animações e Funcionalidade Real (`src/ui/UIManager.js`, `styles/menus.css`):** animação contínua suave no logo (`@keyframes menuLogoFloat` `4.6s ease-in-out infinite`, subindo `-7px` e descendo devagar com respiração no brilho), feedback tátil de toque (`scale(0.94)` + brilho neon na cor de cada botão) e contadores dinâmicos (`X/42` e `X%`) sincronizados com o save.
+- **Preservação Integral:** todas as sprites de gameplay, cenários, fases, HUD e controles de toque da `rc59` permanecem 100% intactos.
+
+## [1.0.0-rc59] — 2026-12-01 (Novo HUD Clean, Analógico Circular Funcional, 6 Botões PNG e Câmera Fullscreen Sem Bordas)
+### Atualizado & Implementado
+- **Novo HUD Superior Esquerdo (`index.html`, `styles/layout.css`, `src/ui/HudController.js`):** reorganizado em 3 linhas tecnológicas translúcidas com borda fina ciano (`BOLT + barra + 100/100`; `DASH + NEXO: EMP + ◆ 0/7`; `◈ diamantes + ★ estrelas`), removendo visualmente `1·PIST`, `2·TRIP`, `3·LASER` e `TIRO: MANUAL` sem perder nenhuma funcionalidade de troca de arma ou disparo.
+- **8 Assets PNG Individuais de Controle Extraídos da Referência (`assets/ui/controls/`):** `joy_base.png`, `joy_knob.png`, `btn_arma.png`, `btn_nexo.png`, `btn_int.png`, `btn_dash.png`, `btn_tiro.png` e `btn_pulo.png` (canal alfa transparente limpo, otimizados totalizando `160 KB`), registrados em `assets/manifest.json` e `AssetLoader.FALLBACK_MANIFEST`.
+- **Analógico Virtual Circular & 6 Botões Multitoque (`styles/controls.css`, `src/input/TouchControls.js`):** base circular metálica + núcleo central móvel com retorno elástico ao centro, resposta imediata esquerda/direita/baixo e multitoque isolado por `pointerId` simultâneo com `ARMA`, `NEXO`, `INT`, `DASH`, `TIRO TOQUE` e `PULO`.
+- **Câmera com Aproximação Moderada & Tela Cheia Sem Bordas (`src/core/Camera2D.js`, `src/rendering/CanvasRenderer.js`, `src/app/Game.js`):** corrigido o reset indevido de `zoom` em `Camera2D`, adicionado zoom moderado adaptativo (`1.14x` em `16:9` compensado em `20:9`), enquadramento ligeiramente elevado (`0.54`) e preenchimento total do canvas (`cover` proporcional sem faixas pretas laterais).
+- **Preservação Integral:** nenhuma sprite de personagem, inimigo, chefe, cenário ou geometria de fase foi alterada.
+
+## [1.0.0-rc58] — 2026-12-01 (Correção Crítica safeY, PNGs Otimizados < 30 MB, Melhorias Estilo Apple Knight 2 e 35 Fases Verticais/Horizontais Únicas)
+### Corrigido
+- **Correção Crítica `ReferenceError: safeY is not defined` (`src/gameplay/player/BoltController.js`):** corrigido `this.animator.reset(x, y, 1)` no `constructor` e `this.prevY = safeY` em `spawnAt`.
+- **Sincronização Global da Hitbox `34×48`:** `CheckpointSystem.js` atualizado para ancorar respawn pelos pés (`found.y + found.h - height`) e **15 suítes de teste** ajustadas (incluindo remoção da asserção obsoleta de `scarfNodes`).
+
+### Otimizado & Adicionado
+- **Otimização dos 75 PNGs (`28,80 MB` → `19,25 MB`, `-33,1%`):** compressão de paleta e limpeza de canal alfa preservando dimensões exatas e `0` erros/avisos no auditor, mantendo o `.zip` completo abaixo de `30 MB`.
+- **Novas Mecânicas & IA Inspiradas em *Apple Knight 2*:**
+  - **Queda Sísmica (*Ground Slam*):** puxar analógico para baixo + `DASH` no ar gera onda de choque em área que quebra caixas, perfura escudos e lança inimigos (`ACTIONS.DOWN`, `TouchControls.js`, `BoltController.js`, `DestructibleAndChestSystem.js`).
+  - **Sistema de Combo (`src/gameplay/combat/ComboSystem.js`):** multiplicador de `x1` a `x3` em eliminações encadeadas + cura de `+20 HP` ao abater elites.
+  - **IA em Esquadrão & Salto Tático (`EnemyBase.js`):** inimigos em alerta avisam aliados próximos (`notifySquadAlert`) e unidades agressivas/elite saltam desníveis durante a perseguição.
+  - **NPCs com Bênçãos & Pátio de Tutorial Enriquecido (`NpcCatalog.js`, `EcosystemSystem.js`, `Game.js`, `tutorial.js`):** NPCs concedem cura, escudo ou cristais na primeira conversa; tutorial ganha **Instrutor Orion** e rotas verticais extras.
+- **35 Fases Reconstruídas (`world1.js`..`world7.js`, `H = 920`):** 5 arquétipos distintos por mundo com torres verticais escaláveis, catacumbas de rota dupla, pontes móveis/especiais e finais variados — **35/35 aberturas únicas** e **100% dos saltos validados na física real sem softlock**.
+
+## [1.0.0-rc57] — 2026-12-01 (Skin Dark Fantasy Atualizada: Cavaleiro Gótico do Vitral Lunar)
+### Atualizado
+- **Skin 04 — Guardião do Vitral Lunar (`assets/sprites/skins/skin_w4_dark.png`, `768×1408` RGBA, `8×11` · `60` quadros):** substituída pela nova versão em silhueta de cavaleiro gótico medieval (elmo anguloso, penacho carmesim, placas prateado-aço, detalhes ametista/ouro/rubi e núcleo vitral, sem capa), alinhada com recorte limpo por vales de transparência e paleta sincronizada em `Cosmetics.js`.
+
+## [1.0.0-rc56] — 2026-12-01 (Skins Multi-Frame 8×11 Atualizadas: Guardião do Vitral Lunar e Unidade Infinita)
+### Atualizado
+- **Skin 04 — Guardião do Vitral Lunar (`assets/sprites/skins/skin_w4_dark.png`, `768×1408` RGBA, `8×11` · `60` quadros):** substituída pela nova versão heroica em estilo vitral gótico Dark Fantasy (sem capa), com recorte limpo sem corte de bordas, alinhamento de pés em `y=120` e paleta atualizada em `Cosmetics.js` (`#d8def0` / `#a855f7` / `#00e5ff` / `#fbbf24`).
+- **Skin 09 — Unidade Infinita (`assets/sprites/skins/skin_legendary_eternity.png`, `768×1408` RGBA, `8×11` · `60` quadros):** substituída pela nova versão cibernética de cabelo prateado e traje tático escuro com aura violeta/ciano (sem capa), alinhada ao padrão de `bolt-skins-atlas.json` e atualizada em `Cosmetics.js`.
+- **Testes (`tests/unit/rc56SkinsDarkAndEternity.test.js`):** validação de metadados, paleta de efeitos e integridade das duas spritesheets.
+
+## [1.0.0-rc55] — 2026-12-01 (Mundo 04 Dark Fantasy 100% Finalizado em Pixel Art 32-bit)
+### Adicionado & Atualizado
+- **Inimigos W4 Completos (`assets/sprites/enemies_w4.png` `1536×480` 16×5 e `assets/sprites/enemies_extra_w4.png` `1536×288` 16×3):** integradas as 8 novas criaturas de Dark Fantasy (`w4_gloom_hound`, `w4_wraith_lantern`, `w4_thorn_knight`, `w4_gargoyle_diver`, `w4_hex_weaver`, `w4_stone_mimic`, `w4_eclipse_herald`, `w4_firefly_stag`) com todos os quadros originais preservados e preenchimento fluido dos quadros faltantes (`decel`, `fall`, `land`, `hurt`).
+- **7 Props Arquitetônicos Góticos em `world4.js` (`world-props.png` `1344×80` e `world_props_anim.png` `1344×320`):** adicionados `W4_statue`, `W4_banner`, `W4_tree`, `W4_gate` e `W4_crystals` a partir da folha `106131.png` e distribuídos pelas 6 fases de Dark Fantasy.
+- **Cenário & UI W4 Limpos:** removidas as sobreposições procedurais (`umbral_eclipse` e `gothic_spires`) sobre o novo `bg_w4.png` em `WorldEnvironments.js` e atualizado o card do Mundo 04 em `assets/ui/world-select-cards.png`.
+
+## [1.0.0-rc54] — 2026-12-01 (Spritesheets Integradas, Animações Fluidas, BOLT Ampliado sem Capa e Efeitos por Código)
+### Atualizado & Evoluído
+- **Integração Total das 8 Spritesheets Geradas (`RGBA` 32-bit limpo):** `interactables_anim.png` (`384×384`), `entities_world_anim.png` (`1056×768` com remoção de fundo preto), `special_platforms.png` (`512×384` com suavização de propulsores e compressão física na mola `bounce`), `hazards_and_doors.png` (`384×256`), `weapons_and_projectiles.png` (`384×384` com recuo horizontal nas armas), `ambient_npcs_and_fauna.png` (`384×384`), `particles_and_vfx.png` (`384×256` com conversão de transparência alfa) e `boss_w4.png` (`3072×192`, `16` quadros).
+- **BOLT Ampliado & Sem Capa (`BalanceConfig.js`, `BoltController.js`, `BoltAnimator.js`, `CharacterArt.js`, `LevelReach.js`):** hitbox ampliada para `34×48` px (com ajuste automático de `spawnAt` sobre o piso), sprite renderizado em `62×76` px (proporcionalmente maior que a hitbox) e remoção completa da capa/cachecol tanto no código (`scarfNodes`) quanto em `bolt_original.png`.
+- **Efeitos Visuais por Código:** pós-imagens espectrais com o sprite real no Dash, sombra de contato no solo, jatos de plasma nas botas, faíscas de atrito no Wall Slide, onda de impacto na aterrissagem, halos em checkpoints/portais e rastros luminosos nos projéteis.
+
+## [1.0.0-rc53] — 2026-12-01 (Objetos Multi-Frame & Conversão Total dos Visuais de Código para Spritesheets PNG Editáveis)
+### Adicionado & Evoluído
+- **6 Novas Pastas Dedicadas em `assets/sprites/` + 9 Spritesheets Multi-Frame PNG (`422` novos quadros RGBA editáveis) + 9 Atlas JSON:**
+  - `assets/sprites/objects/`: `interactables_anim.png` (`384×384`, `36` quadros), `entities_world_anim.png` (`1056×768`, `66` quadros), `world_decor_anim.png` (`1120×192`, `112` quadros) e `world_props_anim.png` (`1024×320`, `64` quadros).
+  - `assets/sprites/platforms/`: `special_platforms.png` (`512×384`, `48` quadros para `one_way`, `moving`, `crumbling`, `phasing`, `conveyor`, `ice` e `bounce`).
+  - `assets/sprites/hazards/`: `hazards_and_doors.png` (`384×256`, `24` quadros para `spikes`, `pulse_laser`, `locked_door` e `energy_gate`).
+  - `assets/sprites/weapons/`: `weapons_and_projectiles.png` (`384×384`, `36` quadros para armas empunhadas com recuo, projéteis, muzzle flash, escudo de sobrecarga e onda NEXO).
+  - `assets/sprites/npcs/`: `ambient_npcs_and_fauna.png` (`384×384`, `36` quadros para cidadãos, terminais de puzzle, relíquias de histórias escondidas e fauna terrestre/voadora).
+  - `assets/sprites/vfx/`: `particles_and_vfx.png` (`384×256`, `24` quadros para faíscas, explosões, poeira de salto/pouso e brilho de coleta).
+- **Novo `src/rendering/SpriteSheetRegistry.js`:** hub modular de renderização multi-frame integrado em `CanvasRenderer.js`, `WorldArt.js`, `WorldEnvironments.js`, `CharacterArt.js`, `ParticleSystem.js`, `DestructibleAndChestSystem.js`, `EcosystemSystem.js` e `SynergySystem.js`.
+
+## [1.0.0-rc52] — 2026-12-01 (Animações Multi-Frame para Todos os 8 Chefes — 16 Estados & 128 Quadros)
+### Adicionado & Evoluído
+- **Novo `src/animation/BossAnimator.js` + `assets/sprites/bosses-atlas.json` + `AnimationCatalog.js`:** controlador multi-frame dos chefes com **16 estados animados** (`intro`, `idle`, `reposition`, `dash`, `jump`, `fall`, `land`, `telegraph`, `attack`, `signature_cast`, `phase_shift`, `vulnerable`, `vulnerable_recover`, `hurt`, `defeated`, `victory_pose`), squash/stretch elástico, detecção de salto/aterrissagem na arena e explosão visual na transição de Fase 2 e Fase 3.
+- **8 Spritesheets de Chefes Expandidas para 16 Colunas (`boss_w1..7.png` e `boss_final.png`, `3072×192` RGBA — `128` quadros totais):** `idle0`, `idle1`, `intro`, `move0`, `move1`, `dash`, `jump`, `fall`, `land`, `telegraph0`, `telegraph1`, `attack0`, `attack1`, `phase_shift`, `vulnerable0`, `vulnerable1`, integradas em `BossSystem.js`, `CharacterArt.js`, `assets/manifest.json`, `AssetLoader.js` e `scripts/audit_assets.py`.
+- **Testes (`tests/unit/rc52BossMultiFrameAnim.test.js`):** cobertura completa dos 16 estados de `BossAnimator`, transições de fase/dano/salto/dash e renderização 16 colunas em `CharacterArt.js`.
+
+## [1.0.0-rc51] — 2026-12-01 (Cenário Completo do Mundo 04 Dark Fantasy Atualizado em Pixel Art 32-bit)
+### Atualizado
+- **Parallax W4 (`assets/backgrounds/bg_w4.png` `960×360` RGB e `assets/backgrounds/mid_w4.png` `960×240` RGBA):** integradas as novas artes pixel art 32-bit de Dark Fantasy com costura horizontal contínua (0 avisos no `audit_assets.py`).
+- **Tiles, Decorações e Props W4 (`world-tiles.png`, `world-decor-sheet.png`, `world-props.png`):** recortados e integrados os blocos góticos de piso/preenchimento/plataforma de `W4`, as 4 decorações de chão (`glow_mushroom`, `twisted_root`, `rune_stone`, `thorn_bush`) e os props arquitetônicos (`W4_arch`, `W4_brazier`).
+
+## [1.0.0-rc50] — 2026-12-01 (Animações Multi-Frame para Todas as 56 Famílias de Inimigos com Paridade a BOLT)
+### Adicionado & Evoluído
+- **Novo `src/animation/EnemyAnimator.js` + `AnimationCatalog.js`:** controlador multi-frame espelhando o motor de BOLT (`idle`, `decel`, `accel`, `run`, `run_shoot` sincronizado via `locomotionPhase`, `jump_rise`, `jump_apex`, `double_jump`, `fall`, `long_fall`, `land`, `air_control`, `dash`, `wall_slide`, `wall_jump`) integrado aos estados de IA/combate (`alert`, `telegraph`, `attack`, `defend`, `hurt`, `defeat`).
+- **14 Spritesheets de Inimigos Expandidas para 16 Colunas (`enemies_w1..7.png` `1536×480` e `enemies_extra_w1..7.png` `1536×288` — `896` quadros no total):** `idle0`, `idle1`, `decel`, `run0..3`, `run_shoot0..1`, `jump`, `fall`, `land`, `dash`, `telegraph`, `attack`, `hurt`, integradas em `EnemyBase.js`, `CharacterArt.js`, `assets/manifest.json` e `scripts/audit_assets.py`.
+- **Testes (`tests/unit/rc50EnemyMultiFrameAnim.test.js`):** cobertura completa dos 21 estados de `EnemyAnimator`, sincronização `run` ↔ `run_shoot` e renderização 16 colunas em `CharacterArt.js`.
+
+## [1.0.0-rc49] — 2026-11-30 (Sistema de Animação Multi-Frame e 9 Spritesheets Individuais por Skin com Carregamento Sob Demanda)
+### Adicionado & Evoluído
+- **9 Spritesheets Individuais por Skin (`assets/sprites/skins/*.png`, `768×1408` RGBA, grade `8×11` de `96×128 px`) + Atlas Compartilhado (`assets/sprites/bolt-skins-atlas.json`):** substituída a folha monolítica antiga (`bolt-sheet.png` / `bolt-atlas.json`) por 9 arquivos independentes (`bolt_original.png`, `skin_w1_cybercore.png`, `skin_w2_egito.png`, `skin_w3_segredos.png`, `skin_w4_dark.png`, `skin_w5_medieval.png`, `skin_w6_vaporwave.png`, `skin_w7_natal.png` e `skin_legendary_eternity.png`), cada um contendo **62 quadros dedicados** distribuídos pelos **10 movimentos obrigatórios** (`idle`+`decel` 6q, `run` 8q, `run_shoot` 8q, `jump` 5q, `double_jump` 6q, `fall` 4q, `land` 4q, `air_control` 4q, `dash` 5q, `wall_slide`+`wall_jump` 6q) e linha auxiliar (`shoot_idle`, `hurt`, `victory` 6q).
+- **Motor de Animação Multi-Frame (`AnimationCatalog.js`, `BoltAnimator.js`, `CharacterArt.js`):** definição declarativa de clipes com `fps`, modo (`loop`, `once`, `hold_last`), pivô fixo nos pés (`0.5, 0.94`) e prioridades; suporte dinâmico a `air_control` (avanço e inversão no ar); sincronização de fase das pernas (`locomotionPhase`) entre `run`, `accel` e `run_shoot` sem resetar o passo; arredondamento de `bobY` eliminando jitter de subpixel.
+- **Carregamento Sob Demanda para Android 4 GB RAM (`AssetLoader.js`, `Game.js`, `SessionCoordinator.js`):** adicionados `loadSkinSpritesheet(skinId)`, `getSkinSpritesheet()` e `releaseUnusedSkins()`, mantendo na RAM apenas a spritesheet da skin equipada no slot ativo (~4,3 MB vs ~8,8 MB da folha monolítica) e descarregando a anterior ao trocar de skin.
+- **Galeria de Skins Animada em Tempo Real (`UIManager.js`, `SlotAndShopScreens.js`, `styles/layout.css`, `styles/menus.css`):** `<canvas id="skin-preview-canvas">` reproduzindo ao vivo todos os 10 movimentos + Vitória a partir da spritesheet individual da skin inspecionada, com encerramento limpo do loop `RAF` ao sair da tela.
+- **Auditoria & Testes (`scripts/audit_assets.py`, `scripts/validate_project.py`, `tests/unit/rc48BoltMultiFrameSkins.test.js`, `tests/unit/rc46FluidSpritesheets.test.js`):** validação quadro a quadro (`8×11`) de todas as 9 spritesheets individuais e nova suíte cobrindo todos os 10 movimentos, sincronização `run_shoot`, `air_control` e evicção de RAM por skin.
+
+## [1.0.0-rc47] — 2026-11-30 (Nova Tela Profissional de Seleção de Mundos: Composição Espacial 16:9, 7 Cartões Horizontais, NEXO Animado 4×4 e Interatividade Completa)
+### Adicionado & Integrado
+- **Recursos Visuais Extraídos da Referência Oficial (`assets/ui/world-select-bg.png` `1280×720`, `assets/ui/world-select-cards.png` `1344×208`, `assets/sprites/nexo-sheet.png` `512×512`):** cenário espacial futurista com planeta azul e estação orbital, faixa de ilustrações individuais dos 7 universos e spritesheet 4×4 de NEXO atualizada, registrados em `assets/manifest.json` e `AssetLoader.FALLBACK_MANIFEST` (paridade `19/19`).
+- **Nova Tela de Seleção de Mundos (`src/ui/WorldSelectScreen.js`, `styles/world-select.css`, `index.html`, `src/ui/UIManager.js`, `src/app/Game.js`):**
+  - Cabeçalho `BOLT · AVENTURA / SELEÇÃO DE MUNDOS / SETE UNIVERSOS. SETE FRAGMENTOS. UMA ÚLTIMA ESPERANÇA.` com atalhos compactos do Hub (Expedições, Equipamentos/NEXO, Enciclopédia, Skins, Falar com NEXO e Núcleo da Eternidade quando desbloqueado).
+  - **NEXO animado em tempo real** sobre anel holográfico duplo com levitação contínua, inclinação lateral, respiração de escala, piscadas naturais, propulsor luminoso e reações faciais/falas ao selecionar cada universo (pausando automaticamente o loop `RAF` em segundo plano e limpando listeners ao desmontar).
+  - **Fileira horizontal única dos 7 cartões** (`01. CYBERCORE`, `02. EGITO FUTURISTA`, `03. SPEAKEASY`, `04. DARK FANTASY`, `05. MEDIEVAL`, `06. VAPORWAVE LAS VEGAS`, `07. NATAL + NOVA YORK`) com emblemas SVG exclusivos, bordas neon individuais, seta de seleção animada, entrada escalonada, reflexo no piso metálico e total respeito ao desbloqueio de `CampaignProgress`.
+  - Painel inferior metálico atualizando número, nome, miniatura de prévia, fragmento oficial e progresso (`X/6`), com botões **`« ENTRAR »`** (com animação/transição para as 6 fases reais do mundo) e **`← VOLTAR`** (retorno limpo ao Menu Principal).
+  - Navegação fluida por toque, mouse e teclado (`←`/`→`, `A`/`D`, `Enter`/`Espaço`, `Esc`/`Backspace`) + SFX integrados às configurações de áudio.
+- **Testes (`tests/unit/rc47WorldSelectScreen.test.js`):** cobertura unitária para os 7 mundos, seleção, navegação por teclado, bloqueio de mundos fechados, desmontagem limpa e paridade de assets.
+
 ## [1.0.0-rc46] — 2026-11-30 (Spritesheets Expandidas & Animações Fluidas: BOLT 20 Quadros × 9 Skins + 56 Inimigos em 8 Quadros)
 ### Expandido & Integrado
 - **Spritesheet de BOLT (`assets/sprites/bolt-sheet.png` `1920×1152` RGBA + `bolt-atlas.json`):** preservados 100% dos 11 quadros originais (`0..10`) e adicionados **9 novos quadros por skin (`11..19`, total 20 quadros × 9 skins = 180 quadros)**: `idle2`, `run2`, `run3`, `run4`, `run5` (ciclo fluido de corrida de 6 quadros), `decel`, `land`, `wall_slide` (com faíscas de parede) e `wall_jump` (com impulso diagonal e propulsor). Atualizados `styles/layout.css`, `styles/menus.css` e `UIManager.js` (`SKIN_POSES` com poses reais de `Wall Slide` e `Wall Jump`).

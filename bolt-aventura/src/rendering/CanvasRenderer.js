@@ -2,6 +2,7 @@ import { LOGICAL_WIDTH, LOGICAL_HEIGHT, DEFAULT_MAX_DPR } from '../core/constant
 import { drawBoltCharacter, drawEnemyCharacter, drawBossCharacter, drawNexoCompanion } from './CharacterArt.js';
 import { traceRoundedRect } from './CanvasPrimitives.js';
 import { drawWorldParallaxAndAtmosphere, drawTexturedSolid, drawSpecialPlatform, drawLockedDoor, drawForegroundVignette, drawForegroundDepthLayer } from './WorldArt.js';
+import { drawSheetFrame, drawTiledPlatformClip } from './SpriteSheetRegistry.js';
 
 export class CanvasRenderer {
   constructor(canvas) {
@@ -9,6 +10,8 @@ export class CanvasRenderer {
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.maxDpr = DEFAULT_MAX_DPR;
     this.drawCalls = 0;
+    this.viewportAspect = LOGICAL_WIDTH / LOGICAL_HEIGHT;
+    this._viewTransform = null;
     this._nexoBubbleCache = { key: '', lines: [], bw: 0, bh: 0, headerH: 0 };
     this.ctx.imageSmoothingEnabled = false;
     this.resize();
@@ -22,33 +25,46 @@ export class CanvasRenderer {
   resize() {
     if (!this.canvas || typeof window === 'undefined') return;
     const parent = this.canvas.parentElement;
-    const availW = parent ? parent.clientWidth : window.innerWidth;
-    const availH = parent ? parent.clientHeight : window.innerHeight;
-    const targetAspect = LOGICAL_WIDTH / LOGICAL_HEIGHT;
-    let cssW = availW;
-    let cssH = availW / targetAspect;
-    if (cssH > availH) {
-      cssH = availH;
-      cssW = availH * targetAspect;
-    }
+    const availW = Math.max(1, (parent && parent.clientWidth) || window.innerWidth || LOGICAL_WIDTH);
+    const availH = Math.max(1, (parent && parent.clientHeight) || window.innerHeight || LOGICAL_HEIGHT);
 
+    // Preenchimento 100% da tela sem bordas pretas (cover proporcional preservando pixel art nítida)
     const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
-    const backingW = Math.round(LOGICAL_WIDTH * dpr);
-    const backingH = Math.round(LOGICAL_HEIGHT * dpr);
+    const backingW = Math.max(1, Math.round(availW * dpr));
+    const backingH = Math.max(1, Math.round(availH * dpr));
+    const coverScale = Math.max(availW / LOGICAL_WIDTH, availH / LOGICAL_HEIGHT);
+    const offsetX = (availW - LOGICAL_WIDTH * coverScale) * 0.5;
+    const offsetY = (availH - LOGICAL_HEIGHT * coverScale) * 0.5;
 
-    this.canvas.style.width = `${Math.floor(cssW)}px`;
-    this.canvas.style.height = `${Math.floor(cssH)}px`;
+    this.viewportAspect = availW / availH;
+    this._viewTransform = {
+      scale: coverScale * dpr,
+      offsetX: Math.round(offsetX * dpr),
+      offsetY: Math.round(offsetY * dpr)
+    };
+
+    this.canvas.style.width = `${Math.ceil(availW)}px`;
+    this.canvas.style.height = `${Math.ceil(availH)}px`;
     if (this.canvas.width !== backingW || this.canvas.height !== backingH) {
       this.canvas.width = backingW;
       this.canvas.height = backingH;
     }
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.ctx.setTransform(
+      this._viewTransform.scale, 0, 0, this._viewTransform.scale,
+      this._viewTransform.offsetX, this._viewTransform.offsetY
+    );
     this.ctx.imageSmoothingEnabled = false;
   }
 
   renderWorld(scene) {
     const ctx = this.ctx;
     if (!ctx) return;
+    if (this._viewTransform) {
+      ctx.setTransform(
+        this._viewTransform.scale, 0, 0, this._viewTransform.scale,
+        this._viewTransform.offsetX, this._viewTransform.offsetY
+      );
+    }
     this.drawCalls = 0;
     this._nexoBubbleCache = { key: '', lines: [], bw: 0, bh: 0, headerH: 0 };
     ctx.imageSmoothingEnabled = false;
@@ -77,10 +93,12 @@ export class CanvasRenderer {
     }
     ctx.translate(-Math.round(camera.x + camera.shakeOffsetX), -Math.round(camera.y + camera.shakeOffsetY));
 
-    // 2. Grounded Environmental Props (rendered behind gameplay entities for crisp readability)
-    const propSheet = assets?.get?.('world_props');
+    // 2. Grounded Environmental Props (4-frame animated PNG sheet with static fallback)
+    const propAnim = assets?.get?.('world_props_anim');
+    const propSheet = propAnim || assets?.get?.('world_props');
     const propAtlas = assets?.get?.('world_props_atlas');
     if (propSheet && propAtlas && props.length) {
+      const propRow = propAnim ? (Math.floor((time || 0) * 4) % 4) : 0;
       for (let i = 0; i < props.length; i++) {
         const pr = props[i];
         if (!camera.isVisible(pr.x, pr.y, propAtlas.frameWidth, propAtlas.frameHeight)) continue;
@@ -88,7 +106,7 @@ export class CanvasRenderer {
         if (idx >= 0) {
           ctx.drawImage(
             propSheet,
-            idx * propAtlas.frameWidth, 0, propAtlas.frameWidth, propAtlas.frameHeight,
+            idx * propAtlas.frameWidth, propRow * propAtlas.frameHeight, propAtlas.frameWidth, propAtlas.frameHeight,
             pr.x, pr.y, propAtlas.frameWidth, propAtlas.frameHeight
           );
           this.drawCalls++;
@@ -109,65 +127,74 @@ export class CanvasRenderer {
       this.drawCalls += 3;
     }
 
-    // 4. One-way platforms
+    // 4. One-way platforms (PNG multi-frame sprite with fallback)
+    const owCol = Math.floor((time || 0) * 8) % 8;
     for (const p of physics.oneWayPlatforms) {
       if (!camera.isVisible(p.x, p.y, p.w, p.h)) continue;
-      ctx.fillStyle = theme.accent;
-      ctx.fillRect(p.x, p.y, p.w, 6);
-      ctx.fillStyle = theme.platformDark;
-      ctx.fillRect(p.x + 2, p.y + 6, p.w - 4, Math.max(4, p.h - 6));
+      if (!drawTiledPlatformClip(ctx, assets, 0, owCol, p.x, p.y, p.w, p.h)) {
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(p.x, p.y, p.w, 6);
+        ctx.fillStyle = theme.platformDark;
+        ctx.fillRect(p.x + 2, p.y + 6, p.w - 4, Math.max(4, p.h - 6));
+      }
       this.drawCalls += 2;
     }
 
-    // 5. Special world platforms
+    // 5. Special world platforms (PNG multi-frame sprites)
     for (const sp of physics.specialPlatforms) {
       if (!camera.isVisible(sp.x, sp.y, sp.w, sp.h)) continue;
-      drawSpecialPlatform(ctx, sp, time);
+      drawSpecialPlatform(ctx, sp, time, assets);
       this.drawCalls += 3;
     }
 
-    // 6. Moving platforms
+    // 6. Moving platforms (PNG thruster platform sprite with fallback)
+    const mvCol = Math.floor((time || 0) * 10) % 8;
     for (const m of physics.movingPlatforms) {
       if (!camera.isVisible(m.x, m.y, m.w, m.h)) continue;
-      ctx.fillStyle = theme.platformFill;
-      ctx.fillRect(m.x, m.y, m.w, m.h);
-      ctx.strokeStyle = theme.accent;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(m.x + 1, m.y + 1, m.w - 2, m.h - 2);
-      ctx.fillStyle = '#ffca28';
-      ctx.fillRect(m.x + 8, m.y + m.h - 3, 12, 3);
-      ctx.fillRect(m.x + m.w - 20, m.y + m.h - 3, 12, 3);
+      if (!drawTiledPlatformClip(ctx, assets, 1, mvCol, m.x, m.y, m.w, m.h)) {
+        ctx.fillStyle = theme.platformFill;
+        ctx.fillRect(m.x, m.y, m.w, m.h);
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(m.x + 1, m.y + 1, m.w - 2, m.h - 2);
+      }
       this.drawCalls += 3;
     }
 
-    // 7. Locked Doors & Timed Energy Gates
+    // 7. Locked Doors & Timed Energy Gates (PNG multi-frame sprites)
     for (const door of physics.lockedDoors) {
       if (!camera.isVisible(door.x, door.y, door.w, door.h)) continue;
-      drawLockedDoor(ctx, door);
+      drawLockedDoor(ctx, door, assets, time);
       this.drawCalls += 2;
     }
 
     for (const g of physics.energyGates) {
       if (!camera.isVisible(g.x, g.y, g.w, g.h)) continue;
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(g.x, g.y - 6, g.w, 6);
-      ctx.fillRect(g.x, g.y + g.h, g.w, 6);
-      if (!g.isOpen) {
-        ctx.fillStyle = g.telegraphing ? 'rgba(255, 202, 40, 0.72)' : 'rgba(255, 77, 109, 0.78)';
-        ctx.fillRect(g.x + 3, g.y, g.w - 6, g.h);
-      } else if (g.telegraphing) {
-        ctx.strokeStyle = '#ffca28';
-        ctx.setLineDash([4, 4]);
-        ctx.strokeRect(g.x + 3, g.y, g.w - 6, g.h);
-        ctx.setLineDash([]);
+      const gCol = !g.isOpen
+        ? (g.telegraphing ? 2 + (Math.floor((time || 0) * 14) % 2) : (Math.floor((time || 0) * 8) % 2))
+        : (g.telegraphing ? 2 + (Math.floor((time || 0) * 14) % 2) : 4 + (Math.floor((time || 0) * 4) % 2));
+      if (!drawSheetFrame(ctx, assets, 'hazards_and_doors', gCol, 3, g.x - 8, g.y - 6, g.w + 16, g.h + 12)) {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(g.x, g.y - 6, g.w, 6);
+        ctx.fillRect(g.x, g.y + g.h, g.w, 6);
+        if (!g.isOpen) {
+          ctx.fillStyle = g.telegraphing ? 'rgba(255, 202, 40, 0.72)' : 'rgba(255, 77, 109, 0.78)';
+          ctx.fillRect(g.x + 3, g.y, g.w - 6, g.h);
+        }
       }
       this.drawCalls += 2;
     }
 
-    // 8. Hazards
+    // 8. Hazards (PNG multi-frame sprites for pulse_laser & spikes)
     for (const h of hazards.hazards) {
       if (!camera.isVisible(h.x, h.y, h.w, h.h)) continue;
       if (h.kind === 'pulse_laser') {
+        const lCol = h.isActive ? 4 + (Math.floor((time || 0) * 16) % 2)
+          : (h.telegraphing ? 2 + (Math.floor((time || 0) * 14) % 2) : (Math.floor((time || 0) * 4) % 2));
+        if (drawSheetFrame(ctx, assets, 'hazards_and_doors', lCol, 1, h.x - 10, h.y, h.w + 20, h.h)) {
+          this.drawCalls += 1;
+          continue;
+        }
         ctx.fillStyle = '#334155';
         ctx.fillRect(h.x - 2, h.y, h.w + 4, 8);
         if (h.isActive) {
@@ -180,7 +207,17 @@ export class CanvasRenderer {
           ctx.fillRect(h.x + h.w * 0.35, h.y + 8, Math.max(2, h.w * 0.3), h.h - 8);
         }
       } else {
-        // Perigo de espinhos/abismo: corpo escuro com brilho pulsante + dentes com highlight (legível em qualquer mundo)
+        const spkImg = assets?.get?.('hazards_and_doors');
+        if (spkImg) {
+          const sCol = Math.floor((time || 0) * 7) % 6;
+          for (let sx = h.x; sx < h.x + h.w; sx += 32) {
+            const segW = Math.min(32, h.x + h.w - sx);
+            ctx.drawImage(spkImg, sCol * 64 + 2, 18, Math.max(4, Math.round((segW / 32) * 60)), 44, sx, h.y - 4, segW, h.h + 4);
+          }
+          this.drawCalls += 1;
+          continue;
+        }
+        // Fallback procedural de espinhos
         const base = theme.hazardColor || '#ff4d6d';
         const pulse = 0.5 + 0.5 * Math.sin((time || 0) * 4 + h.x * 0.05);
         const bodyH = h.h - 6;
@@ -216,17 +253,29 @@ export class CanvasRenderer {
       this.drawCalls += 2;
     }
 
-    const entSheet = assets?.get?.('entities_world');
+    const entAnim = assets?.get?.('entities_world_anim');
+    const entSheet = entAnim || assets?.get?.('entities_world');
     const entAtlas = assets?.get?.('entities_world_atlas');
     const entFW = entSheet && entAtlas ? Math.round((entSheet.width || (entAtlas.frameWidth || 48) * (entAtlas.frames?.length || 11)) / (entAtlas.frames?.length || 11)) : 48;
-    const entFH = entSheet?.height || entAtlas?.frameHeight || 64;
+    const entFH = entAnim ? 128 : (entSheet?.height || entAtlas?.frameHeight || 64);
+    const entRow = entAnim ? (Math.floor((time || 0) * 7) % 6) : 0;
 
-    // 9. Checkpoints (raster sprite with procedural fallback)
+    // 9. Checkpoints (6-frame animated PNG sprite + code-driven activation halo)
     for (const cp of checkpoints.checkpoints) {
       if (!camera.isVisible(cp.x, cp.y, cp.w, cp.h)) continue;
+      if (cp.activated) {
+        const pulse = 0.22 + Math.abs(Math.sin((time || 0) * 4)) * 0.22;
+        ctx.save();
+        ctx.strokeStyle = `rgba(46, 229, 157, ${pulse})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cp.x + cp.w * 0.5, cp.y + 18, 18 + Math.sin((time || 0) * 4) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
       if (entSheet && entAtlas) {
         const idx = entAtlas.frames.indexOf(cp.activated ? 'cp_on' : 'cp_off');
-        ctx.drawImage(entSheet, idx * entFW, 0, entFW, entFH, cp.x - 7, cp.y - 8, 48, 64);
+        ctx.drawImage(entSheet, idx * entFW, entRow * entFH, entFW, entFH, cp.x - 7, cp.y - 8, 48, 64);
       } else {
         ctx.fillStyle = '#334155';
         ctx.fillRect(cp.x + cp.w * 0.5 - 3, cp.y + 12, 6, cp.h - 12);
@@ -238,13 +287,13 @@ export class CanvasRenderer {
       this.drawCalls += 1;
     }
 
-    // 10. Goal Portal (raster sprite with pulsing glow)
+    // 10. Goal Portal (6-frame animated PNG sprite)
     if (interactions.goalPortal) {
       const gp = interactions.goalPortal;
       if (camera.isVisible(gp.x, gp.y, gp.w, gp.h)) {
         if (entSheet && entAtlas) {
           const idx = entAtlas.frames.indexOf(gp.unlocked ? 'portal_open' : 'portal_locked');
-          ctx.drawImage(entSheet, idx * entFW, 0, entFW, entFH, gp.x - 3, gp.y - 2, gp.w + 6, gp.h + 4);
+          ctx.drawImage(entSheet, idx * entFW, entRow * entFH, entFW, entFH, gp.x - 3, gp.y - 2, gp.w + 6, gp.h + 4);
         } else {
           const pulse = 0.72 + Math.sin(time * 5) * 0.28;
           ctx.strokeStyle = gp.unlocked ? theme.accent : '#64748b';
@@ -263,6 +312,16 @@ export class CanvasRenderer {
       if (npc.isAmbientNpc) {
         const nx = Math.round(npc.x);
         const ny = Math.round(npc.y);
+        const npcRow = npc.isPuzzleTerminal ? 2 : (npc.isHiddenStory ? 3 : (npc.headStyle === 'crown' || npc.headStyle === 'pharaoh' ? 1 : 0));
+        const npcCol = Math.floor((time || 0) * 6 + (npc.animPhase || 0)) % 6;
+        if (drawSheetFrame(ctx, assets, 'ambient_npcs_and_fauna', npcCol, npcRow, nx - 10, ny - 12, npc.w + 20, npc.h + 14, npc.facing < 0)) {
+          const bob = Math.sin(time * 4) * 3;
+          ctx.fillStyle = npc.interacted ? '#2ee59d' : (npc.surprisedTimer > 0 ? '#ffca28' : '#00e5ff');
+          ctx.font = 'bold 13px monospace';
+          ctx.fillText(npc.interacted ? '✓' : '!', npc.x + npc.w * 0.5 - 4, npc.y - 12 + bob);
+          this.drawCalls += 2;
+          continue;
+        }
         const bob = npc.role === 'work' ? Math.sin(time * 7 + (npc.animPhase || 0)) * 1.8 : Math.sin(time * 3 + (npc.animPhase || 0)) * 1.2;
         ctx.save();
         // Brilho pulsante discreto em objetos de Histórias Escondidas e Terminais de Puzzle pendentes
@@ -303,7 +362,7 @@ export class CanvasRenderer {
       } else if (entSheet && entAtlas) {
         const frame = Math.floor(time * 2.4) % 2 === 0 ? 'npc_idle0' : 'npc_idle1';
         const idx = entAtlas.frames.indexOf(frame);
-        ctx.drawImage(entSheet, idx * entFW, 0, entFW, entFH, npc.x - 7, npc.y - 16, 48, 64);
+        ctx.drawImage(entSheet, idx * entFW, entRow * entFH, entFW, entFH, npc.x - 7, npc.y - 16, 48, 64);
       } else {
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(npc.x + 2, npc.y + 14, npc.w - 4, npc.h - 14);
@@ -326,7 +385,7 @@ export class CanvasRenderer {
     // 12. Collectibles (raster sprites with bobbing motion)
     for (const item of collectibles.items) {
       if (item.collected || !camera.isVisible(item.x, item.y, item.w, item.h)) continue;
-      this._drawCollectible(ctx, item, time, entSheet, entAtlas);
+      this._drawCollectible(ctx, item, time, entSheet, entAtlas, entRow, entFH);
       this.drawCalls += 1;
     }
 
@@ -351,9 +410,15 @@ export class CanvasRenderer {
     }
     this.drawCalls += 8;
 
-    // 16. Muzzle Flashes, Laser Beams & Projectiles with Motion Trails
+    // 16. Muzzle Flashes, Laser Beams & Projectiles (PNG multi-frame sprites)
     for (const mf of combat.muzzleFlashes || []) {
       const a = Math.max(0, mf.life / mf.maxLife);
+      const mfCol = a > 0.5 ? 0 : 1;
+      const mfSz = Math.round(mf.radius * 2.8);
+      if (drawSheetFrame(ctx, assets, 'weapons_and_projectiles', mfCol, 5, mf.x - mfSz * 0.5, mf.y - mfSz * 0.5, mfSz, mfSz)) {
+        this.drawCalls += 1;
+        continue;
+      }
       ctx.save();
       ctx.globalAlpha = a;
       ctx.fillStyle = mf.color;
@@ -389,6 +454,24 @@ export class CanvasRenderer {
       if (!p.active || !camera.isVisible(p.x, p.y, p.w, p.h)) continue;
       const pcx = p.x + p.w * 0.5;
       const pcy = p.y + p.h * 0.5;
+      const pRow = p.owner === 'enemy' ? 4 : (p.weaponId === 'triple' ? 2 : (p.weaponId === 'laser' ? 3 : 1));
+      const pCol = p.owner === 'enemy'
+        ? ((p.interceptable ? 3 : 0) + (Math.floor((time || 0) * 12) % 3))
+        : (Math.floor((time || 0) * 16) % 6);
+      const psz = Math.max(20, Math.round(p.w * 2.4));
+      if (drawSheetFrame(ctx, assets, 'weapons_and_projectiles', pCol, pRow, pcx - psz * 0.5, pcy - psz * 0.5, psz, psz, (p.vx || 0) < 0)) {
+        ctx.save();
+        ctx.globalAlpha = 0.35;
+        ctx.strokeStyle = p.color || '#00e5ff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pcx, pcy);
+        ctx.lineTo(pcx - (p.vx || 0) * 0.022, pcy - (p.vy || 0) * 0.022);
+        ctx.stroke();
+        ctx.restore();
+        this.drawCalls += 1;
+        continue;
+      }
       // Short motion trail for instant visual direction reading
       ctx.save();
       ctx.globalAlpha = 0.4;
@@ -420,16 +503,16 @@ export class CanvasRenderer {
 
     // 16b. Living World Ecosystem (fauna/autonomous motes) & Optional Chrono Rings
     if (ecosystem) {
-      ecosystem.render(ctx, camera);
+      ecosystem.render(ctx, camera, time, assets);
       this.drawCalls += 2;
     }
     if (synergy) {
-      synergy.render(ctx, camera, time);
+      synergy.render(ctx, camera, time, assets);
       this.drawCalls += 2;
     }
 
     // 17. Particles & Floating Combat Text
-    particles.render(ctx);
+    particles.render(ctx, assets);
 
     // 17a. NEXO Holographic Speech Bubble (layout & measureText cacheados por texto; zero alocação por frame)
     if (nexo && nexo.speech && nexo.speech.text) {
@@ -542,7 +625,7 @@ export class CanvasRenderer {
     return this._nexoBubbleCache;
   }
 
-  _drawCollectible(ctx, item, time, entSheet, entAtlas) {
+  _drawCollectible(ctx, item, time, entSheet, entAtlas, entRow = 0, forcedEntFH = null) {
     const bob = Math.sin(time * 4.5 + item.x * 0.03) * 3.5;
     const cx = item.x + item.w * 0.5;
     const cy = item.y + item.h * 0.5 + bob;
@@ -557,8 +640,8 @@ export class CanvasRenderer {
       if (idx >= 0) {
         const size = item.kind === 'crystal' ? 28 : 34;
         const entFW = Math.round((entSheet.width || (entAtlas.frameWidth || 48) * (entAtlas.frames?.length || 11)) / (entAtlas.frames?.length || 11));
-        const entFH = entSheet.height || entAtlas.frameHeight || 64;
-        ctx.drawImage(entSheet, idx * entFW, 0, entFW, entFH, cx - size * 0.5, cy - size * 0.65, size, size * 1.33);
+        const entFH = forcedEntFH || entSheet.height || entAtlas.frameHeight || 64;
+        ctx.drawImage(entSheet, idx * entFW, entRow * entFH, entFW, entFH, cx - size * 0.5, cy - size * 0.65, size, size * 1.33);
         return;
       }
     }

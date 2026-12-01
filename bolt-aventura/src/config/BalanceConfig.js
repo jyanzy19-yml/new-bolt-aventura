@@ -3,8 +3,8 @@
 // NOTE: Dash parameters are protected under ADR-001-DASH; do not alter without regression tests.
 export const BALANCE_CONFIG = Object.freeze({
   player: Object.freeze({
-    width: 28,
-    height: 40,
+    width: 34,
+    height: 48,
     maxHp: 100,
     maxRunSpeed: 285,
     groundAccel: 2200,

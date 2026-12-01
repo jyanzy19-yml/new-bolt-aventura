@@ -81,13 +81,22 @@ export class ParticleSystem {
     this.activeCount = count;
   }
 
-  render(ctx) {
+  render(ctx, assets = null) {
+    const vfxImg = assets?.get?.('particles_and_vfx');
     for (let i = 0; i < this._pool.length; i++) {
       const p = this._pool[i];
       if (!p.active) continue;
-      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      const ratio = Math.max(0, p.life / p.maxLife);
+      if (vfxImg) {
+        const col = Math.min(5, Math.floor((1 - ratio) * 6));
+        const row = p.color === '#2ee59d' ? 3 : (p.color === '#cbd5e1' ? 2 : (p.size >= 4.5 ? 1 : 0));
+        const sz = Math.max(10, Math.round(p.size * 3.4));
+        ctx.drawImage(vfxImg, col * 64, row * 64, 64, 64, Math.round(p.x - sz * 0.5), Math.round(p.y - sz * 0.5), sz, sz);
+      } else {
+        ctx.globalAlpha = ratio;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+      }
     }
     ctx.globalAlpha = 1;
 

@@ -13,7 +13,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   touchCustomLayout: null,
   hapticsEnabled: true,
   adaptiveQuality: true,
-  graphicsQuality: 'high',
+  graphicsQuality: 'normal',
+  joystickDeadzone: 0.14,
   maxDpr: 2,
   showPerfHud: false,
   qaUnlockAllLevels: false

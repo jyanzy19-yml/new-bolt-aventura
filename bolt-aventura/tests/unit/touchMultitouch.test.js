@@ -24,6 +24,7 @@ function createFakeTouchContainer(actions) {
   return {
     buttons,
     querySelectorAll: () => buttons,
+    querySelector: () => null,
     addEventListener: (ev, fn) => listeners.set(ev, fn),
     removeEventListener: (ev) => listeners.delete(ev),
     dispatch: (ev, payload) => listeners.get(ev)?.(payload),

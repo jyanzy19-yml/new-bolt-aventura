@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc46",
+  "version": "1.0.0-rc60",
   "core": [
     {
       "id": "icon_192",
@@ -10,18 +10,10 @@
       "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
     },
     {
-      "id": "bolt_sheet",
-      "type": "image",
-      "src": "./assets/sprites/bolt-sheet.png",
-      "width": 1920,
-      "height": 1152,
-      "license": "Approved Project Spritesheet (BOLT 20 Fluid Frames x 9 Skins, 1920x1152 RGBA)"
-    },
-    {
-      "id": "bolt_atlas",
+      "id": "bolt_skins_atlas",
       "type": "json",
-      "src": "./assets/sprites/bolt-atlas.json",
-      "license": "Original Project Asset"
+      "src": "./assets/sprites/bolt-skins-atlas.json",
+      "license": "Approved Project Shared Atlas (9 Individual Skin Spritesheets, 10 Movements Multi-Frame)"
     },
     {
       "id": "enemies_atlas",
@@ -55,9 +47,9 @@
       "id": "world_props",
       "type": "image",
       "src": "./assets/sprites/world-props.png",
-      "width": 1024,
+      "width": 1344,
       "height": 80,
-      "license": "Approved Project Spritesheet (16 World Props 16x1, 1024x80 RGBA)"
+      "license": "Approved Project Spritesheet (21 World Props 21x1, 1344x80 RGBA)"
     },
     {
       "id": "world_props_atlas",
@@ -120,6 +112,290 @@
       "type": "json",
       "src": "./assets/sprites/world-decor-atlas.json",
       "license": "Approved Project Atlas (World Decor 40x48)"
+    },
+    {
+      "id": "world_select_bg",
+      "type": "image",
+      "src": "./assets/ui/world-select-bg.png",
+      "width": 1280,
+      "height": 720,
+      "license": "Approved Project UI Art (World Select Space Station Backdrop, 1280x720)"
+    },
+    {
+      "id": "world_select_cards",
+      "type": "image",
+      "src": "./assets/ui/world-select-cards.png",
+      "width": 1344,
+      "height": 208,
+      "license": "Approved Project UI Art (7 World Selection Illustrations Strip, 1344x208)"
+    },
+    {
+      "id": "bosses_atlas",
+      "type": "json",
+      "src": "./assets/sprites/bosses-atlas.json",
+      "license": "Approved Project Atlas (8 Bosses 16x1 Multi-Frame, 192x192)"
+    },
+    {
+      "id": "interactables_anim",
+      "type": "image",
+      "src": "./assets/sprites/objects/interactables_anim.png",
+      "width": 384,
+      "height": 384,
+      "license": "Approved Project Multi-Frame Object Spritesheet (6x6 = 36 Frames, 384x384 RGBA)"
+    },
+    {
+      "id": "interactables_anim_atlas",
+      "type": "json",
+      "src": "./assets/sprites/objects/interactables-anim-atlas.json",
+      "license": "Approved Project Object Atlas (36 Frames)"
+    },
+    {
+      "id": "entities_world_anim",
+      "type": "image",
+      "src": "./assets/sprites/objects/entities_world_anim.png",
+      "width": 1056,
+      "height": 768,
+      "license": "Approved Project Multi-Frame Entities Spritesheet (11x6 = 66 Frames, 1056x768 RGBA)"
+    },
+    {
+      "id": "entities_world_anim_atlas",
+      "type": "json",
+      "src": "./assets/sprites/objects/entities-world-anim-atlas.json",
+      "license": "Approved Project Entities Atlas (66 Frames)"
+    },
+    {
+      "id": "world_decor_anim",
+      "type": "image",
+      "src": "./assets/sprites/objects/world_decor_anim.png",
+      "width": 1120,
+      "height": 192,
+      "license": "Approved Project Multi-Frame Decor Spritesheet (28x4 = 112 Frames, 1120x192 RGBA)"
+    },
+    {
+      "id": "world_decor_anim_atlas",
+      "type": "json",
+      "src": "./assets/sprites/objects/world-decor-anim-atlas.json",
+      "license": "Approved Project Decor Atlas (112 Frames)"
+    },
+    {
+      "id": "world_props_anim",
+      "type": "image",
+      "src": "./assets/sprites/objects/world_props_anim.png",
+      "width": 1344,
+      "height": 320,
+      "license": "Approved Project Multi-Frame Props Spritesheet (21x4 = 84 Frames, 1344x320 RGBA)"
+    },
+    {
+      "id": "world_props_anim_atlas",
+      "type": "json",
+      "src": "./assets/sprites/objects/world-props-anim-atlas.json",
+      "license": "Approved Project Props Atlas (64 Frames)"
+    },
+    {
+      "id": "special_platforms",
+      "type": "image",
+      "src": "./assets/sprites/platforms/special_platforms.png",
+      "width": 512,
+      "height": 384,
+      "license": "Approved Project Multi-Frame Platforms Spritesheet (8x6 = 48 Frames, 512x384 RGBA)"
+    },
+    {
+      "id": "special_platforms_atlas",
+      "type": "json",
+      "src": "./assets/sprites/platforms/special-platforms-atlas.json",
+      "license": "Approved Project Platforms Atlas (48 Frames)"
+    },
+    {
+      "id": "hazards_and_doors",
+      "type": "image",
+      "src": "./assets/sprites/hazards/hazards_and_doors.png",
+      "width": 384,
+      "height": 256,
+      "license": "Approved Project Multi-Frame Hazards & Doors Spritesheet (6x4 = 24 Frames, 384x256 RGBA)"
+    },
+    {
+      "id": "hazards_doors_atlas",
+      "type": "json",
+      "src": "./assets/sprites/hazards/hazards-doors-atlas.json",
+      "license": "Approved Project Hazards & Doors Atlas (24 Frames)"
+    },
+    {
+      "id": "weapons_and_projectiles",
+      "type": "image",
+      "src": "./assets/sprites/weapons/weapons_and_projectiles.png",
+      "width": 384,
+      "height": 384,
+      "license": "Approved Project Multi-Frame Weapons & Projectiles Spritesheet (6x6 = 36 Frames, 384x384 RGBA)"
+    },
+    {
+      "id": "weapons_projectiles_atlas",
+      "type": "json",
+      "src": "./assets/sprites/weapons/weapons-projectiles-atlas.json",
+      "license": "Approved Project Weapons & Projectiles Atlas (36 Frames)"
+    },
+    {
+      "id": "ambient_npcs_and_fauna",
+      "type": "image",
+      "src": "./assets/sprites/npcs/ambient_npcs_and_fauna.png",
+      "width": 384,
+      "height": 384,
+      "license": "Approved Project Multi-Frame Ambient NPCs & Fauna Spritesheet (6x6 = 36 Frames, 384x384 RGBA)"
+    },
+    {
+      "id": "ambient_npcs_atlas",
+      "type": "json",
+      "src": "./assets/sprites/npcs/ambient-npcs-atlas.json",
+      "license": "Approved Project Ambient NPCs & Fauna Atlas (36 Frames)"
+    },
+    {
+      "id": "particles_and_vfx",
+      "type": "image",
+      "src": "./assets/sprites/vfx/particles_and_vfx.png",
+      "width": 384,
+      "height": 256,
+      "license": "Approved Project Multi-Frame VFX & Particles Spritesheet (6x4 = 24 Frames, 384x256 RGBA)"
+    },
+    {
+      "id": "vfx_atlas",
+      "type": "json",
+      "src": "./assets/sprites/vfx/vfx-atlas.json",
+      "license": "Approved Project VFX Atlas (24 Frames)"
+    },
+    {
+      "id": "ui_joy_base",
+      "type": "image",
+      "src": "./assets/ui/controls/joy_base.png",
+      "width": 256,
+      "height": 256,
+      "license": "Extracted UI Control Asset (Circular Tech Analog Base, 256x256 RGBA)"
+    },
+    {
+      "id": "ui_joy_knob",
+      "type": "image",
+      "src": "./assets/ui/controls/joy_knob.png",
+      "width": 128,
+      "height": 128,
+      "license": "Extracted UI Control Asset (Circular Metallic Analog Knob, 128x128 RGBA)"
+    },
+    {
+      "id": "ui_btn_arma",
+      "type": "image",
+      "src": "./assets/ui/controls/btn_arma.png",
+      "width": 144,
+      "height": 86,
+      "license": "Extracted UI Control Asset (ARMA Chamfered Cyan Button, 144x86 RGBA)"
+    },
+    {
+      "id": "ui_btn_nexo",
+      "type": "image",
+      "src": "./assets/ui/controls/btn_nexo.png",
+      "width": 144,
+      "height": 86,
+      "license": "Extracted UI Control Asset (NEXO Chamfered Cyan Button, 144x86 RGBA)"
+    },
+    {
+      "id": "ui_btn_int",
+      "type": "image",
+      "src": "./assets/ui/controls/btn_int.png",
+      "width": 144,
+      "height": 86,
+      "license": "Extracted UI Control Asset (INT Chamfered Cyan Button, 144x86 RGBA)"
+    },
+    {
+      "id": "ui_btn_dash",
+      "type": "image",
+      "src": "./assets/ui/controls/btn_dash.png",
+      "width": 160,
+      "height": 160,
+      "license": "Extracted UI Control Asset (DASH Neon Gold Button, 160x160 RGBA)"
+    },
+    {
+      "id": "ui_btn_tiro",
+      "type": "image",
+      "src": "./assets/ui/controls/btn_tiro.png",
+      "width": 160,
+      "height": 160,
+      "license": "Extracted UI Control Asset (TIRO TOQUE Neon Magenta Button, 160x160 RGBA)"
+    },
+    {
+      "id": "ui_btn_pulo",
+      "type": "image",
+      "src": "./assets/ui/controls/btn_pulo.png",
+      "width": 172,
+      "height": 172,
+      "license": "Extracted UI Control Asset (PULO Neon Cyan Button, 172x172 RGBA)"
+    },
+    {
+      "id": "ui_menu_logo",
+      "type": "image",
+      "src": "./assets/ui/menu/menu_logo.png",
+      "width": 640,
+      "height": 278,
+      "license": "Extracted Main Menu Logo + Subtitle Ribbon (640x278 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_conquistas",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_conquistas.png",
+      "width": 320,
+      "height": 99,
+      "license": "Extracted Main Menu Left Button (btn_conquistas.png) (320x99 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_historia",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_historia.png",
+      "width": 320,
+      "height": 102,
+      "license": "Extracted Main Menu Left Button (btn_historia.png) (320x102 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_progresso",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_progresso.png",
+      "width": 320,
+      "height": 98,
+      "license": "Extracted Main Menu Left Button (btn_progresso.png) (320x98 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_configuracoes",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_configuracoes.png",
+      "width": 320,
+      "height": 99,
+      "license": "Extracted Main Menu Left Button (btn_configuracoes.png) (320x99 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_continue",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_continue.png",
+      "width": 480,
+      "height": 98,
+      "license": "Extracted Main Menu Right Button (btn_continue.png) (480x98 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_novo_jogo",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_novo_jogo.png",
+      "width": 480,
+      "height": 88,
+      "license": "Extracted Main Menu Right Button (btn_novo_jogo.png) (480x88 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_skins",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_skins.png",
+      "width": 480,
+      "height": 90,
+      "license": "Extracted Main Menu Right Button (btn_skins.png) (480x90 RGBA)"
+    },
+    {
+      "id": "ui_menu_btn_loja",
+      "type": "image",
+      "src": "./assets/ui/menu/btn_loja.png",
+      "width": 480,
+      "height": 92,
+      "license": "Extracted Main Menu Right Button (btn_loja.png) (480x92 RGBA)"
     }
   ],
   "worlds": {
@@ -136,9 +412,9 @@
         "id": "boss_w1",
         "type": "image",
         "src": "./assets/sprites/boss_w1.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+        "license": "Approved Project Spritesheet (W1 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w1",
@@ -151,9 +427,9 @@
         "id": "enemies_w1",
         "type": "image",
         "src": "./assets/sprites/enemies_w1.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+        "license": "Approved Project Spritesheet (W1 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w1",
@@ -174,9 +450,9 @@
         "id": "enemies_extra_w1",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w1.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W1 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W1 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "W2": [
@@ -192,9 +468,9 @@
         "id": "boss_w2",
         "type": "image",
         "src": "./assets/sprites/boss_w2.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+        "license": "Approved Project Spritesheet (W2 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w2",
@@ -207,9 +483,9 @@
         "id": "enemies_w2",
         "type": "image",
         "src": "./assets/sprites/enemies_w2.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Original Project Asset (32-bit Pixel Art Nearest-Neighbor)"
+        "license": "Approved Project Spritesheet (W2 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w2",
@@ -230,9 +506,9 @@
         "id": "enemies_extra_w2",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w2.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W2 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W2 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "W3": [
@@ -248,9 +524,9 @@
         "id": "boss_w3",
         "type": "image",
         "src": "./assets/sprites/boss_w3.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Approved Project Spritesheet (W3 Secret City Boss 3x1, 576x192 RGBA)"
+        "license": "Approved Project Spritesheet (W3 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w3",
@@ -263,9 +539,9 @@
         "id": "enemies_w3",
         "type": "image",
         "src": "./assets/sprites/enemies_w3.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Approved Project Spritesheet (W3 Secret City Enemies 3x5, 288x480 RGBA)"
+        "license": "Approved Project Spritesheet (W3 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w3",
@@ -286,9 +562,9 @@
         "id": "enemies_extra_w3",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w3.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W3 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W3 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "W4": [
@@ -304,9 +580,9 @@
         "id": "boss_w4",
         "type": "image",
         "src": "./assets/sprites/boss_w4.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Approved Project Spritesheet (W4 Dark Fantasy Boss 3x1, 576x192 RGBA)"
+        "license": "Approved Project Spritesheet (W4 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w4",
@@ -319,9 +595,9 @@
         "id": "enemies_w4",
         "type": "image",
         "src": "./assets/sprites/enemies_w4.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Approved Project Spritesheet (W4 Dark Fantasy Enemies 3x5, 288x480 RGBA)"
+        "license": "Approved Project Spritesheet (W4 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w4",
@@ -342,9 +618,9 @@
         "id": "enemies_extra_w4",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w4.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W4 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W4 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "W5": [
@@ -360,9 +636,9 @@
         "id": "boss_w5",
         "type": "image",
         "src": "./assets/sprites/boss_w5.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Approved Project Spritesheet (W5 Sunset Medieval Boss 3x1, 576x192 RGBA)"
+        "license": "Approved Project Spritesheet (W5 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w5",
@@ -375,9 +651,9 @@
         "id": "enemies_w5",
         "type": "image",
         "src": "./assets/sprites/enemies_w5.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Approved Project Spritesheet (W5 Sunset Medieval Enemies 3x5, 288x480 RGBA)"
+        "license": "Approved Project Spritesheet (W5 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w5",
@@ -398,9 +674,9 @@
         "id": "enemies_extra_w5",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w5.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W5 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W5 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "W6": [
@@ -416,9 +692,9 @@
         "id": "boss_w6",
         "type": "image",
         "src": "./assets/sprites/boss_w6.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Approved Project Spritesheet (W6 Vaporwave Las Vegas Boss 3x1, 576x192 RGBA)"
+        "license": "Approved Project Spritesheet (W6 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w6",
@@ -431,9 +707,9 @@
         "id": "enemies_w6",
         "type": "image",
         "src": "./assets/sprites/enemies_w6.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Approved Project Spritesheet (W6 Vaporwave Las Vegas Enemies 3x5, 288x480 RGBA)"
+        "license": "Approved Project Spritesheet (W6 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w6",
@@ -454,9 +730,9 @@
         "id": "enemies_extra_w6",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w6.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W6 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W6 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "W7": [
@@ -472,9 +748,9 @@
         "id": "boss_w7",
         "type": "image",
         "src": "./assets/sprites/boss_w7.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Approved Project Spritesheet (W7 Winter NYC Boss 3x1, 576x192 RGBA)"
+        "license": "Approved Project Spritesheet (W7 Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_w7",
@@ -487,9 +763,9 @@
         "id": "enemies_w7",
         "type": "image",
         "src": "./assets/sprites/enemies_w7.png",
-        "width": 768,
+        "width": 1536,
         "height": 480,
-        "license": "Approved Project Spritesheet (W7 Winter NYC Enemies 3x5, 288x480 RGBA)"
+        "license": "Approved Project Spritesheet (W7 Base Enemies 16x5 Multi-Frame, 1536x480 RGBA)"
       },
       {
         "id": "mid_w7",
@@ -510,9 +786,9 @@
         "id": "enemies_extra_w7",
         "type": "image",
         "src": "./assets/sprites/enemies_extra_w7.png",
-        "width": 768,
+        "width": 1536,
         "height": 288,
-        "license": "Approved Project Spritesheet (W7 Expanded Enemy Families, 288x288 RGBA)"
+        "license": "Approved Project Spritesheet (W7 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
       }
     ],
     "FINAL": [
@@ -528,9 +804,9 @@
         "id": "boss_final",
         "type": "image",
         "src": "./assets/sprites/boss_final.png",
-        "width": 576,
+        "width": 3072,
         "height": 192,
-        "license": "Approved Project Spritesheet (FINAL Architect Boss 3x1, 576x192 RGBA)"
+        "license": "Approved Project Spritesheet (FINAL Boss 16x1 Multi-Frame, 3072x192 RGBA)"
       },
       {
         "id": "music_final",
@@ -556,7 +832,7 @@
       "src": "./assets/cutscenes/opening_0.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 1 \u2014 The Great Collapse (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Opening Panel 1 — The Great Collapse (32-bit Pixel Art), 640x220 RGB)"
     },
     {
       "id": "cutscene_opening_1",
@@ -564,7 +840,7 @@
       "src": "./assets/cutscenes/opening_1.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 2 \u2014 BOLT Awakening in Cybercore (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Opening Panel 2 — BOLT Awakening in Cybercore (32-bit Pixel Art), 640x220 RGB)"
     },
     {
       "id": "cutscene_opening_2",
@@ -572,7 +848,7 @@
       "src": "./assets/cutscenes/opening_2.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 3 \u2014 Finding NEXO (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Opening Panel 3 — Finding NEXO (32-bit Pixel Art), 640x220 RGB)"
     },
     {
       "id": "cutscene_opening_3",
@@ -580,7 +856,7 @@
       "src": "./assets/cutscenes/opening_3.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 4 \u2014 Leap Toward the Temporal Rift (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Opening Panel 4 — Leap Toward the Temporal Rift (32-bit Pixel Art), 640x220 RGB)"
     },
     {
       "id": "cutscene_finale_0",
@@ -588,7 +864,7 @@
       "src": "./assets/cutscenes/finale_0.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Finale Panel 1 \u2014 Core of Eternity Restored (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Finale Panel 1 — Core of Eternity Restored (32-bit Pixel Art), 640x220 RGB)"
     },
     {
       "id": "cutscene_finale_1",
@@ -596,7 +872,7 @@
       "src": "./assets/cutscenes/finale_1.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Finale Panel 2 \u2014 Seven Worlds Healed Mosaic (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Finale Panel 2 — Seven Worlds Healed Mosaic (32-bit Pixel Art), 640x220 RGB)"
     },
     {
       "id": "cutscene_finale_2",
@@ -604,7 +880,7 @@
       "src": "./assets/cutscenes/finale_2.png",
       "width": 640,
       "height": 220,
-      "license": "Approved Project Cutscene (Finale Panel 3 \u2014 Golden Eternity Epilogue (32-bit Pixel Art), 640x220 RGB)"
+      "license": "Approved Project Cutscene (Finale Panel 3 — Golden Eternity Epilogue (32-bit Pixel Art), 640x220 RGB)"
     }
   ],
   "audio": [
@@ -769,5 +1045,88 @@
       "src": "./assets/audio/music_boss.wav",
       "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
     }
-  ]
+  ],
+  "skins": {
+    "bolt_original": {
+      "id": "bolt_skin_bolt_original",
+      "skinId": "bolt_original",
+      "type": "image",
+      "src": "./assets/sprites/skins/bolt_original.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (bolt_original — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w1_cybercore": {
+      "id": "bolt_skin_skin_w1_cybercore",
+      "skinId": "skin_w1_cybercore",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w1_cybercore.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w1_cybercore — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w2_egito": {
+      "id": "bolt_skin_skin_w2_egito",
+      "skinId": "skin_w2_egito",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w2_egito.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w2_egito — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w3_segredos": {
+      "id": "bolt_skin_skin_w3_segredos",
+      "skinId": "skin_w3_segredos",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w3_segredos.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w3_segredos — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w4_dark": {
+      "id": "bolt_skin_skin_w4_dark",
+      "skinId": "skin_w4_dark",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w4_dark.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w4_dark — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w5_medieval": {
+      "id": "bolt_skin_skin_w5_medieval",
+      "skinId": "skin_w5_medieval",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w5_medieval.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w5_medieval — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w6_vaporwave": {
+      "id": "bolt_skin_skin_w6_vaporwave",
+      "skinId": "skin_w6_vaporwave",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w6_vaporwave.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w6_vaporwave — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_w7_natal": {
+      "id": "bolt_skin_skin_w7_natal",
+      "skinId": "skin_w7_natal",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_w7_natal.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_w7_natal — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    },
+    "skin_legendary_eternity": {
+      "id": "bolt_skin_skin_legendary_eternity",
+      "skinId": "skin_legendary_eternity",
+      "type": "image",
+      "src": "./assets/sprites/skins/skin_legendary_eternity.png",
+      "width": 768,
+      "height": 1408,
+      "license": "Approved Project Spritesheet (skin_legendary_eternity — 10 Movements Multi-Frame, 768x1408 RGBA)"
+    }
+  }
 }

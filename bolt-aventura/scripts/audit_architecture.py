@@ -33,7 +33,7 @@ ALLOWED_DOMAIN_DEPS = {
     "save":      {"config", "core", "gameplay"},
     "rendering": {"core", "gameplay", "worlds"},
     "ui":        {"core", "gameplay", "input", "levels", "systems"},
-    "app":       {"animation", "audio", "core", "gameplay", "input", "levels", "narrative", "rendering", "save", "systems", "ui", "worlds"},
+    "app":       {"animation", "audio", "config", "core", "gameplay", "input", "levels", "narrative", "rendering", "save", "systems", "ui", "worlds"},
     "entry":     {"app"},
 }
 

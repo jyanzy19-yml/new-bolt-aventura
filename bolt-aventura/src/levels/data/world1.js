@@ -20,182 +20,236 @@ export const WORLD_1_LEVELS = [
     ],
     "par_time_sec": 120,
     "bounds": {
-      "width": 6386,
-      "height": 880
+      "width": 8097,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 385
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
+        "y": 433,
+        "w": 437,
+        "h": 487
+      },
+      {
+        "x": 437,
+        "y": 523,
+        "w": 253,
+        "h": 397
+      },
+      {
+        "x": 690,
+        "y": 588,
+        "w": 257,
+        "h": 332
+      },
+      {
+        "x": 947,
+        "y": 653,
+        "w": 195,
+        "h": 267
+      },
+      {
+        "x": 1264,
+        "y": 650,
+        "w": 166,
+        "h": 270
+      },
+      {
+        "x": 1554,
+        "y": 650,
+        "w": 184,
+        "h": 270
+      },
+      {
+        "x": 1867,
+        "y": 625,
+        "w": 322,
+        "h": 295
+      },
+      {
+        "x": 2714,
+        "y": 579,
+        "w": 344,
+        "h": 341
+      },
+      {
+        "x": 3058,
+        "y": 579,
+        "w": 653,
+        "h": 341
+      },
+      {
+        "x": 3711,
+        "y": 523,
+        "w": 216,
+        "h": 397
+      },
+      {
+        "x": 3927,
+        "y": 452,
+        "w": 219,
+        "h": 468
+      },
+      {
+        "x": 4146,
+        "y": 399,
+        "w": 213,
+        "h": 521
+      },
+      {
+        "x": 4359,
+        "y": 360,
+        "w": 255,
+        "h": 560
+      },
+      {
+        "x": 4743,
+        "y": 390,
+        "w": 171,
+        "h": 530
+      },
+      {
+        "x": 5068,
+        "y": 396,
+        "w": 160,
+        "h": 524
+      },
+      {
+        "x": 5384,
+        "y": 422,
+        "w": 267,
+        "h": 498
+      },
+      {
+        "x": 5651,
+        "y": 560,
+        "w": 630,
         "h": 360
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 6281,
+        "y": 560,
+        "w": 210,
+        "h": 360
       },
       {
-        "x": 620,
-        "y": 606,
-        "w": 142,
-        "h": 274
+        "x": 6491,
+        "y": 653,
+        "w": 676,
+        "h": 267
       },
       {
-        "x": 874,
-        "y": 537,
-        "w": 158,
-        "h": 343
+        "x": 7167,
+        "y": 563,
+        "w": 240,
+        "h": 357
       },
       {
-        "x": 1156,
-        "y": 459,
-        "w": 164,
-        "h": 421
+        "x": 7407,
+        "y": 525,
+        "w": 210,
+        "h": 395
       },
       {
-        "x": 1320,
-        "y": 459,
-        "w": 1024,
-        "h": 421
-      },
-      {
-        "x": 2344,
-        "y": 459,
-        "w": 582,
-        "h": 421
-      },
-      {
-        "x": 3040,
-        "y": 534,
-        "w": 192,
-        "h": 346
-      },
-      {
-        "x": 3357,
-        "y": 620,
-        "w": 204,
-        "h": 260
-      },
-      {
-        "x": 3695,
-        "y": 705,
-        "w": 197,
-        "h": 175
-      },
-      {
-        "x": 3892,
-        "y": 705,
-        "w": 378,
-        "h": 175
-      },
-      {
-        "x": 4382,
-        "y": 580,
-        "w": 250,
-        "h": 300
-      },
-      {
-        "x": 4632,
-        "y": 580,
-        "w": 614,
-        "h": 300
-      },
-      {
-        "x": 5246,
-        "y": 580,
-        "w": 480,
-        "h": 300
-      },
-      {
-        "x": 5726,
-        "y": 580,
-        "w": 640,
-        "h": 300
+        "x": 7617,
+        "y": 488,
+        "w": 440,
+        "h": 432
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 6366,
+        "x": 8077,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 884,
-        "y": 441,
+        "x": 140,
+        "y": 349,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1166,
-        "y": 363,
+        "x": 1554,
+        "y": 566,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1405,
-        "y": 367,
-        "w": 136,
+        "x": 3153,
+        "y": 495,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1550,
-        "y": 275,
-        "w": 136,
+        "x": 3471,
+        "y": 495,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1695,
-        "y": 183,
-        "w": 136,
+        "x": 3304,
+        "y": 413,
+        "w": 160,
         "h": 14
       },
       {
-        "x": 1899,
-        "y": 183,
+        "x": 5068,
+        "y": 312,
+        "w": 135,
+        "h": 14
+      },
+      {
+        "x": 5844,
+        "y": 476,
+        "w": 155,
+        "h": 14
+      },
+      {
+        "x": 5942,
+        "y": 394,
+        "w": 152,
+        "h": 14
+      },
+      {
+        "x": 5844,
+        "y": 313,
         "w": 165,
         "h": 14
       },
       {
-        "x": 3942,
-        "y": 600,
-        "w": 150,
+        "x": 5939,
+        "y": 230,
+        "w": 168,
         "h": 14
       },
       {
-        "x": 5291,
-        "y": 475,
-        "w": 165,
+        "x": 6451,
+        "y": 484,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 5501,
-        "y": 375,
-        "w": 165,
+        "x": 6666,
+        "y": 462,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 5301,
-        "y": 275,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 5506,
-        "y": 275,
-        "w": 170,
+        "x": 6881,
+        "y": 484,
+        "w": 154,
         "h": 14
       }
     ],
@@ -204,18 +258,36 @@ export const WORLD_1_LEVELS = [
       {
         "id": "sp_W1_L1_conv_1",
         "kind": "conveyor",
-        "x": 2480,
-        "y": 447,
-        "w": 293,
-        "h": 12,
-        "surfaceSpeed": 100
+        "x": 2281,
+        "y": 620,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
       },
       {
-        "id": "sp_W1_L1_bounce_2",
+        "id": "sp_W1_L1_conv_2",
+        "kind": "conveyor",
+        "x": 2491,
+        "y": 608,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L1_b_3",
         "kind": "bounce",
-        "x": 4194,
-        "y": 691,
-        "w": 56,
+        "x": 5746,
+        "y": 546,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L1_cb_4",
+        "kind": "bounce",
+        "x": 7075,
+        "y": 639,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       }
@@ -224,100 +296,73 @@ export const WORLD_1_LEVELS = [
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 762,
-        "y": 816,
-        "w": 112,
+        "x": 1142,
+        "y": 856,
+        "w": 122,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1032,
-        "y": 816,
+        "x": 1430,
+        "y": 856,
         "w": 124,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1676,
-        "y": 443,
-        "w": 73,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 1886,
-        "y": 443,
-        "w": 74,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2125,
-        "y": 443,
-        "w": 68,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2855,
-        "y": 443,
-        "w": 54,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2926,
-        "y": 816,
-        "w": 114,
+        "x": 1738,
+        "y": 856,
+        "w": 129,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3232,
-        "y": 816,
-        "w": 125,
+        "x": 2189,
+        "y": 856,
+        "w": 525,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3561,
-        "y": 816,
-        "w": 134,
+        "x": 4614,
+        "y": 856,
+        "w": 129,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 4270,
-        "y": 816,
-        "w": 112,
+        "x": 4914,
+        "y": 856,
+        "w": 154,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 4939,
-        "y": 488,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 0.8
+        "x": 5228,
+        "y": 856,
+        "w": 156,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
       },
       {
-        "x": 5461,
-        "y": 564,
-        "w": 56,
+        "x": 5926,
+        "y": 544,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 6641,
+        "y": 637,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -327,102 +372,128 @@ export const WORLD_1_LEVELS = [
       {
         "id": "en_W1_L1_1",
         "archetypeId": "w1_arc_rusher",
-        "x": 5375,
-        "y": 548,
-        "patrolWidth": 180
+        "x": 831,
+        "y": 542,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L1_2",
         "archetypeId": "w1_patrol_bot",
-        "x": 1239,
-        "y": 425,
-        "patrolWidth": 94
+        "x": 2044,
+        "y": 579,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L1_3",
-        "archetypeId": "w1_patrol_bot",
-        "x": 2455,
-        "y": 425,
-        "patrolWidth": 90
+        "archetypeId": "w1_arc_rusher",
+        "x": 2903,
+        "y": 533,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L1_4",
         "archetypeId": "w1_patrol_bot",
-        "x": 4471,
-        "y": 546,
-        "patrolWidth": 180
+        "x": 3266,
+        "y": 533,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L1_5",
         "archetypeId": "w1_arc_rusher",
-        "x": 4741,
-        "y": 548,
-        "patrolWidth": 95
+        "x": 3502,
+        "y": 533,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L1_6",
         "archetypeId": "w1_patrol_bot",
-        "x": 2800,
-        "y": 425,
-        "patrolWidth": 105
+        "x": 3208,
+        "y": 449,
+        "patrolWidth": 95
       },
       {
         "id": "en_W1_L1_7",
         "archetypeId": "w1_arc_rusher",
-        "x": 5159,
-        "y": 548,
-        "patrolWidth": 105
+        "x": 4263,
+        "y": 353,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L1_8",
         "archetypeId": "w1_patrol_bot",
-        "x": 4205,
-        "y": 671,
-        "patrolWidth": 180
+        "x": 5530,
+        "y": 376,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L1_9",
         "archetypeId": "w1_arc_rusher",
-        "x": 2224,
-        "y": 427,
-        "patrolWidth": 110
+        "x": 6018,
+        "y": 348,
+        "patrolWidth": 100
       },
       {
         "id": "en_W1_L1_10",
+        "archetypeId": "w1_patrol_bot",
+        "x": 6111,
+        "y": 514,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W1_L1_11",
         "archetypeId": "w1_arc_rusher",
-        "x": 3962,
-        "y": 673,
-        "patrolWidth": 180
+        "x": 6821,
+        "y": 607,
+        "patrolWidth": 170
+      },
+      {
+        "id": "en_W1_L1_12",
+        "archetypeId": "w1_patrol_bot",
+        "x": 7011,
+        "y": 607,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W1_L1_13",
+        "archetypeId": "w1_arc_rusher",
+        "x": 7767,
+        "y": 442,
+        "patrolWidth": 130
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W1_L1_1",
-        "x": 1398,
-        "y": 405
+        "x": 1947,
+        "y": 571
       },
       {
         "id": "CP_W1_L1_2",
-        "x": 2618,
-        "y": 405
+        "x": 3138,
+        "y": 525
       },
       {
         "id": "CP_W1_L1_3",
-        "x": 3776,
-        "y": 651
+        "x": 4439,
+        "y": 306
       },
       {
         "id": "CP_W1_L1_4",
-        "x": 4922,
-        "y": 526
+        "x": 5731,
+        "y": 506
+      },
+      {
+        "id": "CP_W1_L1_5",
+        "x": 7467,
+        "y": 471
       }
     ],
     "npcs": [
       {
         "id": "npc_w1_l1",
         "name": "Técnico de Rede (Provisório)",
-        "x": 215,
-        "y": 476,
+        "x": 185,
+        "y": 389,
         "status": "PROVISIONAL",
         "lines": [
           "Os circuitos e esteiras de Cybercore ainda operam após o Grande Colapso.",
@@ -434,302 +505,421 @@ export const WORLD_1_LEVELS = [
       {
         "id": "cryst_W1_L1_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 562,
+        "x": 155,
+        "y": 315,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_2",
         "kind": "crystal",
-        "x": 747,
-        "y": 562,
+        "x": 205,
+        "y": 297,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_3",
         "kind": "crystal",
-        "x": 889,
-        "y": 493,
+        "x": 255,
+        "y": 315,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_4",
         "kind": "crystal",
-        "x": 1017,
-        "y": 493,
+        "x": 563,
+        "y": 479,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_5",
         "kind": "crystal",
-        "x": 950,
-        "y": 403,
+        "x": 818,
+        "y": 544,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_6",
         "kind": "crystal",
-        "x": 1171,
-        "y": 415,
+        "x": 1044,
+        "y": 609,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_7",
         "kind": "crystal",
-        "x": 1305,
-        "y": 415,
+        "x": 1132,
+        "y": 598,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_8",
         "kind": "crystal",
-        "x": 1232,
-        "y": 325,
+        "x": 1203,
+        "y": 562,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_9",
         "kind": "crystal",
-        "x": 1473,
-        "y": 327,
+        "x": 1274,
+        "y": 598,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_10",
         "kind": "crystal",
-        "x": 1618,
-        "y": 235,
+        "x": 1420,
+        "y": 598,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_11",
         "kind": "crystal",
-        "x": 1763,
-        "y": 143,
+        "x": 1492,
+        "y": 562,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_12",
         "kind": "crystal",
-        "x": 1919,
-        "y": 143,
+        "x": 1564,
+        "y": 598,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_13",
         "kind": "crystal",
-        "x": 1982,
-        "y": 119,
+        "x": 1728,
+        "y": 573,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_14",
         "kind": "crystal",
-        "x": 2044,
-        "y": 143,
+        "x": 1802,
+        "y": 537,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_15",
         "kind": "crystal",
-        "x": 2480,
-        "y": 393,
+        "x": 1877,
+        "y": 573,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_16",
         "kind": "crystal",
-        "x": 2578,
-        "y": 367,
+        "x": 2291,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_17",
         "kind": "crystal",
-        "x": 2675,
-        "y": 367,
+        "x": 2344,
+        "y": 554,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_18",
         "kind": "crystal",
-        "x": 2773,
-        "y": 393,
+        "x": 2397,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_19",
         "kind": "crystal",
-        "x": 2916,
-        "y": 423,
+        "x": 2501,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_20",
         "kind": "crystal",
-        "x": 2983,
-        "y": 395,
+        "x": 2554,
+        "y": 542,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_21",
         "kind": "crystal",
-        "x": 3050,
-        "y": 423,
+        "x": 2607,
+        "y": 566,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_22",
         "kind": "crystal",
-        "x": 3222,
-        "y": 498,
+        "x": 3329,
+        "y": 379,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_23",
         "kind": "crystal",
-        "x": 3294,
-        "y": 470,
+        "x": 3384,
+        "y": 359,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_24",
         "kind": "crystal",
-        "x": 3367,
-        "y": 498,
+        "x": 3439,
+        "y": 379,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_25",
         "kind": "crystal",
-        "x": 3551,
-        "y": 584,
+        "x": 3819,
+        "y": 479,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_26",
         "kind": "crystal",
-        "x": 3628,
-        "y": 556,
+        "x": 4036,
+        "y": 408,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_27",
         "kind": "crystal",
-        "x": 3705,
-        "y": 584,
+        "x": 4252,
+        "y": 355,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_28",
         "kind": "crystal",
-        "x": 3987,
-        "y": 564,
+        "x": 4486,
+        "y": 316,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_29",
         "kind": "crystal",
-        "x": 4037,
-        "y": 564,
+        "x": 4604,
+        "y": 308,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_30",
         "kind": "crystal",
-        "x": 5001,
-        "y": 536,
+        "x": 4678,
+        "y": 272,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_31",
         "kind": "crystal",
-        "x": 5315,
-        "y": 437,
+        "x": 4753,
+        "y": 308,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_32",
         "kind": "crystal",
-        "x": 5432,
-        "y": 437,
+        "x": 4904,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_33",
         "kind": "crystal",
-        "x": 5525,
-        "y": 337,
+        "x": 4991,
+        "y": 302,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_34",
         "kind": "crystal",
-        "x": 5642,
-        "y": 337,
+        "x": 5078,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_35",
         "kind": "crystal",
-        "x": 5325,
-        "y": 237,
+        "x": 5218,
+        "y": 344,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_36",
         "kind": "crystal",
-        "x": 5452,
-        "y": 237,
+        "x": 5306,
+        "y": 308,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_37",
         "kind": "crystal",
-        "x": 5531,
-        "y": 237,
+        "x": 5394,
+        "y": 344,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_38",
         "kind": "crystal",
-        "x": 5591,
-        "y": 219,
+        "x": 5860,
+        "y": 442,
         "value": 1
       },
       {
         "id": "cryst_W1_L1_39",
         "kind": "crystal",
-        "x": 5651,
-        "y": 237,
+        "x": 5921,
+        "y": 424,
         "value": 1
       },
       {
-        "id": "item_W1_L1_heal_2",
+        "id": "cryst_W1_L1_40",
+        "kind": "crystal",
+        "x": 5983,
+        "y": 442,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_41",
+        "kind": "crystal",
+        "x": 5958,
+        "y": 360,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_42",
+        "kind": "crystal",
+        "x": 6018,
+        "y": 342,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_43",
+        "kind": "crystal",
+        "x": 6078,
+        "y": 360,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_44",
+        "kind": "crystal",
+        "x": 5860,
+        "y": 279,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_45",
+        "kind": "crystal",
+        "x": 5926,
+        "y": 261,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_46",
+        "kind": "crystal",
+        "x": 5993,
+        "y": 279,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_47",
+        "kind": "crystal",
+        "x": 5955,
+        "y": 196,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_48",
+        "kind": "crystal",
+        "x": 6023,
+        "y": 178,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_49",
+        "kind": "crystal",
+        "x": 6091,
+        "y": 196,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_50",
+        "kind": "crystal",
+        "x": 6467,
+        "y": 450,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_51",
+        "kind": "crystal",
+        "x": 6528,
+        "y": 428,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_52",
+        "kind": "crystal",
+        "x": 6589,
+        "y": 450,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_53",
+        "kind": "crystal",
+        "x": 6682,
+        "y": 428,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_54",
+        "kind": "crystal",
+        "x": 6743,
+        "y": 406,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_55",
+        "kind": "crystal",
+        "x": 6804,
+        "y": 428,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_56",
+        "kind": "crystal",
+        "x": 6897,
+        "y": 450,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_57",
+        "kind": "crystal",
+        "x": 6958,
+        "y": 428,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L1_58",
+        "kind": "crystal",
+        "x": 7019,
+        "y": 450,
+        "value": 1
+      },
+      {
+        "id": "heal_W1_L1_1",
         "kind": "heal",
-        "x": 1493,
-        "y": 425,
+        "x": 6751,
+        "y": 619,
         "amount": 35
       },
       {
-        "id": "item_W1_L1_heal_2",
-        "kind": "heal",
-        "x": 2713,
-        "y": 425,
-        "amount": 35
-      },
-      {
-        "id": "item_W1_L1_heal_3",
-        "kind": "heal",
-        "x": 3871,
-        "y": 671,
-        "amount": 35
-      },
-      {
-        "id": "shield_W1_L1_bonus",
+        "id": "shield_W1_L1_1",
         "kind": "shield",
-        "x": 1208,
-        "y": 325
+        "x": 1620,
+        "y": 536
       }
     ],
     "secrets": [
@@ -737,15 +927,15 @@ export const WORLD_1_LEVELS = [
         "id": "SEC_W1_L1",
         "name": "Registro de Cybercore #1",
         "lore": "Registro Cybercore #1 (provisório): Os reatores de origem foram desligados na hora exata do Grande Colapso.",
-        "x": 1981,
-        "y": 139
+        "x": 3384,
+        "y": 379
       },
       {
         "id": "SEC_W1_L1_2",
         "name": "Sub-rotina de Núcleo Cybercore (W1-L1)",
         "lore": "Dados recuperados das torres de transmissão: o Grande Colapso começou quando o Arquiteto tentou unificar as linhas temporais.",
-        "x": 5388,
-        "y": 231
+        "x": 6743,
+        "y": 428
       }
     ],
     "events": [
@@ -757,8 +947,8 @@ export const WORLD_1_LEVELS = [
     },
     "visual_theme": "W1",
     "goalPortal": {
-      "x": 6246,
-      "y": 512,
+      "x": 7947,
+      "y": 420,
       "unlocked": true
     },
     "boss": null,
@@ -772,87 +962,77 @@ export const WORLD_1_LEVELS = [
       {
         "kind": "W1_server",
         "x": 120,
-        "y": 440
+        "y": 353
       },
       {
         "kind": "W1_pylon",
-        "x": 340,
-        "y": 440
+        "x": 347,
+        "y": 353
       },
       {
         "kind": "W1_pylon",
-        "x": 2775,
-        "y": 379
+        "x": 726,
+        "y": 508
+      },
+      {
+        "kind": "W1_server",
+        "x": 1902,
+        "y": 545
+      },
+      {
+        "kind": "W1_server",
+        "x": 2756,
+        "y": 499
       },
       {
         "kind": "W1_pylon",
-        "x": 2216,
-        "y": 379
+        "x": 3098,
+        "y": 499
+      },
+      {
+        "kind": "W1_server",
+        "x": 3606,
+        "y": 499
       },
       {
         "kind": "W1_pylon",
-        "x": 5309,
-        "y": 500
+        "x": 3963,
+        "y": 372
       },
       {
         "kind": "W1_server",
-        "x": 4669,
-        "y": 500
+        "x": 5419,
+        "y": 342
       },
       {
         "kind": "W1_server",
-        "x": 5172,
-        "y": 500
+        "x": 5699,
+        "y": 480
       },
       {
         "kind": "W1_pylon",
-        "x": 4426,
-        "y": 500
+        "x": 6171,
+        "y": 480
       },
       {
         "kind": "W1_server",
-        "x": 4542,
-        "y": 500
-      },
-      {
-        "kind": "W1_server",
-        "x": 1379,
-        "y": 379
+        "x": 6321,
+        "y": 480
       },
       {
         "kind": "W1_pylon",
-        "x": 1218,
-        "y": 379
-      },
-      {
-        "kind": "W1_server",
-        "x": 3923,
-        "y": 625
+        "x": 7227,
+        "y": 483
       },
       {
         "kind": "W1_pylon",
-        "x": 3775,
-        "y": 625
+        "x": 7663,
+        "y": 408
       },
       {
         "kind": "W1_server",
-        "x": 4116,
-        "y": 625
-      },
-      {
-        "kind": "W1_server",
-        "x": 4837,
-        "y": 500
-      },
-      {
-        "kind": "W1_server",
-        "x": 2376,
-        "y": 379
-      },
-      {
-        "kind": "W1_server",
-        "x": 5056,
-        "y": 500
+        "x": 7947,
+        "y": 408
       }
     ]
   },
@@ -877,344 +1057,377 @@ export const WORLD_1_LEVELS = [
     ],
     "par_time_sec": 140,
     "bounds": {
-      "width": 7853,
-      "height": 880
+      "width": 8816,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 603
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
+        "y": 651,
+        "w": 423,
+        "h": 269
+      },
+      {
+        "x": 423,
+        "y": 582,
+        "w": 251,
+        "h": 338
+      },
+      {
+        "x": 674,
+        "y": 512,
+        "w": 211,
+        "h": 408
+      },
+      {
+        "x": 885,
+        "y": 443,
+        "w": 234,
+        "h": 477
+      },
+      {
+        "x": 1119,
+        "y": 393,
+        "w": 195,
+        "h": 527
+      },
+      {
+        "x": 1839,
+        "y": 426,
+        "w": 331,
+        "h": 494
+      },
+      {
+        "x": 2315,
+        "y": 437,
+        "w": 179,
+        "h": 483
+      },
+      {
+        "x": 2651,
+        "y": 459,
+        "w": 164,
+        "h": 461
+      },
+      {
+        "x": 2942,
+        "y": 424,
+        "w": 154,
+        "h": 496
+      },
+      {
+        "x": 3224,
+        "y": 424,
+        "w": 286,
+        "h": 496
+      },
+      {
+        "x": 3510,
+        "y": 560,
+        "w": 692,
         "h": 360
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
-      },
-      {
-        "x": 620,
+        "x": 4518,
         "y": 591,
-        "w": 173,
-        "h": 289
+        "w": 315,
+        "h": 329
       },
       {
-        "x": 943,
-        "y": 528,
-        "w": 190,
-        "h": 352
+        "x": 4833,
+        "y": 591,
+        "w": 566,
+        "h": 329
       },
       {
-        "x": 1261,
-        "y": 456,
-        "w": 170,
-        "h": 424
+        "x": 5924,
+        "y": 630,
+        "w": 308,
+        "h": 290
       },
       {
-        "x": 1577,
-        "y": 388,
-        "w": 160,
-        "h": 492
+        "x": 6232,
+        "y": 630,
+        "w": 210,
+        "h": 290
       },
       {
-        "x": 1737,
-        "y": 388,
-        "w": 870,
-        "h": 492
+        "x": 6442,
+        "y": 735,
+        "w": 774,
+        "h": 185
       },
       {
-        "x": 2607,
-        "y": 388,
-        "w": 568,
-        "h": 492
+        "x": 7216,
+        "y": 657,
+        "w": 240,
+        "h": 263
       },
       {
-        "x": 3275,
-        "y": 466,
-        "w": 178,
+        "x": 7456,
+        "y": 602,
+        "w": 193,
+        "h": 318
+      },
+      {
+        "x": 7649,
+        "y": 557,
+        "w": 217,
+        "h": 363
+      },
+      {
+        "x": 7866,
+        "y": 506,
+        "w": 260,
         "h": 414
       },
       {
-        "x": 3548,
-        "y": 548,
-        "w": 192,
-        "h": 332
+        "x": 8126,
+        "y": 521,
+        "w": 210,
+        "h": 399
       },
       {
-        "x": 3857,
-        "y": 623,
-        "w": 198,
-        "h": 257
-      },
-      {
-        "x": 4055,
-        "y": 623,
-        "w": 397,
-        "h": 257
-      },
-      {
-        "x": 4590,
-        "y": 498,
-        "w": 250,
-        "h": 382
-      },
-      {
-        "x": 4840,
-        "y": 560,
-        "w": 480,
-        "h": 320
-      },
-      {
-        "x": 5728,
-        "y": 560,
-        "w": 273,
-        "h": 320
-      },
-      {
-        "x": 6001,
-        "y": 560,
-        "w": 603,
-        "h": 320
-      },
-      {
-        "x": 6604,
-        "y": 560,
-        "w": 589,
-        "h": 320
-      },
-      {
-        "x": 7193,
-        "y": 560,
-        "w": 640,
-        "h": 320
+        "x": 8336,
+        "y": 536,
+        "w": 440,
+        "h": 384
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 7833,
+        "x": 8796,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 953,
-        "y": 432,
+        "x": 258,
+        "y": 567,
+        "w": 140,
+        "h": 14
+      },
+      {
+        "x": 2651,
+        "y": 375,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1271,
-        "y": 360,
-        "w": 135,
+        "x": 3703,
+        "y": 478,
+        "w": 155,
         "h": 14
       },
       {
-        "x": 1822,
-        "y": 296,
-        "w": 136,
+        "x": 3812,
+        "y": 400,
+        "w": 167,
         "h": 14
       },
       {
-        "x": 1967,
-        "y": 204,
-        "w": 136,
+        "x": 3707,
+        "y": 314,
+        "w": 152,
         "h": 14
       },
       {
-        "x": 2171,
-        "y": 204,
-        "w": 165,
+        "x": 3799,
+        "y": 235,
+        "w": 161,
         "h": 14
       },
       {
-        "x": 4105,
-        "y": 518,
-        "w": 150,
+        "x": 4593,
+        "y": 507,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 4885,
-        "y": 455,
-        "w": 165,
+        "x": 4928,
+        "y": 507,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 5095,
-        "y": 355,
-        "w": 165,
+        "x": 5159,
+        "y": 507,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 4895,
-        "y": 255,
-        "w": 175,
+        "x": 5036,
+        "y": 425,
+        "w": 160,
         "h": 14
       },
       {
-        "x": 5100,
-        "y": 255,
-        "w": 170,
+        "x": 6402,
+        "y": 548,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 6617,
+        "y": 526,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 6832,
+        "y": 548,
+        "w": 154,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 5382,
-        "y": 550,
-        "w": 98,
+        "x": 4250,
+        "y": 568,
+        "w": 110,
         "h": 16,
-        "rangeX": 186,
-        "rangeY": -36,
-        "speed": 1.2
+        "rangeX": 116,
+        "rangeY": -7,
+        "speed": 1.41
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W1_L2_bounce_1",
-        "kind": "bounce",
-        "x": 4376,
-        "y": 609,
-        "w": 56,
-        "h": 14,
-        "launchSpeed": 700
+        "id": "sp_W1_L2_conv_1",
+        "kind": "conveyor",
+        "x": 1406,
+        "y": 380,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
       },
       {
         "id": "sp_W1_L2_conv_2",
         "kind": "conveyor",
-        "x": 6739,
-        "y": 548,
-        "w": 294,
-        "h": 12,
-        "surfaceSpeed": 104
-      }
-    ],
-    "energyGates": [
+        "x": 1616,
+        "y": 391,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
       {
-        "x": 6305,
-        "y": 448,
-        "w": 22,
-        "h": 112,
-        "period": 3.8,
-        "openDuration": 2.0,
-        "offset": 2.52
+        "id": "sp_W1_L2_b_3",
+        "kind": "bounce",
+        "x": 3605,
+        "y": 546,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L2_conv_4",
+        "kind": "conveyor",
+        "x": 5491,
+        "y": 613,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L2_conv_5",
+        "kind": "conveyor",
+        "x": 5701,
+        "y": 620,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L2_cb_6",
+        "kind": "bounce",
+        "x": 7124,
+        "y": 721,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
+    "energyGates": [],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 793,
-        "y": 816,
-        "w": 150,
+        "x": 1314,
+        "y": 856,
+        "w": 525,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1133,
-        "y": 816,
+        "x": 2170,
+        "y": 856,
+        "w": 145,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 2494,
+        "y": 856,
+        "w": 157,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 2815,
+        "y": 856,
+        "w": 127,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3096,
+        "y": 856,
         "w": 128,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1431,
-        "y": 816,
-        "w": 146,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 2028,
-        "y": 372,
-        "w": 60,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2238,
-        "y": 372,
-        "w": 65,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2891,
-        "y": 296,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 1.1
-      },
-      {
-        "x": 3175,
-        "y": 816,
-        "w": 100,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3453,
-        "y": 816,
-        "w": 95,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3740,
-        "y": 816,
-        "w": 117,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4452,
-        "y": 816,
-        "w": 138,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5055,
+        "x": 3785,
         "y": 544,
-        "w": 56,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 5320,
-        "y": 816,
-        "w": 408,
+        "x": 4202,
+        "y": 856,
+        "w": 316,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 7101,
-        "y": 544,
-        "w": 54,
+        "x": 5399,
+        "y": 856,
+        "w": 525,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6592,
+        "y": 719,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
@@ -1223,121 +1436,133 @@ export const WORLD_1_LEVELS = [
     "enemies": [
       {
         "id": "en_W1_L2_1",
-        "archetypeId": "w1_patrol_bot",
-        "x": 2530,
-        "y": 354,
-        "patrolWidth": 110
+        "archetypeId": "w1_arc_rusher",
+        "x": 1013,
+        "y": 397,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L2_2",
-        "archetypeId": "w1_patrol_bot",
-        "x": 4714,
-        "y": 464,
-        "patrolWidth": 180
+        "archetypeId": "w1_hover_drone",
+        "x": 2021,
+        "y": 316,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L2_3",
-        "archetypeId": "w1_hover_drone",
-        "x": 4521,
-        "y": 495,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 3381,
+        "y": 378,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L2_4",
         "archetypeId": "w1_arc_rusher",
-        "x": 6440,
-        "y": 528,
-        "patrolWidth": 150
+        "x": 3895,
+        "y": 354,
+        "patrolWidth": 100
       },
       {
         "id": "en_W1_L2_5",
-        "archetypeId": "w1_arc_rusher",
-        "x": 1682,
-        "y": 356,
-        "patrolWidth": 90
+        "archetypeId": "w1_hover_drone",
+        "x": 4032,
+        "y": 450,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L2_6",
-        "archetypeId": "w1_hover_drone",
-        "x": 3798,
-        "y": 420,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 4675,
+        "y": 545,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L2_7",
-        "archetypeId": "w1_patrol_bot",
-        "x": 3094,
-        "y": 354,
-        "patrolWidth": 105
+        "archetypeId": "w1_arc_rusher",
+        "x": 5014,
+        "y": 545,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L2_8",
         "archetypeId": "w1_hover_drone",
-        "x": 868,
-        "y": 463,
-        "patrolWidth": 180
+        "x": 5217,
+        "y": 481,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L2_9",
         "archetypeId": "w1_patrol_bot",
-        "x": 5830,
-        "y": 526,
-        "patrolWidth": 180
+        "x": 4983,
+        "y": 461,
+        "patrolWidth": 95
       },
       {
         "id": "en_W1_L2_10",
-        "archetypeId": "w1_hover_drone",
-        "x": 1197,
-        "y": 400,
-        "patrolWidth": 180
+        "archetypeId": "w1_arc_rusher",
+        "x": 6093,
+        "y": 584,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L2_11",
         "archetypeId": "w1_hover_drone",
-        "x": 4127,
-        "y": 495,
-        "patrolWidth": 180
+        "x": 6772,
+        "y": 625,
+        "patrolWidth": 170
       },
       {
         "id": "en_W1_L2_12",
-        "archetypeId": "w1_hover_drone",
-        "x": 1504,
-        "y": 328,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 6962,
+        "y": 689,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L2_13",
+        "archetypeId": "w1_arc_rusher",
+        "x": 7768,
+        "y": 511,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W1_L2_14",
         "archetypeId": "w1_hover_drone",
-        "x": 5524,
-        "y": 432,
-        "patrolWidth": 180
+        "x": 8486,
+        "y": 426,
+        "patrolWidth": 130
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W1_L2_1",
-        "x": 1815,
-        "y": 334
+        "x": 1919,
+        "y": 372
       },
       {
         "id": "CP_W1_L2_2",
-        "x": 2678,
-        "y": 334
+        "x": 3304,
+        "y": 370
       },
       {
         "id": "CP_W1_L2_3",
-        "x": 3939,
-        "y": 569
+        "x": 4598,
+        "y": 537
       },
       {
         "id": "CP_W1_L2_4",
-        "x": 5063,
-        "y": 506
+        "x": 6004,
+        "y": 576
       },
       {
         "id": "CP_W1_L2_5",
-        "x": 6674,
-        "y": 506
+        "x": 7296,
+        "y": 603
+      },
+      {
+        "id": "CP_W1_L2_6",
+        "x": 978,
+        "y": 389
       }
     ],
     "npcs": [],
@@ -1345,351 +1570,449 @@ export const WORLD_1_LEVELS = [
       {
         "id": "cryst_W1_L2_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 547,
+        "x": 273,
+        "y": 533,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_2",
         "kind": "crystal",
-        "x": 778,
-        "y": 547,
+        "x": 328,
+        "y": 513,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_3",
         "kind": "crystal",
-        "x": 958,
-        "y": 484,
+        "x": 383,
+        "y": 533,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_4",
         "kind": "crystal",
-        "x": 1118,
-        "y": 484,
+        "x": 548,
+        "y": 538,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_5",
         "kind": "crystal",
-        "x": 1019,
-        "y": 394,
+        "x": 779,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_6",
         "kind": "crystal",
-        "x": 1276,
-        "y": 412,
+        "x": 1002,
+        "y": 399,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_7",
         "kind": "crystal",
-        "x": 1416,
-        "y": 412,
+        "x": 1216,
+        "y": 349,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_8",
         "kind": "crystal",
-        "x": 1337,
-        "y": 322,
+        "x": 1416,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_9",
         "kind": "crystal",
-        "x": 1592,
-        "y": 344,
+        "x": 1469,
+        "y": 314,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_10",
         "kind": "crystal",
-        "x": 1722,
-        "y": 344,
+        "x": 1522,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_11",
         "kind": "crystal",
-        "x": 1890,
-        "y": 256,
+        "x": 1626,
+        "y": 349,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_12",
         "kind": "crystal",
-        "x": 2035,
-        "y": 164,
+        "x": 1679,
+        "y": 325,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_13",
         "kind": "crystal",
-        "x": 2191,
-        "y": 164,
+        "x": 1732,
+        "y": 349,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_14",
         "kind": "crystal",
-        "x": 2254,
-        "y": 140,
+        "x": 2160,
+        "y": 374,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_15",
         "kind": "crystal",
-        "x": 2316,
-        "y": 164,
+        "x": 2242,
+        "y": 338,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_16",
         "kind": "crystal",
-        "x": 2953,
-        "y": 344,
+        "x": 2325,
+        "y": 374,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_17",
         "kind": "crystal",
-        "x": 3165,
-        "y": 352,
+        "x": 2484,
+        "y": 385,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_18",
         "kind": "crystal",
-        "x": 3225,
-        "y": 324,
+        "x": 2572,
+        "y": 349,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_19",
         "kind": "crystal",
-        "x": 3285,
-        "y": 352,
+        "x": 2661,
+        "y": 385,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_20",
         "kind": "crystal",
-        "x": 3443,
-        "y": 430,
+        "x": 2805,
+        "y": 372,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_21",
         "kind": "crystal",
-        "x": 3500,
-        "y": 402,
+        "x": 2878,
+        "y": 336,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_22",
         "kind": "crystal",
-        "x": 3558,
-        "y": 430,
+        "x": 2952,
+        "y": 372,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_23",
         "kind": "crystal",
-        "x": 3730,
-        "y": 512,
+        "x": 3086,
+        "y": 372,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_24",
         "kind": "crystal",
-        "x": 3798,
-        "y": 484,
+        "x": 3160,
+        "y": 336,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_25",
         "kind": "crystal",
-        "x": 3867,
-        "y": 512,
+        "x": 3234,
+        "y": 372,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_26",
         "kind": "crystal",
-        "x": 4150,
-        "y": 482,
+        "x": 3719,
+        "y": 444,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_27",
         "kind": "crystal",
-        "x": 4200,
-        "y": 482,
+        "x": 3780,
+        "y": 426,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_28",
         "kind": "crystal",
-        "x": 4909,
-        "y": 417,
+        "x": 3842,
+        "y": 444,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_29",
         "kind": "crystal",
-        "x": 5026,
-        "y": 417,
+        "x": 3828,
+        "y": 366,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_30",
         "kind": "crystal",
-        "x": 5119,
-        "y": 317,
+        "x": 3895,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_31",
         "kind": "crystal",
-        "x": 5236,
-        "y": 317,
+        "x": 3963,
+        "y": 366,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_32",
         "kind": "crystal",
-        "x": 4919,
-        "y": 217,
+        "x": 3723,
+        "y": 280,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_33",
         "kind": "crystal",
-        "x": 5046,
-        "y": 217,
+        "x": 3783,
+        "y": 262,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_34",
         "kind": "crystal",
-        "x": 5125,
-        "y": 217,
+        "x": 3843,
+        "y": 280,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_35",
         "kind": "crystal",
-        "x": 5185,
-        "y": 199,
+        "x": 3815,
+        "y": 201,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_36",
         "kind": "crystal",
-        "x": 5245,
-        "y": 217,
+        "x": 3879,
+        "y": 183,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_37",
         "kind": "crystal",
-        "x": 5390,
-        "y": 456,
+        "x": 3944,
+        "y": 201,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_38",
         "kind": "crystal",
-        "x": 5479,
-        "y": 433,
+        "x": 4242,
+        "y": 506,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_39",
         "kind": "crystal",
-        "x": 5569,
-        "y": 433,
+        "x": 4320,
+        "y": 476,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_40",
         "kind": "crystal",
-        "x": 5658,
-        "y": 456,
+        "x": 4399,
+        "y": 476,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_41",
         "kind": "crystal",
-        "x": 6225,
-        "y": 520,
+        "x": 4478,
+        "y": 506,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_42",
         "kind": "crystal",
-        "x": 6385,
-        "y": 520,
+        "x": 5061,
+        "y": 391,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_43",
         "kind": "crystal",
-        "x": 6739,
-        "y": 494,
+        "x": 5116,
+        "y": 371,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_44",
         "kind": "crystal",
-        "x": 6837,
-        "y": 468,
+        "x": 5171,
+        "y": 391,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_45",
         "kind": "crystal",
-        "x": 6935,
-        "y": 468,
+        "x": 5501,
+        "y": 571,
         "value": 1
       },
       {
         "id": "cryst_W1_L2_46",
         "kind": "crystal",
-        "x": 7033,
-        "y": 494,
+        "x": 5554,
+        "y": 547,
         "value": 1
       },
       {
-        "id": "item_W1_L2_heal_2",
+        "id": "cryst_W1_L2_47",
+        "kind": "crystal",
+        "x": 5607,
+        "y": 571,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_48",
+        "kind": "crystal",
+        "x": 5711,
+        "y": 578,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_49",
+        "kind": "crystal",
+        "x": 5764,
+        "y": 554,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_50",
+        "kind": "crystal",
+        "x": 5817,
+        "y": 578,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_51",
+        "kind": "crystal",
+        "x": 6418,
+        "y": 514,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_52",
+        "kind": "crystal",
+        "x": 6479,
+        "y": 492,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_53",
+        "kind": "crystal",
+        "x": 6540,
+        "y": 514,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_54",
+        "kind": "crystal",
+        "x": 6633,
+        "y": 492,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_55",
+        "kind": "crystal",
+        "x": 6694,
+        "y": 470,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_56",
+        "kind": "crystal",
+        "x": 6755,
+        "y": 492,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_57",
+        "kind": "crystal",
+        "x": 6848,
+        "y": 514,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_58",
+        "kind": "crystal",
+        "x": 6909,
+        "y": 492,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_59",
+        "kind": "crystal",
+        "x": 6970,
+        "y": 514,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_60",
+        "kind": "crystal",
+        "x": 7552,
+        "y": 558,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_61",
+        "kind": "crystal",
+        "x": 7757,
+        "y": 513,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L2_62",
+        "kind": "crystal",
+        "x": 7996,
+        "y": 462,
+        "value": 1
+      },
+      {
+        "id": "heal_W1_L2_1",
         "kind": "heal",
-        "x": 1910,
-        "y": 354,
+        "x": 6702,
+        "y": 701,
         "amount": 35
       },
       {
-        "id": "item_W1_L2_heal_2",
-        "kind": "heal",
-        "x": 2773,
-        "y": 354,
-        "amount": 35
-      },
-      {
-        "id": "item_W1_L2_heal_3",
-        "kind": "heal",
-        "x": 4034,
-        "y": 589,
-        "amount": 35
-      },
-      {
-        "id": "shield_W1_L2",
+        "id": "shield_W1_L2_1",
         "kind": "shield",
-        "x": 1887,
-        "y": 256
+        "x": 2717,
+        "y": 345
       }
     ],
     "secrets": [
@@ -1697,15 +2020,15 @@ export const WORLD_1_LEVELS = [
         "id": "SEC_W1_L2",
         "name": "Registro de Cybercore #2",
         "lore": "Registro Cybercore #2 (provisório): Esquemas de manutenção mostram um protótipo compacto compatível com NEXO.",
-        "x": 2253,
-        "y": 160
+        "x": 3879,
+        "y": 203
       },
       {
         "id": "SEC_W1_L2_2",
         "name": "Sub-rotina de Núcleo Cybercore (W1-L2)",
         "lore": "Dados recuperados das torres de transmissão: o Grande Colapso começou quando o Arquiteto tentou unificar as linhas temporais.",
-        "x": 4982,
-        "y": 211
+        "x": 6694,
+        "y": 492
       }
     ],
     "events": [
@@ -1717,8 +2040,8 @@ export const WORLD_1_LEVELS = [
     },
     "visual_theme": "W1",
     "goalPortal": {
-      "x": 7713,
-      "y": 492,
+      "x": 8666,
+      "y": 468,
       "unlocked": true
     },
     "boss": null,
@@ -1730,109 +2053,84 @@ export const WORLD_1_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W1_server",
+        "kind": "W1_pylon",
         "x": 120,
-        "y": 440
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 340,
-        "y": 440
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 6451,
-        "y": 480
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 4710,
-        "y": 418
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 5891,
-        "y": 480
+        "y": 571
       },
       {
         "kind": "W1_server",
-        "x": 7084,
-        "y": 480
+        "x": 333,
+        "y": 571
       },
       {
         "kind": "W1_server",
-        "x": 3912,
-        "y": 543
+        "x": 710,
+        "y": 432
       },
       {
         "kind": "W1_pylon",
-        "x": 2525,
-        "y": 308
+        "x": 1881,
+        "y": 346
       },
       {
         "kind": "W1_server",
-        "x": 6682,
+        "x": 3259,
+        "y": 344
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 3558,
         "y": 480
       },
       {
         "kind": "W1_server",
-        "x": 2902,
-        "y": 308
-      },
-      {
-        "kind": "W1_server",
-        "x": 5243,
+        "x": 4092,
         "y": 480
       },
       {
         "kind": "W1_pylon",
-        "x": 1649,
-        "y": 308
+        "x": 4747,
+        "y": 511
       },
       {
         "kind": "W1_server",
-        "x": 1831,
-        "y": 308
-      },
-      {
-        "kind": "W1_server",
-        "x": 2678,
-        "y": 308
+        "x": 4873,
+        "y": 511
       },
       {
         "kind": "W1_pylon",
-        "x": 4295,
-        "y": 543
+        "x": 5294,
+        "y": 511
       },
       {
         "kind": "W1_server",
-        "x": 6039,
-        "y": 480
+        "x": 5966,
+        "y": 550
       },
       {
         "kind": "W1_pylon",
-        "x": 3103,
-        "y": 308
+        "x": 6272,
+        "y": 550
       },
       {
         "kind": "W1_server",
-        "x": 5766,
-        "y": 480
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 4165,
-        "y": 543
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 4985,
-        "y": 480
+        "x": 7276,
+        "y": 577
       },
       {
         "kind": "W1_server",
-        "x": 6267,
-        "y": 480
+        "x": 7685,
+        "y": 477
+      },
+      {
+        "kind": "W1_server",
+        "x": 8382,
+        "y": 456
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 8666,
+        "y": 456
       }
     ]
   },
@@ -1857,568 +2155,616 @@ export const WORLD_1_LEVELS = [
     ],
     "par_time_sec": 160,
     "bounds": {
-      "width": 9047,
-      "height": 880
+      "width": 9530,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 484
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
-        "h": 360
+        "y": 532,
+        "w": 404,
+        "h": 388
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 541,
+        "y": 597,
+        "w": 143,
+        "h": 323
       },
       {
-        "x": 620,
-        "y": 594,
-        "w": 147,
-        "h": 286
+        "x": 837,
+        "y": 640,
+        "w": 168,
+        "h": 280
       },
       {
-        "x": 921,
-        "y": 526,
-        "w": 177,
-        "h": 354
+        "x": 1125,
+        "y": 578,
+        "w": 191,
+        "h": 342
       },
       {
-        "x": 1227,
-        "y": 465,
-        "w": 164,
-        "h": 415
+        "x": 1472,
+        "y": 605,
+        "w": 298,
+        "h": 315
       },
       {
-        "x": 1528,
-        "y": 398,
-        "w": 164,
-        "h": 482
+        "x": 2077,
+        "y": 600,
+        "w": 379,
+        "h": 320
       },
       {
-        "x": 1692,
-        "y": 398,
-        "w": 857,
-        "h": 482
+        "x": 2456,
+        "y": 600,
+        "w": 551,
+        "h": 320
       },
       {
-        "x": 2549,
-        "y": 398,
-        "w": 695,
-        "h": 482
+        "x": 3007,
+        "y": 600,
+        "w": 210,
+        "h": 320
       },
       {
-        "x": 3244,
-        "y": 398,
-        "w": 601,
-        "h": 482
+        "x": 3217,
+        "y": 689,
+        "w": 731,
+        "h": 231
       },
       {
-        "x": 3845,
-        "y": 420,
-        "w": 560,
-        "h": 460
+        "x": 3948,
+        "y": 611,
+        "w": 240,
+        "h": 309
       },
       {
-        "x": 4405,
-        "y": 420,
-        "w": 588,
-        "h": 460
+        "x": 4923,
+        "y": 553,
+        "w": 308,
+        "h": 367
       },
       {
-        "x": 4993,
-        "y": 420,
-        "w": 500,
-        "h": 460
+        "x": 5231,
+        "y": 553,
+        "w": 570,
+        "h": 367
       },
       {
-        "x": 5615,
-        "y": 505,
-        "w": 199,
-        "h": 375
-      },
-      {
-        "x": 5931,
-        "y": 575,
+        "x": 5933,
+        "y": 547,
         "w": 187,
-        "h": 305
+        "h": 373
       },
       {
-        "x": 6221,
-        "y": 661,
-        "w": 177,
-        "h": 219
+        "x": 6276,
+        "y": 529,
+        "w": 150,
+        "h": 391
       },
       {
-        "x": 6398,
-        "y": 661,
-        "w": 440,
-        "h": 219
+        "x": 6572,
+        "y": 520,
+        "w": 285,
+        "h": 400
       },
       {
-        "x": 6964,
-        "y": 536,
-        "w": 250,
-        "h": 344
+        "x": 6857,
+        "y": 584,
+        "w": 675,
+        "h": 336
       },
       {
-        "x": 7214,
-        "y": 560,
-        "w": 480,
-        "h": 320
+        "x": 7532,
+        "y": 610,
+        "w": 705,
+        "h": 310
       },
       {
-        "x": 8073,
-        "y": 560,
-        "w": 314,
-        "h": 320
+        "x": 8237,
+        "y": 610,
+        "w": 483,
+        "h": 310
       },
       {
-        "x": 8387,
-        "y": 560,
-        "w": 640,
-        "h": 320
+        "x": 8720,
+        "y": 610,
+        "w": 210,
+        "h": 310
+      },
+      {
+        "x": 8930,
+        "y": 610,
+        "w": 560,
+        "h": 310
+      },
+      {
+        "x": 9092,
+        "y": 0,
+        "w": 40,
+        "h": 482
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 9027,
+        "x": 9510,
         "y": 0,
         "w": 20,
-        "h": 880
-      },
-      {
-        "x": 8539,
-        "y": 0,
-        "w": 40,
-        "h": 430
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 931,
-        "y": 430,
+        "x": 837,
+        "y": 556,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1237,
-        "y": 369,
-        "w": 135,
+        "x": 2152,
+        "y": 516,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1777,
-        "y": 306,
-        "w": 136,
+        "x": 3177,
+        "y": 528,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 1922,
-        "y": 214,
-        "w": 136,
+        "x": 3392,
+        "y": 506,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 2126,
-        "y": 214,
-        "w": 165,
+        "x": 3607,
+        "y": 528,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 2659,
-        "y": 290,
-        "w": 175,
+        "x": 5326,
+        "y": 469,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 2949,
-        "y": 290,
-        "w": 175,
+        "x": 5561,
+        "y": 469,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 2816,
-        "y": 194,
+        "x": 5436,
+        "y": 387,
         "w": 160,
         "h": 14
       },
       {
-        "x": 3915,
-        "y": 310,
-        "w": 170,
+        "x": 6276,
+        "y": 445,
+        "w": 135,
         "h": 14
       },
       {
-        "x": 4155,
-        "y": 290,
-        "w": 170,
+        "x": 7056,
+        "y": 504,
+        "w": 155,
         "h": 14
       },
       {
-        "x": 6448,
-        "y": 556,
+        "x": 7154,
+        "y": 426,
+        "w": 165,
+        "h": 14
+      },
+      {
+        "x": 7058,
+        "y": 343,
+        "w": 169,
+        "h": 14
+      },
+      {
+        "x": 7146,
+        "y": 262,
+        "w": 167,
+        "h": 14
+      },
+      {
+        "x": 7730,
+        "y": 531,
         "w": 150,
         "h": 14
       },
       {
-        "x": 7259,
-        "y": 455,
-        "w": 165,
+        "x": 7836,
+        "y": 445,
+        "w": 163,
         "h": 14
       },
       {
-        "x": 7469,
-        "y": 355,
-        "w": 165,
+        "x": 7721,
+        "y": 361,
+        "w": 164,
         "h": 14
       },
       {
-        "x": 7269,
-        "y": 255,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 7474,
-        "y": 255,
-        "w": 170,
+        "x": 7832,
+        "y": 281,
+        "w": 150,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 7756,
-        "y": 550,
-        "w": 98,
+        "x": 1818,
+        "y": 608,
+        "w": 110,
         "h": 16,
-        "rangeX": 157,
-        "rangeY": 36,
-        "speed": 1.25
+        "rangeX": 107,
+        "rangeY": -14,
+        "speed": 1.49
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W1_L3_conv_1",
-        "kind": "conveyor",
-        "x": 4548,
-        "y": 408,
-        "w": 236,
-        "h": 12,
-        "surfaceSpeed": -108
+        "id": "sp_W1_L3_cb_1",
+        "kind": "bounce",
+        "x": 3856,
+        "y": 675,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
       },
       {
-        "id": "sp_W1_L3_bounce_2",
+        "id": "sp_W1_L3_conv_2",
+        "kind": "conveyor",
+        "x": 4280,
+        "y": 595,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L3_conv_3",
+        "kind": "conveyor",
+        "x": 4490,
+        "y": 593,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L3_conv_4",
+        "kind": "conveyor",
+        "x": 4700,
+        "y": 575,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L3_b_5",
         "kind": "bounce",
-        "x": 6762,
-        "y": 647,
-        "w": 56,
+        "x": 6952,
+        "y": 570,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L3_b_6",
+        "kind": "bounce",
+        "x": 7627,
+        "y": 596,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       }
     ],
     "energyGates": [
       {
-        "x": 4120,
-        "y": 308,
+        "x": 2703,
+        "y": 484,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.4
+        "offset": 0.57
       },
       {
-        "x": 5280,
-        "y": 308,
+        "x": 8454,
+        "y": 494,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.55
+        "offset": 0.57
       }
     ],
     "lockedDoors": [
       {
         "id": "DOOR_W1_L3",
         "keyId": "KEY_W1_L3",
-        "x": 8547,
-        "y": 430,
+        "x": 9100,
+        "y": 480,
         "w": 24,
         "h": 130
       }
     ],
     "hazards": [
       {
-        "x": 767,
-        "y": 816,
-        "w": 154,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1098,
-        "y": 816,
-        "w": 129,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1391,
-        "y": 816,
+        "x": 404,
+        "y": 856,
         "w": 137,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1975,
-        "y": 382,
-        "w": 70,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2172,
-        "y": 382,
-        "w": 66,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2373,
-        "y": 382,
-        "w": 63,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 3544,
-        "y": 306,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 3.0
-      },
-      {
-        "x": 4872,
-        "y": 404,
-        "w": 54,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 5493,
-        "y": 816,
-        "w": 122,
+        "x": 684,
+        "y": 856,
+        "w": 153,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 5814,
-        "y": 816,
-        "w": 117,
+        "x": 1005,
+        "y": 856,
+        "w": 120,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 6118,
-        "y": 816,
-        "w": 103,
+        "x": 1316,
+        "y": 856,
+        "w": 156,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 6838,
-        "y": 816,
-        "w": 126,
+        "x": 1770,
+        "y": 856,
+        "w": 307,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 7429,
-        "y": 544,
-        "w": 56,
+        "x": 3367,
+        "y": 673,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 7694,
-        "y": 816,
-        "w": 379,
+        "x": 4188,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
+      },
+      {
+        "x": 5801,
+        "y": 856,
+        "w": 132,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6120,
+        "y": 856,
+        "w": 156,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6426,
+        "y": 856,
+        "w": 146,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 7132,
+        "y": 568,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
+      },
+      {
+        "x": 7807,
+        "y": 594,
+        "w": 64,
+        "h": 16,
+        "kind": "spikes",
+        "damage": 14
       }
     ],
     "enemies": [
       {
         "id": "en_W1_L3_1",
-        "archetypeId": "w1_patrol_bot",
-        "x": 3091,
-        "y": 364,
+        "archetypeId": "w1_arc_rusher",
+        "x": 1635,
+        "y": 559,
         "patrolWidth": 150
       },
       {
         "id": "en_W1_L3_2",
-        "archetypeId": "w1_patrol_bot",
-        "x": 3903,
-        "y": 386,
-        "patrolWidth": 180
+        "archetypeId": "w1_hover_drone",
+        "x": 2266,
+        "y": 490,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L3_3",
-        "archetypeId": "w1_arc_rusher",
-        "x": 1581,
-        "y": 366,
-        "patrolWidth": 94
+        "archetypeId": "w1_aegis_unit",
+        "x": 2577,
+        "y": 554,
+        "patrolWidth": 110
       },
       {
         "id": "en_W1_L3_4",
-        "archetypeId": "w1_hover_drone",
-        "x": 1162,
-        "y": 398,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 2874,
+        "y": 554,
+        "patrolWidth": 120
       },
       {
         "id": "en_W1_L3_5",
-        "archetypeId": "w1_patrol_bot",
-        "x": 2449,
-        "y": 364,
-        "patrolWidth": 110
+        "archetypeId": "w1_arc_rusher",
+        "x": 3547,
+        "y": 643,
+        "patrolWidth": 170
       },
       {
         "id": "en_W1_L3_6",
         "archetypeId": "w1_hover_drone",
-        "x": 2647,
-        "y": 270,
-        "patrolWidth": 180
+        "x": 3737,
+        "y": 579,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L3_7",
-        "archetypeId": "w1_patrol_bot",
-        "x": 3293,
-        "y": 364,
-        "patrolWidth": 95
+        "archetypeId": "w1_aegis_unit",
+        "x": 5092,
+        "y": 507,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L3_8",
         "archetypeId": "w1_patrol_bot",
-        "x": 6787,
-        "y": 627,
-        "patrolWidth": 180
+        "x": 5413,
+        "y": 507,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L3_9",
-        "archetypeId": "w1_aegis_unit",
-        "x": 4909,
-        "y": 378,
-        "patrolWidth": 105
+        "archetypeId": "w1_arc_rusher",
+        "x": 5618,
+        "y": 507,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L3_10",
         "archetypeId": "w1_hover_drone",
-        "x": 7622,
-        "y": 432,
-        "patrolWidth": 180
+        "x": 5381,
+        "y": 359,
+        "patrolWidth": 95
       },
       {
         "id": "en_W1_L3_11",
-        "archetypeId": "w1_hover_drone",
-        "x": 6170,
-        "y": 447,
-        "patrolWidth": 180
+        "archetypeId": "w1_aegis_unit",
+        "x": 6728,
+        "y": 474,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L3_12",
-        "archetypeId": "w1_hover_drone",
-        "x": 7884,
-        "y": 432,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 7236,
+        "y": 380,
+        "patrolWidth": 100
       },
       {
         "id": "en_W1_L3_13",
-        "archetypeId": "w1_aegis_unit",
-        "x": 5364,
-        "y": 378,
+        "archetypeId": "w1_arc_rusher",
+        "x": 7362,
+        "y": 538,
         "patrolWidth": 150
       },
       {
         "id": "en_W1_L3_14",
-        "archetypeId": "w1_arc_rusher",
-        "x": 4254,
-        "y": 388,
-        "patrolWidth": 180
+        "archetypeId": "w1_hover_drone",
+        "x": 7917,
+        "y": 335,
+        "patrolWidth": 100
       },
       {
         "id": "en_W1_L3_15",
-        "archetypeId": "w1_hover_drone",
-        "x": 5872,
-        "y": 377,
-        "patrolWidth": 180
+        "archetypeId": "w1_aegis_unit",
+        "x": 8067,
+        "y": 564,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W1_L3_16",
+        "archetypeId": "w1_patrol_bot",
+        "x": 8343,
+        "y": 564,
+        "patrolWidth": 110
+      },
+      {
+        "id": "en_W1_L3_17",
+        "archetypeId": "w1_arc_rusher",
+        "x": 8604,
+        "y": 564,
+        "patrolWidth": 120
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W1_L3_1",
-        "x": 1770,
-        "y": 344
+        "x": 1552,
+        "y": 551
       },
       {
         "id": "CP_W1_L3_2",
-        "x": 2880,
-        "y": 344
+        "x": 2536,
+        "y": 546
       },
       {
         "id": "CP_W1_L3_3",
-        "x": 4108,
-        "y": 366
+        "x": 4028,
+        "y": 557
       },
       {
         "id": "CP_W1_L3_4",
-        "x": 5226,
-        "y": 366
+        "x": 5311,
+        "y": 499
       },
       {
         "id": "CP_W1_L3_5",
-        "x": 6292,
-        "y": 607
+        "x": 6652,
+        "y": 466
       },
       {
         "id": "CP_W1_L3_6",
-        "x": 7437,
-        "y": 506
+        "x": 7612,
+        "y": 556
+      },
+      {
+        "id": "CP_W1_L3_7",
+        "x": 8780,
+        "y": 556
       }
     ],
     "npcs": [
       {
         "id": "npc_w1_l3",
         "name": "Técnico de Rede (Provisório)",
-        "x": 215,
-        "y": 476,
+        "x": 185,
+        "y": 488,
         "status": "PROVISIONAL",
         "lines": [
           "Você está na metade de Cybercore. O tema 'Origem' deste setor recompensa quem explora as rotas superiores.",
@@ -2430,414 +2776,533 @@ export const WORLD_1_LEVELS = [
       {
         "id": "cryst_W1_L3_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 550,
+        "x": 170,
+        "y": 488,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_2",
         "kind": "crystal",
-        "x": 752,
-        "y": 550,
+        "x": 267,
+        "y": 464,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_3",
         "kind": "crystal",
-        "x": 936,
-        "y": 482,
+        "x": 364,
+        "y": 488,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_4",
         "kind": "crystal",
-        "x": 1083,
-        "y": 482,
+        "x": 394,
+        "y": 480,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_5",
         "kind": "crystal",
-        "x": 997,
-        "y": 392,
+        "x": 472,
+        "y": 444,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_6",
         "kind": "crystal",
-        "x": 1242,
-        "y": 421,
+        "x": 551,
+        "y": 480,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_7",
         "kind": "crystal",
-        "x": 1376,
-        "y": 421,
+        "x": 674,
+        "y": 545,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_8",
         "kind": "crystal",
-        "x": 1303,
-        "y": 331,
+        "x": 760,
+        "y": 509,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_9",
         "kind": "crystal",
-        "x": 1543,
-        "y": 354,
+        "x": 847,
+        "y": 545,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_10",
         "kind": "crystal",
-        "x": 1677,
-        "y": 354,
+        "x": 995,
+        "y": 526,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_11",
         "kind": "crystal",
-        "x": 1845,
-        "y": 266,
+        "x": 1065,
+        "y": 490,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_12",
         "kind": "crystal",
-        "x": 1990,
-        "y": 174,
+        "x": 1135,
+        "y": 526,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_13",
         "kind": "crystal",
-        "x": 2146,
-        "y": 174,
+        "x": 1306,
+        "y": 526,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_14",
         "kind": "crystal",
-        "x": 2208,
-        "y": 150,
+        "x": 1394,
+        "y": 490,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_15",
         "kind": "crystal",
-        "x": 2271,
-        "y": 174,
+        "x": 1482,
+        "y": 526,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_16",
         "kind": "crystal",
-        "x": 2679,
-        "y": 248,
+        "x": 1810,
+        "y": 546,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_17",
         "kind": "crystal",
-        "x": 2746,
-        "y": 236,
+        "x": 1885,
+        "y": 516,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_18",
         "kind": "crystal",
-        "x": 2814,
-        "y": 248,
+        "x": 1961,
+        "y": 516,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_19",
         "kind": "crystal",
-        "x": 3606,
-        "y": 354,
+        "x": 2037,
+        "y": 546,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_20",
         "kind": "crystal",
-        "x": 3930,
-        "y": 272,
+        "x": 3193,
+        "y": 494,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_21",
         "kind": "crystal",
-        "x": 4000,
-        "y": 256,
+        "x": 3254,
+        "y": 472,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_22",
         "kind": "crystal",
-        "x": 4070,
-        "y": 272,
+        "x": 3315,
+        "y": 494,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_23",
         "kind": "crystal",
-        "x": 4050,
-        "y": 382,
+        "x": 3408,
+        "y": 472,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_24",
         "kind": "crystal",
-        "x": 4190,
-        "y": 382,
+        "x": 3469,
+        "y": 450,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_25",
         "kind": "crystal",
-        "x": 4548,
-        "y": 354,
+        "x": 3530,
+        "y": 472,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_26",
         "kind": "crystal",
-        "x": 4627,
-        "y": 328,
+        "x": 3623,
+        "y": 494,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_27",
         "kind": "crystal",
-        "x": 4705,
-        "y": 328,
+        "x": 3684,
+        "y": 472,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_28",
         "kind": "crystal",
-        "x": 4784,
-        "y": 354,
+        "x": 3745,
+        "y": 494,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_29",
         "kind": "crystal",
-        "x": 5200,
-        "y": 380,
+        "x": 4290,
+        "y": 553,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_30",
         "kind": "crystal",
-        "x": 5360,
-        "y": 380,
+        "x": 4343,
+        "y": 529,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_31",
         "kind": "crystal",
-        "x": 5483,
-        "y": 384,
+        "x": 4396,
+        "y": 553,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_32",
         "kind": "crystal",
-        "x": 5554,
-        "y": 356,
+        "x": 4500,
+        "y": 551,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_33",
         "kind": "crystal",
-        "x": 5625,
-        "y": 384,
+        "x": 4553,
+        "y": 527,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_34",
         "kind": "crystal",
-        "x": 5804,
-        "y": 469,
+        "x": 4606,
+        "y": 551,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_35",
         "kind": "crystal",
-        "x": 5872,
-        "y": 441,
+        "x": 4710,
+        "y": 533,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_36",
         "kind": "crystal",
-        "x": 5941,
-        "y": 469,
+        "x": 4763,
+        "y": 509,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_37",
         "kind": "crystal",
-        "x": 6108,
-        "y": 539,
+        "x": 4816,
+        "y": 533,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_38",
         "kind": "crystal",
-        "x": 6170,
-        "y": 511,
+        "x": 5461,
+        "y": 353,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_39",
         "kind": "crystal",
-        "x": 6231,
-        "y": 539,
+        "x": 5516,
+        "y": 333,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_40",
         "kind": "crystal",
-        "x": 6493,
-        "y": 520,
+        "x": 5571,
+        "y": 353,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_41",
         "kind": "crystal",
-        "x": 6543,
-        "y": 520,
+        "x": 5791,
+        "y": 495,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_42",
         "kind": "crystal",
-        "x": 7283,
-        "y": 417,
+        "x": 5867,
+        "y": 459,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_43",
         "kind": "crystal",
-        "x": 7400,
-        "y": 417,
+        "x": 5943,
+        "y": 495,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_44",
         "kind": "crystal",
-        "x": 7493,
-        "y": 317,
+        "x": 6110,
+        "y": 477,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_45",
         "kind": "crystal",
-        "x": 7610,
-        "y": 317,
+        "x": 6198,
+        "y": 441,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_46",
         "kind": "crystal",
-        "x": 7293,
-        "y": 217,
+        "x": 6286,
+        "y": 477,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_47",
         "kind": "crystal",
-        "x": 7420,
-        "y": 217,
+        "x": 6416,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_48",
         "kind": "crystal",
-        "x": 7499,
-        "y": 217,
+        "x": 6499,
+        "y": 432,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_49",
         "kind": "crystal",
-        "x": 7559,
-        "y": 199,
+        "x": 6582,
+        "y": 468,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_50",
         "kind": "crystal",
-        "x": 7619,
-        "y": 217,
+        "x": 7072,
+        "y": 470,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_51",
         "kind": "crystal",
-        "x": 7764,
-        "y": 456,
+        "x": 7133,
+        "y": 452,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_52",
         "kind": "crystal",
-        "x": 7844,
-        "y": 433,
+        "x": 7195,
+        "y": 470,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_53",
         "kind": "crystal",
-        "x": 7923,
-        "y": 433,
+        "x": 7170,
+        "y": 392,
         "value": 1
       },
       {
         "id": "cryst_W1_L3_54",
         "kind": "crystal",
-        "x": 8003,
-        "y": 456,
+        "x": 7236,
+        "y": 374,
         "value": 1
       },
       {
-        "id": "item_W1_L3_heal_5",
-        "kind": "heal",
-        "x": 1865,
-        "y": 364,
-        "amount": 35
+        "id": "cryst_W1_L3_55",
+        "kind": "crystal",
+        "x": 7303,
+        "y": 392,
+        "value": 1
       },
       {
-        "id": "item_W1_L3_heal_2",
-        "kind": "heal",
-        "x": 2975,
-        "y": 364,
-        "amount": 35
+        "id": "cryst_W1_L3_56",
+        "kind": "crystal",
+        "x": 7074,
+        "y": 309,
+        "value": 1
       },
       {
-        "id": "item_W1_L3_heal_3",
-        "kind": "heal",
-        "x": 4203,
-        "y": 386,
-        "amount": 35
+        "id": "cryst_W1_L3_57",
+        "kind": "crystal",
+        "x": 7142,
+        "y": 291,
+        "value": 1
       },
       {
-        "id": "item_KEY_W1_L3",
+        "id": "cryst_W1_L3_58",
+        "kind": "crystal",
+        "x": 7211,
+        "y": 309,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_59",
+        "kind": "crystal",
+        "x": 7162,
+        "y": 228,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_60",
+        "kind": "crystal",
+        "x": 7229,
+        "y": 210,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_61",
+        "kind": "crystal",
+        "x": 7297,
+        "y": 228,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_62",
+        "kind": "crystal",
+        "x": 7746,
+        "y": 497,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_63",
+        "kind": "crystal",
+        "x": 7805,
+        "y": 479,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_64",
+        "kind": "crystal",
+        "x": 7864,
+        "y": 497,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_65",
+        "kind": "crystal",
+        "x": 7852,
+        "y": 411,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_66",
+        "kind": "crystal",
+        "x": 7917,
+        "y": 393,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_67",
+        "kind": "crystal",
+        "x": 7983,
+        "y": 411,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_68",
+        "kind": "crystal",
+        "x": 7737,
+        "y": 327,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_69",
+        "kind": "crystal",
+        "x": 7803,
+        "y": 309,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_70",
+        "kind": "crystal",
+        "x": 7869,
+        "y": 327,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_71",
+        "kind": "crystal",
+        "x": 7848,
+        "y": 247,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_72",
+        "kind": "crystal",
+        "x": 7907,
+        "y": 229,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L3_73",
+        "kind": "crystal",
+        "x": 7966,
+        "y": 247,
+        "value": 1
+      },
+      {
+        "id": "key_W1_L3",
         "kind": "key",
         "keyId": "KEY_W1_L3",
-        "x": 1987,
-        "y": 174
+        "x": 2222,
+        "y": 484
       },
       {
-        "id": "shield_W1_L3_bonus",
+        "id": "heal_W1_L3_1",
+        "kind": "heal",
+        "x": 3477,
+        "y": 655,
+        "amount": 35
+      },
+      {
+        "id": "shield_W1_L3_1",
         "kind": "shield",
-        "x": 1279,
-        "y": 331
+        "x": 903,
+        "y": 526
       }
     ],
     "secrets": [
@@ -2845,15 +3310,15 @@ export const WORLD_1_LEVELS = [
         "id": "SEC_W1_L3",
         "name": "Registro de Cybercore #3",
         "lore": "Registro Cybercore #3 (provisório): As torres de transmissão captaram ecos simultâneos de seis outros mundos.",
-        "x": 2208,
-        "y": 170
+        "x": 3469,
+        "y": 472
       },
       {
         "id": "SEC_W1_L3_2",
         "name": "Sub-rotina de Núcleo Cybercore (W1-L3)",
         "lore": "Dados recuperados das torres de transmissão: o Grande Colapso começou quando o Arquiteto tentou unificar as linhas temporais.",
-        "x": 7356,
-        "y": 211
+        "x": 7931,
+        "y": 249
       }
     ],
     "events": [
@@ -2865,8 +3330,8 @@ export const WORLD_1_LEVELS = [
     },
     "visual_theme": "W1",
     "goalPortal": {
-      "x": 8907,
-      "y": 492,
+      "x": 9380,
+      "y": 542,
       "unlocked": true
     },
     "boss": null,
@@ -2880,122 +3345,102 @@ export const WORLD_1_LEVELS = [
       {
         "kind": "W1_server",
         "x": 120,
-        "y": 440
+        "y": 452
       },
       {
         "kind": "W1_pylon",
-        "x": 340,
-        "y": 440
+        "x": 314,
+        "y": 452
       },
       {
         "kind": "W1_pylon",
-        "x": 3539,
-        "y": 318
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 1762,
-        "y": 318
+        "x": 1507,
+        "y": 525
       },
       {
         "kind": "W1_server",
-        "x": 4486,
-        "y": 340
+        "x": 2370,
+        "y": 520
       },
       {
         "kind": "W1_pylon",
-        "x": 6304,
-        "y": 581
+        "x": 2488,
+        "y": 520
+      },
+      {
+        "kind": "W1_server",
+        "x": 2915,
+        "y": 520
+      },
+      {
+        "kind": "W1_server",
+        "x": 3047,
+        "y": 520
       },
       {
         "kind": "W1_pylon",
-        "x": 7023,
-        "y": 456
+        "x": 4008,
+        "y": 531
       },
       {
         "kind": "W1_server",
-        "x": 3723,
-        "y": 318
-      },
-      {
-        "kind": "W1_server",
-        "x": 8274,
-        "y": 480
+        "x": 4965,
+        "y": 473
       },
       {
         "kind": "W1_pylon",
-        "x": 6751,
-        "y": 581
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 5031,
-        "y": 340
+        "x": 5271,
+        "y": 473
       },
       {
         "kind": "W1_server",
-        "x": 4290,
-        "y": 340
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 3289,
-        "y": 318
-      },
-      {
-        "kind": "W1_server",
-        "x": 1620,
-        "y": 318
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 5338,
-        "y": 340
-      },
-      {
-        "kind": "W1_server",
-        "x": 2414,
-        "y": 318
-      },
-      {
-        "kind": "W1_server",
-        "x": 2834,
-        "y": 318
-      },
-      {
-        "kind": "W1_server",
-        "x": 4860,
-        "y": 340
+        "x": 5696,
+        "y": 473
       },
       {
         "kind": "W1_server",
         "x": 6607,
-        "y": 581
+        "y": 440
+      },
+      {
+        "kind": "W1_server",
+        "x": 6905,
+        "y": 504
       },
       {
         "kind": "W1_pylon",
-        "x": 7140,
-        "y": 456
+        "x": 7422,
+        "y": 504
+      },
+      {
+        "kind": "W1_server",
+        "x": 7580,
+        "y": 530
       },
       {
         "kind": "W1_pylon",
-        "x": 2668,
-        "y": 318
+        "x": 8127,
+        "y": 530
       },
       {
         "kind": "W1_pylon",
-        "x": 7395,
-        "y": 480
+        "x": 8269,
+        "y": 530
+      },
+      {
+        "kind": "W1_server",
+        "x": 8628,
+        "y": 530
       },
       {
         "kind": "W1_pylon",
-        "x": 7576,
-        "y": 480
+        "x": 8976,
+        "y": 530
       },
       {
-        "kind": "W1_pylon",
-        "x": 4737,
-        "y": 340
+        "kind": "W1_server",
+        "x": 9380,
+        "y": 530
       }
     ]
   },
@@ -3020,457 +3465,427 @@ export const WORLD_1_LEVELS = [
     ],
     "par_time_sec": 185,
     "bounds": {
-      "width": 10252,
-      "height": 880
+      "width": 10140,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 346
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
-        "h": 360
+        "y": 394,
+        "w": 390,
+        "h": 526
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 390,
+        "y": 468,
+        "w": 228,
+        "h": 452
       },
       {
-        "x": 620,
-        "y": 596,
-        "w": 155,
-        "h": 284
-      },
-      {
-        "x": 908,
-        "y": 528,
-        "w": 143,
-        "h": 352
-      },
-      {
-        "x": 1213,
-        "y": 465,
-        "w": 161,
-        "h": 415
-      },
-      {
-        "x": 1374,
-        "y": 465,
-        "w": 1003,
-        "h": 415
-      },
-      {
-        "x": 2377,
-        "y": 465,
-        "w": 657,
-        "h": 415
-      },
-      {
-        "x": 3178,
-        "y": 495,
-        "w": 130,
-        "h": 385
-      },
-      {
-        "x": 3482,
-        "y": 546,
-        "w": 112,
-        "h": 334
-      },
-      {
-        "x": 3713,
-        "y": 561,
-        "w": 108,
-        "h": 319
-      },
-      {
-        "x": 3975,
-        "y": 514,
-        "w": 250,
-        "h": 366
-      },
-      {
-        "x": 4225,
-        "y": 560,
-        "w": 480,
-        "h": 320
-      },
-      {
-        "x": 4705,
-        "y": 560,
-        "w": 561,
-        "h": 320
-      },
-      {
-        "x": 5266,
-        "y": 470,
-        "w": 180,
-        "h": 410
-      },
-      {
-        "x": 5558,
-        "y": 544,
-        "w": 180,
-        "h": 336
-      },
-      {
-        "x": 5864,
-        "y": 621,
-        "w": 172,
-        "h": 259
-      },
-      {
-        "x": 6163,
-        "y": 699,
+        "x": 618,
+        "y": 527,
         "w": 203,
-        "h": 181
+        "h": 393
       },
       {
-        "x": 6366,
-        "y": 699,
-        "w": 387,
-        "h": 181
+        "x": 821,
+        "y": 604,
+        "w": 195,
+        "h": 316
       },
       {
-        "x": 6858,
-        "y": 574,
-        "w": 250,
-        "h": 306
+        "x": 1016,
+        "y": 670,
+        "w": 242,
+        "h": 250
       },
       {
-        "x": 7108,
-        "y": 560,
-        "w": 560,
+        "x": 1993,
+        "y": 630,
+        "w": 282,
+        "h": 290
+      },
+      {
+        "x": 2275,
+        "y": 630,
+        "w": 586,
+        "h": 290
+      },
+      {
+        "x": 3175,
+        "y": 600,
+        "w": 326,
         "h": 320
       },
       {
-        "x": 8059,
-        "y": 560,
-        "w": 313,
-        "h": 320
+        "x": 3501,
+        "y": 649,
+        "w": 660,
+        "h": 271
       },
       {
-        "x": 8372,
-        "y": 560,
-        "w": 704,
-        "h": 320
+        "x": 4161,
+        "y": 649,
+        "w": 551,
+        "h": 271
       },
       {
-        "x": 9076,
-        "y": 560,
-        "w": 516,
-        "h": 320
+        "x": 4712,
+        "y": 649,
+        "w": 210,
+        "h": 271
       },
       {
-        "x": 9592,
-        "y": 560,
-        "w": 640,
-        "h": 320
+        "x": 4922,
+        "y": 735,
+        "w": 749,
+        "h": 185
+      },
+      {
+        "x": 5671,
+        "y": 650,
+        "w": 240,
+        "h": 270
+      },
+      {
+        "x": 6646,
+        "y": 626,
+        "w": 319,
+        "h": 294
+      },
+      {
+        "x": 6965,
+        "y": 571,
+        "w": 219,
+        "h": 349
+      },
+      {
+        "x": 7184,
+        "y": 522,
+        "w": 197,
+        "h": 398
+      },
+      {
+        "x": 7381,
+        "y": 449,
+        "w": 254,
+        "h": 471
+      },
+      {
+        "x": 7635,
+        "y": 404,
+        "w": 216,
+        "h": 516
+      },
+      {
+        "x": 7973,
+        "y": 390,
+        "w": 158,
+        "h": 530
+      },
+      {
+        "x": 8274,
+        "y": 436,
+        "w": 143,
+        "h": 484
+      },
+      {
+        "x": 8576,
+        "y": 412,
+        "w": 279,
+        "h": 508
+      },
+      {
+        "x": 8855,
+        "y": 412,
+        "w": 595,
+        "h": 508
+      },
+      {
+        "x": 9450,
+        "y": 401,
+        "w": 210,
+        "h": 519
+      },
+      {
+        "x": 9660,
+        "y": 390,
+        "w": 440,
+        "h": 530
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 10232,
+        "x": 10120,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 918,
-        "y": 432,
+        "x": 140,
+        "y": 310,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1223,
-        "y": 369,
-        "w": 135,
+        "x": 2370,
+        "y": 546,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1459,
-        "y": 373,
-        "w": 136,
+        "x": 2621,
+        "y": 546,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1604,
-        "y": 281,
-        "w": 136,
+        "x": 2488,
+        "y": 464,
+        "w": 160,
         "h": 14
       },
       {
-        "x": 1749,
-        "y": 189,
-        "w": 136,
+        "x": 3250,
+        "y": 516,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1953,
-        "y": 189,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 4270,
-        "y": 455,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 4480,
-        "y": 355,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 4280,
-        "y": 255,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 4485,
-        "y": 255,
-        "w": 170,
-        "h": 14
-      },
-      {
-        "x": 6416,
-        "y": 594,
+        "x": 3700,
+        "y": 564,
         "w": 150,
         "h": 14
       },
       {
-        "x": 7178,
-        "y": 450,
-        "w": 170,
+        "x": 3788,
+        "y": 481,
+        "w": 169,
         "h": 14
       },
       {
-        "x": 7418,
-        "y": 430,
-        "w": 170,
+        "x": 3691,
+        "y": 400,
+        "w": 167,
         "h": 14
       },
       {
-        "x": 8482,
-        "y": 452,
-        "w": 175,
+        "x": 3806,
+        "y": 319,
+        "w": 157,
         "h": 14
       },
       {
-        "x": 8781,
-        "y": 452,
-        "w": 175,
+        "x": 4882,
+        "y": 575,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 8644,
-        "y": 356,
+        "x": 5097,
+        "y": 553,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 5312,
+        "y": 575,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 8274,
+        "y": 352,
+        "w": 135,
+        "h": 14
+      },
+      {
+        "x": 8950,
+        "y": 328,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 9210,
+        "y": 328,
+        "w": 145,
+        "h": 14
+      },
+      {
+        "x": 9072,
+        "y": 246,
         "w": 160,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 7730,
-        "y": 550,
-        "w": 98,
+        "x": 2909,
+        "y": 608,
+        "w": 110,
         "h": 16,
-        "rangeX": 169,
-        "rangeY": -20,
-        "speed": 1.29
+        "rangeX": 114,
+        "rangeY": 24,
+        "speed": 1.57
       }
     ],
     "specialPlatforms": [
       {
         "id": "sp_W1_L4_conv_1",
         "kind": "conveyor",
-        "x": 2495,
-        "y": 453,
-        "w": 256,
-        "h": 12,
-        "surfaceSpeed": -112
+        "x": 1350,
+        "y": 620,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
       },
       {
-        "id": "sp_W1_L4_bounce_2",
+        "id": "sp_W1_L4_conv_2",
+        "kind": "conveyor",
+        "x": 1560,
+        "y": 618,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L4_conv_3",
+        "kind": "conveyor",
+        "x": 1770,
+        "y": 620,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L4_b_4",
         "kind": "bounce",
-        "x": 6677,
-        "y": 685,
-        "w": 56,
+        "x": 3596,
+        "y": 635,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L4_cb_5",
+        "kind": "bounce",
+        "x": 5579,
+        "y": 721,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L4_conv_6",
+        "kind": "conveyor",
+        "x": 6003,
+        "y": 618,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L4_conv_7",
+        "kind": "conveyor",
+        "x": 6213,
+        "y": 592,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L4_conv_8",
+        "kind": "conveyor",
+        "x": 6423,
+        "y": 594,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
       }
     ],
     "energyGates": [
       {
-        "x": 7383,
-        "y": 448,
+        "x": 4408,
+        "y": 533,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.4
-      },
-      {
-        "x": 9293,
-        "y": 448,
-        "w": 22,
-        "h": 112,
-        "period": 3.8,
-        "openDuration": 2.0,
-        "offset": 0.08
+        "offset": 0.57
       }
     ],
     "lockedDoors": [],
     "hazards": [
       {
-        "x": 775,
-        "y": 816,
-        "w": 133,
+        "x": 1258,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1051,
-        "y": 816,
-        "w": 162,
+        "x": 2861,
+        "y": 856,
+        "w": 314,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 1720,
-        "y": 449,
-        "w": 75,
+        "x": 3776,
+        "y": 633,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 1935,
-        "y": 449,
-        "w": 69,
+        "x": 5072,
+        "y": 719,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 2163,
-        "y": 449,
-        "w": 70,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 2834,
-        "y": 449,
-        "w": 54,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 3034,
-        "y": 816,
-        "w": 144,
+        "x": 5911,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3308,
-        "y": 816,
-        "w": 174,
+        "x": 7851,
+        "y": 856,
+        "w": 122,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3594,
-        "y": 816,
-        "w": 119,
+        "x": 8131,
+        "y": 856,
+        "w": 143,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3821,
-        "y": 816,
-        "w": 154,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4440,
-        "y": 544,
-        "w": 56,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 4986,
-        "y": 468,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 1.7
-      },
-      {
-        "x": 5446,
-        "y": 816,
-        "w": 112,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5738,
-        "y": 816,
-        "w": 126,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6036,
-        "y": 816,
-        "w": 127,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6753,
-        "y": 816,
-        "w": 105,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 7668,
-        "y": 816,
-        "w": 391,
+        "x": 8417,
+        "y": 856,
+        "w": 159,
         "h": 64,
         "kind": "plasma",
         "damage": 22
@@ -3479,159 +3894,168 @@ export const WORLD_1_LEVELS = [
     "enemies": [
       {
         "id": "en_W1_L4_1",
-        "archetypeId": "w1_aegis_unit",
-        "x": 8682,
-        "y": 518,
-        "patrolWidth": 150
+        "archetypeId": "w1_arc_rusher",
+        "x": 928,
+        "y": 558,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L4_2",
-        "archetypeId": "w1_arc_rusher",
-        "x": 8921,
-        "y": 528,
-        "patrolWidth": 150
+        "archetypeId": "w1_hover_drone",
+        "x": 2148,
+        "y": 520,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L4_3",
-        "archetypeId": "w1_patrol_bot",
-        "x": 5170,
-        "y": 526,
-        "patrolWidth": 105
+        "archetypeId": "w1_aegis_unit",
+        "x": 2462,
+        "y": 584,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L4_4",
-        "archetypeId": "w1_arc_rusher",
-        "x": 2946,
-        "y": 433,
-        "patrolWidth": 105
+        "archetypeId": "w1_pulse_turret",
+        "x": 2673,
+        "y": 584,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L4_5",
-        "archetypeId": "w1_hover_drone",
-        "x": 5502,
-        "y": 342,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_6",
-        "archetypeId": "w1_hover_drone",
-        "x": 6806,
-        "y": 571,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_7",
-        "archetypeId": "w1_arc_rusher",
-        "x": 2316,
-        "y": 433,
-        "patrolWidth": 110
-      },
-      {
-        "id": "en_W1_L4_8",
-        "archetypeId": "w1_pulse_turret",
-        "x": 6479,
-        "y": 669,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_9",
         "archetypeId": "w1_patrol_bot",
-        "x": 4521,
-        "y": 526,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_10",
-        "archetypeId": "w1_hover_drone",
-        "x": 3395,
-        "y": 367,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_11",
-        "archetypeId": "w1_hover_drone",
-        "x": 6100,
-        "y": 493,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_12",
-        "archetypeId": "w1_patrol_bot",
-        "x": 8469,
-        "y": 526,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_13",
-        "archetypeId": "w1_hover_drone",
-        "x": 5801,
-        "y": 416,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_14",
-        "archetypeId": "w1_aegis_unit",
-        "x": 8258,
-        "y": 518,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_15",
-        "archetypeId": "w1_pulse_turret",
-        "x": 7584,
-        "y": 530,
-        "patrolWidth": 180
-      },
-      {
-        "id": "en_W1_L4_16",
-        "archetypeId": "w1_pulse_turret",
-        "x": 4805,
-        "y": 530,
+        "x": 2425,
+        "y": 500,
         "patrolWidth": 95
       },
       {
-        "id": "en_W1_L4_17",
+        "id": "en_W1_L4_6",
+        "archetypeId": "w1_arc_rusher",
+        "x": 3338,
+        "y": 554,
+        "patrolWidth": 160
+      },
+      {
+        "id": "en_W1_L4_7",
+        "archetypeId": "w1_hover_drone",
+        "x": 3872,
+        "y": 371,
+        "patrolWidth": 100
+      },
+      {
+        "id": "en_W1_L4_8",
+        "archetypeId": "w1_aegis_unit",
+        "x": 3991,
+        "y": 603,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W1_L4_9",
         "archetypeId": "w1_pulse_turret",
-        "x": 4306,
-        "y": 530,
-        "patrolWidth": 180
+        "x": 4282,
+        "y": 603,
+        "patrolWidth": 110
+      },
+      {
+        "id": "en_W1_L4_10",
+        "archetypeId": "w1_patrol_bot",
+        "x": 4579,
+        "y": 603,
+        "patrolWidth": 120
+      },
+      {
+        "id": "en_W1_L4_11",
+        "archetypeId": "w1_arc_rusher",
+        "x": 5252,
+        "y": 689,
+        "patrolWidth": 170
+      },
+      {
+        "id": "en_W1_L4_12",
+        "archetypeId": "w1_hover_drone",
+        "x": 5442,
+        "y": 625,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W1_L4_13",
+        "archetypeId": "w1_aegis_unit",
+        "x": 6821,
+        "y": 580,
+        "patrolWidth": 160
+      },
+      {
+        "id": "en_W1_L4_14",
+        "archetypeId": "w1_pulse_turret",
+        "x": 7520,
+        "y": 403,
+        "patrolWidth": 140
+      },
+      {
+        "id": "en_W1_L4_15",
+        "archetypeId": "w1_patrol_bot",
+        "x": 8729,
+        "y": 366,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W1_L4_16",
+        "archetypeId": "w1_arc_rusher",
+        "x": 9045,
+        "y": 366,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W1_L4_17",
+        "archetypeId": "w1_hover_drone",
+        "x": 9259,
+        "y": 302,
+        "patrolWidth": 150
+      },
+      {
+        "id": "en_W1_L4_18",
+        "archetypeId": "w1_aegis_unit",
+        "x": 9005,
+        "y": 282,
+        "patrolWidth": 95
+      },
+      {
+        "id": "en_W1_L4_19",
+        "archetypeId": "w1_pulse_turret",
+        "x": 9810,
+        "y": 344,
+        "patrolWidth": 130
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W1_L4_1",
-        "x": 1452,
-        "y": 411
+        "x": 2073,
+        "y": 576
       },
       {
         "id": "CP_W1_L4_2",
-        "x": 2448,
-        "y": 411
+        "x": 3255,
+        "y": 546
       },
       {
         "id": "CP_W1_L4_3",
-        "x": 4083,
-        "y": 460
+        "x": 4241,
+        "y": 595
       },
       {
         "id": "CP_W1_L4_4",
-        "x": 4968,
-        "y": 506
+        "x": 5751,
+        "y": 596
       },
       {
         "id": "CP_W1_L4_5",
-        "x": 6248,
-        "y": 645
+        "x": 7710,
+        "y": 350
       },
       {
         "id": "CP_W1_L4_6",
-        "x": 7371,
-        "y": 506
-      },
-      {
-        "id": "CP_W1_L4_7",
-        "x": 9146,
-        "y": 506
+        "x": 9510,
+        "y": 347
       }
     ],
     "npcs": [],
@@ -3639,428 +4063,498 @@ export const WORLD_1_LEVELS = [
       {
         "id": "cryst_W1_L4_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 552,
+        "x": 155,
+        "y": 276,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_2",
         "kind": "crystal",
-        "x": 760,
-        "y": 552,
+        "x": 205,
+        "y": 258,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_3",
         "kind": "crystal",
-        "x": 923,
-        "y": 484,
+        "x": 255,
+        "y": 276,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_4",
         "kind": "crystal",
-        "x": 1036,
-        "y": 484,
+        "x": 504,
+        "y": 424,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_5",
         "kind": "crystal",
-        "x": 984,
-        "y": 394,
+        "x": 719,
+        "y": 483,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_6",
         "kind": "crystal",
-        "x": 1228,
-        "y": 421,
+        "x": 918,
+        "y": 560,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_7",
         "kind": "crystal",
-        "x": 1359,
-        "y": 421,
+        "x": 1137,
+        "y": 626,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_8",
         "kind": "crystal",
-        "x": 1289,
-        "y": 331,
+        "x": 1360,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_9",
         "kind": "crystal",
-        "x": 1527,
-        "y": 333,
+        "x": 1413,
+        "y": 554,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_10",
         "kind": "crystal",
-        "x": 1672,
-        "y": 241,
+        "x": 1466,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_11",
         "kind": "crystal",
-        "x": 1817,
-        "y": 149,
+        "x": 1570,
+        "y": 576,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_12",
         "kind": "crystal",
-        "x": 1973,
-        "y": 149,
+        "x": 1623,
+        "y": 552,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_13",
         "kind": "crystal",
-        "x": 2036,
-        "y": 125,
+        "x": 1676,
+        "y": 576,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_14",
         "kind": "crystal",
-        "x": 2098,
-        "y": 149,
+        "x": 1780,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_15",
         "kind": "crystal",
-        "x": 2495,
-        "y": 399,
+        "x": 1833,
+        "y": 554,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_16",
         "kind": "crystal",
-        "x": 2580,
-        "y": 373,
+        "x": 1886,
+        "y": 578,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_17",
         "kind": "crystal",
-        "x": 2666,
-        "y": 373,
+        "x": 2513,
+        "y": 430,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_18",
         "kind": "crystal",
-        "x": 2751,
-        "y": 399,
+        "x": 2568,
+        "y": 410,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_19",
         "kind": "crystal",
-        "x": 3243,
-        "y": 433,
+        "x": 2623,
+        "y": 430,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_20",
         "kind": "crystal",
-        "x": 3538,
-        "y": 484,
+        "x": 2901,
+        "y": 546,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_21",
         "kind": "crystal",
-        "x": 3767,
-        "y": 499,
+        "x": 2979,
+        "y": 516,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_22",
         "kind": "crystal",
-        "x": 4100,
-        "y": 452,
+        "x": 3057,
+        "y": 516,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_23",
         "kind": "crystal",
-        "x": 4294,
-        "y": 417,
+        "x": 3135,
+        "y": 546,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_24",
         "kind": "crystal",
-        "x": 4411,
-        "y": 417,
+        "x": 3716,
+        "y": 530,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_25",
         "kind": "crystal",
-        "x": 4504,
-        "y": 317,
+        "x": 3775,
+        "y": 512,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_26",
         "kind": "crystal",
-        "x": 4621,
-        "y": 317,
+        "x": 3834,
+        "y": 530,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_27",
         "kind": "crystal",
-        "x": 4304,
-        "y": 217,
+        "x": 3804,
+        "y": 447,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_28",
         "kind": "crystal",
-        "x": 4431,
-        "y": 217,
+        "x": 3872,
+        "y": 429,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_29",
         "kind": "crystal",
-        "x": 4510,
-        "y": 217,
+        "x": 3941,
+        "y": 447,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_30",
         "kind": "crystal",
-        "x": 4570,
-        "y": 199,
+        "x": 3707,
+        "y": 366,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_31",
         "kind": "crystal",
-        "x": 4630,
-        "y": 217,
+        "x": 3774,
+        "y": 348,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_32",
         "kind": "crystal",
-        "x": 5048,
-        "y": 516,
+        "x": 3842,
+        "y": 366,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_33",
         "kind": "crystal",
-        "x": 5436,
-        "y": 434,
+        "x": 3822,
+        "y": 285,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_34",
         "kind": "crystal",
-        "x": 5502,
-        "y": 406,
+        "x": 3884,
+        "y": 267,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_35",
         "kind": "crystal",
-        "x": 5568,
-        "y": 434,
+        "x": 3947,
+        "y": 285,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_36",
         "kind": "crystal",
-        "x": 5728,
-        "y": 508,
+        "x": 4898,
+        "y": 541,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_37",
         "kind": "crystal",
-        "x": 5801,
-        "y": 480,
+        "x": 4959,
+        "y": 519,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_38",
         "kind": "crystal",
-        "x": 5874,
-        "y": 508,
+        "x": 5020,
+        "y": 541,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_39",
         "kind": "crystal",
-        "x": 6026,
-        "y": 585,
+        "x": 5113,
+        "y": 519,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_40",
         "kind": "crystal",
-        "x": 6100,
-        "y": 557,
+        "x": 5174,
+        "y": 497,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_41",
         "kind": "crystal",
-        "x": 6173,
-        "y": 585,
+        "x": 5235,
+        "y": 519,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_42",
         "kind": "crystal",
-        "x": 6461,
-        "y": 558,
+        "x": 5328,
+        "y": 541,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_43",
         "kind": "crystal",
-        "x": 6511,
-        "y": 558,
+        "x": 5389,
+        "y": 519,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_44",
         "kind": "crystal",
-        "x": 7193,
-        "y": 412,
+        "x": 5450,
+        "y": 541,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_45",
         "kind": "crystal",
-        "x": 7263,
-        "y": 396,
+        "x": 6013,
+        "y": 576,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_46",
         "kind": "crystal",
-        "x": 7333,
-        "y": 412,
+        "x": 6066,
+        "y": 552,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_47",
         "kind": "crystal",
-        "x": 7313,
-        "y": 522,
+        "x": 6119,
+        "y": 576,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_48",
         "kind": "crystal",
-        "x": 7453,
-        "y": 522,
+        "x": 6223,
+        "y": 550,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_49",
         "kind": "crystal",
-        "x": 7738,
-        "y": 456,
+        "x": 6276,
+        "y": 526,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_50",
         "kind": "crystal",
-        "x": 7822,
-        "y": 433,
+        "x": 6329,
+        "y": 550,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_51",
         "kind": "crystal",
-        "x": 7905,
-        "y": 433,
+        "x": 6433,
+        "y": 552,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_52",
         "kind": "crystal",
-        "x": 7989,
-        "y": 456,
+        "x": 6486,
+        "y": 528,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_53",
         "kind": "crystal",
-        "x": 8502,
-        "y": 410,
+        "x": 6539,
+        "y": 552,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_54",
         "kind": "crystal",
-        "x": 8570,
-        "y": 398,
+        "x": 7074,
+        "y": 527,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_55",
         "kind": "crystal",
-        "x": 8637,
-        "y": 410,
+        "x": 7282,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_56",
         "kind": "crystal",
-        "x": 9213,
-        "y": 520,
+        "x": 7508,
+        "y": 405,
         "value": 1
       },
       {
         "id": "cryst_W1_L4_57",
         "kind": "crystal",
-        "x": 9373,
-        "y": 520,
+        "x": 7743,
+        "y": 360,
         "value": 1
       },
       {
-        "id": "item_W1_L4_heal_5",
+        "id": "cryst_W1_L4_58",
+        "kind": "crystal",
+        "x": 7841,
+        "y": 338,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_59",
+        "kind": "crystal",
+        "x": 7912,
+        "y": 302,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_60",
+        "kind": "crystal",
+        "x": 7983,
+        "y": 338,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_61",
+        "kind": "crystal",
+        "x": 8121,
+        "y": 338,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_62",
+        "kind": "crystal",
+        "x": 8202,
+        "y": 302,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_63",
+        "kind": "crystal",
+        "x": 8284,
+        "y": 338,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_64",
+        "kind": "crystal",
+        "x": 8407,
+        "y": 360,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_65",
+        "kind": "crystal",
+        "x": 8496,
+        "y": 324,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_66",
+        "kind": "crystal",
+        "x": 8586,
+        "y": 360,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_67",
+        "kind": "crystal",
+        "x": 9097,
+        "y": 212,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_68",
+        "kind": "crystal",
+        "x": 9152,
+        "y": 192,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L4_69",
+        "kind": "crystal",
+        "x": 9207,
+        "y": 212,
+        "value": 1
+      },
+      {
+        "id": "heal_W1_L4_1",
         "kind": "heal",
-        "x": 1547,
-        "y": 431,
+        "x": 5182,
+        "y": 701,
         "amount": 35
       },
       {
-        "id": "item_W1_L4_heal_2",
-        "kind": "heal",
-        "x": 2543,
-        "y": 431,
-        "amount": 35
-      },
-      {
-        "id": "item_W1_L4_heal_3",
-        "kind": "heal",
-        "x": 4178,
-        "y": 480,
-        "amount": 35
-      },
-      {
-        "id": "shield_W1_L4",
+        "id": "shield_W1_L4_1",
         "kind": "shield",
-        "x": 1669,
-        "y": 241
+        "x": 8340,
+        "y": 322
       }
     ],
     "secrets": [
@@ -4068,15 +4562,15 @@ export const WORLD_1_LEVELS = [
         "id": "SEC_W1_L4",
         "name": "Registro de Cybercore #4",
         "lore": "Registro Cybercore #4 (provisório): As linhas industriais entraram em protocolo autônomo de contenção.",
-        "x": 2035,
-        "y": 145
+        "x": 2568,
+        "y": 430
       },
       {
         "id": "SEC_W1_L4_2",
         "name": "Sub-rotina de Núcleo Cybercore (W1-L4)",
         "lore": "Dados recuperados das torres de transmissão: o Grande Colapso começou quando o Arquiteto tentou unificar as linhas temporais.",
-        "x": 7503,
-        "y": 386
+        "x": 9152,
+        "y": 212
       }
     ],
     "events": [
@@ -4088,8 +4582,8 @@ export const WORLD_1_LEVELS = [
     },
     "visual_theme": "W1",
     "goalPortal": {
-      "x": 10112,
-      "y": 492,
+      "x": 9990,
+      "y": 322,
       "unlocked": true
     },
     "boss": null,
@@ -4101,139 +4595,104 @@ export const WORLD_1_LEVELS = [
     ],
     "props": [
       {
-        "kind": "W1_server",
+        "kind": "W1_pylon",
         "x": 120,
-        "y": 440
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 340,
-        "y": 440
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 6547,
-        "y": 619
+        "y": 314
       },
       {
         "kind": "W1_server",
-        "x": 2284,
-        "y": 385
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 8304,
-        "y": 480
+        "x": 300,
+        "y": 314
       },
       {
         "kind": "W1_server",
-        "x": 2446,
-        "y": 385
+        "x": 654,
+        "y": 447
       },
       {
         "kind": "W1_server",
-        "x": 4078,
-        "y": 434
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 6220,
-        "y": 619
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 8580,
-        "y": 480
+        "x": 2035,
+        "y": 550
       },
       {
         "kind": "W1_server",
-        "x": 4759,
-        "y": 480
+        "x": 2315,
+        "y": 550
       },
       {
         "kind": "W1_pylon",
-        "x": 2925,
-        "y": 385
+        "x": 2756,
+        "y": 550
       },
       {
         "kind": "W1_pylon",
-        "x": 5126,
-        "y": 480
+        "x": 3415,
+        "y": 520
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 3549,
+        "y": 569
       },
       {
         "kind": "W1_server",
-        "x": 9412,
-        "y": 480
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 5342,
-        "y": 390
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 1257,
-        "y": 385
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 4553,
-        "y": 480
+        "x": 4051,
+        "y": 569
       },
       {
         "kind": "W1_server",
-        "x": 9167,
-        "y": 480
-      },
-      {
-        "kind": "W1_server",
-        "x": 1466,
-        "y": 385
+        "x": 4193,
+        "y": 569
       },
       {
         "kind": "W1_pylon",
-        "x": 8184,
-        "y": 480
-      },
-      {
-        "kind": "W1_server",
-        "x": 8442,
-        "y": 480
+        "x": 4620,
+        "y": 569
       },
       {
         "kind": "W1_pylon",
-        "x": 7604,
-        "y": 480
+        "x": 4752,
+        "y": 569
       },
       {
         "kind": "W1_server",
-        "x": 8825,
-        "y": 480
+        "x": 5731,
+        "y": 570
       },
       {
         "kind": "W1_pylon",
-        "x": 8707,
-        "y": 480
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 7185,
-        "y": 480
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 2690,
-        "y": 385
+        "x": 6688,
+        "y": 546
       },
       {
         "kind": "W1_server",
-        "x": 4876,
-        "y": 480
+        "x": 7220,
+        "y": 442
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 8611,
+        "y": 332
       },
       {
         "kind": "W1_server",
-        "x": 4262,
-        "y": 480
+        "x": 8895,
+        "y": 332
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 9345,
+        "y": 332
+      },
+      {
+        "kind": "W1_server",
+        "x": 9706,
+        "y": 310
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 9990,
+        "y": 310
       }
     ]
   },
@@ -4258,713 +4717,690 @@ export const WORLD_1_LEVELS = [
     ],
     "par_time_sec": 210,
     "bounds": {
-      "width": 11691,
-      "height": 880
+      "width": 11115,
+      "height": 920
     },
     "spawn": {
       "x": 64,
-      "y": 470
+      "y": 555
     },
     "solids": [
       {
         "x": 0,
-        "y": 520,
-        "w": 440,
+        "y": 603,
+        "w": 390,
+        "h": 317
+      },
+      {
+        "x": 390,
+        "y": 558,
+        "w": 213,
+        "h": 362
+      },
+      {
+        "x": 603,
+        "y": 487,
+        "w": 212,
+        "h": 433
+      },
+      {
+        "x": 815,
+        "y": 442,
+        "w": 226,
+        "h": 478
+      },
+      {
+        "x": 1041,
+        "y": 560,
+        "w": 739,
         "h": 360
       },
       {
-        "x": 440,
-        "y": 670,
-        "w": 180,
-        "h": 210
+        "x": 2515,
+        "y": 507,
+        "w": 359,
+        "h": 413
       },
       {
-        "x": 620,
-        "y": 601,
-        "w": 168,
-        "h": 279
+        "x": 3027,
+        "y": 567,
+        "w": 158,
+        "h": 353
       },
       {
-        "x": 926,
-        "y": 535,
-        "w": 148,
-        "h": 345
+        "x": 3319,
+        "y": 576,
+        "w": 159,
+        "h": 344
       },
       {
-        "x": 1253,
-        "y": 460,
-        "w": 175,
-        "h": 420
-      },
-      {
-        "x": 1428,
-        "y": 460,
-        "w": 979,
-        "h": 420
-      },
-      {
-        "x": 2765,
-        "y": 460,
-        "w": 299,
-        "h": 420
-      },
-      {
-        "x": 3168,
-        "y": 530,
-        "w": 190,
-        "h": 350
-      },
-      {
-        "x": 3463,
-        "y": 606,
-        "w": 150,
-        "h": 274
-      },
-      {
-        "x": 3736,
-        "y": 674,
-        "w": 194,
-        "h": 206
-      },
-      {
-        "x": 3930,
-        "y": 674,
-        "w": 405,
-        "h": 206
-      },
-      {
-        "x": 4470,
-        "y": 549,
-        "w": 250,
-        "h": 331
-      },
-      {
-        "x": 4890,
+        "x": 3623,
         "y": 573,
-        "w": 100,
-        "h": 307
+        "w": 309,
+        "h": 347
       },
       {
-        "x": 5194,
-        "y": 554,
-        "w": 110,
-        "h": 326
+        "x": 3932,
+        "y": 573,
+        "w": 531,
+        "h": 347
       },
       {
-        "x": 5491,
-        "y": 601,
-        "w": 273,
-        "h": 279
+        "x": 4769,
+        "y": 592,
+        "w": 390,
+        "h": 328
       },
       {
-        "x": 5764,
-        "y": 601,
-        "w": 604,
-        "h": 279
+        "x": 5159,
+        "y": 592,
+        "w": 651,
+        "h": 328
       },
       {
-        "x": 6368,
-        "y": 601,
-        "w": 1036,
-        "h": 279
+        "x": 5810,
+        "y": 616,
+        "w": 675,
+        "h": 304
       },
       {
-        "x": 7404,
-        "y": 601,
-        "w": 671,
-        "h": 279
+        "x": 7220,
+        "y": 532,
+        "w": 280,
+        "h": 388
       },
       {
-        "x": 8075,
-        "y": 601,
-        "w": 593,
-        "h": 279
+        "x": 7500,
+        "y": 532,
+        "w": 481,
+        "h": 388
       },
       {
-        "x": 8668,
-        "y": 601,
-        "w": 780,
-        "h": 279
+        "x": 7981,
+        "y": 532,
+        "w": 210,
+        "h": 388
       },
       {
-        "x": 9448,
-        "y": 601,
-        "w": 480,
-        "h": 279
+        "x": 8191,
+        "y": 624,
+        "w": 747,
+        "h": 296
       },
       {
-        "x": 9928,
-        "y": 560,
+        "x": 8938,
+        "y": 534,
+        "w": 240,
+        "h": 386
+      },
+      {
+        "x": 9178,
+        "y": 534,
+        "w": 210,
+        "h": 386
+      },
+      {
+        "x": 9388,
+        "y": 620,
+        "w": 677,
+        "h": 300
+      },
+      {
+        "x": 10065,
+        "y": 540,
+        "w": 240,
+        "h": 380
+      },
+      {
+        "x": 10305,
+        "y": 495,
+        "w": 210,
+        "h": 425
+      },
+      {
+        "x": 10515,
+        "y": 450,
         "w": 560,
-        "h": 320
+        "h": 470
       },
       {
-        "x": 10488,
-        "y": 560,
-        "w": 543,
-        "h": 320
-      },
-      {
-        "x": 11031,
-        "y": 560,
-        "w": 640,
-        "h": 320
+        "x": 10677,
+        "y": 0,
+        "w": 40,
+        "h": 322
       },
       {
         "x": 0,
         "y": 0,
         "w": 20,
-        "h": 880
+        "h": 920
       },
       {
-        "x": 11671,
+        "x": 11095,
         "y": 0,
         "w": 20,
-        "h": 880
-      },
-      {
-        "x": 11183,
-        "y": 0,
-        "w": 40,
-        "h": 430
+        "h": 920
       }
     ],
     "oneWay": [
       {
-        "x": 936,
-        "y": 439,
+        "x": 225,
+        "y": 519,
+        "w": 140,
+        "h": 14
+      },
+      {
+        "x": 1233,
+        "y": 476,
+        "w": 155,
+        "h": 14
+      },
+      {
+        "x": 1333,
+        "y": 397,
+        "w": 152,
+        "h": 14
+      },
+      {
+        "x": 1246,
+        "y": 313,
+        "w": 166,
+        "h": 14
+      },
+      {
+        "x": 1330,
+        "y": 230,
+        "w": 153,
+        "h": 14
+      },
+      {
+        "x": 3319,
+        "y": 492,
         "w": 135,
         "h": 14
       },
       {
-        "x": 1263,
-        "y": 364,
-        "w": 135,
+        "x": 4844,
+        "y": 508,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1513,
-        "y": 368,
-        "w": 136,
+        "x": 5254,
+        "y": 508,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1658,
-        "y": 276,
-        "w": 136,
+        "x": 5570,
+        "y": 508,
+        "w": 145,
         "h": 14
       },
       {
-        "x": 1803,
-        "y": 184,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 2007,
-        "y": 184,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 3980,
-        "y": 569,
-        "w": 150,
-        "h": 14
-      },
-      {
-        "x": 6453,
-        "y": 509,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 6598,
-        "y": 417,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 6743,
-        "y": 325,
-        "w": 136,
-        "h": 14
-      },
-      {
-        "x": 6947,
-        "y": 325,
-        "w": 165,
-        "h": 14
-      },
-      {
-        "x": 7514,
-        "y": 493,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 7780,
-        "y": 493,
-        "w": 175,
-        "h": 14
-      },
-      {
-        "x": 7660,
-        "y": 397,
+        "x": 5404,
+        "y": 426,
         "w": 160,
         "h": 14
       },
       {
-        "x": 8778,
-        "y": 493,
-        "w": 175,
+        "x": 6013,
+        "y": 530,
+        "w": 168,
         "h": 14
       },
       {
-        "x": 9153,
-        "y": 493,
-        "w": 175,
+        "x": 6102,
+        "y": 451,
+        "w": 167,
         "h": 14
       },
       {
-        "x": 8978,
-        "y": 397,
-        "w": 160,
+        "x": 6004,
+        "y": 370,
+        "w": 169,
         "h": 14
       },
       {
-        "x": 9493,
-        "y": 496,
-        "w": 165,
+        "x": 6102,
+        "y": 290,
+        "w": 151,
         "h": 14
       },
       {
-        "x": 9703,
-        "y": 396,
-        "w": 165,
+        "x": 8151,
+        "y": 457,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 9503,
-        "y": 296,
-        "w": 175,
+        "x": 8366,
+        "y": 435,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 9708,
-        "y": 296,
-        "w": 170,
+        "x": 8581,
+        "y": 457,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 9998,
-        "y": 450,
-        "w": 170,
+        "x": 9348,
+        "y": 454,
+        "w": 154,
         "h": 14
       },
       {
-        "x": 10238,
-        "y": 430,
-        "w": 170,
+        "x": 9563,
+        "y": 432,
+        "w": 154,
+        "h": 14
+      },
+      {
+        "x": 9778,
+        "y": 454,
+        "w": 154,
         "h": 14
       }
     ],
     "moving": [
       {
-        "x": 2469,
-        "y": 450,
-        "w": 98,
+        "x": 4511,
+        "y": 581,
+        "w": 110,
         "h": 16,
-        "rangeX": 136,
-        "rangeY": 20,
-        "speed": 1.34
+        "rangeX": 106,
+        "rangeY": 21,
+        "speed": 1.65
       }
     ],
     "specialPlatforms": [
       {
-        "id": "sp_W1_L5_bounce_1",
+        "id": "sp_W1_L5_b_1",
         "kind": "bounce",
-        "x": 4259,
-        "y": 660,
-        "w": 56,
+        "x": 1136,
+        "y": 546,
+        "w": 62,
         "h": 14,
         "launchSpeed": 700
       },
       {
         "id": "sp_W1_L5_conv_2",
         "kind": "conveyor",
-        "x": 5891,
-        "y": 589,
-        "w": 241,
-        "h": 12,
-        "surfaceSpeed": 116
+        "x": 1872,
+        "y": 581,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L5_conv_3",
+        "kind": "conveyor",
+        "x": 2082,
+        "y": 559,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L5_conv_4",
+        "kind": "conveyor",
+        "x": 2292,
+        "y": 527,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L5_b_5",
+        "kind": "bounce",
+        "x": 5905,
+        "y": 602,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L5_conv_6",
+        "kind": "conveyor",
+        "x": 6577,
+        "y": 581,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L5_conv_7",
+        "kind": "conveyor",
+        "x": 6787,
+        "y": 556,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L5_conv_8",
+        "kind": "conveyor",
+        "x": 6997,
+        "y": 517,
+        "w": 126,
+        "h": 16,
+        "surfaceSpeed": 95
+      },
+      {
+        "id": "sp_W1_L5_cb_9",
+        "kind": "bounce",
+        "x": 8846,
+        "y": 610,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
+      },
+      {
+        "id": "sp_W1_L5_cb_10",
+        "kind": "bounce",
+        "x": 9973,
+        "y": 606,
+        "w": 62,
+        "h": 14,
+        "launchSpeed": 700
       }
     ],
     "energyGates": [
       {
-        "x": 8388,
-        "y": 489,
+        "x": 4170,
+        "y": 457,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 2.84
+        "offset": 0.57
       },
       {
-        "x": 10203,
-        "y": 448,
+        "x": 7716,
+        "y": 416,
         "w": 22,
-        "h": 112,
+        "h": 116,
         "period": 3.8,
         "openDuration": 2.0,
-        "offset": 0.4
+        "offset": 0.57
       }
     ],
     "lockedDoors": [
       {
         "id": "DOOR_W1_L5",
         "keyId": "KEY_W1_L5",
-        "x": 11191,
-        "y": 430,
+        "x": 10685,
+        "y": 320,
         "w": 24,
         "h": 130
       }
     ],
     "hazards": [
       {
-        "x": 788,
-        "y": 816,
-        "w": 138,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1074,
-        "y": 816,
-        "w": 179,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 1766,
-        "y": 444,
-        "w": 58,
+        "x": 1316,
+        "y": 544,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 1987,
-        "y": 444,
-        "w": 62,
+        "x": 1780,
+        "y": 856,
+        "w": 735,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 2874,
+        "y": 856,
+        "w": 153,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3185,
+        "y": 856,
+        "w": 134,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 3478,
+        "y": 856,
+        "w": 145,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 4463,
+        "y": 856,
+        "w": 306,
+        "h": 64,
+        "kind": "plasma",
+        "damage": 22
+      },
+      {
+        "x": 6085,
+        "y": 600,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 2407,
-        "y": 816,
-        "w": 358,
+        "x": 6485,
+        "y": 856,
+        "w": 735,
         "h": 64,
         "kind": "plasma",
         "damage": 22
       },
       {
-        "x": 3064,
-        "y": 816,
-        "w": 104,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3358,
-        "y": 816,
-        "w": 105,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 3613,
-        "y": 816,
-        "w": 123,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4335,
-        "y": 816,
-        "w": 135,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4720,
-        "y": 816,
-        "w": 170,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 4990,
-        "y": 816,
-        "w": 204,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 5304,
-        "y": 816,
-        "w": 187,
-        "h": 64,
-        "kind": "plasma",
-        "damage": 22
-      },
-      {
-        "x": 6202,
-        "y": 585,
-        "w": 54,
+        "x": 8341,
+        "y": 608,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
       },
       {
-        "x": 6712,
-        "y": 585,
-        "w": 60,
+        "x": 9538,
+        "y": 604,
+        "w": 64,
         "h": 16,
         "kind": "spikes",
         "damage": 14
-      },
-      {
-        "x": 6937,
-        "y": 585,
-        "w": 62,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 7160,
-        "y": 585,
-        "w": 71,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 9663,
-        "y": 585,
-        "w": 56,
-        "h": 16,
-        "kind": "spikes",
-        "damage": 14
-      },
-      {
-        "x": 10678,
-        "y": 468,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 1.6
-      },
-      {
-        "x": 10841,
-        "y": 468,
-        "w": 18,
-        "h": 92,
-        "kind": "pulse_laser",
-        "damage": 16,
-        "period": 3.4,
-        "activeDuration": 1.25,
-        "offset": 0.8
       }
     ],
     "enemies": [
       {
         "id": "en_W1_L5_1",
-        "archetypeId": "w1_aegis_unit",
-        "x": 7927,
-        "y": 559,
-        "patrolWidth": 150
+        "archetypeId": "w1_hover_drone",
+        "x": 719,
+        "y": 377,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L5_2",
         "archetypeId": "w1_aegis_unit",
-        "x": 9276,
-        "y": 559,
-        "patrolWidth": 150
+        "x": 1409,
+        "y": 351,
+        "patrolWidth": 100
       },
       {
         "id": "en_W1_L5_3",
         "archetypeId": "w1_pulse_turret",
-        "x": 8596,
-        "y": 571,
+        "x": 1610,
+        "y": 514,
         "patrolWidth": 150
       },
       {
         "id": "en_W1_L5_4",
-        "archetypeId": "w1_hover_drone",
-        "x": 2586,
-        "y": 332,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 2712,
+        "y": 461,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L5_5",
-        "archetypeId": "w1_hover_drone",
-        "x": 5398,
-        "y": 426,
-        "patrolWidth": 180
+        "archetypeId": "w1_arc_rusher",
+        "x": 3792,
+        "y": 527,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L5_6",
-        "archetypeId": "w1_patrol_bot",
-        "x": 7315,
-        "y": 567,
+        "archetypeId": "w1_hover_drone",
+        "x": 4048,
+        "y": 463,
         "patrolWidth": 110
       },
       {
         "id": "en_W1_L5_7",
         "archetypeId": "w1_aegis_unit",
-        "x": 1520,
-        "y": 418,
-        "patrolWidth": 130
+        "x": 4335,
+        "y": 527,
+        "patrolWidth": 120
       },
       {
         "id": "en_W1_L5_8",
-        "archetypeId": "w1_arc_rusher",
-        "x": 4623,
-        "y": 517,
-        "patrolWidth": 180
+        "archetypeId": "w1_pulse_turret",
+        "x": 4964,
+        "y": 546,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L5_9",
-        "archetypeId": "w1_hover_drone",
-        "x": 3674,
-        "y": 478,
-        "patrolWidth": 180
+        "archetypeId": "w1_patrol_bot",
+        "x": 5367,
+        "y": 546,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L5_10",
-        "archetypeId": "w1_patrol_bot",
-        "x": 4152,
-        "y": 640,
-        "patrolWidth": 180
+        "archetypeId": "w1_arc_rusher",
+        "x": 5601,
+        "y": 546,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L5_11",
         "archetypeId": "w1_hover_drone",
-        "x": 1164,
-        "y": 407,
-        "patrolWidth": 180
+        "x": 5309,
+        "y": 398,
+        "patrolWidth": 95
       },
       {
         "id": "en_W1_L5_12",
         "archetypeId": "w1_aegis_unit",
-        "x": 10279,
-        "y": 518,
-        "patrolWidth": 180
+        "x": 6185,
+        "y": 405,
+        "patrolWidth": 100
       },
       {
         "id": "en_W1_L5_13",
-        "archetypeId": "w1_patrol_bot",
-        "x": 6289,
-        "y": 567,
-        "patrolWidth": 105
+        "archetypeId": "w1_pulse_turret",
+        "x": 6315,
+        "y": 570,
+        "patrolWidth": 150
       },
       {
         "id": "en_W1_L5_14",
-        "archetypeId": "w1_aegis_unit",
-        "x": 5851,
-        "y": 559,
-        "patrolWidth": 90
+        "archetypeId": "w1_patrol_bot",
+        "x": 7374,
+        "y": 486,
+        "patrolWidth": 160
       },
       {
         "id": "en_W1_L5_15",
-        "archetypeId": "w1_hover_drone",
-        "x": 3410,
-        "y": 402,
-        "patrolWidth": 180
+        "archetypeId": "w1_arc_rusher",
+        "x": 7605,
+        "y": 486,
+        "patrolWidth": 110
       },
       {
         "id": "en_W1_L5_16",
-        "archetypeId": "w1_patrol_bot",
-        "x": 9759,
-        "y": 567,
-        "patrolWidth": 180
+        "archetypeId": "w1_hover_drone",
+        "x": 7865,
+        "y": 422,
+        "patrolWidth": 120
       },
       {
         "id": "en_W1_L5_17",
-        "archetypeId": "w1_patrol_bot",
-        "x": 9980,
-        "y": 526,
-        "patrolWidth": 180
+        "archetypeId": "w1_aegis_unit",
+        "x": 8521,
+        "y": 578,
+        "patrolWidth": 170
       },
       {
         "id": "en_W1_L5_18",
-        "archetypeId": "w1_hover_drone",
-        "x": 4805,
-        "y": 421,
-        "patrolWidth": 180
+        "archetypeId": "w1_pulse_turret",
+        "x": 8711,
+        "y": 578,
+        "patrolWidth": 140
       },
       {
         "id": "en_W1_L5_19",
-        "archetypeId": "w1_aegis_unit",
-        "x": 2276,
-        "y": 418,
-        "patrolWidth": 110
+        "archetypeId": "w1_patrol_bot",
+        "x": 9718,
+        "y": 574,
+        "patrolWidth": 170
+      },
+      {
+        "id": "en_W1_L5_20",
+        "archetypeId": "w1_arc_rusher",
+        "x": 9908,
+        "y": 574,
+        "patrolWidth": 140
       }
     ],
     "checkpoints": [
       {
         "id": "CP_W1_L5_1",
-        "x": 1324,
-        "y": 406
+        "x": 1121,
+        "y": 506
       },
       {
         "id": "CP_W1_L5_2",
-        "x": 2898,
-        "y": 406
+        "x": 2595,
+        "y": 453
       },
       {
         "id": "CP_W1_L5_3",
-        "x": 3816,
-        "y": 620
+        "x": 3703,
+        "y": 519
       },
       {
         "id": "CP_W1_L5_4",
-        "x": 5610,
-        "y": 547
+        "x": 4849,
+        "y": 538
       },
       {
         "id": "CP_W1_L5_5",
-        "x": 6446,
-        "y": 547
+        "x": 5890,
+        "y": 562
       },
       {
         "id": "CP_W1_L5_6",
-        "x": 7722,
-        "y": 547
+        "x": 7300,
+        "y": 478
       },
       {
         "id": "CP_W1_L5_7",
-        "x": 9041,
-        "y": 547
+        "x": 9018,
+        "y": 480
       },
       {
         "id": "CP_W1_L5_8",
-        "x": 10558,
-        "y": 506
+        "x": 10365,
+        "y": 441
       }
     ],
     "npcs": [],
@@ -4972,498 +5408,596 @@ export const WORLD_1_LEVELS = [
       {
         "id": "cryst_W1_L5_1",
         "kind": "crystal",
-        "x": 635,
-        "y": 557,
+        "x": 240,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_2",
         "kind": "crystal",
-        "x": 773,
-        "y": 557,
+        "x": 295,
+        "y": 465,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_3",
         "kind": "crystal",
-        "x": 941,
-        "y": 491,
+        "x": 350,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_4",
         "kind": "crystal",
-        "x": 1059,
-        "y": 491,
+        "x": 496,
+        "y": 514,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_5",
         "kind": "crystal",
-        "x": 1002,
-        "y": 401,
+        "x": 709,
+        "y": 443,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_6",
         "kind": "crystal",
-        "x": 1268,
-        "y": 416,
+        "x": 928,
+        "y": 398,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_7",
         "kind": "crystal",
-        "x": 1413,
-        "y": 416,
+        "x": 1249,
+        "y": 442,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_8",
         "kind": "crystal",
-        "x": 1329,
-        "y": 326,
+        "x": 1310,
+        "y": 424,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_9",
         "kind": "crystal",
-        "x": 1581,
-        "y": 328,
+        "x": 1372,
+        "y": 442,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_10",
         "kind": "crystal",
-        "x": 1726,
-        "y": 236,
+        "x": 1349,
+        "y": 363,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_11",
         "kind": "crystal",
-        "x": 1871,
-        "y": 144,
+        "x": 1409,
+        "y": 345,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_12",
         "kind": "crystal",
-        "x": 2027,
-        "y": 144,
+        "x": 1469,
+        "y": 363,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_13",
         "kind": "crystal",
-        "x": 2090,
-        "y": 120,
+        "x": 1262,
+        "y": 279,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_14",
         "kind": "crystal",
-        "x": 2152,
-        "y": 144,
+        "x": 1329,
+        "y": 261,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_15",
         "kind": "crystal",
-        "x": 2477,
-        "y": 356,
+        "x": 1396,
+        "y": 279,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_16",
         "kind": "crystal",
-        "x": 2550,
-        "y": 333,
+        "x": 1346,
+        "y": 196,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_17",
         "kind": "crystal",
-        "x": 2622,
-        "y": 333,
+        "x": 1406,
+        "y": 178,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_18",
         "kind": "crystal",
-        "x": 2695,
-        "y": 356,
+        "x": 1467,
+        "y": 196,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_19",
         "kind": "crystal",
-        "x": 3054,
-        "y": 424,
+        "x": 1882,
+        "y": 539,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_20",
         "kind": "crystal",
-        "x": 3116,
-        "y": 396,
+        "x": 1935,
+        "y": 515,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_21",
         "kind": "crystal",
-        "x": 3178,
-        "y": 424,
+        "x": 1988,
+        "y": 539,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_22",
         "kind": "crystal",
-        "x": 3348,
-        "y": 494,
+        "x": 2092,
+        "y": 517,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_23",
         "kind": "crystal",
-        "x": 3410,
-        "y": 466,
+        "x": 2145,
+        "y": 493,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_24",
         "kind": "crystal",
-        "x": 3473,
-        "y": 494,
+        "x": 2198,
+        "y": 517,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_25",
         "kind": "crystal",
-        "x": 3603,
-        "y": 570,
+        "x": 2302,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_26",
         "kind": "crystal",
-        "x": 3674,
-        "y": 542,
+        "x": 2355,
+        "y": 461,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_27",
         "kind": "crystal",
-        "x": 3746,
-        "y": 570,
+        "x": 2408,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_28",
         "kind": "crystal",
-        "x": 4025,
-        "y": 533,
+        "x": 2864,
+        "y": 455,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_29",
         "kind": "crystal",
-        "x": 4075,
-        "y": 533,
+        "x": 2950,
+        "y": 419,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_30",
         "kind": "crystal",
-        "x": 4940,
-        "y": 511,
+        "x": 3037,
+        "y": 455,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_31",
         "kind": "crystal",
-        "x": 5249,
-        "y": 492,
+        "x": 3175,
+        "y": 515,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_32",
         "kind": "crystal",
-        "x": 5628,
-        "y": 539,
+        "x": 3252,
+        "y": 479,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_33",
         "kind": "crystal",
-        "x": 5891,
-        "y": 535,
+        "x": 3329,
+        "y": 515,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_34",
         "kind": "crystal",
-        "x": 5971,
-        "y": 509,
+        "x": 3468,
+        "y": 521,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_35",
         "kind": "crystal",
-        "x": 6052,
-        "y": 509,
+        "x": 3550,
+        "y": 485,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_36",
         "kind": "crystal",
-        "x": 6132,
-        "y": 535,
+        "x": 3633,
+        "y": 521,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_37",
         "kind": "crystal",
-        "x": 6521,
-        "y": 469,
+        "x": 4503,
+        "y": 519,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_38",
         "kind": "crystal",
-        "x": 6666,
-        "y": 377,
+        "x": 4578,
+        "y": 489,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_39",
         "kind": "crystal",
-        "x": 6811,
-        "y": 285,
+        "x": 4653,
+        "y": 489,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_40",
         "kind": "crystal",
-        "x": 6967,
-        "y": 285,
+        "x": 4729,
+        "y": 519,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_41",
         "kind": "crystal",
-        "x": 7030,
-        "y": 261,
+        "x": 5429,
+        "y": 392,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_42",
         "kind": "crystal",
-        "x": 7092,
-        "y": 285,
+        "x": 5484,
+        "y": 372,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_43",
         "kind": "crystal",
-        "x": 7534,
-        "y": 451,
+        "x": 5539,
+        "y": 392,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_44",
         "kind": "crystal",
-        "x": 7602,
-        "y": 439,
+        "x": 6029,
+        "y": 496,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_45",
         "kind": "crystal",
-        "x": 7669,
-        "y": 451,
+        "x": 6097,
+        "y": 478,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_46",
         "kind": "crystal",
-        "x": 8308,
-        "y": 561,
+        "x": 6165,
+        "y": 496,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_47",
         "kind": "crystal",
-        "x": 8468,
-        "y": 561,
+        "x": 6118,
+        "y": 417,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_48",
         "kind": "crystal",
-        "x": 8798,
-        "y": 451,
+        "x": 6185,
+        "y": 399,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_49",
         "kind": "crystal",
-        "x": 8866,
-        "y": 439,
+        "x": 6253,
+        "y": 417,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_50",
         "kind": "crystal",
-        "x": 8933,
-        "y": 451,
+        "x": 6020,
+        "y": 336,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_51",
         "kind": "crystal",
-        "x": 9517,
-        "y": 458,
+        "x": 6088,
+        "y": 318,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_52",
         "kind": "crystal",
-        "x": 9634,
-        "y": 458,
+        "x": 6157,
+        "y": 336,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_53",
         "kind": "crystal",
-        "x": 9727,
-        "y": 358,
+        "x": 6118,
+        "y": 256,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_54",
         "kind": "crystal",
-        "x": 9844,
-        "y": 358,
+        "x": 6177,
+        "y": 238,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_55",
         "kind": "crystal",
-        "x": 9527,
-        "y": 258,
+        "x": 6237,
+        "y": 256,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_56",
         "kind": "crystal",
-        "x": 9654,
-        "y": 258,
+        "x": 6587,
+        "y": 539,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_57",
         "kind": "crystal",
-        "x": 9733,
-        "y": 258,
+        "x": 6640,
+        "y": 515,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_58",
         "kind": "crystal",
-        "x": 9793,
-        "y": 240,
+        "x": 6693,
+        "y": 539,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_59",
         "kind": "crystal",
-        "x": 9853,
-        "y": 258,
+        "x": 6797,
+        "y": 514,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_60",
         "kind": "crystal",
-        "x": 10013,
-        "y": 412,
+        "x": 6850,
+        "y": 490,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_61",
         "kind": "crystal",
-        "x": 10083,
-        "y": 396,
+        "x": 6903,
+        "y": 514,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_62",
         "kind": "crystal",
-        "x": 10153,
-        "y": 412,
+        "x": 7007,
+        "y": 475,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_63",
         "kind": "crystal",
-        "x": 10133,
-        "y": 522,
+        "x": 7060,
+        "y": 451,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_64",
         "kind": "crystal",
-        "x": 10273,
-        "y": 522,
+        "x": 7113,
+        "y": 475,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_65",
         "kind": "crystal",
-        "x": 10740,
-        "y": 516,
+        "x": 8167,
+        "y": 423,
         "value": 1
       },
       {
         "id": "cryst_W1_L5_66",
         "kind": "crystal",
-        "x": 10903,
-        "y": 516,
+        "x": 8228,
+        "y": 401,
         "value": 1
       },
       {
-        "id": "item_W1_L5_heal_6",
-        "kind": "heal",
-        "x": 1419,
-        "y": 426,
-        "amount": 35
+        "id": "cryst_W1_L5_67",
+        "kind": "crystal",
+        "x": 8289,
+        "y": 423,
+        "value": 1
       },
       {
-        "id": "item_W1_L5_heal_2",
-        "kind": "heal",
-        "x": 2993,
-        "y": 426,
-        "amount": 35
+        "id": "cryst_W1_L5_68",
+        "kind": "crystal",
+        "x": 8382,
+        "y": 401,
+        "value": 1
       },
       {
-        "id": "item_W1_L5_heal_3",
-        "kind": "heal",
-        "x": 3911,
-        "y": 640,
-        "amount": 35
+        "id": "cryst_W1_L5_69",
+        "kind": "crystal",
+        "x": 8443,
+        "y": 379,
+        "value": 1
       },
       {
-        "id": "item_KEY_W1_L5",
+        "id": "cryst_W1_L5_70",
+        "kind": "crystal",
+        "x": 8504,
+        "y": 401,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_71",
+        "kind": "crystal",
+        "x": 8597,
+        "y": 423,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_72",
+        "kind": "crystal",
+        "x": 8658,
+        "y": 401,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_73",
+        "kind": "crystal",
+        "x": 8719,
+        "y": 423,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_74",
+        "kind": "crystal",
+        "x": 9364,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_75",
+        "kind": "crystal",
+        "x": 9425,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_76",
+        "kind": "crystal",
+        "x": 9486,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_77",
+        "kind": "crystal",
+        "x": 9579,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_78",
+        "kind": "crystal",
+        "x": 9640,
+        "y": 376,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_79",
+        "kind": "crystal",
+        "x": 9701,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_80",
+        "kind": "crystal",
+        "x": 9794,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_81",
+        "kind": "crystal",
+        "x": 9855,
+        "y": 398,
+        "value": 1
+      },
+      {
+        "id": "cryst_W1_L5_82",
+        "kind": "crystal",
+        "x": 9916,
+        "y": 420,
+        "value": 1
+      },
+      {
+        "id": "key_W1_L5",
         "kind": "key",
         "keyId": "KEY_W1_L5",
-        "x": 1868,
-        "y": 144
+        "x": 1406,
+        "y": 198
       },
       {
-        "id": "shield_W1_L5_bonus",
+        "id": "heal_W1_L5_1",
+        "kind": "heal",
+        "x": 8451,
+        "y": 590,
+        "amount": 35
+      },
+      {
+        "id": "shield_W1_L5_1",
         "kind": "shield",
-        "x": 1305,
-        "y": 326
+        "x": 3385,
+        "y": 462
       }
     ],
     "secrets": [
@@ -5471,15 +6005,15 @@ export const WORLD_1_LEVELS = [
         "id": "SEC_W1_L5",
         "name": "Registro de Cybercore #5",
         "lore": "Registro Cybercore #5 (provisório): O Guardião da Origem protege a câmara onde o primeiro fragmento repousa.",
-        "x": 7029,
-        "y": 281
+        "x": 1430,
+        "y": 198
       },
       {
         "id": "SEC_W1_L5_2",
         "name": "Sub-rotina de Núcleo Cybercore (W1-L5)",
         "lore": "Dados recuperados das torres de transmissão: o Grande Colapso começou quando o Arquiteto tentou unificar as linhas temporais.",
-        "x": 10323,
-        "y": 386
+        "x": 9640,
+        "y": 398
       }
     ],
     "events": [
@@ -5491,8 +6025,8 @@ export const WORLD_1_LEVELS = [
     },
     "visual_theme": "W1",
     "goalPortal": {
-      "x": 11551,
-      "y": 492,
+      "x": 10965,
+      "y": 382,
       "unlocked": true
     },
     "boss": null,
@@ -5506,157 +6040,117 @@ export const WORLD_1_LEVELS = [
       {
         "kind": "W1_server",
         "x": 120,
-        "y": 440
+        "y": 523
       },
       {
         "kind": "W1_pylon",
-        "x": 340,
-        "y": 440
-      },
-      {
-        "kind": "W1_server",
-        "x": 5551,
-        "y": 521
-      },
-      {
-        "kind": "W1_server",
-        "x": 1522,
-        "y": 380
+        "x": 300,
+        "y": 523
       },
       {
         "kind": "W1_pylon",
-        "x": 7277,
-        "y": 521
+        "x": 639,
+        "y": 407
       },
       {
         "kind": "W1_server",
-        "x": 6423,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 2805,
-        "y": 380
-      },
-      {
-        "kind": "W1_server",
-        "x": 4088,
-        "y": 594
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 8417,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 8567,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 6222,
-        "y": 521
-      },
-      {
-        "kind": "W1_server",
-        "x": 4498,
-        "y": 469
-      },
-      {
-        "kind": "W1_server",
-        "x": 3803,
-        "y": 594
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 1362,
-        "y": 380
-      },
-      {
-        "kind": "W1_server",
-        "x": 10560,
-        "y": 480
-      },
-      {
-        "kind": "W1_server",
-        "x": 4245,
-        "y": 594
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 7639,
-        "y": 521
-      },
-      {
-        "kind": "W1_server",
-        "x": 10728,
+        "x": 1089,
         "y": 480
       },
       {
         "kind": "W1_pylon",
-        "x": 8281,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 10939,
+        "x": 1670,
         "y": 480
       },
       {
         "kind": "W1_server",
-        "x": 7835,
-        "y": 521
+        "x": 2557,
+        "y": 427
       },
       {
         "kind": "W1_server",
-        "x": 2296,
-        "y": 380
+        "x": 3658,
+        "y": 493
       },
       {
         "kind": "W1_pylon",
-        "x": 5856,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 9103,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 9703,
-        "y": 521
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 10396,
-        "y": 480
+        "x": 3964,
+        "y": 493
       },
       {
         "kind": "W1_server",
-        "x": 2990,
-        "y": 380
-      },
-      {
-        "kind": "W1_pylon",
-        "x": 8113,
-        "y": 521
+        "x": 4371,
+        "y": 493
       },
       {
         "kind": "W1_server",
-        "x": 9292,
-        "y": 521
+        "x": 5073,
+        "y": 512
       },
       {
         "kind": "W1_pylon",
-        "x": 10225,
-        "y": 480
+        "x": 5199,
+        "y": 512
       },
       {
         "kind": "W1_server",
-        "x": 8901,
-        "y": 521
+        "x": 5705,
+        "y": 512
+      },
+      {
+        "kind": "W1_server",
+        "x": 5858,
+        "y": 536
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 6375,
+        "y": 536
+      },
+      {
+        "kind": "W1_server",
+        "x": 7262,
+        "y": 452
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 7532,
+        "y": 452
+      },
+      {
+        "kind": "W1_server",
+        "x": 7889,
+        "y": 452
+      },
+      {
+        "kind": "W1_server",
+        "x": 8021,
+        "y": 452
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 8998,
+        "y": 454
+      },
+      {
+        "kind": "W1_server",
+        "x": 9218,
+        "y": 454
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 10125,
+        "y": 460
+      },
+      {
+        "kind": "W1_pylon",
+        "x": 10561,
+        "y": 370
+      },
+      {
+        "kind": "W1_server",
+        "x": 10965,
+        "y": 370
       }
     ]
   },

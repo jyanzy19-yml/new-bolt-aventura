@@ -54,8 +54,42 @@ export function wireGameplayEvents(game) {
     game.particles.burst(x, y - 2, { count: 4, color: '#cbd5e1', speed: 65, life: 0.16 });
   });
 
-  events.on('enemy:alert', ({ x, y }) => {
+  events.on('enemy:alert', ({ id, x, y }) => {
     game.audio.playPositionalSfx?.('alert', x, y, game.player.x, game.player.y, 460);
+    for (const ally of game.enemies || []) {
+      if (ally.id !== id) {
+        ally.notifySquadAlert?.(game.player.x + game.player.w * 0.5, x, y);
+      }
+    }
+  });
+
+  events.on('player:groundSlamStart', ({ x, y }) => {
+    game.audio.playSfx('dash');
+    game.particles.burst(x, y, { count: 10, color: '#00e5ff', speed: 140, life: 0.22 });
+  });
+
+  events.on('player:groundSlam', ({ x, y, radius, damage }) => {
+    game.audio.playSfx('crumble');
+    game.camera.shake(9, 0.22);
+    game.particles.burst(x, y - 4, { count: 24, color: '#ffca28', speed: 240, gravity: 240, life: 0.36 });
+    game.particles.spawnText(x, y - 26, 'QUEDA SÍSMICA!', '#ffca28', { scale: 1.08 });
+    game.destructibles?.onGroundSlam?.(x, y, radius || 138, events);
+    for (const en of game.enemies || []) {
+      if (en.dead) continue;
+      const ex = en.x + en.w * 0.5;
+      const ey = en.y + en.h * 0.5;
+      if (Math.hypot(ex - x, ey - y) <= (radius || 138)) {
+        en.takeDamage(damage || 28, { armorBreak: true, sourceX: x }, events);
+        en.vy = -210;
+      }
+    }
+    if (game.boss && !game.boss.dead) {
+      const bx = game.boss.x + game.boss.w * 0.5;
+      const by = game.boss.y + game.boss.h * 0.5;
+      if (Math.hypot(bx - x, by - y) <= (radius || 138) + 28) {
+        game.boss.takeDamage(Math.round((damage || 28) * 0.9), { armorBreak: true }, events);
+      }
+    }
   });
 
   events.on('tutorial:stepComplete', ({ stepId, gateX, gateY }) => {
@@ -151,6 +185,7 @@ export function wireGameplayEvents(game) {
   });
 
   events.on('player:hurt', ({ amount, killed }) => {
+    game.combo?.onPlayerHurt?.();
     game.audio.playSfx('hurt');
     game.audio.playBoltVoice?.(game.progress.state.selected_cosmetic, 'hurt');
     game._vibrate(killed ? [24, 30, 36] : 22);
@@ -219,10 +254,19 @@ export function wireGameplayEvents(game) {
     game.hitStopTimer = Math.max(game.hitStopTimer, HIT_STOP_KILL_SEC);
     game.progress.recordEnemyEncounter(archetypeId);
     const def = getEnemyArchetype(archetypeId);
-    if (def?.crystalReward) {
-      game.progress.addCrystals(def.crystalReward);
-      game.collectibles?.recordBonusCrystals?.(def.crystalReward);
-      game.particles.spawnText(x, y - 24, `+${def.crystalReward} ◈`, '#00e5ff', { scale: 0.95 });
+    const baseCryst = def?.crystalReward || 2;
+    const comboInfo = game.combo ? game.combo.registerKill(baseCryst) : { count: 1, multiplier: 1, bonusCrystals: 0 };
+    const totalCryst = baseCryst + comboInfo.bonusCrystals;
+    game.progress.addCrystals(totalCryst);
+    game.collectibles?.recordBonusCrystals?.(totalCryst);
+    if (comboInfo.count >= 2) {
+      game.particles.spawnText(x, y - 34, `COMBO x${comboInfo.count} (+${totalCryst} ◈)`, '#ffca28', { scale: 1.05 });
+    } else if (def?.crystalReward) {
+      game.particles.spawnText(x, y - 24, `+${totalCryst} ◈`, '#00e5ff', { scale: 0.95 });
+    }
+    if (def?.tier === 'elite' && game.player && !game.player.health.dead) {
+      const healed = game.player.health.heal(20);
+      if (healed > 0) game.particles.spawnText(x, y - 48, `ELITE +${healed} HP`, '#2ee59d', { scale: 0.95 });
     }
     game.particles.burst(x, y, { count: def?.tier === 'elite' ? 28 : 18, color: '#ffca28', speed: 220, life: 0.38 });
   });

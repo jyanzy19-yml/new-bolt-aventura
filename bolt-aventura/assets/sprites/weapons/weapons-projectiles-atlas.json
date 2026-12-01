@@ -1,0 +1,75 @@
+{
+  "image": "./assets/sprites/weapons/weapons_and_projectiles.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 6,
+  "rows": 6,
+  "clips": {
+    "held_weapons": {
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "proj_pistol": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "proj_triple": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "proj_laser": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "proj_enemy": {
+      "row": 4,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "muzzle_shield_nexo": {
+      "row": 5,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

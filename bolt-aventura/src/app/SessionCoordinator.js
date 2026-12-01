@@ -73,6 +73,7 @@ export class SessionCoordinator {
     const token = this._nextNavToken();
     await g.progress.loadSlot(slotId);
     if (token !== this._navSeq) return;
+    await g.assets?.loadSkinSpritesheet?.(g.progress.state.selected_cosmetic || 'bolt_original', { evictOthers: true });
     g._syncEquipmentModifiers();
     g.state = GAME_STATES.MENU;
     g.input.clearAllState();
@@ -145,6 +146,7 @@ export class SessionCoordinator {
     g.progress.state.intro_seen = true;
     await g.progress.persist();
     if (token !== this._navSeq) return;
+    await g.assets?.loadSkinSpritesheet?.(g.progress.state.selected_cosmetic || 'bolt_original', { evictOthers: true });
     g._syncEquipmentModifiers();
 
     g.state = GAME_STATES.CUTSCENE;

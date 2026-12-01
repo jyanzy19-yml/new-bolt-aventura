@@ -25,7 +25,7 @@ test('IA reativa suporta estados AMBIENT, OBSERVE, DEFEND e fuga não-letal para
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 450, w: 1200, h: 150 }] });
   const combat = new CombatSystem();
-  const bolt = new BoltController(100, 410);
+  const bolt = new BoltController(100, 400);
 
   // 1. Criatura neutra inicia em AMBIENT, foge quando atingida sem morrer nem causar dano
   const cat = new EnemyEntity({ id: 'n1', archetypeId: 'w3_clockwork_cat', x: 400, y: 430 });

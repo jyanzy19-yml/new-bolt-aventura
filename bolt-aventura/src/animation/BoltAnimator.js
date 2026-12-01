@@ -1,48 +1,44 @@
 import { ANIMATION_PIPELINE_SPECS } from './AnimationCatalog.js';
 
-// Controlador avançado de animação de BOLT:
-// Aplica antecipação, follow-through, overlapping action (cachecol vermelho dinâmico),
-// squash & stretch moderado, inclinação de corrida/frenagem, giro no pulo duplo e recuo por arma.
+// Controlador multi-frame fluido de BOLT (RC54):
+// - Reprodução por clipes (loop / once / hold_last) com 10 movimentos + estados auxiliares
+// - Interpolação suave de inclinação, respiração e bob de corrida sem cortes bruscos
+// - Sincronização de fase das pernas (`locomotionPhase`) entre `run`, `accel` e `run_shoot`
+// - Sem capa/cachecol (visual cibernético limpo).
 export class BoltAnimator {
   constructor() {
     this.state = 'idle';
     this.prevState = 'idle';
     this.stateTime = 0;
+    this.locomotionPhase = 0;
+    this.airControlMode = 'forward'; // 'forward' | 'reverse'
     this.idleTimer = 0;
     this.fallDuration = 0;
     this.footstepAccum = 0;
     this.tiltRad = 0;
     this.spinRad = 0;
     this.bobY = 0;
+    this.thrusterPulse = 0;
     this.shootWeaponId = 'pistol';
     this.interactTimer = 0;
     this.victoryActive = false;
-
-    // Cadeia de 4 nós para overlapping action do cachecol vermelho de BOLT
-    this.scarfNodes = [
-      { x: 0, y: 0 },
-      { x: -7, y: 2 },
-      { x: -14, y: 4 },
-      { x: -21, y: 6 }
-    ];
   }
 
-  reset(x = 0, y = 0, facing = 1) {
+  reset() {
     this.state = 'idle';
     this.prevState = 'idle';
     this.stateTime = 0;
+    this.locomotionPhase = 0;
+    this.airControlMode = 'forward';
     this.idleTimer = 0;
     this.fallDuration = 0;
     this.footstepAccum = 0;
     this.tiltRad = 0;
     this.spinRad = 0;
     this.bobY = 0;
+    this.thrusterPulse = 0;
     this.interactTimer = 0;
     this.victoryActive = false;
-    for (let i = 0; i < this.scarfNodes.length; i++) {
-      this.scarfNodes[i].x = x - facing * i * 6;
-      this.scarfNodes[i].y = y + 14 + i * 1.5;
-    }
   }
 
   triggerWeaponFire(weaponId = 'pistol') {
@@ -59,6 +55,7 @@ export class BoltAnimator {
 
   update(dt, player, moveAxis = 0, events = null) {
     this.stateTime += dt;
+    this.thrusterPulse = (this.thrusterPulse + dt * 24) % (Math.PI * 2);
     if (this.interactTimer > 0) this.interactTimer = Math.max(0, this.interactTimer - dt);
 
     const speedX = Math.abs(player.vx);
@@ -70,7 +67,15 @@ export class BoltAnimator {
       this.fallDuration = 0;
     }
 
-    // Determinar o estado rico de animação
+    // Avança a fase compartilhada de corrida continuamente (sincroniza `run` <-> `run_shoot` sem resetar o passo)
+    if (player.onGround && speedX > 25) {
+      const cycleRate = Math.max(0.85, (speedX / 240) * 1.9);
+      this.locomotionPhase = (this.locomotionPhase + dt * cycleRate) % 1;
+    } else if (player.onGround && speedX <= 15) {
+      this.locomotionPhase = 0;
+    }
+
+    // Resolver estado multi-frame respeitando prioridades
     let next = 'idle';
     if (player.health.dead) {
       next = 'defeat';
@@ -87,14 +92,21 @@ export class BoltAnimator {
         next = 'wall_jump';
       } else if (player.state === 'double_jump' && player.vy < 40) {
         next = 'double_jump';
-      } else if (player.vy < -85) {
-        next = 'jump_rise';
-      } else if (Math.abs(player.vy) <= 85) {
-        next = 'jump_apex';
-      } else if (this.fallDuration > 0.42) {
-        next = 'long_fall';
       } else {
-        next = 'fall';
+        const reversingAir = moveAxis !== 0 && speedX > 50 && Math.sign(moveAxis) !== Math.sign(player.vx);
+        const steeringMidAir = moveAxis !== 0 && speedX > 55 && player.vy >= -145 && player.vy <= 195;
+        if (reversingAir || steeringMidAir) {
+          next = 'air_control';
+          this.airControlMode = reversingAir ? 'reverse' : 'forward';
+        } else if (player.vy < -85) {
+          next = 'jump_rise';
+        } else if (Math.abs(player.vy) <= 85) {
+          next = 'jump_apex';
+        } else if (this.fallDuration > 0.42) {
+          next = 'long_fall';
+        } else {
+          next = 'fall';
+        }
       }
     } else if (player.landTimer > 0) {
       next = 'land';
@@ -122,39 +134,48 @@ export class BoltAnimator {
     }
 
     if (next !== this.state) {
+      const statesSpec = ANIMATION_PIPELINE_SPECS.bolt.states;
+      const prevSpec = statesSpec[this.state];
+      const nextSpec = statesSpec[next];
+      const sameSyncGroup = Boolean(prevSpec?.syncGroup && prevSpec.syncGroup === nextSpec?.syncGroup);
       this.prevState = this.state;
       this.state = next;
-      this.stateTime = 0;
+      if (!sameSyncGroup) {
+        this.stateTime = 0;
+      }
       if (next === 'double_jump') this.spinRad = 0;
     }
 
-    // Inclinação corporal (anticipation & momentum)
+    // Inclinação corporal suave interpolada
     let targetTilt = 0;
     if (this.state === 'run' || this.state === 'run_shoot' || this.state === 'accel') {
-      targetTilt = player.facing * 0.085;
+      targetTilt = player.facing * 0.065;
     } else if (this.state === 'decel') {
-      targetTilt = -player.facing * 0.11;
+      targetTilt = -player.facing * 0.09;
+    } else if (this.state === 'air_control') {
+      targetTilt = (this.airControlMode === 'reverse' ? -player.facing : player.facing) * 0.11;
     } else if (this.state === 'dash') {
-      targetTilt = player.facing * 0.18;
+      targetTilt = player.facing * 0.15;
     } else if (this.state === 'wall_slide') {
-      targetTilt = -(player.wallSlideDir || player.facing) * 0.14;
+      targetTilt = -(player.wallSlideDir || player.facing) * 0.11;
     } else if (this.state === 'wall_jump') {
-      targetTilt = player.facing * 0.16;
+      targetTilt = player.facing * 0.13;
     } else if (this.state === 'long_fall') {
-      targetTilt = -player.facing * 0.06;
+      targetTilt = -player.facing * 0.05;
     }
     this.tiltRad += (targetTilt - this.tiltRad) * Math.min(1, dt * 16);
 
     // Arco rotacional suave no pulo duplo
     if (this.state === 'double_jump') {
-      this.spinRad = Math.min(Math.PI * 2, this.spinRad + dt * 19.5);
+      this.spinRad = Math.min(Math.PI * 2, this.spinRad + dt * 16.0);
     } else {
       this.spinRad = 0;
     }
 
-    // Respiração sutil no idle / bounce rítmico na corrida
-    if (this.state === 'run' || this.state === 'run_shoot') {
-      this.bobY = -Math.abs(Math.sin(player.animTime * 15)) * 2.2;
+    // Passos rítmicos e micro-respiração interpolada suavemente
+    let targetBob = 0;
+    if (this.state === 'run' || this.state === 'run_shoot' || this.state === 'accel') {
+      targetBob = -Math.abs(Math.sin(this.locomotionPhase * Math.PI * 2)) * 1.8;
       this.footstepAccum += dt * (speedX / 240);
       if (this.footstepAccum >= 0.30) {
         this.footstepAccum = 0;
@@ -165,12 +186,13 @@ export class BoltAnimator {
         });
       }
     } else if (this.state === 'idle' || this.state === 'idle_alt') {
-      this.bobY = Math.sin(player.animTime * 3.1) * 1.1;
+      targetBob = Math.sin(player.animTime * 3.2) * 0.9;
       this.footstepAccum = 0.22;
     } else {
-      this.bobY = 0;
+      targetBob = 0;
       this.footstepAccum = 0.22;
     }
+    this.bobY += (targetBob - this.bobY) * Math.min(1, dt * 18);
 
     if (this.state === 'decel' && this.stateTime < 0.05 && speedX > 140) {
       events?.emit('player:skid', {
@@ -179,34 +201,43 @@ export class BoltAnimator {
         facing: player.facing
       });
     }
-
-    // Overlapping action: física leve do cachecol vermelho (4 nós)
-    const anchorX = player.x + player.w * 0.5 - player.facing * 4;
-    const anchorY = player.y + 15 + this.bobY;
-    this.scarfNodes[0].x = anchorX;
-    this.scarfNodes[0].y = anchorY;
-
-    const windX = -player.facing * (7 + Math.min(14, speedX * 0.045));
-    const windY = Math.sin(player.animTime * 9.5) * 1.9 - player.vy * 0.008;
-    const follow = Math.min(1, dt * 18);
-
-    for (let i = 1; i < this.scarfNodes.length; i++) {
-      const prev = this.scarfNodes[i - 1];
-      const cur = this.scarfNodes[i];
-      const desiredX = prev.x + windX * 0.62;
-      const desiredY = prev.y + 1.4 + windY * (0.45 + i * 0.2);
-      cur.x += (desiredX - cur.x) * follow;
-      cur.y += (desiredY - cur.y) * follow;
-    }
   }
 
-  getSpriteFrameName(atlasFrames) {
+  getFrameRect(atlas = null) {
     const spec = ANIMATION_PIPELINE_SPECS.bolt.states[this.state] || ANIMATION_PIPELINE_SPECS.bolt.states.idle;
-    const list = spec.frames || ['idle0'];
-    const idx = spec.loop
-      ? Math.floor(this.stateTime * spec.fps) % list.length
-      : Math.min(list.length - 1, Math.floor(this.stateTime * spec.fps));
-    const candidate = list[idx] || 'idle0';
-    return atlasFrames && atlasFrames.includes(candidate) ? candidate : 'idle0';
+    const fw = atlas?.frameWidth || ANIMATION_PIPELINE_SPECS.bolt.frameWidth;
+    const fh = atlas?.frameHeight || ANIMATION_PIPELINE_SPECS.bolt.frameHeight;
+
+    let cols = spec.cols || [0];
+    if (this.state === 'air_control') {
+      cols = this.airControlMode === 'reverse' ? [2, 3] : [0, 1];
+    }
+
+    let localIdx = 0;
+    if (spec.syncGroup === 'locomotion' && cols.length > 1) {
+      localIdx = Math.floor(this.locomotionPhase * cols.length) % cols.length;
+    } else if (cols.length > 1) {
+      const rawIdx = Math.floor(this.stateTime * (spec.fps || 10));
+      const mode = spec.mode || (spec.loop ? 'loop' : 'hold_last');
+      if (mode === 'loop') {
+        localIdx = rawIdx % cols.length;
+      } else {
+        localIdx = Math.min(cols.length - 1, Math.max(0, rawIdx));
+      }
+    }
+
+    const col = cols[localIdx] ?? 0;
+    const row = spec.row ?? 0;
+    return {
+      clip: spec.clip,
+      state: this.state,
+      row,
+      col,
+      frameIndex: localIdx,
+      sx: col * fw,
+      sy: row * fh,
+      sw: fw,
+      sh: fh
+    };
   }
 }

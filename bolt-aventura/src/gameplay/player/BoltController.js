@@ -54,16 +54,26 @@ export class BoltController {
     this.landTimer = 0;
     this.animTime = 0;
     this.state = 'idle';
+    this.isGroundSlamming = false;
     this.animator = new BoltAnimator();
     this.animator.reset(x, y, 1);
     this.health = new HealthComponent(PLAYER_CONFIG.maxHp, PLAYER_CONFIG.invulnerabilitySec);
   }
 
-  spawnAt(x, y, restoreHp = true, { resetStats = false } = {}) {
+  spawnAt(x, y, restoreHp = true, { resetStats = false, physicsWorld = null } = {}) {
+    let safeY = y;
+    if (physicsWorld?.solids) {
+      for (const s of physicsWorld.solids) {
+        if (x + this.w > s.x && x < s.x + s.w && safeY < s.y && safeY + this.h > s.y && (s.y - safeY) >= 24) {
+          safeY = s.y - this.h;
+        }
+      }
+    }
     this.x = x;
-    this.y = y;
+    this.y = safeY;
     this.prevX = x;
-    this.prevY = y;
+    this.prevY = safeY;
+    this.isGroundSlamming = false;
     this.vx = 0;
     this.vy = 0;
     this.facing = 1;
@@ -93,7 +103,7 @@ export class BoltController {
     this.recoilTimer = 0;
     this.expression = 'normal';
     this.state = 'idle';
-    this.animator.reset(x, y, 1);
+    this.animator.reset(x, safeY, 1);
     if (restoreHp) {
       this.health.reset(PLAYER_CONFIG.maxHp);
     }
@@ -148,6 +158,7 @@ export class BoltController {
     this.damageTakenInLevel += res.dealt;
     const pushDir = sourceX >= this.x + this.w * 0.5 ? -1 : 1;
     this.dashTimer = 0;
+    this.isGroundSlamming = false;
     this.hurtTimer = PLAYER_CONFIG.hurtStunSec;
     this.vx = pushDir * PLAYER_CONFIG.hurtKnockbackX;
     this.vy = PLAYER_CONFIG.hurtKnockbackY;
@@ -196,8 +207,28 @@ export class BoltController {
       this.facing = moveAxis > 0 ? 1 : -1;
     }
 
+    // Queda Sísmica (Ground Slam — estilo Apple Knight 2): BAIXO no ar + DASH
+    if (
+      this.hurtTimer <= 0 &&
+      !this.onGround &&
+      !this.isDashing &&
+      !this.isGroundSlamming &&
+      !this.isWallSliding &&
+      input.isHeld(ACTIONS.DOWN) &&
+      input.consumeBuffered(ACTIONS.DASH)
+    ) {
+      this.isGroundSlamming = true;
+      this.vx *= 0.2;
+      this.vy = 860;
+      this.scaleX = 0.78;
+      this.scaleY = 1.28;
+      this.expression = 'focused';
+      this.state = 'fall';
+      events?.emit('player:groundSlamStart', { x: this.x + this.w * 0.5, y: this.y + this.h * 0.5 });
+    }
+
     // ADR-001 Approved Dash
-    if (this.hurtTimer <= 0 && !this.isDashing && this.dashCooldown <= 0 && input.consumeBuffered(ACTIONS.DASH)) {
+    if (this.hurtTimer <= 0 && !this.isDashing && !this.isGroundSlamming && this.dashCooldown <= 0 && input.consumeBuffered(ACTIONS.DASH)) {
       this.dashDir = moveAxis !== 0 ? (moveAxis > 0 ? 1 : -1) : this.facing;
       this.facing = this.dashDir;
       this.dashTimer = PLAYER_CONFIG.dashDurationSec;
@@ -300,7 +331,7 @@ export class BoltController {
       }
     }
 
-    const maxFall = this.isWallSliding ? 145 : PLAYER_CONFIG.maxFallSpeed;
+    const maxFall = this.isGroundSlamming ? 920 : (this.isWallSliding ? 145 : PLAYER_CONFIG.maxFallSpeed);
     this.vy = Math.min(maxFall, this.vy + PLAYER_CONFIG.gravity * dt);
     physicsWorld.moveAndCollide(this, dt, events);
 
@@ -325,6 +356,7 @@ export class BoltController {
     }
 
     if (this.triggeredBounce > 0) {
+      this.isGroundSlamming = false;
       this.airJumpsRemaining = 1;
       this.scaleX = 0.78;
       this.scaleY = 1.3;
@@ -338,9 +370,22 @@ export class BoltController {
   _updateGroundCounters(dt, events) {
     if (this.onGround) {
       if (!this.wasOnGround) {
-        this.landTimer = 0.09;
-        this.scaleX = 1.22;
-        this.scaleY = 0.8;
+        if (this.isGroundSlamming) {
+          this.isGroundSlamming = false;
+          this.landTimer = 0.16;
+          this.scaleX = 1.38;
+          this.scaleY = 0.68;
+          events?.emit('player:groundSlam', {
+            x: this.x + this.w * 0.5,
+            y: this.y + this.h,
+            radius: 138,
+            damage: 28
+          });
+        } else {
+          this.landTimer = 0.09;
+          this.scaleX = 1.22;
+          this.scaleY = 0.8;
+        }
         events?.emit('player:land', { x: this.x + this.w * 0.5, y: this.y + this.h });
       }
       this.coyoteTimer = PLAYER_CONFIG.coyoteTimeSec;

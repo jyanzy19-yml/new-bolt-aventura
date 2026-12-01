@@ -13,7 +13,7 @@ test('Unlocked security doors remain unlocked after transient checkpoint respawn
     specialPlatforms: [{ id: 'cr1', kind: 'crumbling', x: 300, y: 380, w: 100, h: 16 }],
     lockedDoors: [{ id: 'DOOR_1', keyId: 'KEY_1', x: 900, y: 320, w: 24, h: 130 }]
   });
-  const bolt = new BoltController(200, 410);
+  const bolt = new BoltController(200, 400);
   const col = new CollectibleSystem();
   col.load([{ id: 'k1', kind: 'key', keyId: 'KEY_1', x: 200, y: 410 }], [], []);
 

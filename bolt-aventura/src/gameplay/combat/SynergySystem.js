@@ -124,13 +124,20 @@ export class SynergySystem {
     }
   }
 
-  render(ctx, camera, time) {
+  render(ctx, camera, time, assets = null) {
     if (!ctx || this.chronoRings.length === 0) return;
+    const wpnImg = assets?.get?.('weapons_and_projectiles');
     ctx.save();
     for (const ring of this.chronoRings) {
       if (ring.collected || !camera.isVisible(ring.x - 28, ring.y - 28, 56, 56, 60)) continue;
       const ry = Math.round(ring.y + Math.sin(time * 3.2 + ring.phase) * 4);
       const rx = Math.round(ring.x);
+      if (wpnImg) {
+        const col = 4 + (Math.floor((time || 0) * 6 + ring.idx) % 2);
+        const sz = ring.r * 2 + 8;
+        ctx.drawImage(wpnImg, col * 64, 5 * 64, 64, 64, rx - sz * 0.5, ry - sz * 0.5, sz, sz);
+        continue;
+      }
 
       ctx.strokeStyle = this.trialActive ? '#ffca28' : '#00e5ff';
       ctx.lineWidth = 3;

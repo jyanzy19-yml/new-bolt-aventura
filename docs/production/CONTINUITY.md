@@ -1,5 +1,11 @@
 # BOLT · AVENTURA — Continuity Log
 
+## Snapshot — 2026-12-01 (Claude Code · IMPORT-RC60-IMMERSIVE-APK)
+
+- Branch `agent/claude/import-rc60-immersive-apk`: `bolt-aventura/` = **rc60** (Gemini) + correções do Claude. Corrigido erro de sintaxe em `WorldArt.js` (jogo não iniciava) e 3 testes defasados; novo teste que importa todos os módulos. `npm test` 124/124; smoke e fuzz de toque OK em Chromium.
+- APK debug com modo imersivo nativo (status + navegação ocultas) gerado pelo CI; não validado em aparelho.
+- Pendências: playtest em Android real, lockfile, revisão de canon/arte do conteúdo novo do Gemini, playbot completo no rc60.
+
 ## Snapshot — 2026-11-30 (Claude Code · IMPORT-RC46-IMMERSIVE-APK)
 
 - Branch `agent/claude/import-rc46-immersive-apk` (empilhada sobre o rc29): `bolt-aventura/` agora contém o **rc46** (Gemini) com correções do Claude: `AdaptiveMusicEngine.pause/resume` (crash ao ir para segundo plano), diálogo de introdução coberto pelo overlay de carregamento, 3 testes defasados; `npm test` 94/94.

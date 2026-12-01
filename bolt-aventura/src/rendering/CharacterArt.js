@@ -1,106 +1,167 @@
 import { getCosmeticById } from '../gameplay/player/Cosmetics.js';
 import { traceRoundedRect as roundRect } from './CanvasPrimitives.js';
+import { drawSheetFrame } from './SpriteSheetRegistry.js';
 
 export function drawBoltCharacter(ctx, player, cosmeticId, weapon, alpha = 1, assets = null, hasExternalNexo = false) {
   const skin = getCosmeticById(cosmeticId);
   const blink = player.health.invulnTimer > 0 && Math.floor(player.animTime * 18) % 2 === 0;
   if (blink && !player.health.dead) return;
 
-  // Dash afterimage ghosts (ADR-001 visual clarity)
-  for (const ghost of player.dashAfterimages) {
-    const a = Math.max(0, (ghost.life / ghost.maxLife) * 0.42);
-    ctx.save();
-    ctx.globalAlpha = a;
-    ctx.fillStyle = skin.trim;
-    roundRect(ctx, Math.round(ghost.x + 2), Math.round(ghost.y + 2), player.w - 4, player.h - 4, 6);
-    ctx.fill();
-    ctx.restore();
-  }
-
   const pos = player.getRenderPosition ? player.getRenderPosition(alpha) : { x: player.x, y: player.y };
   const cx = Math.round(pos.x + player.w * 0.5);
   const bottomY = Math.round(pos.y + player.h);
   const w = player.w;
   const h = player.h;
-
-  // Overlapping action: cachecol vermelho dinâmico de BOLT (renderizado atrás do personagem)
   const anim = player.animator;
-  if (anim?.scarfNodes && anim.scarfNodes.length >= 4 && !player.health.dead) {
+
+  const sheet = assets?.getSkinSpritesheet?.(cosmeticId)
+    || assets?.get?.(`bolt_skin_${cosmeticId}`)
+    || assets?.get?.('bolt_skin_bolt_original');
+  const atlas = assets?.get?.('bolt_skins_atlas');
+  const rect = (sheet && atlas)
+    ? (anim?.getFrameRect
+        ? anim.getFrameRect(atlas)
+        : {
+            sx: (player.state === 'death' || player.state === 'hurt' ? 2 : 0) * (atlas.frameWidth || 96),
+            sy: (player.state === 'death' || player.state === 'hurt' ? 10 : 0) * (atlas.frameHeight || 128),
+            sw: atlas.frameWidth || 96,
+            sh: atlas.frameHeight || 128
+          })
+    : null;
+
+  // Tamanho visual do sprite ligeiramente maior que a hitbox (34x48 -> sprite 62x76)
+  const spriteDrawW = Math.round(w * 1.82);
+  const spriteDrawH = Math.round(h * 1.58);
+
+  // Efeito por código 1: Pós-imagens espectrais (afterimages) durante Dash / Wall Jump
+  for (const ghost of player.dashAfterimages) {
+    const a = Math.max(0, (ghost.life / ghost.maxLife) * 0.44);
     ctx.save();
-    ctx.strokeStyle = '#e11d48';
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(anim.scarfNodes[0].x, anim.scarfNodes[0].y);
-    for (let i = 1; i < anim.scarfNodes.length; i++) {
-      ctx.lineTo(anim.scarfNodes[i].x, anim.scarfNodes[i].y);
+    ctx.globalAlpha = a;
+    if (sheet && rect) {
+      const gcx = Math.round(ghost.x + w * 0.5);
+      const gby = Math.round(ghost.y + h);
+      ctx.translate(gcx, gby);
+      if (player.facing < 0) ctx.scale(-1, 1);
+      ctx.drawImage(sheet, rect.sx, rect.sy, rect.sw, rect.sh, -spriteDrawW * 0.5, -spriteDrawH + 4, spriteDrawW, spriteDrawH);
+    } else {
+      ctx.fillStyle = skin.trim;
+      roundRect(ctx, Math.round(ghost.x + 2), Math.round(ghost.y + 2), w - 4, h - 4, 6);
+      ctx.fill();
     }
-    ctx.stroke();
-    ctx.strokeStyle = '#fb7185';
-    ctx.lineWidth = 2;
+    ctx.restore();
+  }
+
+  // Efeito por código 2: Sombra de contato dinâmica no solo
+  if (player.onGround && !player.health.dead) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(4, 8, 18, 0.34)';
     ctx.beginPath();
-    ctx.moveTo(anim.scarfNodes[0].x, anim.scarfNodes[0].y - 1);
-    ctx.lineTo(anim.scarfNodes[1].x, anim.scarfNodes[1].y - 1);
-    ctx.lineTo(anim.scarfNodes[2].x, anim.scarfNodes[2].y - 1);
-    ctx.stroke();
+    ctx.ellipse(cx, bottomY + 1, w * 0.52, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
   ctx.save();
-  // Anchor squash & stretch + lean + bob cleanly to feet so hitbox visually matches ground contact
-  const bobY = anim ? anim.bobY : 0;
+  // Anchor squash & stretch + lean + bob cleanly to feet so hitbox matches ground contact
+  const bobY = anim ? Math.round(anim.bobY) : 0;
   ctx.translate(cx, bottomY + bobY);
   if (anim?.tiltRad) ctx.rotate(anim.tiltRad);
   ctx.scale(player.scaleX, player.scaleY);
   const x = -w * 0.5;
   const y = -h;
 
-  // Fast raster spritesheet rendering (assets/sprites/bolt-sheet.png) when loaded
-  const sheet = assets?.get?.('bolt_sheet');
-  const atlas = assets?.get?.('bolt_atlas');
-  if (sheet && atlas) {
-    const skinIdx = Math.max(0, atlas.skins.indexOf(cosmeticId));
-    const frameName = anim
-      ? anim.getSpriteFrameName(atlas.frames)
-      : (player.state === 'death' || player.state === 'hurt' ? 'hurt' : 'idle0');
-    const colIdx = Math.max(0, atlas.frames.indexOf(frameName));
-    const sx = colIdx * atlas.frameWidth;
-    const sy = skinIdx * atlas.frameHeight;
+  // Efeito por código 3: Linhas de velocidade e trilha de plasma no Dash
+  if (player.isDashing || anim?.state === 'dash') {
+    ctx.save();
+    ctx.strokeStyle = skin.visor || '#00e5ff';
+    ctx.lineWidth = 2;
+    ctx.globalAlpha = 0.72;
+    for (let i = 0; i < 3; i++) {
+      const ly = -h * (0.25 + i * 0.25);
+      const len = 18 + (i % 2) * 10;
+      ctx.beginPath();
+      ctx.moveTo(-player.facing * (w * 0.45), ly);
+      ctx.lineTo(-player.facing * (w * 0.45 + len), ly);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
+  // Efeito por código 4: Propulsores de plasma nas botas (Pulo, Pulo Duplo, Wall Jump)
+  if (!player.onGround && (anim?.state === 'jump_rise' || anim?.state === 'double_jump' || anim?.state === 'wall_jump')) {
+    const flameH = 9 + Math.sin((anim?.thrusterPulse || 0)) * 3.5;
+    ctx.save();
+    ctx.fillStyle = anim.state === 'double_jump' ? '#ffca28' : (skin.visor || '#00e5ff');
+    ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(-7, -2);
+    ctx.lineTo(-3, flameH);
+    ctx.lineTo(1, -2);
+    ctx.moveTo(2, -2);
+    ctx.lineTo(6, flameH * 0.9);
+    ctx.lineTo(10, -2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Efeito por código 5: Faíscas de atrito no Wall Slide & onda de impacto na aterrissagem
+  if (anim?.state === 'wall_slide') {
+    const wallX = (player.wallSlideDir || player.facing) > 0 ? w * 0.48 : -w * 0.48;
+    const sparkY = -h * 0.35 + Math.sin(player.animTime * 28) * 8;
+    ctx.save();
+    ctx.fillStyle = '#ffca28';
+    ctx.fillRect(wallX - 2, sparkY - 2, 4, 4);
+    ctx.fillStyle = '#00e5ff';
+    ctx.fillRect(wallX - 1, sparkY - 7, 3, 3);
+    ctx.restore();
+  } else if (anim?.state === 'land' && player.landTimer > 0) {
+    const spread = (1 - Math.min(1, player.landTimer / 0.14)) * 16 + 6;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(224, 249, 255, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(0, -1, w * 0.45 + spread, 4, 0, Math.PI, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (sheet && atlas && rect) {
     if (anim?.state === 'double_jump') {
       ctx.save();
-      ctx.strokeStyle = 'rgba(0, 229, 255, 0.72)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.78)';
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.ellipse(0, -6, 18, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -6, 22, 7, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
     ctx.save();
     if (anim?.spinRad && anim.state === 'double_jump') {
       ctx.translate(0, -h * 0.5);
-      ctx.rotate(player.facing * anim.spinRad);
+      ctx.rotate(player.facing * Math.sin(anim.spinRad * 0.5) * 0.14);
       ctx.translate(0, h * 0.5);
     }
     if (player.facing < 0) ctx.scale(-1, 1);
-    ctx.drawImage(sheet, sx, sy, atlas.frameWidth, atlas.frameHeight, -24, -56, 48, 60);
+    ctx.drawImage(sheet, rect.sx, rect.sy, rect.sw, rect.sh, -spriteDrawW * 0.5, -spriteDrawH + 4, spriteDrawW, spriteDrawH);
     ctx.restore();
 
     // Overlay Overcharge Shield, Held Weapon, and NEXO companion cleanly on top
     if (player.hasOverchargeShield) {
-      ctx.save();
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2;
-      ctx.globalAlpha = 0.65 + Math.sin(player.animTime * 8) * 0.25;
-      ctx.beginPath();
-      ctx.arc(0, -h * 0.5, 25, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      const shCol = 2 + (Math.floor((player.animTime || 0) * 8) % 2);
+      if (!drawSheetFrame(ctx, assets, 'weapons_and_projectiles', shCol, 5, -30, -h * 0.5 - 30, 60, 60)) {
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -h * 0.5, 29, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
-    _drawHeldWeapon(ctx, weapon, player.facing, x, y, w, player.recoilTimer);
+    _drawHeldWeapon(ctx, weapon, player.facing, x, y, w, player.recoilTimer, assets);
     if (!hasExternalNexo) {
-      const orbX = player.facing > 0 ? x - 11 : x + w + 11;
+      const orbX = player.facing > 0 ? x - 12 : x + w + 12;
       const orbY = y + 4 + Math.sin(player.animTime * 5.5) * 3.5;
       ctx.strokeStyle = 'rgba(0, 229, 255, 0.65)';
       ctx.lineWidth = 1.4;
@@ -220,7 +281,7 @@ export function drawBoltCharacter(ctx, player, cosmeticId, weapon, alpha = 1, as
   }
 
   // Distinct Held Weapon Silhouette
-  _drawHeldWeapon(ctx, weapon, player.facing, x, y, w, player.recoilTimer);
+  _drawHeldWeapon(ctx, weapon, player.facing, x, y, w, player.recoilTimer, assets);
 
   if (!hasExternalNexo) {
     const orbX = player.facing > 0 ? x - 11 : x + w + 11;
@@ -274,11 +335,9 @@ function _drawCosmeticAccessory(ctx, cosmeticId, x, y, w, skin, facing) {
     ctx.fillStyle = '#fffb00';
     ctx.fillRect(x + 4, y - 3, w - 8, 2.5);
   } else if (cosmeticId === 'skin_w7_natal') {
-    // Festive winter scarf tail
+    // Festive winter helmet trim (no cape/scarf)
     ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(x + 3, y + 18, w - 6, 3.5);
-    ctx.fillStyle = '#e63946';
-    ctx.fillRect(facing > 0 ? x - 3 : x + w - 2, y + 19, 5, 8);
+    ctx.fillRect(x + 2, y - 2, w - 4, 3);
   } else if (cosmeticId === 'skin_legendary_eternity') {
     // Golden eternity halo
     ctx.strokeStyle = '#ffd700';
@@ -289,8 +348,14 @@ function _drawCosmeticAccessory(ctx, cosmeticId, x, y, w, skin, facing) {
   }
 }
 
-function _drawHeldWeapon(ctx, weapon, facing, x, y, w, recoilTimer) {
+function _drawHeldWeapon(ctx, weapon, facing, x, y, w, recoilTimer, assets = null) {
   if (!weapon) return;
+  const baseCol = weapon.id === 'triple' ? 2 : (weapon.id === 'laser' ? 4 : 0);
+  const col = baseCol + (recoilTimer > 0 ? 1 : 0);
+  const drawX = facing > 0 ? x + w - 11 : x - 21;
+  if (drawSheetFrame(ctx, assets, 'weapons_and_projectiles', col, 0, drawX, y + 14, 32, 32, facing < 0)) {
+    return;
+  }
   const kick = recoilTimer > 0 ? -facing * 3 : 0;
   const wx = (facing > 0 ? x + w - 2 : x - 10) + kick;
   const wy = y + 21;
@@ -333,37 +398,28 @@ export function drawEnemyCharacter(ctx, enemy, assets = null) {
   }
   if (sheet && atlas) {
     if (rowIdx >= 0) {
-      const frames = atlas.frames || ['idle0', 'idle1', 'walk0', 'walk1', 'walk2', 'telegraph', 'attack', 'hurt'];
-      let frameName = 'idle0';
-      if ((enemy.health.hitFlashTimer > 0 || enemy.staggerTimer > 0) && frames.includes('hurt')) {
-        frameName = 'hurt';
-      } else if (enemy.telegraphing && frames.includes('telegraph')) {
-        frameName = 'telegraph';
-      } else if (enemy.state === 'attack' && frames.includes('attack')) {
-        frameName = 'attack';
-      } else if (Math.abs(enemy.vx) > 16 || enemy.state === 'pursue' || enemy.state === 'retreat') {
-        const walkCycle = ['walk0', 'walk1', 'walk2', 'walk1'];
-        const walkSpeed = enemy.state === 'pursue' || enemy.state === 'retreat' ? 11 : 7.5;
-        const pick = walkCycle[Math.floor(enemy.animTime * walkSpeed) % walkCycle.length];
-        frameName = frames.includes(pick) ? pick : frames[0];
-      } else {
-        const idlePick = Math.floor(enemy.animTime * 3.2) % 2 === 0 ? 'idle0' : 'idle1';
-        frameName = frames.includes(idlePick) ? idlePick : frames[0];
-      }
-      const colIdx = Math.max(0, frames.indexOf(frameName));
-      const cols = frames.length || 8;
+      const frames = atlas.frames || ['idle0', 'idle1', 'decel', 'run0', 'run1', 'run2', 'run3', 'run_shoot0', 'run_shoot1', 'jump', 'fall', 'land', 'dash', 'telegraph', 'attack', 'hurt'];
+      const cols = frames.length || 16;
       const rows = worldIds.length || 5;
-      const fw = Math.round((sheet.width || atlas.frameWidth * cols) / cols);
-      const fh = Math.round((sheet.height || atlas.frameHeight * rows) / rows);
+      const fw = Math.round((sheet.width || (atlas.frameWidth || 96) * cols) / cols);
+      const fh = Math.round((sheet.height || (atlas.frameHeight || 96) * rows) / rows);
+      let colIdx = 0;
+      if (enemy.animator?.getFrameRect) {
+        if ((enemy.health?.hitFlashTimer || 0) > 0 || (enemy.staggerTimer || 0) > 0) {
+          colIdx = Math.max(0, frames.indexOf('hurt'));
+        } else {
+          colIdx = Math.min(cols - 1, enemy.animator.getFrameRect({ ...atlas, frameWidth: fw, frameHeight: fh }, rowIdx).col);
+        }
+      } else {
+        colIdx = enemy.telegraphing ? Math.max(0, frames.indexOf('telegraph')) : (enemy.state === 'attack' ? Math.max(0, frames.indexOf('attack')) : 0);
+      }
       const sx = colIdx * fw;
       const sy = rowIdx * fh;
       const cx = Math.round(enemy.x + enemy.w * 0.5);
       const by = Math.round(enemy.y + enemy.h);
       const drawW = Math.max(42, enemy.w + 12);
       const drawH = Math.max(42, enemy.h + 10);
-      const strideBob = enemy.def.flying
-        ? Math.sin(enemy.animTime * 6.5) * 3.2
-        : (Math.abs(enemy.vx) > 25 ? -Math.abs(Math.sin(enemy.animTime * 11)) * 2.5 : 0);
+      const strideBob = enemy.animator ? Math.round(enemy.animator.bobY) : 0;
       ctx.save();
       ctx.translate(cx, by + strideBob);
       if (enemy.tiltRad) ctx.rotate(enemy.tiltRad);
@@ -613,12 +669,20 @@ export function drawBossCharacter(ctx, boss, assets = null) {
   const bKey = `boss_${(boss.def.world || 'W1').toLowerCase()}`;
   const bSheet = assets?.get?.(bKey);
   if (bSheet) {
-    const colIdx = boss.vulnerable ? 2 : (boss.telegraphing ? 1 : 0);
-    const bfw = Math.round((bSheet.width || 288) / 3);
-    const bfh = bSheet.height || 96;
+    const bAtlas = assets?.get?.('bosses_atlas') || null;
+    const totalCols = bAtlas?.frames?.length || 16;
+    const bfw = Math.round((bSheet.width || (bAtlas?.frameWidth || 192) * totalCols) / totalCols);
+    const bfh = bSheet.height || bAtlas?.frameHeight || 192;
+    let colIdx = 0;
+    if (boss.animator?.getFrameRect) {
+      colIdx = Math.min(totalCols - 1, boss.animator.getFrameRect({ ...bAtlas, frameWidth: bfw, frameHeight: bfh }).col);
+    } else {
+      colIdx = boss.vulnerable ? 14 : (boss.telegraphing ? 9 : 0);
+    }
     const sx = colIdx * bfw;
     const cx = Math.round(boss.x + boss.w * 0.5);
-    const footY = Math.round(boss.y + boss.h);
+    const bobY = boss.animator ? Math.round(boss.animator.bobY) : 0;
+    const footY = Math.round(boss.y + boss.h + bobY);
     // Presença visual monumental (~124x124 px) ancorada nos pés, preservando hitbox justo no torso
     const drawW = Math.max(124, boss.w + 54);
     const drawH = Math.max(124, boss.h + 48);
@@ -645,7 +709,11 @@ export function drawBossCharacter(ctx, boss, assets = null) {
     }
 
     ctx.translate(cx, footY);
-    if (boss.facing < 0) ctx.scale(-1, 1);
+    if (boss.animator?.tiltRad) ctx.rotate(boss.animator.tiltRad);
+    const nativeDir = boss.def.world === 'W4' ? 1 : -1;
+    const sxScale = (boss.facing !== nativeDir ? -1 : 1) * (boss.animator?.scaleX || 1);
+    const syScale = boss.animator?.scaleY || 1;
+    ctx.scale(sxScale, syScale);
     ctx.drawImage(bSheet, sx, 0, bfw, bfh, -drawW * 0.5, -drawH, drawW, drawH);
 
     // Hit-flash nítido sem voltar ao sprite procedural
@@ -755,18 +823,16 @@ export function drawNexoCompanion(ctx, nexo, assets = null) {
   ctx.save();
 
   if (nexo.pulseTimer > 0 && nexo.pulseRadius > 0) {
-    const alpha = Math.max(0, Math.min(0.85, nexo.pulseTimer / 0.65));
-    ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.arc(cx, cy, nexo.pulseRadius, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = `rgba(255, 202, 40, ${alpha * 0.7})`;
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.arc(cx, cy, nexo.pulseRadius * 0.74, 0, Math.PI * 2);
-    ctx.stroke();
+    const r = nexo.pulseRadius;
+    const pCol = 4 + (Math.floor((1 - Math.min(1, nexo.pulseTimer / 0.65)) * 1.99));
+    if (!drawSheetFrame(ctx, assets, 'weapons_and_projectiles', pCol, 5, cx - r, cy - r, r * 2, r * 2)) {
+      const alpha = Math.max(0, Math.min(0.85, nexo.pulseTimer / 0.65));
+      ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
   }
 
   ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';

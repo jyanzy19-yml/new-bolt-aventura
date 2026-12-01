@@ -43,13 +43,13 @@ export const COSMETICS = Object.freeze([
   },
   {
     id: 'skin_w4_dark',
-    name: 'Cavaleiro Sombrio',
+    name: 'Guardião do Vitral Lunar',
     unlockHint: 'Conclua o Mundo 4 (Dark Fantasy)',
     worldId: 'W4',
-    body: '#231c2e',
-    trim: '#9333ea',
-    visor: '#ef4444',
-    accent: '#dc2626'
+    body: '#94a3b8',
+    trim: '#a855f7',
+    visor: '#00e5ff',
+    accent: '#e11d48'
   },
   {
     id: 'skin_w5_medieval',
@@ -86,8 +86,8 @@ export const COSMETICS = Object.freeze([
     name: 'Unidade Infinita (Secreta)',
     unlockHint: 'Reúna os 7 Fragmentos e derrote o Arquiteto',
     worldId: 'SECRET',
-    body: '#181825',
-    trim: '#38bdf8',
+    body: '#161622',
+    trim: '#8b5cf6',
     visor: '#00e5ff',
     accent: '#f8fafc'
   }

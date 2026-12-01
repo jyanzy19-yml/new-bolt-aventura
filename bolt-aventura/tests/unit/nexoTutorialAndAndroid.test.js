@@ -36,7 +36,7 @@ test('TutorialDirector exige execução real de cada etapa em ordem (1..7) e lib
   const interactions = new InteractionSystem();
   interactions.load([], TUTORIAL_LEVEL.goalPortal);
 
-  const bolt = new BoltController(64, 420);
+  const bolt = new BoltController(64, 412);
   bolt.onGround = true;
   const nexo = new NexoCompanion();
   nexo.snapToPlayer(bolt);

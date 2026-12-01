@@ -1,6 +1,7 @@
 import { intersects } from '../physics/AABB.js';
 import { HealthComponent } from '../combat/HealthComponent.js';
 import { BALANCE_CONFIG } from '../../config/BalanceConfig.js';
+import { BossAnimator } from '../../animation/BossAnimator.js';
 
 // Descriptive Guardian titles aligned with canon.
 // Each of the 7 Guardians and O Arquiteto includes a unique signaturePattern tailored to its world.
@@ -87,6 +88,7 @@ export class BossEntity {
     this.telegraphing = false;
     this.dead = false;
     this.animTime = 0;
+    this.animator = new BossAnimator();
   }
 
   takeDamage(amount, { armorBreak = false } = {}, events) {
@@ -96,6 +98,7 @@ export class BossEntity {
     const mult = isCritical ? cfg.bossVulnerableMultiplier : (armorBreak ? cfg.bossArmorBreakMultiplier : cfg.bossNormalMultiplier);
     const res = this.health.takeDamage(Math.round(amount * mult), { ignoreInvuln: true });
     if (res.applied) {
+      this.animator?.triggerHurt();
       events?.emit('boss:hurt', {
         id: this.id,
         dealt: res.dealt,
@@ -110,6 +113,7 @@ export class BossEntity {
       const newPhase = ratio <= cfg.bossPhase3Threshold ? 3 : (ratio <= cfg.bossPhase2Threshold ? 2 : 1);
       if (newPhase > this.phase) {
         this.phase = newPhase;
+        this.animator?.triggerPhaseShift();
         events?.emit('boss:phaseChange', { id: this.id, phase: this.phase });
       }
 
@@ -201,6 +205,7 @@ export class BossEntity {
     physicsWorld.moveAndCollide(this, dt);
     this.x = Math.max(this.arena.minX, Math.min(this.arena.maxX - this.w, this.x));
 
+    this.animator?.update(dt, this);
     if (!player.health.dead && intersects(this, player)) {
       player.applyDamage(BALANCE_CONFIG.combat.bossContactDamage, cx, events);
     }

@@ -1,9 +1,8 @@
 export const FALLBACK_MANIFEST = Object.freeze({
-  version: '1.0.0-rc46',
+  version: '1.0.0-rc60',
   core: [
     { id: 'icon_192', type: 'image', src: './icons/icon-192.png' },
-    { id: 'bolt_sheet', type: 'image', src: './assets/sprites/bolt-sheet.png' },
-    { id: 'bolt_atlas', type: 'json', src: './assets/sprites/bolt-atlas.json' },
+    { id: 'bolt_skins_atlas', type: 'json', src: './assets/sprites/bolt-skins-atlas.json' },
     { id: 'enemies_atlas', type: 'json', src: './assets/sprites/enemies-atlas.json' },
     { id: 'world_tiles', type: 'image', src: './assets/tiles/world-tiles.png' },
     { id: 'entities_world', type: 'image', src: './assets/sprites/entities-world.png' },
@@ -14,14 +13,65 @@ export const FALLBACK_MANIFEST = Object.freeze({
     { id: 'nexo_sheet', type: 'image', src: './assets/sprites/nexo-sheet.png' },
     { id: 'nexo_atlas', type: 'json', src: './assets/sprites/nexo-atlas.json' },
     { id: 'enemies_expanded_atlas', type: 'json', src: './assets/sprites/enemies-expanded-atlas.json' },
+    { id: 'bosses_atlas', type: 'json', src: './assets/sprites/bosses-atlas.json' },
+    { id: 'interactables_anim', type: 'image', src: './assets/sprites/objects/interactables_anim.png' },
+    { id: 'interactables_anim_atlas', type: 'json', src: './assets/sprites/objects/interactables-anim-atlas.json' },
+    { id: 'entities_world_anim', type: 'image', src: './assets/sprites/objects/entities_world_anim.png' },
+    { id: 'entities_world_anim_atlas', type: 'json', src: './assets/sprites/objects/entities-world-anim-atlas.json' },
+    { id: 'world_decor_anim', type: 'image', src: './assets/sprites/objects/world_decor_anim.png' },
+    { id: 'world_decor_anim_atlas', type: 'json', src: './assets/sprites/objects/world-decor-anim-atlas.json' },
+    { id: 'world_props_anim', type: 'image', src: './assets/sprites/objects/world_props_anim.png' },
+    { id: 'world_props_anim_atlas', type: 'json', src: './assets/sprites/objects/world-props-anim-atlas.json' },
+    { id: 'special_platforms', type: 'image', src: './assets/sprites/platforms/special_platforms.png' },
+    { id: 'special_platforms_atlas', type: 'json', src: './assets/sprites/platforms/special-platforms-atlas.json' },
+    { id: 'hazards_and_doors', type: 'image', src: './assets/sprites/hazards/hazards_and_doors.png' },
+    { id: 'hazards_doors_atlas', type: 'json', src: './assets/sprites/hazards/hazards-doors-atlas.json' },
+    { id: 'weapons_and_projectiles', type: 'image', src: './assets/sprites/weapons/weapons_and_projectiles.png' },
+    { id: 'weapons_projectiles_atlas', type: 'json', src: './assets/sprites/weapons/weapons-projectiles-atlas.json' },
+    { id: 'ambient_npcs_and_fauna', type: 'image', src: './assets/sprites/npcs/ambient_npcs_and_fauna.png' },
+    { id: 'ambient_npcs_atlas', type: 'json', src: './assets/sprites/npcs/ambient-npcs-atlas.json' },
+    { id: 'particles_and_vfx', type: 'image', src: './assets/sprites/vfx/particles_and_vfx.png' },
+    { id: 'vfx_atlas', type: 'json', src: './assets/sprites/vfx/vfx-atlas.json' },
     { id: 'interactables_sheet', type: 'image', src: './assets/sprites/interactables-sheet.png' },
     { id: 'interactables_atlas', type: 'json', src: './assets/sprites/interactables-atlas.json' },
     { id: 'world_decor_sheet', type: 'image', src: './assets/sprites/world-decor-sheet.png' },
-    { id: 'world_decor_atlas', type: 'json', src: './assets/sprites/world-decor-atlas.json' }
+    { id: 'world_decor_atlas', type: 'json', src: './assets/sprites/world-decor-atlas.json' },
+    { id: 'world_select_bg', type: 'image', src: './assets/ui/world-select-bg.png' },
+    { id: 'world_select_cards', type: 'image', src: './assets/ui/world-select-cards.png' },
+    { id: 'ui_joy_base', type: 'image', src: './assets/ui/controls/joy_base.png' },
+    { id: 'ui_joy_knob', type: 'image', src: './assets/ui/controls/joy_knob.png' },
+    { id: 'ui_btn_arma', type: 'image', src: './assets/ui/controls/btn_arma.png' },
+    { id: 'ui_btn_nexo', type: 'image', src: './assets/ui/controls/btn_nexo.png' },
+    { id: 'ui_btn_int', type: 'image', src: './assets/ui/controls/btn_int.png' },
+    { id: 'ui_btn_dash', type: 'image', src: './assets/ui/controls/btn_dash.png' },
+    { id: 'ui_btn_tiro', type: 'image', src: './assets/ui/controls/btn_tiro.png' },
+    { id: 'ui_btn_pulo', type: 'image', src: './assets/ui/controls/btn_pulo.png' },
+    { id: 'ui_menu_logo', type: 'image', src: './assets/ui/menu/menu_logo.png' },
+    { id: 'ui_menu_btn_conquistas', type: 'image', src: './assets/ui/menu/btn_conquistas.png' },
+    { id: 'ui_menu_btn_historia', type: 'image', src: './assets/ui/menu/btn_historia.png' },
+    { id: 'ui_menu_btn_progresso', type: 'image', src: './assets/ui/menu/btn_progresso.png' },
+    { id: 'ui_menu_btn_configuracoes', type: 'image', src: './assets/ui/menu/btn_configuracoes.png' },
+    { id: 'ui_menu_btn_continue', type: 'image', src: './assets/ui/menu/btn_continue.png' },
+    { id: 'ui_menu_btn_novo_jogo', type: 'image', src: './assets/ui/menu/btn_novo_jogo.png' },
+    { id: 'ui_menu_btn_skins', type: 'image', src: './assets/ui/menu/btn_skins.png' },
+    { id: 'ui_menu_btn_loja', type: 'image', src: './assets/ui/menu/btn_loja.png' }
   ],
   worlds: {},
+  skins: {},
   cutscenes: [],
   audio: []
+});
+
+export const SKIN_SPRITESHEET_MAP = Object.freeze({
+  bolt_original:           { id: 'bolt_skin_bolt_original',           skinId: 'bolt_original',           type: 'image', src: './assets/sprites/skins/bolt_original.png',           width: 768, height: 1408 },
+  skin_w1_cybercore:       { id: 'bolt_skin_skin_w1_cybercore',       skinId: 'skin_w1_cybercore',       type: 'image', src: './assets/sprites/skins/skin_w1_cybercore.png',       width: 768, height: 1408 },
+  skin_w2_egito:           { id: 'bolt_skin_skin_w2_egito',           skinId: 'skin_w2_egito',           type: 'image', src: './assets/sprites/skins/skin_w2_egito.png',           width: 768, height: 1408 },
+  skin_w3_segredos:        { id: 'bolt_skin_skin_w3_segredos',        skinId: 'skin_w3_segredos',        type: 'image', src: './assets/sprites/skins/skin_w3_segredos.png',        width: 768, height: 1408 },
+  skin_w4_dark:            { id: 'bolt_skin_skin_w4_dark',            skinId: 'skin_w4_dark',            type: 'image', src: './assets/sprites/skins/skin_w4_dark.png',            width: 768, height: 1408 },
+  skin_w5_medieval:        { id: 'bolt_skin_skin_w5_medieval',        skinId: 'skin_w5_medieval',        type: 'image', src: './assets/sprites/skins/skin_w5_medieval.png',        width: 768, height: 1408 },
+  skin_w6_vaporwave:       { id: 'bolt_skin_skin_w6_vaporwave',       skinId: 'skin_w6_vaporwave',       type: 'image', src: './assets/sprites/skins/skin_w6_vaporwave.png',       width: 768, height: 1408 },
+  skin_w7_natal:           { id: 'bolt_skin_skin_w7_natal',           skinId: 'skin_w7_natal',           type: 'image', src: './assets/sprites/skins/skin_w7_natal.png',           width: 768, height: 1408 },
+  skin_legendary_eternity: { id: 'bolt_skin_skin_legendary_eternity', skinId: 'skin_legendary_eternity', type: 'image', src: './assets/sprites/skins/skin_legendary_eternity.png', width: 768, height: 1408 }
 });
 
 const noop = () => {};
@@ -33,6 +83,8 @@ export class AssetLoader {
     this.worldOwnedKeys = new Map(); // worldId -> Set<assetId>
     this.coreKeys = new Set();
     this.cutsceneKeys = new Map(); // cutsceneId -> Set<assetId>
+    this.loadedSkinKeys = new Map(); // skinId -> assetId
+    this.activeSkinId = null;
     this.manifest = null;
     this.errors = [];
   }
@@ -51,6 +103,8 @@ export class AssetLoader {
       coreCached: this.coreKeys.size,
       activeWorlds: [...this.worldOwnedKeys.keys()],
       activeCutscenes: [...this.cutsceneKeys.keys()],
+      activeSkinId: this.activeSkinId,
+      loadedSkins: [...this.loadedSkinKeys.keys()],
       errorCount: this.errors.length
     };
   }
@@ -65,6 +119,7 @@ export class AssetLoader {
       coreEntries: this.coreKeys.size,
       worldEntries: worldKeys,
       cutsceneEntries: cutsceneCount,
+      skinEntries: this.loadedSkinKeys.size,
       inFlight: this.inFlight.size
     };
   }
@@ -146,6 +201,55 @@ export class AssetLoader {
     return evicted;
   }
 
+  /**
+   * Carrega sob demanda apenas a spritesheet individual da skin solicitada (`assets/sprites/skins/<skinId>.png`)
+   * e libera automaticamente da RAM/cache a skin anterior quando `evictOthers` é true.
+   */
+  async loadSkinSpritesheet(skinId = 'bolt_original', { evictOthers = true } = {}) {
+    const resolvedId = SKIN_SPRITESHEET_MAP[skinId] ? skinId : 'bolt_original';
+    const manifestEntry = this.manifest?.skins?.[resolvedId] || SKIN_SPRITESHEET_MAP[resolvedId];
+    if (!manifestEntry) return null;
+
+    let img = null;
+    try {
+      img = await this._loadItem(manifestEntry);
+      if (img !== null) {
+        this.loadedSkinKeys.set(resolvedId, manifestEntry.id);
+        this.activeSkinId = resolvedId;
+      }
+    } catch (err) {
+      this.errors.push({ id: manifestEntry.id, error: err?.message || String(err) });
+    }
+
+    if (evictOthers) {
+      this.releaseUnusedSkins(resolvedId);
+    }
+    return img;
+  }
+
+  getSkinSpritesheet(skinId = null) {
+    const target = skinId || this.activeSkinId || 'bolt_original';
+    const exact = this.cache.get(`bolt_skin_${target}`);
+    if (exact) return exact;
+    if (this.activeSkinId) {
+      const active = this.cache.get(`bolt_skin_${this.activeSkinId}`);
+      if (active) return active;
+    }
+    return this.cache.get('bolt_skin_bolt_original') ?? null;
+  }
+
+  releaseUnusedSkins(keepSkinId = null) {
+    let evicted = 0;
+    for (const [sid, key] of [...this.loadedSkinKeys.entries()]) {
+      if (keepSkinId && sid === keepSkinId) continue;
+      if (!this.coreKeys.has(key) && this.cache.delete(key)) {
+        evicted++;
+      }
+      this.loadedSkinKeys.delete(sid);
+    }
+    return evicted;
+  }
+
   async loadAudioBuffers(audioContext) {
     if (!audioContext || typeof fetch !== 'function') return { sfx: new Map(), music: new Map() };
     const sfx = new Map();
@@ -202,7 +306,7 @@ export class AssetLoader {
     }
   }
 
-  async prepareLevelAssets(levelData, onProgress = noop, { audioContext = null } = {}) {
+  async prepareLevelAssets(levelData, onProgress = noop, { audioContext = null, skinId = null } = {}) {
     if (!levelData?.level_id || levelData.world_id === undefined) {
       throw new TypeError('levelData precisa conter level_id e world_id válidos.');
     }
@@ -239,15 +343,10 @@ export class AssetLoader {
       }
     }));
 
-    // Ensure core BOLT spritesheet remains loaded
-    const boltEntry = this.manifest?.core?.find((item) => item.id === 'bolt_sheet');
-    if (!this.cache.has('bolt_sheet') && boltEntry) {
-      try {
-        const img = await this._loadItem(boltEntry);
-        if (img) this.coreKeys.add(boltEntry.id);
-      } catch (err) {
-        this.errors.push({ id: boltEntry.id, error: err?.message || String(err) });
-      }
+    // Ensure only the active BOLT skin spritesheet is loaded in RAM (evicts previous skin)
+    const targetSkin = skinId || this.activeSkinId;
+    if (targetSkin) {
+      await this.loadSkinSpritesheet(targetSkin, { evictOthers: true });
     }
 
     const worldKey = `theme:${worldId}`;

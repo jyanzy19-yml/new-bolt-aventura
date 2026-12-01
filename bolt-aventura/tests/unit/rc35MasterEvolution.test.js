@@ -56,11 +56,11 @@ test('Tutorial registra etapas individuais e conclusão permanente no SaveSystem
   assert.ok(reloaded.state.completed_level_ids.includes('TUTORIAL'));
 });
 
-test('BoltAnimator transiciona entre idle, run, decel, jump_rise, double_jump e atualiza cadeia do cachecol', () => {
+test('BoltAnimator transiciona entre idle, run, decel, jump_rise, double_jump e interpola inclinação sem cachecol', () => {
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 400, w: 1200, h: 200 }] });
   const input = new InputManager();
-  const bolt = new BoltController(100, 355);
+  const bolt = new BoltController(100, 350);
 
   for (let i = 0; i < 12; i++) bolt.update(1 / 60, input, world);
   assert.equal(bolt.animator.state, 'idle');
@@ -68,7 +68,7 @@ test('BoltAnimator transiciona entre idle, run, decel, jump_rise, double_jump e 
   input.setSourceAction('touch', ACTIONS.RIGHT, true);
   for (let i = 0; i < 20; i++) bolt.update(1 / 60, input, world);
   assert.ok(['accel', 'run'].includes(bolt.animator.state));
-  assert.ok(bolt.animator.scarfNodes[3].x < bolt.animator.scarfNodes[0].x, 'Cachecol deve ondular atrás da direção de corrida');
+  assert.ok(bolt.animator.tiltRad > 0 && bolt.animator.locomotionPhase > 0, 'Inclinação e fase de corrida devem avançar suavemente');
 
   input.setSourceAction('touch', ACTIONS.JUMP, true);
   bolt.update(1 / 60, input, world);
@@ -83,7 +83,7 @@ test('IA dos inimigos usa personalidades distintas com estados alert, investigat
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 440, w: 1200, h: 160 }] });
   const combat = new CombatSystem();
-  const bolt = new BoltController(220, 400);
+  const bolt = new BoltController(220, 390);
   const enemy = new EnemyEntity({ id: 'en_ai_1', archetypeId: 'w1_patrol_bot', x: 350, y: 406 });
 
   assert.ok(enemy.personality && enemy.personality.id);

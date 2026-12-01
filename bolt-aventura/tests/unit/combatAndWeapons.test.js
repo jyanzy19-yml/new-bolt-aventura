@@ -9,7 +9,7 @@ test('3 weapons behave distinctly: Pistola Crono (1 shot), Tríplice Prisma (3-w
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 450, w: 1200, h: 150 }, { x: 700, y: 300, w: 30, h: 150 }] });
 
-  const bolt = new BoltController(100, 410);
+  const bolt = new BoltController(100, 400);
   bolt.facing = 1;
   const combat = new CombatSystem();
   const shieldedEnemy = new EnemyEntity({ id: 'e_shield', archetypeId: 'w1_aegis_unit', x: 260, y: 408 });

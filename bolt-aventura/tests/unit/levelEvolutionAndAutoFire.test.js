@@ -10,7 +10,7 @@ import { ACTIONS } from '../../src/core/constants.js';
 test('CombatSystem Toggle Fire: primeiro toque ativa disparo contínuo, segundo toque desativa e respeita cadência das 3 armas', () => {
   const world = new PhysicsWorld({ width: 1200, height: 600 });
   world.loadGeometry({ solids: [{ x: 0, y: 450, w: 1200, h: 150 }] });
-  const bolt = new BoltController(100, 410);
+  const bolt = new BoltController(100, 400);
   bolt.facing = 1;
   const combat = new CombatSystem();
   const eventsLog = [];

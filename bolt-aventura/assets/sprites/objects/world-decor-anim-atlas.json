@@ -1,0 +1,8 @@
+{
+  "image": "./assets/sprites/objects/world_decor_anim.png",
+  "frameWidth": 40,
+  "frameHeight": 48,
+  "cols": 28,
+  "rows": 4,
+  "framesPerClip": 4
+}

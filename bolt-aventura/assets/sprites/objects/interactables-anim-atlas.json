@@ -1,0 +1,16 @@
+{
+  "image": "./assets/sprites/objects/interactables_anim.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 6,
+  "rows": 6,
+  "framesPerClip": 6,
+  "clips": [
+    "chest_closed",
+    "chest_open",
+    "crate_intact",
+    "crate_damaged",
+    "relay_off",
+    "relay_on"
+  ]
+}

@@ -299,13 +299,28 @@ export class EcosystemSystem {
     }
   }
 
-  render(ctx, camera) {
+  render(ctx, camera, time = 0, assets = null) {
     if (!ctx || this.creatures.length === 0) return;
+    const faunaImg = assets?.get?.('ambient_npcs_and_fauna');
     ctx.save();
     for (const c of this.creatures) {
       if (!camera.isVisible(c.x - 16, c.y - 16, 32, 32, 80)) continue;
       const rx = Math.round(c.x);
       const ry = Math.round(c.y);
+      if (faunaImg) {
+        const row = c.mode === 'ground' ? 4 : 5;
+        const col = Math.floor((time || 0) * 9 + (c.phase || 0)) % 6;
+        if (c.facing < 0) {
+          ctx.save();
+          ctx.translate(rx + 14, ry - 22);
+          ctx.scale(-1, 1);
+          ctx.drawImage(faunaImg, col * 64, row * 64, 64, 64, 0, 0, 28, 28);
+          ctx.restore();
+        } else {
+          ctx.drawImage(faunaImg, col * 64, row * 64, 64, 64, rx - 14, ry - 22, 28, 28);
+        }
+        continue;
+      }
 
       ctx.fillStyle = c.color;
       if (c.mode === 'ground') {

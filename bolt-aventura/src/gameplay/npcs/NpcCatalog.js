@@ -4,6 +4,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
   W1: [
     {
       name: 'Engenheiro de Condutos',
+      blessing: { kind: 'shield', label: 'Escudo de Sobrecarga calibrado!' },
       role: 'work',
       bodyColor: '#1e3a8a',
       cloakColor: '#00e5ff',
@@ -16,6 +17,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
     },
     {
       name: 'Batedor Digital',
+      blessing: { kind: 'crystals', amount: 10, label: '+10 Cristais Crono encontrados!' },
       role: 'walk',
       bodyColor: '#0f172a',
       cloakColor: '#7c4dff',
@@ -29,6 +31,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
   W2: [
     {
       name: 'Escriba Fotovoltaico',
+      blessing: { kind: 'heal', amount: 35, label: 'Bênção Solar (+35 HP)!' },
       role: 'observe',
       bodyColor: '#92400e',
       cloakColor: '#fbbf24',
@@ -41,6 +44,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
     },
     {
       name: 'Artífice de Obeliscos',
+      blessing: { kind: 'crystals', amount: 12, label: '+12 Cristais das Dunas!' },
       role: 'work',
       bodyColor: '#78350f',
       cloakColor: '#22d3ee',
@@ -54,6 +58,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
   W3: [
     {
       name: 'Vigia do Speakeasy',
+      blessing: { kind: 'shield', label: 'Amuleto Escudo ativado!' },
       role: 'observe',
       bodyColor: '#334155',
       cloakColor: '#f59e0b',
@@ -66,6 +71,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
     },
     {
       name: 'Relojoeiro Oculto',
+      blessing: { kind: 'heal', amount: 35, label: 'Tônico de Engrenagem (+35 HP)!' },
       role: 'work',
       bodyColor: '#1e293b',
       cloakColor: '#cbd5e1',
@@ -79,6 +85,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
   W4: [
     {
       name: 'Guardiã da Bruma',
+      blessing: { kind: 'heal', amount: 40, label: 'Luz do Vitral (+40 HP)!' },
       role: 'rest',
       bodyColor: '#3b0764',
       cloakColor: '#e879f9',
@@ -90,6 +97,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
     },
     {
       name: 'Eremita das Catacumbas',
+      blessing: { kind: 'shield', label: 'Barreira Rúnica ativada!' },
       role: 'observe',
       bodyColor: '#1e1b4b',
       cloakColor: '#c084fc',
@@ -103,6 +111,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
   W5: [
     {
       name: 'Ferreiro do Crepúsculo',
+      blessing: { kind: 'shield', label: 'Armadura Polida (Escudo ativo)!' },
       role: 'work',
       bodyColor: '#7c2d12',
       cloakColor: '#fde047',
@@ -114,6 +123,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
     },
     {
       name: 'Mensageira do Vilarejo',
+      blessing: { kind: 'heal', amount: 35, label: 'Provisões Reais (+35 HP)!' },
       role: 'walk',
       bodyColor: '#9a3412',
       cloakColor: '#fb923c',
@@ -127,6 +137,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
   W6: [
     {
       name: 'Curador Holográfico',
+      blessing: { kind: 'crystals', amount: 14, label: '+14 Cristais Prismáticos!' },
       role: 'observe',
       bodyColor: '#581c87',
       cloakColor: '#00f5ff',
@@ -138,6 +149,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
     },
     {
       name: 'Técnica de Palco Neon',
+      blessing: { kind: 'heal', amount: 35, label: 'Recarga Neon (+35 HP)!' },
       role: 'walk',
       bodyColor: '#831843',
       cloakColor: '#ff4ecd',

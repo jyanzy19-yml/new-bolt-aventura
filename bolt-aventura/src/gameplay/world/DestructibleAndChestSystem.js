@@ -88,6 +88,18 @@ export class DestructibleAndChestSystem {
     }
   }
 
+  onGroundSlam(cx, cy, radius = 140, events = null) {
+    let brokenCount = 0;
+    for (const crate of this.crates) {
+      if (crate.broken) continue;
+      if (Math.hypot((crate.x + crate.w * 0.5) - cx, (crate.y + crate.h * 0.5) - cy) <= radius) {
+        this._damageCrate(crate, 99, events);
+        if (crate.broken) brokenCount++;
+      }
+    }
+    return brokenCount;
+  }
+
   onNexoEmp(cx, cy, radius = 175, events = null) {
     let triggered = 0;
     for (const relay of this.relays) {
@@ -176,9 +188,24 @@ export class DestructibleAndChestSystem {
 
   render(ctx, camera, time, assets = null) {
     if (!ctx) return;
+    const animSheet = assets?.get?.('interactables_anim');
+    const animAtlas = assets?.get?.('interactables_anim_atlas');
     const sheet = assets?.get?.('interactables_sheet');
     const atlas = assets?.get?.('interactables_atlas');
-    const drawSprite = (frameName, x, y, w, h) => {
+    const t = time || 0;
+    const drawSprite = (frameName, x, y, w, h, progress = null) => {
+      if (animSheet && animAtlas) {
+        const clips = animAtlas.clips || ['chest_closed', 'chest_open', 'crate_intact', 'crate_damaged', 'relay_off', 'relay_on'];
+        const row = clips.indexOf(frameName);
+        if (row >= 0) {
+          const cols = animAtlas.cols || 6;
+          const col = progress !== null
+            ? Math.min(cols - 1, Math.max(0, Math.floor(progress * (cols - 0.01))))
+            : (Math.floor(t * 7) % cols);
+          ctx.drawImage(animSheet, col * 64, row * 64, 64, 64, x, y, w, h);
+          return true;
+        }
+      }
       if (sheet && atlas) {
         const idx = atlas.frames.indexOf(frameName);
         if (idx >= 0) {
@@ -230,7 +257,7 @@ export class DestructibleAndChestSystem {
         ctx.arc(chest.x + chest.w * 0.5, chest.y + chest.h * 0.5, 24, 0, Math.PI * 2);
         ctx.stroke();
       }
-      if (!drawSprite(chest.opened ? 'chest_open' : 'chest_closed', chest.x - 10, chest.y - 16, 56, 56)) {
+      if (!drawSprite(chest.opened ? 'chest_open' : 'chest_closed', chest.x - 10, chest.y - 16, 56, 56, chest.opened ? chest.openAnim : null)) {
         ctx.fillStyle = chest.opened ? '#ffca28' : '#1d4ed8';
         ctx.fillRect(chest.x, chest.y, chest.w, chest.h);
       }

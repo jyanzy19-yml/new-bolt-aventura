@@ -22,7 +22,7 @@ export class CheckpointSystem {
       const found = this.checkpoints.find((c) => c.id === restoredCheckpointId);
       if (found) {
         this.activeCheckpointId = found.id;
-        this.respawnPoint = { x: found.x, y: found.y - 4 };
+        this.respawnPoint = { x: found.x, y: found.y + found.h - BALANCE_CONFIG.player.height };
       }
     }
   }
@@ -32,7 +32,7 @@ export class CheckpointSystem {
       if (!cp.activated && intersects(player, cp)) {
         cp.activated = true;
         this.activeCheckpointId = cp.id;
-        this.respawnPoint = { x: cp.x, y: cp.y - 4 };
+        this.respawnPoint = { x: cp.x, y: cp.y + cp.h - BALANCE_CONFIG.player.height };
         player.health.heal(BALANCE_CONFIG.pickups.checkpointHeal);
         events?.emit('checkpoint:activated', { id: cp.id, x: cp.x, y: cp.y });
       }
