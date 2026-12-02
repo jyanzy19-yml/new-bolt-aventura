@@ -12,7 +12,7 @@ function createMem() {
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
 }
 
-test('Botão de liberar tudo fica oculto em release (qaAvailable:false), aparece em QA e desbloqueia sem corromper o save', async () => {
+test('Botão de liberar tudo aparece sempre em Configurações (release e QA) e desbloqueia sem corromper o save', async () => {
   const baseSettings = {
     masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, voiceVolume: 0.8,
     touchScale: 1, touchOpacity: 0.64, leftHandedTouch: false, hapticsEnabled: true,
@@ -20,7 +20,7 @@ test('Botão de liberar tudo fica oculto em release (qaAvailable:false), aparece
   };
 
   const releaseHtml = buildSettingsHtml(baseSettings, { qaAvailable: false, allContentUnlocked: false });
-  assert.equal(releaseHtml.includes('id="btn-unlock-all-content"'), false);
+  assert.equal(releaseHtml.includes('id="btn-unlock-all-content"'), true);
 
   const qaBefore = buildSettingsHtml(baseSettings, { qaAvailable: true, allContentUnlocked: false });
   assert.ok(qaBefore.includes('id="btn-unlock-all-content"'));

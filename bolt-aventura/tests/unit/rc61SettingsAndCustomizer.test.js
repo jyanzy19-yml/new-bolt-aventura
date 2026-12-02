@@ -36,7 +36,7 @@ test('Tela de Configurações reproduz painéis, acessibilidade, valores padrão
   ]) {
     assert.ok(releaseHtml.includes(needle), `Elemento ausente no menu de configurações: ${needle}`);
   }
-  assert.equal(releaseHtml.includes('btn-unlock-all-content'), false);
+  assert.equal(releaseHtml.includes('btn-unlock-all-content'), true, 'Botão liberar tudo sempre visível');
 
   const qaHtml = buildSettingsHtml(DEFAULT_SETTINGS, { qaAvailable: true, allContentUnlocked: false });
   assert.ok(qaHtml.includes('LIBERAR TODO O CONTEÚDO'));

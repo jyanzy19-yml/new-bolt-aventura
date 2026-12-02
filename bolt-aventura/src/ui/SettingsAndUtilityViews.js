@@ -255,7 +255,6 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
               </div>
             </div>
 
-            ${qaAvailable ? `
               <div class="bolt-gold-unlock-panel">
                 <div class="bolt-gold-panel-head">
                   <span class="bolt-gold-lock-ico" aria-hidden="true">
@@ -264,7 +263,7 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
                     </svg>
                   </span>
                   <div>
-                    <h3 class="bolt-gold-title">LIBERAR TODO O CONTEÚDO (QA)</h3>
+                    <h3 class="bolt-gold-title">LIBERAR TODO O CONTEÚDO</h3>
                     <p class="bolt-gold-sub">${CAMPAIGN_WORLDS.length} mundos · ${CAMPAIGN_WORLDS.reduce((acc, w) => acc + w.levels.length, 0)} fases de campanha (+ Tutorial e Final = ${ALL_LEVELS.length} níveis) · ${COSMETICS.length} skins</p>
                   </div>
                 </div>
@@ -278,7 +277,6 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
                   >${allContentUnlocked ? '✓ TUDO LIBERADO · RESTAURAR' : 'LIBERAR MUNDOS, FASES E SKINS'}</button>
                 </div>
               </div>
-            ` : ''}
           </div>
         </div>
       </section>

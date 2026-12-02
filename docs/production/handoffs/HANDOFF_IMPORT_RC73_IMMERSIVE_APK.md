@@ -27,6 +27,7 @@ Novidades do Gemini: `LevelFlow.js`, `CHANGELOG.md`, `eslint.config.mjs`, `scrip
 | `tests/unit/finalPolishAndUiParity.test.js` | W1 iniciava música adaptativa sem parar → processo não encerrava | `audio.stopMusic()` no fim |
 | `tests/unit/holographicMenusOverhaul.test.js` | stub de `document` sem `add/removeEventListener` | stub completado |
 | `docs/LEVEL_INVENTORY.md` | regenerado | — |
+| `src/ui/SettingsAndUtilityViews.js` (+2 testes) | **Pedido do usuário:** botão "Liberar Mundos, Fases e Skins" estava oculto fora do modo `?qa=1` | painel dourado agora sempre visível em Configurações (toggle QA continua só em `?qa=1`); testes atualizados |
 
 ## Verificação local (sandbox Node 22 / Chromium headless)
 - `npm test`: 153/153 (antes das correções travava). `validate_project.py`: 0 erros. `audit_assets.py`: 0/0. `audit_architecture.py` OK. `gen_inventory --check` OK.
@@ -34,7 +35,7 @@ Novidades do Gemini: `LevelFlow.js`, `CHANGELOG.md`, `eslint.config.mjs`, `scrip
 - Fuzz de toques reais, 60 s cada, W1-L1, W2-L2, W3-L3, W4-L2, W5-L4, W6-L3 (em paralelo): 0 erros de frame, 0 travamentos.
 
 ## Atenção do product owner
-- Botão "Liberar Mundos, Fases e Skins" (cheat de acesso total) segue presente: decidir se fica no build final.
+- Botão "Liberar Mundos, Fases e Skins" agora fica sempre visível em Configurações (decisão do usuário).
 - Abertura com 6 painéis sobre 4 imagens; UI diz "42 fases" mas há 44 fases. Conteúdo/arte do Gemini não revisados quanto ao canon.
 
 ## Não validado / riscos
