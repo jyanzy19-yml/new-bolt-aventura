@@ -1,5 +1,5 @@
 export const FALLBACK_MANIFEST = Object.freeze({
-  version: '1.0.0-rc60',
+  version: '1.0.0-rc63',
   core: [
     { id: 'icon_192', type: 'image', src: './icons/icon-192.png' },
     { id: 'bolt_skins_atlas', type: 'json', src: './assets/sprites/bolt-skins-atlas.json' },
@@ -54,7 +54,8 @@ export const FALLBACK_MANIFEST = Object.freeze({
     { id: 'ui_menu_btn_continue', type: 'image', src: './assets/ui/menu/btn_continue.png' },
     { id: 'ui_menu_btn_novo_jogo', type: 'image', src: './assets/ui/menu/btn_novo_jogo.png' },
     { id: 'ui_menu_btn_skins', type: 'image', src: './assets/ui/menu/btn_skins.png' },
-    { id: 'ui_menu_btn_loja', type: 'image', src: './assets/ui/menu/btn_loja.png' }
+    { id: 'ui_menu_btn_loja', type: 'image', src: './assets/ui/menu/btn_loja.png' },
+    { id: 'ui_settings_unlock_banner', type: 'image', src: './assets/ui/settings-unlock-banner.png' }
   ],
   worlds: {},
   skins: {},

@@ -1,7 +1,7 @@
 {
   "name": "bolt-aventura",
-  "version": "1.0.0-rc60",
-  "description": "BOLT · AVENTURA — Release 1.0 RC60: Novo Menu Principal com Cenário Fullscreen Limpo, Logo Flutuante em Loop, 8 Botões PNG Neon com Animação de Toque e Contadores Dinâmicos.",
+  "version": "1.0.0-rc63",
+  "description": "BOLT · AVENTURA — Release 1.0 RC63: 7 Spritesheets Elementares 100% Originais em Estilo Cyber-Arcane Chrono 32-bit Integradas (Itens, Portais, Baús, Plataformas, Armadilhas, Armas, NPCs/Fauna e VFX Pixel Art) com Alinhamento Zero-Bug.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"

@@ -1267,3 +1267,761 @@
     gap: 4px;
   }
 }
+
+
+/* ==========================================================================
+   RC61 HOLOGRAPHIC SCI-FI SETTINGS & TOUCH CUSTOMIZER (REF: 106660_2.png)
+   ========================================================================== */
+@keyframes settingsPanelFadeIn {
+  from { opacity: 0; transform: scale(0.975); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes settingsPanelFadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.975); }
+}
+
+@keyframes hapticPulseGlow {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(0, 229, 255, 0); }
+  45%  { transform: scale(1.06); box-shadow: 0 0 22px rgba(0, 229, 255, 0.95); filter: brightness(1.35); }
+  100% { transform: scale(1); box-shadow: 0 0 8px rgba(0, 229, 255, 0.35); }
+}
+
+.bolt-settings-backdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(26px + var(--safe-top))
+    calc(14px + var(--safe-right))
+    calc(22px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+  background:
+    radial-gradient(circle at 50% 45%, rgba(8, 18, 42, 0.62) 0%, rgba(4, 8, 22, 0.86) 100%),
+    url('../assets/ui/menu-backdrop.png') center center / cover no-repeat;
+  overflow: hidden;
+  animation: settingsPanelFadeIn 0.22s ease-out both;
+}
+
+.bolt-settings-backdrop.is-closing {
+  animation: settingsPanelFadeOut 0.16s ease-in forwards;
+}
+
+.bolt-settings-chrome-top {
+  position: absolute;
+  top: calc(4px + var(--safe-top));
+  left: calc(18px + var(--safe-left));
+  right: calc(18px + var(--safe-right));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bolt-settings-brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bolt-settings-mini-logo {
+  height: clamp(26px, 6.2vh, 44px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+}
+
+.bolt-settings-brand-motto,
+.bolt-settings-top-right-tag {
+  font-size: clamp(0.46rem, 1.05vh, 0.58rem);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: rgba(203, 226, 255, 0.78);
+  text-transform: uppercase;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.bolt-settings-top-right-tag {
+  text-align: right;
+}
+
+.bolt-settings-chrome-bottom {
+  position: absolute;
+  bottom: calc(4px + var(--safe-bottom));
+  left: calc(18px + var(--safe-left));
+  right: calc(18px + var(--safe-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(0.45rem, 1vh, 0.56rem);
+  letter-spacing: 0.14em;
+  color: rgba(170, 210, 248, 0.65);
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bolt-settings-footer-center {
+  color: rgba(190, 232, 255, 0.82);
+}
+
+/* Main Octagonal Chamfered Translucent Frame */
+.bolt-settings-frame {
+  position: relative;
+  z-index: 3;
+  width: min(880px, 92vw);
+  max-height: calc(100% - 14px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.6vh, 13px);
+  padding: clamp(10px, 2vh, 16px) clamp(12px, 2vw, 18px);
+  background: linear-gradient(180deg, rgba(6, 15, 34, 0.90) 0%, rgba(4, 11, 26, 0.93) 100%);
+  border: 2px solid rgba(0, 229, 255, 0.82);
+  border-radius: 14px;
+  clip-path: polygon(
+    14px 0%, calc(100% - 14px) 0%, 100% 14px,
+    100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%,
+    0% calc(100% - 14px), 0% 14px
+  );
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.78),
+    0 0 24px rgba(0, 229, 255, 0.34),
+    inset 0 0 24px rgba(0, 185, 255, 0.14);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+}
+
+/* Header inside Settings Frame */
+.bolt-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: clamp(6px, 1.2vh, 10px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+  flex-wrap: wrap;
+}
+
+.bolt-settings-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bolt-settings-gear-ico {
+  color: #e6f7ff;
+  display: inline-flex;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.6));
+}
+
+.bolt-settings-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 3.1vh, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 229, 255, 0.45);
+  line-height: 1.05;
+}
+
+.bolt-settings-subtitle {
+  margin: 2px 0 0;
+  font-size: clamp(0.66rem, 1.5vh, 0.78rem);
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.bolt-settings-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Chamfered Neon Action Buttons */
+.bolt-chamfer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(0, 229, 255, 0.72);
+  color: #f4fbff;
+  font-size: clamp(0.62rem, 1.35vh, 0.73rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  clip-path: polygon(
+    7px 0%, calc(100% - 7px) 0%, 100% 7px,
+    100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%,
+    0% calc(100% - 7px), 0% 7px
+  );
+  transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.bolt-chamfer-cyan {
+  background: linear-gradient(180deg, rgba(10, 82, 138, 0.92) 0%, rgba(7, 46, 88, 0.95) 100%);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35), inset 0 1px 0 rgba(180, 245, 255, 0.35);
+}
+
+.bolt-chamfer-ghost {
+  background: linear-gradient(180deg, rgba(16, 30, 56, 0.88) 0%, rgba(9, 18, 36, 0.92) 100%);
+  border-color: rgba(148, 197, 238, 0.5);
+  box-shadow: inset 0 1px 0 rgba(180, 225, 255, 0.18);
+}
+
+.bolt-chamfer-emerald {
+  background: linear-gradient(180deg, rgba(14, 150, 128, 0.95) 0%, rgba(8, 96, 88, 0.96) 100%);
+  border-color: #34f5c5;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(46, 229, 157, 0.48), inset 0 1px 0 rgba(200, 255, 240, 0.4);
+}
+
+.bolt-chamfer-back {
+  min-width: 92px;
+  font-size: clamp(0.68rem, 1.5vh, 0.78rem);
+}
+
+.bolt-chamfer-sm {
+  min-height: 32px;
+  padding: 5px 10px;
+}
+
+.bolt-chamfer-xs {
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 0.62rem;
+}
+
+.bolt-chamfer-btn:hover {
+  filter: brightness(1.14);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.55);
+}
+
+.bolt-chamfer-btn:active {
+  transform: scale(0.95);
+  filter: brightness(1.26);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.85);
+}
+
+.bolt-btn-test {
+  min-height: 28px;
+  padding: 3px 16px;
+  font-size: 0.7rem;
+}
+
+.bolt-btn-test.is-pulsing {
+  animation: hapticPulseGlow 0.26s ease-out;
+}
+
+/* 2-Column Settings Body */
+.bolt-settings-columns {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(8px, 1.5vw, 14px);
+  flex: 1;
+  min-height: 0;
+}
+
+.bolt-settings-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.4vh, 12px);
+  min-height: 0;
+}
+
+/* Holographic Inner Sub-Panel */
+.bolt-holo-panel {
+  background: linear-gradient(180deg, rgba(8, 20, 44, 0.84) 0%, rgba(5, 13, 30, 0.90) 100%);
+  border: 1.5px solid rgba(0, 212, 255, 0.58);
+  border-radius: 10px;
+  padding: clamp(8px, 1.4vh, 12px) clamp(10px, 1.5vw, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 10px);
+  box-shadow:
+    inset 0 0 18px rgba(0, 170, 255, 0.10),
+    0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.bolt-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5ceeff;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.bolt-panel-head h3 {
+  margin: 0;
+  font-size: clamp(0.76rem, 1.7vh, 0.92rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #e8f8ff;
+}
+
+/* Slider Row */
+.bolt-slider-row {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.95fr) minmax(90px, 1.35fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.bolt-row-label {
+  font-size: clamp(0.68rem, 1.5vh, 0.8rem);
+  color: #d9ecff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bolt-row-val {
+  font-size: clamp(0.68rem, 1.5vh, 0.8rem);
+  color: #f4fbff;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* Glowing Cyan Neon Range Slider */
+.bolt-neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    #00e5ff 0%,
+    #38bdf8 var(--fill-pct, 50%),
+    rgba(255, 255, 255, 0.14) var(--fill-pct, 50%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border: 1px solid rgba(0, 229, 255, 0.45);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 8px rgba(0, 229, 255, 0.25);
+}
+
+.bolt-neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #bae6fd 45%, #38bdf8 85%, #0369a1 100%);
+  border: 2px solid #e0f7ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.65);
+  transition: transform 0.1s ease;
+}
+
+.bolt-neon-slider::-webkit-slider-thumb:active {
+  transform: scale(1.18);
+}
+
+.bolt-neon-slider::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #bae6fd 45%, #38bdf8 85%, #0369a1 100%);
+  border: 2px solid #e0f7ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.9);
+}
+
+/* Smooth 200ms Pill Toggle Switch */
+.bolt-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bolt-row-divider {
+  padding-top: 5px;
+  border-top: 1px solid rgba(0, 229, 255, 0.16);
+}
+
+.bolt-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.bolt-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.bolt-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(15, 28, 54, 0.92);
+  border: 1.5px solid rgba(125, 175, 225, 0.45);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bolt-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e2e8f0, #94a3b8);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.bolt-switch input:checked + .bolt-switch-track {
+  background: linear-gradient(90deg, #0284c7, #00e5ff);
+  border-color: #aef4ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.68);
+}
+
+.bolt-switch input:checked + .bolt-switch-track::after {
+  transform: translateX(22px);
+  background: #ffffff;
+}
+
+/* Styled Neon Dropdown Select */
+.bolt-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bolt-select-wrap {
+  flex: 1;
+  max-width: 225px;
+}
+
+.bolt-neon-select {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(0, 215, 255, 0.55);
+  background: rgba(6, 16, 36, 0.95);
+  color: #f0f9ff;
+  font-size: clamp(0.68rem, 1.45vh, 0.78rem);
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.bolt-neon-select:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+}
+
+.bolt-haptics-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Golden "LIBERAR TODO O CONTEÚDO" Highlight Panel */
+.bolt-gold-unlock-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: clamp(8px, 1.4vh, 12px) clamp(10px, 1.5vw, 14px);
+  border-radius: 10px;
+  border: 2px solid #ffca28;
+  background: linear-gradient(180deg, rgba(46, 30, 8, 0.88) 0%, rgba(22, 14, 6, 0.94) 100%);
+  box-shadow:
+    0 0 22px rgba(255, 196, 32, 0.34),
+    inset 0 0 20px rgba(255, 196, 32, 0.16);
+  overflow: hidden;
+}
+
+.bolt-gold-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.bolt-gold-lock-ico {
+  color: #ffd43b;
+  display: inline-flex;
+  filter: drop-shadow(0 0 8px rgba(255, 202, 40, 0.72));
+}
+
+.bolt-gold-title {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.85vh, 0.98rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ffe066;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+.bolt-gold-sub {
+  margin: 1px 0 0;
+  font-size: clamp(0.62rem, 1.35vh, 0.74rem);
+  color: #f8e7b5;
+  font-weight: 600;
+}
+
+.bolt-gold-art-stage {
+  position: relative;
+  flex: 1;
+  min-height: 76px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px;
+  border: 1px solid rgba(255, 202, 40, 0.35);
+}
+
+.bolt-gold-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.12) brightness(0.92);
+  pointer-events: none;
+}
+
+.bolt-gold-cta-btn {
+  position: relative;
+  z-index: 2;
+  width: 94%;
+  padding: clamp(6px, 1.3vh, 9px) 12px;
+  border: 1.5px solid #fff3b0;
+  background: linear-gradient(180deg, #ffe047 0%, #f59e0b 100%);
+  color: #161005;
+  font-size: clamp(0.68rem, 1.5vh, 0.82rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  touch-action: manipulation;
+  clip-path: polygon(
+    10px 0%, calc(100% - 10px) 0%, 100% 50%,
+    calc(100% - 10px) 100%, 10px 100%, 0% 50%
+  );
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.72), 0 0 16px rgba(255, 202, 40, 0.65);
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+.bolt-gold-cta-btn:hover {
+  filter: brightness(1.12);
+}
+
+.bolt-gold-cta-btn:active {
+  transform: scale(0.95);
+  filter: brightness(1.22);
+}
+
+.bolt-gold-cta-btn.is-unlocked {
+  background: linear-gradient(180deg, #34f5c5 0%, #0d9488 100%);
+  border-color: #ccfbf1;
+  color: #04201b;
+}
+
+/* ==========================================================================
+   RC61 TOUCH CUSTOMIZER OVERHAUL — REAL PNG CONTROLS + HOLOGRAPHIC GRID
+   ========================================================================== */
+.touch-customizer-stage {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(8, 18, 40, 0.64) 0%, rgba(4, 9, 22, 0.84) 100%),
+    url('../assets/ui/menu-backdrop.png') center center / cover no-repeat;
+  animation: settingsPanelFadeIn 0.2s ease-out both;
+}
+
+.customizer-grid-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.customizer-safe-frame {
+  border: 1.5px dashed rgba(0, 229, 255, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.customizer-safe-label {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(125, 211, 252, 0.72);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.bolt-holo-toolbar {
+  background: linear-gradient(180deg, rgba(6, 15, 34, 0.93) 0%, rgba(4, 11, 26, 0.95) 100%);
+  border: 2px solid rgba(0, 229, 255, 0.8);
+  clip-path: polygon(
+    12px 0%, calc(100% - 12px) 0%, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%,
+    0% calc(100% - 12px), 0% 12px
+  );
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.74), 0 0 20px rgba(0, 229, 255, 0.28);
+}
+
+.customizer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.customizer-title-ico {
+  color: #5ceeff;
+  display: inline-flex;
+}
+
+.customizer-title-main {
+  color: #ffffff;
+  font-size: clamp(0.78rem, 1.85vh, 0.96rem);
+  letter-spacing: 0.08em;
+}
+
+.customizer-title-sub {
+  font-size: 0.66rem;
+  color: #7dd3fc;
+}
+
+.customizer-top-actions,
+.customizer-reset-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.customizer-slider-group {
+  display: grid;
+  grid-template-columns: auto minmax(86px, 145px) 40px;
+  align-items: center;
+  gap: 8px;
+  background: rgba(10, 24, 48, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+/* Draggable Real PNG Pads in Customizer */
+.customizer-pad-btn.cust-pad-joystick,
+.customizer-pad-btn.cust-pad-png {
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.72));
+}
+
+.customizer-pad-btn.cust-pad-joystick {
+  background-image: url('../assets/ui/controls/joy_base.png');
+}
+
+.cust-joy-knob {
+  width: 48%;
+  height: 48%;
+  border-radius: 50%;
+  background: url('../assets/ui/controls/joy_knob.png') center / contain no-repeat;
+  pointer-events: none;
+}
+
+.customizer-pad-btn.cust-pad-arma { border-radius: 10px; background-image: url('../assets/ui/controls/btn_arma.png'); }
+.customizer-pad-btn.cust-pad-nexo { border-radius: 10px; background-image: url('../assets/ui/controls/btn_nexo.png'); }
+.customizer-pad-btn.cust-pad-int  { border-radius: 10px; background-image: url('../assets/ui/controls/btn_int.png'); }
+.customizer-pad-btn.cust-pad-dash { background-image: url('../assets/ui/controls/btn_dash.png'); }
+.customizer-pad-btn.cust-pad-tiro { background-image: url('../assets/ui/controls/btn_tiro.png'); }
+.customizer-pad-btn.cust-pad-pulo { background-image: url('../assets/ui/controls/btn_pulo.png'); }
+
+.customizer-pad-btn.is-selected {
+  z-index: 6;
+  filter: brightness(1.16) drop-shadow(0 0 18px rgba(255, 202, 40, 0.85));
+}
+
+.cust-selected-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 2px dashed #ffca28;
+  box-shadow: 0 0 14px rgba(255, 202, 40, 0.72);
+  pointer-events: none;
+}
+
+.cust-selected-ring i {
+  position: absolute;
+  font-style: normal;
+  font-size: 0.62rem;
+  color: #ffe066;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+.cust-selected-ring i:nth-child(1) { top: -11px; left: 50%; transform: translateX(-50%); }
+.cust-selected-ring i:nth-child(2) { right: -11px; top: 50%; transform: translateY(-50%); }
+.cust-selected-ring i:nth-child(3) { bottom: -11px; left: 50%; transform: translateX(-50%); }
+.cust-selected-ring i:nth-child(4) { left: -11px; top: 50%; transform: translateY(-50%); }
+
+.cust-selected-tag {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(24, 18, 6, 0.92);
+  border: 1px solid #ffca28;
+  color: #ffe066;
+  font-size: 0.6rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-height: 410px) {
+  .bolt-settings-chrome-top,
+  .bolt-settings-chrome-bottom {
+    display: none;
+  }
+  .bolt-settings-backdrop {
+    padding: calc(6px + var(--safe-top)) calc(10px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(10px + var(--safe-left));
+  }
+  .bolt-settings-frame {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .bolt-holo-panel {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+}

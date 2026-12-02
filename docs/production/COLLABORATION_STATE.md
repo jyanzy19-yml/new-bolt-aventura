@@ -6,6 +6,9 @@
 **Integration owner:** user.
 
 ## Current assignment
+**IMPORT-RC63-IMMERSIVE-APK** — primary writer: Claude Code (explicit user instruction, 2026-12-02); branch `agent/claude/import-rc63-immersive-apk` (stacked on `agent/claude/import-rc60-immersive-apk`, base `798021b`); handoff: `docs/production/handoffs/HANDOFF_IMPORT_RC63_IMMERSIVE_APK.md`. Supersedes rc29/rc46/rc60 imports in `bolt-aventura/**`; same paths, do not edit concurrently.
+
+Previous (superseded):
 **IMPORT-RC60-IMMERSIVE-APK** — primary writer: Claude Code (explicit user instruction, 2026-12-01); branch `agent/claude/import-rc60-immersive-apk` (stacked on `agent/claude/import-rc46-immersive-apk`, base `68c654b`); handoff: `docs/production/handoffs/HANDOFF_IMPORT_RC60_IMMERSIVE_APK.md`. Supersedes rc29/rc46 imports in `bolt-aventura/**`; same paths, do not edit concurrently.
 
 Previous (superseded):

@@ -264,6 +264,35 @@ export class CampaignProgress {
     }
   }
 
+  isAllContentUnlocked() {
+    const allLevels = this.getLevelOrder();
+    const hasAllLevels = allLevels.every((id) => this.state.unlocked_level_ids.includes(id));
+    const hasAllSkins = COSMETICS.every((c) => this.state.unlocked_cosmetics.includes(c.id));
+    return hasAllLevels && hasAllSkins;
+  }
+
+  unlockAllContent() {
+    const allLevels = this.getLevelOrder();
+    this.state.unlocked_level_ids = [...new Set([...this.state.unlocked_level_ids, ...allLevels])];
+    const newlyUnlockedSkins = [];
+    for (const skin of COSMETICS) {
+      if (!this.state.unlocked_cosmetics.includes(skin.id)) {
+        this.state.unlocked_cosmetics.push(skin.id);
+        newlyUnlockedSkins.push(skin.id);
+        if (!this.state.recently_unlocked_cosmetics.includes(skin.id)) {
+          this.state.recently_unlocked_cosmetics.push(skin.id);
+        }
+      }
+    }
+    this.state.intro_seen = true;
+    this.state.tutorial_completed = true;
+    return {
+      unlockedLevels: this.state.unlocked_level_ids.length,
+      unlockedCosmetics: this.state.unlocked_cosmetics.length,
+      newlyUnlockedSkins
+    };
+  }
+
   isLevelUnlocked(levelId, qaUnlockAll = false) {
     if (qaUnlockAll) return true;
     return this.state.unlocked_level_ids.includes(levelId);

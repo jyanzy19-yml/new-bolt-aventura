@@ -307,17 +307,20 @@ export class EcosystemSystem {
       if (!camera.isVisible(c.x - 16, c.y - 16, 32, 32, 80)) continue;
       const rx = Math.round(c.x);
       const ry = Math.round(c.y);
-      if (faunaImg) {
+      if (faunaImg && faunaImg.width > 0) {
+        const fw = faunaImg.width / 6;
+        const fh = faunaImg.height / 6;
+        const inset = fw >= 32 ? 0.5 : 0;
         const row = c.mode === 'ground' ? 4 : 5;
         const col = Math.floor((time || 0) * 9 + (c.phase || 0)) % 6;
         if (c.facing < 0) {
           ctx.save();
           ctx.translate(rx + 14, ry - 22);
           ctx.scale(-1, 1);
-          ctx.drawImage(faunaImg, col * 64, row * 64, 64, 64, 0, 0, 28, 28);
+          ctx.drawImage(faunaImg, col * fw + inset, row * fh + inset, Math.max(1, fw - inset * 2), Math.max(1, fh - inset * 2), 0, 0, 28, 28);
           ctx.restore();
         } else {
-          ctx.drawImage(faunaImg, col * 64, row * 64, 64, 64, rx - 14, ry - 22, 28, 28);
+          ctx.drawImage(faunaImg, col * fw + inset, row * fh + inset, Math.max(1, fw - inset * 2), Math.max(1, fh - inset * 2), rx - 14, ry - 22, 28, 28);
         }
         continue;
       }

@@ -45,7 +45,7 @@ test('SpriteSheetRegistry e DestructibleAndChestSystem selecionam quadros multi-
     },
     beginPath() {}, arc() {}, stroke() {}, moveTo() {}, lineTo() {}, setLineDash() {}, fillRect() {}
   };
-  const fakeImg = { width: 512, height: 384 };
+  const fakeImg = { width: 384, height: 384 }; // grade 6×6 de quadros 64px (frame = largura real / colunas desde o rc62)
   const fakeAssets = {
     get: (id) => {
       if (id === 'interactables_anim_atlas') return { cols: 6, rows: 6, clips: ['chest_closed', 'chest_open', 'crate_intact', 'crate_damaged', 'relay_off', 'relay_on'] };
@@ -54,16 +54,16 @@ test('SpriteSheetRegistry e DestructibleAndChestSystem selecionam quadros multi-
   };
 
   assert.equal(drawSheetFrame(fakeCtx, fakeAssets, 'weapons_and_projectiles', 3, 2, 10, 20, 32, 32), true);
-  assert.equal(calls.at(-1).sx, 3 * 64);
-  assert.equal(calls.at(-1).sy, 2 * 64);
+  assert.equal(calls.at(-1).sx, 3 * 64 + 0.5); // +0.5 = inset anti-vazamento entre quadros
+  assert.equal(calls.at(-1).sy, 2 * 64 + 0.5);
 
   assert.equal(drawTiledPlatformClip(fakeCtx, fakeAssets, 4, 5, 0, 100, 96, 16), true);
-  assert.equal(calls.at(-1).sy, 4 * 64 + 14);
+  assert.ok(Math.abs(calls.at(-1).sy - (4 * 64 + 64 * 0.20)) < 1e-6); // faixa vertical da linha 4 (conveyor) em PLATFORM_ROW_BANDS
 
   const sys = new DestructibleAndChestSystem();
   sys.chests.push({ id: 'c1', x: 50, y: 100, w: 32, h: 28, opened: true, openAnim: 0.75 });
   const cam = { isVisible: () => true };
   sys.render(fakeCtx, cam, 1.2, fakeAssets);
-  assert.equal(calls.at(-1).sy, 64, 'chest_open deve renderizar linha 1 de interactables_anim.png');
-  assert.equal(calls.at(-1).sx, 4 * 64, 'openAnim 0.75 deve selecionar quadro 4 de abertura do baú');
+  assert.equal(calls.at(-1).sy, 64.5, 'chest_open deve renderizar linha 1 de interactables_anim.png');
+  assert.equal(calls.at(-1).sx, 4 * 64 + 0.5, 'openAnim 0.75 deve selecionar quadro 4 de abertura do baú');
 });

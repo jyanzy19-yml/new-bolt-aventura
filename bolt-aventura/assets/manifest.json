@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc60",
+  "version": "1.0.0-rc63",
   "core": [
     {
       "id": "icon_192",
@@ -396,6 +396,14 @@
       "width": 480,
       "height": 92,
       "license": "Extracted Main Menu Right Button (btn_loja.png) (480x92 RGBA)"
+    },
+    {
+      "id": "ui_settings_unlock_banner",
+      "type": "image",
+      "src": "./assets/ui/settings-unlock-banner.png",
+      "width": 480,
+      "height": 124,
+      "license": "Extracted Settings Golden Unlock Banner (480x124)"
     }
   ],
   "worlds": {

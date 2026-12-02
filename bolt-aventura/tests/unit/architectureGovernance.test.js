@@ -26,7 +26,7 @@ test('AssetLoader gerencia ciclo de vida de cutscenes (loadCutsceneArt -> releas
   assert.ok(FALLBACK_MANIFEST.core.some((c) => c.id === 'menu_backdrop'));
 
   loader.manifest = {
-    version: '1.0.0-rc60',
+    version: '1.0.0-rc63',
     core: [{ id: 'core_meta', type: 'json', src: './core.json' }],
     cutscenes: [
       { id: 'cutscene_opening_0', type: 'json', src: './cs0.json' },

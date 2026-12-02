@@ -399,33 +399,53 @@ export class UIManager {
   // ---------------------------------------------------------------------------
   // 4. CONFIGURAÇÕES (Volume Geral, Música, SFX, Escala, Opacidade, Lado, Vibração, Qualidade)
   // ---------------------------------------------------------------------------
-  renderSettings(settings, returnTo = 'menu', { qaAvailable = null } = {}) {
+  renderSettings(settings, returnTo = 'menu', { qaAvailable = null, allContentUnlocked = null } = {}) {
     this._activeScreenType = 'settings';
     const showQa = isQaModeAvailable(qaAvailable);
-    this._mountScreen(buildSettingsHtml(settings, { qaAvailable: showQa }));
+    const unlockedAll = allContentUnlocked !== null
+      ? Boolean(allContentUnlocked)
+      : Boolean(this.actions.isAllContentUnlocked?.());
+    this._mountScreen(buildSettingsHtml(settings, { qaAvailable: showQa, allContentUnlocked: unlockedAll }), { fullBleedMain: true });
+
+    const setFill = (el) => {
+      if (!el) return;
+      const min = parseFloat(el.min || '0');
+      const max = parseFloat(el.max || '1');
+      const val = parseFloat(el.value || '0');
+      const pct = Math.max(0, Math.min(100, Math.round(((val - min) / Math.max(0.0001, max - min)) * 100)));
+      el.style.setProperty('--fill-pct', `${pct}%`);
+    };
 
     const emitChange = () => {
-      const master = parseFloat(document.getElementById('set-master').value);
-      const music = parseFloat(document.getElementById('set-music').value);
-      const sfx = parseFloat(document.getElementById('set-sfx').value);
-      const voice = parseFloat(document.getElementById('set-voice')?.value ?? 0.8);
-      const tScale = parseFloat(document.getElementById('set-touch-scale').value);
-      const tOp = parseFloat(document.getElementById('set-touch-opacity').value);
-      const qVal = document.getElementById('set-graphics-quality').value;
-      const dprMap = { low: 1, medium: 1.5, high: 2 };
+      const mEl = document.getElementById('set-master');
+      const muEl = document.getElementById('set-music');
+      const sEl = document.getElementById('set-sfx');
+      const vEl = document.getElementById('set-voice');
+      const tsEl = document.getElementById('set-touch-scale');
+      const toEl = document.getElementById('set-touch-opacity');
+      [mEl, muEl, sEl, vEl, tsEl, toEl].forEach(setFill);
+
+      const master = parseFloat(mEl?.value ?? 0.75);
+      const music = parseFloat(muEl?.value ?? 0.55);
+      const sfx = parseFloat(sEl?.value ?? 0.85);
+      const voice = parseFloat(vEl?.value ?? 0.80);
+      const tScale = parseFloat(tsEl?.value ?? 1.0);
+      const tOp = parseFloat(toEl?.value ?? 0.64);
+      const qVal = document.getElementById('set-graphics-quality')?.value || 'ultra';
+      const dprMap = { low: 1.0, medium: 1.25, high: 1.5, ultra: 2.0 };
 
       const lblM = document.getElementById('lbl-master');
-      if (lblM) lblM.textContent = `Volume Geral (${Math.round(master * 100)}%)`;
+      if (lblM) lblM.textContent = `${Math.round(master * 100)}%`;
       const lblMu = document.getElementById('lbl-music');
-      if (lblMu) lblMu.textContent = `Música (${Math.round(music * 100)}%)`;
+      if (lblMu) lblMu.textContent = `${Math.round(music * 100)}%`;
       const lblS = document.getElementById('lbl-sfx');
-      if (lblS) lblS.textContent = `Efeitos Sonoros (${Math.round(sfx * 100)}%)`;
+      if (lblS) lblS.textContent = `${Math.round(sfx * 100)}%`;
       const lblV = document.getElementById('lbl-voice');
-      if (lblV) lblV.textContent = `Vozes de BOLT (${Math.round(voice * 100)}%)`;
+      if (lblV) lblV.textContent = `${Math.round(voice * 100)}%`;
       const lblTs = document.getElementById('lbl-touch-scale');
-      if (lblTs) lblTs.textContent = `Escala dos Controles (${tScale.toFixed(2)}x)`;
+      if (lblTs) lblTs.textContent = `${tScale.toFixed(2)}x`;
       const lblTo = document.getElementById('lbl-touch-opacity');
-      if (lblTo) lblTo.textContent = `Opacidade dos Controles (${Math.round(tOp * 100)}%)`;
+      if (lblTo) lblTo.textContent = `${Math.round(tOp * 100)}%`;
 
       const qaEl = document.getElementById('set-qa-unlock');
       const patch = {
@@ -433,15 +453,15 @@ export class UIManager {
         musicVolume: music,
         sfxVolume: sfx,
         voiceVolume: voice,
-        muted: document.getElementById('set-muted').checked,
+        muted: Boolean(document.getElementById('set-muted')?.checked),
         touchScale: tScale,
         touchOpacity: tOp,
-        leftHandedTouch: document.getElementById('set-left-handed-select').value === 'left',
+        leftHandedTouch: document.getElementById('set-left-handed-select')?.value === 'left',
         graphicsQuality: qVal,
-        maxDpr: dprMap[qVal] ?? 2,
-        hapticsEnabled: document.getElementById('set-haptics').checked,
-        adaptiveQuality: document.getElementById('set-adaptive').checked,
-        showPerfHud: document.getElementById('set-perf').checked,
+        maxDpr: dprMap[qVal] ?? 2.0,
+        hapticsEnabled: Boolean(document.getElementById('set-haptics')?.checked),
+        adaptiveQuality: Boolean(document.getElementById('set-adaptive')?.checked),
+        showPerfHud: Boolean(document.getElementById('set-perf')?.checked),
         ...(qaEl ? { qaUnlockAllLevels: qaEl.checked } : {})
       };
       this.actions.onSettingsChanged(patch);
@@ -454,18 +474,38 @@ export class UIManager {
       .forEach((id) => document.getElementById(id)?.addEventListener('change', emitChange));
 
     this._bind('btn-test-haptics', () => {
-      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-        try { navigator.vibrate([18, 25, 24]); } catch (_) {}
+      const btn = document.getElementById('btn-test-haptics');
+      if (btn) {
+        btn.classList.add('is-pulsing');
+        setTimeout(() => btn.classList.remove('is-pulsing'), 260);
       }
-      this.showToast('Pulso tátil enviado.', 1200);
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate(100); } catch (_) {}
+      }
+      this.showToast('Vibração tátil testada (100 ms).', 1300);
     });
 
     this._bind('btn-open-customizer', () => this.actions.onOpenButtonCustomizer?.());
 
+    this._bind('btn-unlock-all-content', () => {
+      this.renderConfirmModal({
+        title: unlockedAll ? 'Restaurar Conteúdo Completo?' : 'Liberar Todo o Conteúdo?',
+        message: 'Desbloqueia e salva imediatamente no slot atual: os 7 mundos, todas as 42 fases, a Batalha Final contra o Arquiteto e todas as 9 skins (incluindo a Unidade Infinita).',
+        confirmId: 'btn-confirm-unlock-all',
+        confirmLabel: unlockedAll ? 'Restaurar Agora' : 'Liberar Mundos, Fases e Skins',
+        danger: false,
+        onCancel: () => this.renderSettings(this.actions.getSettings?.() || settings, returnTo, { qaAvailable: showQa }),
+        onConfirm: async () => {
+          await this.actions.onUnlockAllContent?.();
+          this.renderSettings(this.actions.getSettings?.() || settings, returnTo, { qaAvailable: showQa, allContentUnlocked: true });
+        }
+      });
+    });
+
     this._bind('btn-settings-reset', () => {
       this.renderConfirmModal({
         title: 'Restaurar Configurações Padrão?',
-        message: 'Volume, vozes, escala/opacidade dos controles touch, lado destro/canhoto e qualidade gráfica voltarão aos valores originais.',
+        message: 'Áudio, vozes, controles touch, lado destro/canhoto e qualidade gráfica voltarão ao padrão de fábrica.',
         confirmId: 'btn-confirm-reset-settings',
         confirmLabel: 'Restaurar Padrões',
         onCancel: () => this.renderSettings(this.actions.getSettings?.() || settings, returnTo, { qaAvailable: showQa }),
@@ -477,8 +517,18 @@ export class UIManager {
     });
 
     this._bind('btn-settings-back', () => {
-      if (returnTo === 'pause') this.actions.onReturnToPause();
-      else this.actions.onReturnToMenu();
+      emitChange();
+      const root = document.getElementById('settings-screen-root');
+      const goBack = () => {
+        if (returnTo === 'pause') this.actions.onReturnToPause();
+        else this.actions.onReturnToMenu();
+      };
+      if (root) {
+        root.classList.add('is-closing');
+        setTimeout(goBack, 160);
+      } else {
+        goBack();
+      }
     });
   }
 

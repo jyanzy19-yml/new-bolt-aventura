@@ -1,8 +1,8 @@
-# Limitações Conhecidas e Pendências Reais — `1.0.0-rc60`
+# Limitações Conhecidas e Pendências Reais — `1.0.0-rc63`
 
 Legenda de evidência: **VALIDADO (estático)** · **PENDENTE (execução local/dispositivo)** · **PROVISIONAL**.
 
-## O que foi executado e validado neste ciclo (`1.0.0-rc60`)
+## O que foi executado e validado neste ciclo (`1.0.0-rc63`)
 - `python3 scripts/validate_project.py` (v10) → **VALIDADO (estático):** 133 módulos ES (`0` imports quebrados, `0` símbolos ausentes, `0` ciclos), 42/42 fases únicas, 56 famílias de inimigos, 8 chefes, 64 PNGs + 38 WAVs e 59 bindings DOM.
 - `python3 scripts/audit_assets.py` → **VALIDADO (estático):** 64 imagens do manifest auditadas (`0` erros, `0` avisos).
 - `python3 scripts/audit_architecture.py` → **VALIDADO (estático):** DAG estrito de 15 domínios (`0` ciclos de domínio), `0` imports mortos, `0` órfãos, paridade 18/18 do `FALLBACK_MANIFEST` e `0` assets duplicados.

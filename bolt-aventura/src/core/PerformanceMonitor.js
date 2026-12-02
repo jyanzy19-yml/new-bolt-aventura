@@ -102,8 +102,8 @@ export class PerformanceMonitor {
   }
 
   formatBadge() {
-    const mem = this.heapMb !== null ? ` | ${this.heapMb.toFixed(0)}MB` : '';
+    const mem = this.heapMb !== null ? ` | MEM ${this.heapMb.toFixed(0)}MB` : ' | MEM N/D';
     const eco = this.lowParticleMode ? ' [ECO]' : '';
-    return `${Math.round(this.fps)} FPS | p50:${this.p50FrameMs.toFixed(1)} p95:${this.p95FrameMs.toFixed(1)}ms | U:${this.updateMs.toFixed(1)} R:${this.renderMs.toFixed(1)} | DC:${this.drawCalls}${mem}${eco}`;
+    return `${Math.round(this.fps)} FPS | FT ${this.avgFrameMs.toFixed(1)}ms (p95:${this.p95FrameMs.toFixed(1)}ms) | DC ${this.drawCalls}${mem}${eco}`;
   }
 }

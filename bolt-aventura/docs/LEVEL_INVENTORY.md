@@ -1,4 +1,4 @@
-# Inventário de Fases — BOLT · AVENTURA (`1.0.0-rc60`)
+# Inventário de Fases — BOLT · AVENTURA (`1.0.0-rc63`)
 
 > **Arquivo gerado** por `node scripts/gen_inventory.mjs` a partir de `src/levels/data/*.js`. Não edite à mão.
 > 44 fases registradas. A coluna "Alcançável" vem de `src/levels/LevelReach.js` (física real do BOLT, **sem Dash**).

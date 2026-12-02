@@ -240,13 +240,19 @@ export function drawForegroundDepthLayer(ctx, theme, camera, lowParticleMode = f
   ctx.restore();
 }
 
-export function drawTexturedSolid(ctx, s, theme, assets = null) {
+export function drawTexturedSolid(ctx, s, theme, assets = null, allSolids = null) {
   const tileAtlas = assets?.get?.('world_tiles');
   if (tileAtlas && s.w >= 40 && s.h >= 24) {
     const idx = WORLD_TILE_INDEX[theme.id] ?? 0;
     const sx = idx * 64;
     const hasMultiRow = tileAtlas.height >= 192;
     const topH = Math.min(64, s.h);
+
+    // Base estrutural opaca abaixo da borda superior (impede qualquer vazamento do fundo por frestas de subpixel/musgo)
+    if (s.h > 10) {
+      ctx.fillStyle = theme.platformDark || '#141222';
+      ctx.fillRect(s.x, s.y + 7, s.w, s.h - 7);
+    }
 
     // Row 0 / Row 1 alternating weathered/ornamental variation for top surface
     for (let tx = s.x; tx < s.x + s.w; tx += 64) {
@@ -270,7 +276,7 @@ export function drawTexturedSolid(ctx, s, theme, assets = null) {
         ctx.fillRect(s.x, s.y + 64, s.w, s.h - 64);
       }
     }
-    _drawWallJumpEdgeMarkers(ctx, s, theme);
+    _drawWallJumpEdgeMarkers(ctx, s, theme, allSolids);
     return;
   }
 
@@ -281,19 +287,48 @@ export function drawTexturedSolid(ctx, s, theme, assets = null) {
   ctx.strokeStyle = theme.platformDark;
   ctx.lineWidth = 1;
   ctx.strokeRect(s.x + 0.5, s.y + 0.5, s.w - 1, s.h - 1);
-  _drawWallJumpEdgeMarkers(ctx, s, theme);
+  _drawWallJumpEdgeMarkers(ctx, s, theme, allSolids);
 }
 
-// Marcadores luminosos sutis nas laterais verticais de blocos elegíveis para Wall Jump (h >= 64 e y > 0)
-function _drawWallJumpEdgeMarkers(ctx, s, theme) {
+// Marcadores luminosos sutis apenas em faces verticais EXPOSTAS elegíveis para Wall Jump (nunca dentro de emendas subterrâneas)
+function _drawWallJumpEdgeMarkers(ctx, s, theme, allSolids = null) {
   if (!s || s.y <= 0 || s.h < 64 || s.w < 28 || s.wallJumpable === false) return;
+  let leftExposedBottom = s.y + s.h;
+  let rightExposedBottom = s.y + s.h;
+
+  if (Array.isArray(allSolids)) {
+    for (let i = 0; i < allSolids.length; i++) {
+      const o = allSolids[i];
+      if (!o || o === s || o.y <= 0) continue;
+      // Vizinho encostado à esquerda de s
+      if (o.x + o.w >= s.x - 2 && o.x + o.w <= s.x + 4 && o.y < leftExposedBottom && o.y + o.h > s.y) {
+        leftExposedBottom = Math.min(leftExposedBottom, o.y);
+      }
+      // Vizinho encostado à direita de s
+      if (o.x >= s.x + s.w - 4 && o.x <= s.x + s.w + 2 && o.y < rightExposedBottom && o.y + o.h > s.y) {
+        rightExposedBottom = Math.min(rightExposedBottom, o.y);
+      }
+    }
+  }
+
+  const drawLeft = (leftExposedBottom - s.y) >= 64 && s.x > 24;
+  const drawRight = (rightExposedBottom - s.y) >= 64;
+  if (!drawLeft && !drawRight) return;
+
   ctx.save();
   ctx.fillStyle = theme?.accent || '#00e5ff';
-  ctx.globalAlpha = 0.42;
-  const maxY = Math.min(s.y + s.h - 12, s.y + 220);
-  for (let my = s.y + 14; my < maxY; my += 24) {
-    ctx.fillRect(s.x + 1, my, 2.5, 10);
-    ctx.fillRect(s.x + s.w - 3.5, my, 2.5, 10);
+  ctx.globalAlpha = 0.36;
+  if (drawLeft) {
+    const maxY = Math.min(leftExposedBottom - 10, s.y + 200);
+    for (let my = s.y + 14; my < maxY; my += 24) {
+      ctx.fillRect(s.x + 1, my, 2.5, 10);
+    }
+  }
+  if (drawRight) {
+    const maxY = Math.min(rightExposedBottom - 10, s.y + 200);
+    for (let my = s.y + 14; my < maxY; my += 24) {
+      ctx.fillRect(s.x + s.w - 3.5, my, 2.5, 10);
+    }
   }
   ctx.restore();
 }

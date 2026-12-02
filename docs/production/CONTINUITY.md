@@ -1,5 +1,11 @@
 # BOLT · AVENTURA — Continuity Log
 
+## Snapshot — 2026-12-02 (Claude Code · IMPORT-RC63-IMMERSIVE-APK)
+
+- Branch `agent/claude/import-rc63-immersive-apk`: `bolt-aventura/` = **rc63** (Gemini); só testes/inventário ajustados (2 testes defasados). `npm test` 132/132; smoke e fuzz de toque OK em Chromium.
+- Novo no rc63: botão "liberar tudo" em Configurações (cheat de acesso total) — decisão do product owner pendente.
+- APK debug com modo imersivo nativo (status + navegação ocultas) via CI; não validado em aparelho.
+
 ## Snapshot — 2026-12-01 (Claude Code · IMPORT-RC60-IMMERSIVE-APK)
 
 - Branch `agent/claude/import-rc60-immersive-apk`: `bolt-aventura/` = **rc60** (Gemini) + correções do Claude. Corrigido erro de sintaxe em `WorldArt.js` (jogo não iniciava) e 3 testes defasados; novo teste que importa todos os módulos. `npm test` 124/124; smoke e fuzz de toque OK em Chromium.

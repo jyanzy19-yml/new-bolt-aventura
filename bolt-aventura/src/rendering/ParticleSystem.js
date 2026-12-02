@@ -87,11 +87,18 @@ export class ParticleSystem {
       const p = this._pool[i];
       if (!p.active) continue;
       const ratio = Math.max(0, p.life / p.maxLife);
-      if (vfxImg) {
+      if (vfxImg && vfxImg.width > 0) {
+        const fw = vfxImg.width / 6;
+        const fh = vfxImg.height / 4;
+        const inset = fw >= 32 ? 0.5 : 0;
         const col = Math.min(5, Math.floor((1 - ratio) * 6));
         const row = p.color === '#2ee59d' ? 3 : (p.color === '#cbd5e1' ? 2 : (p.size >= 4.5 ? 1 : 0));
         const sz = Math.max(10, Math.round(p.size * 3.4));
-        ctx.drawImage(vfxImg, col * 64, row * 64, 64, 64, Math.round(p.x - sz * 0.5), Math.round(p.y - sz * 0.5), sz, sz);
+        ctx.drawImage(
+          vfxImg,
+          col * fw + inset, row * fh + inset, Math.max(1, fw - inset * 2), Math.max(1, fh - inset * 2),
+          Math.round(p.x - sz * 0.5), Math.round(p.y - sz * 0.5), sz, sz
+        );
       } else {
         ctx.globalAlpha = ratio;
         ctx.fillStyle = p.color;

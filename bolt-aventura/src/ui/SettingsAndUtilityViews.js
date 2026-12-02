@@ -16,95 +16,240 @@ export function isQaModeAvailable(override = null) {
   return false;
 }
 
-export function buildSettingsHtml(settings, { qaAvailable = false } = {}) {
-  const qualityMode = settings.graphicsQuality || (settings.maxDpr <= 1 ? 'low' : (settings.maxDpr <= 1.5 ? 'medium' : 'high'));
+function _clampPct(val, min, max) {
+  const span = Math.max(0.0001, max - min);
+  return Math.max(0, Math.min(100, Math.round(((val - min) / span) * 100)));
+}
+
+export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnlocked = false } = {}) {
+  const master = typeof settings.masterVolume === 'number' ? settings.masterVolume : 0.75;
+  const music = typeof settings.musicVolume === 'number' ? settings.musicVolume : 0.55;
+  const sfx = typeof settings.sfxVolume === 'number' ? settings.sfxVolume : 0.85;
+  const voice = typeof settings.voiceVolume === 'number' ? settings.voiceVolume : 0.80;
+  const touchScale = typeof settings.touchScale === 'number' ? settings.touchScale : 1.0;
+  const touchOpacity = typeof settings.touchOpacity === 'number' ? settings.touchOpacity : 0.64;
+
+  const rawQ = settings.graphicsQuality || 'ultra';
+  const qualityMode = rawQ === 'eco' ? 'low' : (rawQ === 'normal' ? 'medium' : (['low', 'medium', 'high', 'ultra'].includes(rawQ) ? rawQ : 'ultra'));
+
+  const masterPct = _clampPct(master, 0, 1);
+  const musicPct = _clampPct(music, 0, 1);
+  const sfxPct = _clampPct(sfx, 0, 1);
+  const voicePct = _clampPct(voice, 0, 1);
+  const scalePct = _clampPct(touchScale, 0.75, 1.50);
+  const opPct = _clampPct(touchOpacity, 0.20, 1.00);
+
   return `
-    <div class="screen-card wide-panel holo-frame">
-      <div class="brand-hero">
-        <div>
-          <h2 style="margin:0">Configurações Android</h2>
-          <p class="brand-subtitle">Áudio, vozes, controles touch customizáveis e desempenho — salvamento imediato.</p>
+    <div id="settings-screen-root" class="bolt-settings-backdrop">
+      <div class="bolt-settings-chrome-top" aria-hidden="true">
+        <div class="bolt-settings-brand-mini">
+          <img src="./assets/ui/menu/menu_logo.png" alt="" class="bolt-settings-mini-logo" draggable="false" />
+          <div class="bolt-settings-brand-motto">SETE UNIVERSOS.<br/>SETE FRAGMENTOS.<br/>UMA ÚLTIMA ESPERANÇA.</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="btn-open-customizer" class="btn btn-primary btn-sm" type="button">🎛 CUSTOMIZAR BOTÕES</button>
-          <button id="btn-settings-reset" class="btn btn-ghost btn-sm" type="button">Restaurar Padrões</button>
-          <button id="btn-settings-back" class="btn btn-primary btn-sm" type="button">◀ Voltar</button>
-        </div>
+        <div class="bolt-settings-top-right-tag">MAIS<br/>MUNDOS<br/>AGUARDAM</div>
       </div>
 
-      <div class="settings-grid">
-        <label class="setting-item">
-          <span id="lbl-master">Volume Geral (${Math.round(settings.masterVolume * 100)}%)</span>
-          <input id="set-master" type="range" min="0" max="1" step="0.05" value="${settings.masterVolume}" />
-        </label>
+      <section class="bolt-settings-frame" role="dialog" aria-label="Configurações do jogo">
+        <header class="bolt-settings-header">
+          <div class="bolt-settings-title-group">
+            <span class="bolt-settings-gear-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor">
+                <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="bolt-settings-title">CONFIGURAÇÕES</h2>
+              <p class="bolt-settings-subtitle">Áudio, vozes, controles touch e desempenho</p>
+            </div>
+          </div>
 
-        <label class="setting-item">
-          <span id="lbl-music">Música (${Math.round(settings.musicVolume * 100)}%)</span>
-          <input id="set-music" type="range" min="0" max="1" step="0.05" value="${settings.musicVolume}" />
-        </label>
+          <div class="bolt-settings-header-actions">
+            <button id="btn-open-customizer" class="bolt-chamfer-btn bolt-chamfer-cyan" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M6 9h2v2h2v2H8v2H6v-2H4v-2h2V9Zm11.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm-2.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM17 6H7a6 6 0 0 0-5.9 7.1l.8 4.1A2.5 2.5 0 0 0 4.35 19c.9 0 1.7-.48 2.15-1.26L7.6 16h8.8l1.1 1.74c.45.78 1.25 1.26 2.15 1.26a2.5 2.5 0 0 0 2.45-1.8l.8-4.1A6 6 0 0 0 17 6Z"/>
+              </svg>
+              <span>CUSTOMIZAR<br/>BOTÕES</span>
+            </button>
 
-        <label class="setting-item">
-          <span id="lbl-sfx">Efeitos Sonoros (${Math.round(settings.sfxVolume * 100)}%)</span>
-          <input id="set-sfx" type="range" min="0" max="1" step="0.05" value="${settings.sfxVolume}" />
-        </label>
+            <button id="btn-settings-reset" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/>
+              </svg>
+              <span>RESTAURAR<br/>PADRÕES</span>
+            </button>
 
-        <label class="setting-item">
-          <span id="lbl-voice">Vozes de BOLT (${Math.round((settings.voiceVolume ?? 0.8) * 100)}%)</span>
-          <input id="set-voice" type="range" min="0" max="1" step="0.05" value="${settings.voiceVolume ?? 0.8}" />
-        </label>
+            <button id="btn-settings-back" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-chamfer-back" type="button">
+              <span>◀ VOLTAR</span>
+            </button>
+          </div>
+        </header>
 
-        <label class="setting-item">
-          <span id="lbl-touch-scale">Escala dos Controles (${settings.touchScale.toFixed(2)}x)</span>
-          <input id="set-touch-scale" type="range" min="0.8" max="1.3" step="0.05" value="${settings.touchScale}" />
-        </label>
+        <div class="bolt-settings-columns">
+          <!-- COLUNA ESQUERDA: ÁUDIO + CONTROLES TOUCH -->
+          <div class="bolt-settings-col">
+            <div class="bolt-holo-panel">
+              <div class="bolt-panel-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02ZM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77Z"/>
+                </svg>
+                <h3>ÁUDIO</h3>
+              </div>
 
-        <label class="setting-item">
-          <span id="lbl-touch-opacity">Opacidade dos Controles (${Math.round(settings.touchOpacity * 100)}%)</span>
-          <input id="set-touch-opacity" type="range" min="0.3" max="0.95" step="0.05" value="${settings.touchOpacity}" />
-        </label>
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-master">Volume Geral</label>
+                <input id="set-master" class="bolt-neon-slider" type="range" min="0" max="1" step="0.01" value="${master}" style="--fill-pct:${masterPct}%" />
+                <span id="lbl-master" class="bolt-row-val hud-mono">${Math.round(master * 100)}%</span>
+              </div>
 
-        <label class="setting-item">
-          <span>Lado dos Controles Touch</span>
-          <select id="set-left-handed-select">
-            <option value="right" ${!settings.leftHandedTouch ? 'selected' : ''}>Padrão Destro (Direcional à Esquerda)</option>
-            <option value="left" ${settings.leftHandedTouch ? 'selected' : ''}>Canhoto Invertido (Direcional à Direita)</option>
-          </select>
-        </label>
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-music">Música</label>
+                <input id="set-music" class="bolt-neon-slider" type="range" min="0" max="1" step="0.01" value="${music}" style="--fill-pct:${musicPct}%" />
+                <span id="lbl-music" class="bolt-row-val hud-mono">${Math.round(music * 100)}%</span>
+              </div>
 
-        <div class="setting-item">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-            <input id="set-haptics" type="checkbox" ${settings.hapticsEnabled !== false ? 'checked' : ''} />
-            <span>Vibração Tátil (Dash e Impactos)</span>
-          </label>
-          <button id="btn-test-haptics" class="btn btn-ghost btn-sm" type="button">Testar Vibração</button>
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-sfx">Efeitos Sonoros</label>
+                <input id="set-sfx" class="bolt-neon-slider" type="range" min="0" max="1" step="0.01" value="${sfx}" style="--fill-pct:${sfxPct}%" />
+                <span id="lbl-sfx" class="bolt-row-val hud-mono">${Math.round(sfx * 100)}%</span>
+              </div>
+
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-voice">Vozes de BOLT</label>
+                <input id="set-voice" class="bolt-neon-slider" type="range" min="0" max="1" step="0.01" value="${voice}" style="--fill-pct:${voicePct}%" />
+                <span id="lbl-voice" class="bolt-row-val hud-mono">${Math.round(voice * 100)}%</span>
+              </div>
+
+              <div class="bolt-toggle-row bolt-row-divider">
+                <label class="bolt-row-label" for="set-muted">Silenciar todo o áudio</label>
+                <label class="bolt-switch">
+                  <input id="set-muted" type="checkbox" ${settings.muted ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="bolt-holo-panel">
+              <div class="bolt-panel-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74Zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38Z"/>
+                </svg>
+                <h3>CONTROLES TOUCH</h3>
+              </div>
+
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-touch-scale">Escala dos Controles</label>
+                <input id="set-touch-scale" class="bolt-neon-slider" type="range" min="0.75" max="1.50" step="0.05" value="${touchScale}" style="--fill-pct:${scalePct}%" />
+                <span id="lbl-touch-scale" class="bolt-row-val hud-mono">${touchScale.toFixed(2)}x</span>
+              </div>
+
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-touch-opacity">Opacidade dos Controles</label>
+                <input id="set-touch-opacity" class="bolt-neon-slider" type="range" min="0.20" max="1.00" step="0.02" value="${touchOpacity}" style="--fill-pct:${opPct}%" />
+                <span id="lbl-touch-opacity" class="bolt-row-val hud-mono">${Math.round(touchOpacity * 100)}%</span>
+              </div>
+
+              <div class="bolt-select-row">
+                <label class="bolt-row-label" for="set-left-handed-select">Lado dos Controles</label>
+                <div class="bolt-select-wrap">
+                  <select id="set-left-handed-select" class="bolt-neon-select">
+                    <option value="right" ${!settings.leftHandedTouch ? 'selected' : ''}>Padrão Destro (Esquerda)</option>
+                    <option value="left" ${settings.leftHandedTouch ? 'selected' : ''}>Padrão Canhoto (Direita)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bolt-toggle-row bolt-haptics-row">
+                <label class="bolt-row-label" for="set-haptics">Vibração Tátil</label>
+                <div class="bolt-haptics-controls">
+                  <label class="bolt-switch">
+                    <input id="set-haptics" type="checkbox" ${settings.hapticsEnabled !== false ? 'checked' : ''} />
+                    <span class="bolt-switch-track"></span>
+                  </label>
+                  <button id="btn-test-haptics" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-btn-test" type="button">TESTAR</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUNA DIREITA: GRÁFICO E DESEMPENHO + LIBERAR TODO O CONTEÚDO -->
+          <div class="bolt-settings-col">
+            <div class="bolt-holo-panel">
+              <div class="bolt-panel-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M21 3H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 14H3V5h18v12Z"/>
+                </svg>
+                <h3>GRÁFICO E DESEMPENHO</h3>
+              </div>
+
+              <div class="bolt-select-row">
+                <label class="bolt-row-label" for="set-graphics-quality">Qualidade Gráfica</label>
+                <div class="bolt-select-wrap">
+                  <select id="set-graphics-quality" class="bolt-neon-select">
+                    <option value="low" ${qualityMode === 'low' ? 'selected' : ''}>Baixa</option>
+                    <option value="medium" ${qualityMode === 'medium' ? 'selected' : ''}>Média</option>
+                    <option value="high" ${qualityMode === 'high' ? 'selected' : ''}>Alta</option>
+                    <option value="ultra" ${qualityMode === 'ultra' ? 'selected' : ''}>Alta Nitidez · 2.0x DPR</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-adaptive">Qualidade adaptativa automática</label>
+                <label class="bolt-switch">
+                  <input id="set-adaptive" type="checkbox" ${settings.adaptiveQuality !== false ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-perf">Exibir Telemetria FPS / Frame Time</label>
+                <label class="bolt-switch">
+                  <input id="set-perf" type="checkbox" ${settings.showPerfHud ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
+              ${qaAvailable ? `
+                <div class="bolt-toggle-row bolt-qa-row">
+                  <label class="bolt-row-label" for="set-qa-unlock" style="color:#fde047">Modo QA (?qa=1): Desbloquear todas as fases</label>
+                  <label class="bolt-switch">
+                    <input id="set-qa-unlock" type="checkbox" ${settings.qaUnlockAllLevels ? 'checked' : ''} />
+                    <span class="bolt-switch-track"></span>
+                  </label>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="bolt-gold-unlock-panel">
+              <div class="bolt-gold-panel-head">
+                <span class="bolt-gold-lock-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6-9h-1V6a5 5 0 0 0-9.9-1h2.06A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="bolt-gold-title">LIBERAR TODO O CONTEÚDO</h3>
+                  <p class="bolt-gold-sub">7 mundos · 42 fases · Batalha Final · 9 skins</p>
+                </div>
+              </div>
+
+              <div class="bolt-gold-art-stage">
+                <img src="./assets/ui/settings-unlock-banner.png" alt="Os 7 Universos de BOLT AVENTURA" class="bolt-gold-banner-img" draggable="false" />
+                <button
+                  id="btn-unlock-all-content"
+                  class="bolt-gold-cta-btn ${allContentUnlocked ? 'is-unlocked' : ''}"
+                  type="button"
+                >${allContentUnlocked ? '✓ TUDO LIBERADO · RESTAURAR' : 'LIBERAR MUNDOS, FASES E SKINS'}</button>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <label class="setting-item">
-          <span>Qualidade Gráfica</span>
-          <select id="set-graphics-quality">
-            <option value="low" ${qualityMode === 'low' ? 'selected' : ''}>Econômica · 1.0x DPR (Ideal ≤ 4 GB RAM)</option>
-            <option value="medium" ${qualityMode === 'medium' ? 'selected' : ''}>Equilibrada · 1.5x DPR + Adaptativa</option>
-            <option value="high" ${qualityMode === 'high' ? 'selected' : ''}>Alta Nitidez · 2.0x DPR</option>
-          </select>
-        </label>
-
-        <label class="setting-item">
-          <span><input id="set-muted" type="checkbox" ${settings.muted ? 'checked' : ''} /> Silenciar todo o áudio</span>
-        </label>
-
-        <label class="setting-item">
-          <span><input id="set-adaptive" type="checkbox" ${settings.adaptiveQuality !== false ? 'checked' : ''} /> Qualidade adaptativa automática (Eco em queda de FPS)</span>
-        </label>
-
-        <label class="setting-item">
-          <span><input id="set-perf" type="checkbox" ${settings.showPerfHud ? 'checked' : ''} /> Exibir Telemetria FPS / Frame Time</span>
-        </label>
-
-        ${qaAvailable ? `
-          <label class="setting-item" style="border-color:#ffca28">
-            <span><input id="set-qa-unlock" type="checkbox" ${settings.qaUnlockAllLevels ? 'checked' : ''} /> Modo QA (?qa=1): Desbloquear todas as 42 fases + Final</span>
-          </label>
-        ` : ''}
+      <div class="bolt-settings-chrome-bottom" aria-hidden="true">
+        <span>EXPLORAR · LUTAR · EVOLUIR · SEMPRE</span>
+        <span class="bolt-settings-footer-center">— A AVENTURA CONTINUA —</span>
+        <span>PEQUENOS PASSOS · GRANDES HORIZONTES</span>
       </div>
     </div>
   `;

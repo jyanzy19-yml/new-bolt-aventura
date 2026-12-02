@@ -249,6 +249,31 @@ export class TouchControls {
 
   _applyButtonLayout() {
     if (!this.container) return;
+
+    // Aplica posição/escala customizada ao Analógico Virtual Circular
+    const joyZone = this._joyZoneEl || this.container.querySelector?.('#touch-joystick-zone');
+    if (joyZone?.style) {
+      const joyEntry = this._customLayout?.joystick;
+      if (joyEntry && typeof joyEntry.xPct === 'number' && typeof joyEntry.yPct === 'number') {
+        const joyScale = Number(joyEntry.scale) || 1.0;
+        joyZone.style.position = 'fixed';
+        joyZone.style.left = `${Math.max(0.5, Math.min(82, joyEntry.xPct * 100)).toFixed(2)}%`;
+        joyZone.style.top = `${Math.max(12, Math.min(80, joyEntry.yPct * 100)).toFixed(2)}%`;
+        joyZone.style.right = 'auto';
+        joyZone.style.bottom = 'auto';
+        joyZone.style.transform = `scale(${joyScale.toFixed(2)})`;
+        joyZone.style.transformOrigin = 'center center';
+      } else {
+        joyZone.style.position = '';
+        joyZone.style.left = '';
+        joyZone.style.top = '';
+        joyZone.style.right = '';
+        joyZone.style.bottom = '';
+        joyZone.style.transform = '';
+        joyZone.style.transformOrigin = '';
+      }
+    }
+
     const buttons = this._actionButtons.size
       ? [...this._actionButtons.entries()]
       : [...this.container.querySelectorAll('[data-action]')].map((b) => [b.getAttribute('data-action'), b]);

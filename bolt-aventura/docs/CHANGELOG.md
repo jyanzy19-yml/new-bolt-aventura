@@ -1,5 +1,41 @@
 # Changelog — BOLT · AVENTURA
 
+## [1.0.0-rc63] — 2026-12-02 (Integração Completa das 7 Spritesheets Elementares Originais Cyber-Arcane Chrono 32-bit)
+### Atualizado & Integrado
+- **7 Spritesheets Elementares 100% Originais Integradas no Jogo (zero fundo opaco, recorte por projeção de vales zero-overlap e alinhamento de colisão/baseline):**
+  - `assets/sprites/objects/entities_world_anim.png` (`1056×768` RGBA, `11×6` + espelho `entities-world.png`) — Arquivista Crono, obeliscos de checkpoint, portais temporais e 5 coletáveis.
+  - `assets/sprites/objects/interactables_anim.png` (`384×384` RGBA, `6×6` + espelho `interactables-sheet.png`) — Baús cobalto/ouro, caixas de titânio destrutíveis e relés de cristal.
+  - `assets/sprites/platforms/special_platforms.png` (`512×384` RGBA, `8×6`) — Plataformas one-way, móveis com propulsores, quebradiças, espectrais, esteiras, gelo e molas alinhadas pixel a pixel às faixas de colisão (`PLATFORM_ROW_BANDS`).
+  - `assets/sprites/hazards/hazards_and_doors.png` (`384×256` RGBA, `6×4`) — Espinhos de plasma, pilar laser pulsante, porta de cofre e comporta de energia.
+  - `assets/sprites/weapons/weapons_and_projectiles.png` (`384×384` RGBA, `6×6`) — 3 armas originais, projéteis, tiros inimigos vazados, flash de disparo, escudo hexagonal e pulso EMP.
+  - `assets/sprites/npcs/ambient_npcs_and_fauna.png` (`384×384` RGBA, `6×6`) — NPCs mensageiro/erudito, terminal holográfico, monólito rúnico, besouro safira e mariposa crono.
+  - `assets/sprites/vfx/particles_and_vfx.png` (`384×256` RGBA, `6×4`) — Folha de efeitos VFX 100% original feita pixel a pixel em RGBA transparente (impacto diamante ciano, explosão plasma dourada/rubi, poeira cinética e brilho holográfico de coleta).
+
+## [1.0.0-rc62] — 2026-12-02 (Upgrade de Compatibilidade de Spritesheets sem Conflitos Visuais)
+### Melhorado & Corrigido
+- **Motor Multi-Frame Independente de Resolução (`src/rendering/SpriteSheetRegistry.js`):** `resolveSheetFrameMetrics()` calcula `fw`/`fh` dinamicamente a partir do tamanho real da imagem carregada (suportando folhas `1x` e `2x` sem desalinhamento), aplica inset de `0,5 px` anti-vazamento entre quadros adjacentes e arredonda coordenadas de desenho para pixels inteiros.
+- **Plataformas Especiais e Molas Sem Recorte/Esticamento (`src/rendering/SpriteSheetRegistry.js`):** faixas verticais calibradas por tipo de plataforma (preservando propulsores nas plataformas móveis e estalactites no gelo) e renderização centralizada `1:1` para molas (`bounce`), eliminando a distorção horizontal anterior.
+- **Poços de Plasma vs Espinhos (`src/rendering/CanvasRenderer.js`):** poços profundos (`kind: 'plasma'`) agora renderizam abismo energético animado + crista de espinhos no topo em vez de esticar o sprite de espinho verticalmente; `entities_world_anim`, `interactables_anim`, `ambient_npcs_and_fauna` e `particles_and_vfx` também passam a usar métricas dinâmicas com proteção anti-bleed.
+- **Nova Suíte de Testes (`tests/unit/rc62SpriteEngineCompat.test.js`):** valida métricas dinâmicas `1x`/`2x`, inset anti-bleed, mola centralizada `1:1` e altura preservada dos propulsores.
+
+## [1.0.0-rc61] — 2026-12-02 (Novo Menu de Configurações Holográfico & Editor de Customização de Controles Touch)
+### Atualizado & Implementado
+- **Menu de Configurações Oficial (`src/ui/SettingsAndUtilityViews.js`, `src/ui/UIManager.js`, `styles/menus.css`, `assets/ui/settings-unlock-banner.png`):** reproduz fielmente a base visual sci-fi holográfica chanfrada em 2 colunas (`ÁUDIO` com 4 sliders neon em tempo real + toggle de silêncio que preserva valores; `CONTROLES TOUCH` com escala `0.75x–1.50x`, opacidade `20%–100%`, destro/canhoto e vibração tátil com teste de `100 ms`; `GRÁFICO E DESEMPENHO` com 4 perfis iniciando em `Alta Nitidez · 2.0x DPR`, qualidade adaptativa e telemetria FPS/FT/DC/MEM; painel dourado `LIBERAR TODO O CONTEÚDO` com a arte dos 7 mundos e fluxo de liberação/restauração completa).
+- **Menu de Customização de Controles Touch (`src/ui/TouchCustomizer.js`, `src/input/TouchControls.js`, `styles/menus.css`):** atualizado para o mesmo estilo holográfico chanfrado com grade de alinhamento e área segura de toque, agora arrastando e redimensionando o **Analógico Virtual Circular real (`joy_base.png` + `joy_knob.png`)** e os **6 botões PNG reais (`ARMA`, `NEXO`, `INT`, `DASH`, `TIRO`, `PULO`)** com anel dourado de seleção e aplicação real no gameplay.
+- **Nova Suíte de Testes (`tests/unit/rc61SettingsAndCustomizer.test.js`):** valida padrões iniciais, todos os elementos visuais e funcionais das Configurações, customização do analógico circular + 6 botões PNG e telemetria de desempenho.
+
+## [1.0.0-rc60-fix3] — 2026-12-02 (Botão nas Configurações para Liberar Todos os Mundos, Fases e Skins)
+### Adicionado
+- **Botão de Acesso Completo nas Configurações (`src/ui/SettingsAndUtilityViews.js`, `src/ui/UIManager.js`, `src/app/Game.js`, `src/save/CampaignProgress.js`):** adicionado o botão **🔓 Liberar Mundos, Fases e Skins** (`#btn-unlock-all-content`) com confirmação segura em 1 toque, liberando e salvando no slot ativo todos os 7 mundos (`W1`–`W7`), todas as 42 fases + Tutorial + Batalha Final (`FINAL-ARCHITECT`) e todas as 9 skins (incluindo a lendária `Unidade Infinita`).
+- **Teste unitário dedicado (`tests/unit/rc60Fix3UnlockAllButton.test.js`):** valida renderização do botão nas Configurações, desbloqueio completo e persistência no `SaveSystem`.
+
+## [1.0.0-rc60-fix2] — 2026-12-02 (Correção Visual Crítica do Terreno Dark Fantasy W4, Borda Lateral e HUD Central)
+### Corrigido
+- **Tileset Subterrâneo de W4 (`assets/tiles/world-tiles.png`, `512×192` RGBA):** substituída a Linha 2 da coluna W4 (`x=192..256, y=128..192`) — que continha uma faixa fina de plataforma com 78% de transparência vazando o fundo através do chão — por um tile sólido 100% opaco (`64×64`) de alvenaria gótica de pedra, e seladas as frestas laterais/inferiores das Linhas 0 e 1 de W4 (`100%` opaco abaixo do musgo superior em todos os 8 mundos).
+- **Base Estrutural e Emendas de Terreno (`src/rendering/WorldArt.js`):** adicionada base opaca estrutural (`theme.platformDark`) atrás dos blocos sólidos e restringidos os marcadores de Wall Jump apenas a paredes verticais realmente expostas (`>= 64px` livres), eliminando tracejados roxos nas emendas internas de degraus.
+- **Faixa Roxa na Borda Esquerda da Tela (`src/rendering/CanvasRenderer.js`):** barreiras invisíveis de limite do mapa (`x <= 0` ou borda direita com `w <= 24` e altura total) continuam com colisão ativa mas não são mais desenhadas na tela.
+- **Objetivo Cortado no HUD Central (`styles/layout.css`):** ampliado `.hud-top-center` para `clamp(185px, 28vw, 300px)` com até 3 linhas limpas para evitar truncamento (`defes...`).
+
 ## [1.0.0-rc60] — 2026-12-01 (Novo Menu Principal Fullscreen com Logo Flutuante e 8 Botões PNG Neon)
 ### Atualizado & Implementado
 - **Fundo do Menu Principal (`assets/ui/menu-backdrop.png`, `960×540`):** substituído pelo cenário limpo com BOLT (`106589_2.png`), configurado em preenchimento `cover` centralizado para telas Android `16:9` e `20:9` sem bordas e deixando o personagem 100% visível.

@@ -120,10 +120,18 @@ export class CanvasRenderer {
       this.drawCalls += 2;
     }
 
-    // 3. Solid platforms (culled)
+    // 3. Solid platforms (culled; barreiras invisíveis nas bordas extremas do mapa não são desenhadas)
+    const worldW = physics.bounds?.width || 99999;
+    const worldH = physics.bounds?.height || 600;
     for (const s of physics.solids) {
+      const isOuterBoundaryWall =
+        s.y <= 0 &&
+        s.w <= 24 &&
+        s.h >= worldH - 40 &&
+        (s.x <= 0 || s.x + s.w >= worldW - 24);
+      if (isOuterBoundaryWall) continue;
       if (!camera.isVisible(s.x, s.y, s.w, s.h)) continue;
-      drawTexturedSolid(ctx, s, theme, assets);
+      drawTexturedSolid(ctx, s, theme, assets, physics.solids);
       this.drawCalls += 3;
     }
 
@@ -206,13 +214,43 @@ export class CanvasRenderer {
           ctx.fillStyle = 'rgba(255, 202, 40, 0.5)';
           ctx.fillRect(h.x + h.w * 0.35, h.y + 8, Math.max(2, h.w * 0.3), h.h - 8);
         }
-      } else {
+      } else if (h.kind === 'plasma') {
+        // Poço de plasma/abismo: base escura energética + ondas animadas + crista de espinhos no topo (sem esticar sprite 64px)
+        const base = theme.hazardColor || '#ff2a6d';
+        const pulse = 0.5 + 0.5 * Math.sin((time || 0) * 5 + h.x * 0.04);
+        ctx.save();
+        ctx.fillStyle = 'rgba(12, 6, 22, 0.94)';
+        ctx.fillRect(Math.round(h.x), Math.round(h.y + 8), Math.round(h.w), Math.max(8, Math.round(h.h - 8)));
+        ctx.fillStyle = base;
+        ctx.globalAlpha = 0.34 + 0.22 * pulse;
+        ctx.fillRect(Math.round(h.x), Math.round(h.y + 8), Math.round(h.w), Math.min(20, Math.max(8, h.h - 8)));
+        ctx.globalAlpha = 0.78;
+        ctx.fillStyle = '#fff0f6';
+        ctx.fillRect(Math.round(h.x), Math.round(h.y + 7), Math.round(h.w), 2);
+        ctx.restore();
         const spkImg = assets?.get?.('hazards_and_doors');
-        if (spkImg) {
+        if (spkImg && spkImg.width > 0) {
+          const fw = spkImg.width / 6;
+          const fh = spkImg.height / 4;
           const sCol = Math.floor((time || 0) * 7) % 6;
           for (let sx = h.x; sx < h.x + h.w; sx += 32) {
             const segW = Math.min(32, h.x + h.w - sx);
-            ctx.drawImage(spkImg, sCol * 64 + 2, 18, Math.max(4, Math.round((segW / 32) * 60)), 44, sx, h.y - 4, segW, h.h + 4);
+            const srcW = Math.max(4, Math.round((segW / 32) * (fw * 0.94)));
+            ctx.drawImage(spkImg, sCol * fw + fw * 0.03, fh * 0.20, srcW, fh * 0.72, Math.round(sx), Math.round(h.y - 6), Math.ceil(segW), 20);
+          }
+        }
+        this.drawCalls += 2;
+        continue;
+      } else {
+        const spkImg = assets?.get?.('hazards_and_doors');
+        if (spkImg && spkImg.width > 0) {
+          const fw = spkImg.width / 6;
+          const fh = spkImg.height / 4;
+          const sCol = Math.floor((time || 0) * 7) % 6;
+          for (let sx = h.x; sx < h.x + h.w; sx += 32) {
+            const segW = Math.min(32, h.x + h.w - sx);
+            const srcW = Math.max(4, Math.round((segW / 32) * (fw * 0.94)));
+            ctx.drawImage(spkImg, sCol * fw + fw * 0.03, fh * 0.20, srcW, fh * 0.74, Math.round(sx), Math.round(h.y - 6), Math.ceil(segW), Math.round(h.h + 6));
           }
           this.drawCalls += 1;
           continue;
@@ -256,8 +294,10 @@ export class CanvasRenderer {
     const entAnim = assets?.get?.('entities_world_anim');
     const entSheet = entAnim || assets?.get?.('entities_world');
     const entAtlas = assets?.get?.('entities_world_atlas');
-    const entFW = entSheet && entAtlas ? Math.round((entSheet.width || (entAtlas.frameWidth || 48) * (entAtlas.frames?.length || 11)) / (entAtlas.frames?.length || 11)) : 48;
-    const entFH = entAnim ? 128 : (entSheet?.height || entAtlas?.frameHeight || 64);
+    const entCols = entAtlas?.frames?.length || 11;
+    const entRows = entAnim ? 6 : 1;
+    const entFW = entSheet ? Math.round((entSheet.width || (entAtlas?.frameWidth || 96) * entCols) / entCols) : 96;
+    const entFH = entSheet ? Math.round((entSheet.height || (entAtlas?.frameHeight || 128) * entRows) / entRows) : 128;
     const entRow = entAnim ? (Math.floor((time || 0) * 7) % 6) : 0;
 
     // 9. Checkpoints (6-frame animated PNG sprite + code-driven activation halo)

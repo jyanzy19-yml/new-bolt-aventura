@@ -202,7 +202,10 @@ export class DestructibleAndChestSystem {
           const col = progress !== null
             ? Math.min(cols - 1, Math.max(0, Math.floor(progress * (cols - 0.01))))
             : (Math.floor(t * 7) % cols);
-          ctx.drawImage(animSheet, col * 64, row * 64, 64, 64, x, y, w, h);
+          const fw = animSheet.width > 0 ? animSheet.width / cols : 64;
+          const fh = animSheet.height > 0 ? animSheet.height / (animAtlas.rows || 6) : 64;
+          const inset = fw >= 32 ? 0.5 : 0;
+          ctx.drawImage(animSheet, col * fw + inset, row * fh + inset, Math.max(1, fw - inset * 2), Math.max(1, fh - inset * 2), Math.round(x), Math.round(y), Math.round(w), Math.round(h));
           return true;
         }
       }

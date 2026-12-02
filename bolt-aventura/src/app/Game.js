@@ -150,6 +150,8 @@ export class Game {
       },
       onSettingsChanged: (patch) => this.applySettingsPatch(patch),
       onResetSettings: () => this.resetSettingsToDefault(),
+      onUnlockAllContent: () => this.unlockAllContent(),
+      isAllContentUnlocked: () => this.progress.isAllContentUnlocked(),
       getSettings: () => this.settingsStore.values,
       getAssets: () => this.assets,
       onOpenCredits: () => this.openCredits(),
@@ -370,6 +372,14 @@ export class Game {
       this.audio.playBoltVoice?.(skinId, 'jump', { force: true });
       this.ui.renderCosmetics(this.progress, skinId, opts);
     }
+  }
+
+  async unlockAllContent() {
+    const res = this.progress.unlockAllContent();
+    await this.progress.persist();
+    this.audio.playSfx('victory');
+    this.ui.showToast('Todos os 7 mundos, 42 fases, Batalha Final e 9 skins foram liberados!', 2800);
+    return res;
   }
 
   resetSettingsToDefault() {
