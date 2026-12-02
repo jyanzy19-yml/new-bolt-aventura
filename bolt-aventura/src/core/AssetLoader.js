@@ -1,5 +1,5 @@
 export const FALLBACK_MANIFEST = Object.freeze({
-  version: '1.0.0-rc63',
+  version: '1.0.0-rc73',
   core: [
     { id: 'icon_192', type: 'image', src: './icons/icon-192.png' },
     { id: 'bolt_skins_atlas', type: 'json', src: './assets/sprites/bolt-skins-atlas.json' },
@@ -55,7 +55,16 @@ export const FALLBACK_MANIFEST = Object.freeze({
     { id: 'ui_menu_btn_novo_jogo', type: 'image', src: './assets/ui/menu/btn_novo_jogo.png' },
     { id: 'ui_menu_btn_skins', type: 'image', src: './assets/ui/menu/btn_skins.png' },
     { id: 'ui_menu_btn_loja', type: 'image', src: './assets/ui/menu/btn_loja.png' },
-    { id: 'ui_settings_unlock_banner', type: 'image', src: './assets/ui/settings-unlock-banner.png' }
+    { id: 'ui_settings_unlock_banner', type: 'image', src: './assets/ui/settings-unlock-banner.png' },
+    { id: 'ui_stage_w4_l1', type: 'image', src: './assets/ui/stages/w4_l1.png' },
+    { id: 'ui_stage_w4_l2', type: 'image', src: './assets/ui/stages/w4_l2.png' },
+    { id: 'ui_stage_w4_l3', type: 'image', src: './assets/ui/stages/w4_l3.png' },
+    { id: 'ui_stage_w4_l4', type: 'image', src: './assets/ui/stages/w4_l4.png' },
+    { id: 'ui_stage_w4_l5', type: 'image', src: './assets/ui/stages/w4_l5.png' },
+    { id: 'ui_stage_w4_l6', type: 'image', src: './assets/ui/stages/w4_l6.png' },
+    { id: 'ui_menus_cosmic_bg', type: 'image', src: './assets/ui/menus-cosmic-bg.png' },
+    { id: 'ui_skin_pedestal_stage', type: 'image', src: './assets/ui/skin-pedestal-stage.png' },
+    { id: 'ui_skin_legendary_bg', type: 'image', src: './assets/ui/skin-legendary-bg.png' }
   ],
   worlds: {},
   skins: {},

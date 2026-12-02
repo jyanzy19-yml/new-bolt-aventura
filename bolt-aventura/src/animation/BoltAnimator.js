@@ -160,6 +160,8 @@ export class BoltAnimator {
       targetTilt = -(player.wallSlideDir || player.facing) * 0.11;
     } else if (this.state === 'wall_jump') {
       targetTilt = player.facing * 0.13;
+    } else if (this.state === 'shoot_pistol' || this.state === 'shoot_triple' || this.state === 'shoot_laser') {
+      targetTilt = -player.facing * Math.min(0.055, (player.recoilTimer || 0) * 0.35);
     } else if (this.state === 'long_fall') {
       targetTilt = -player.facing * 0.05;
     }

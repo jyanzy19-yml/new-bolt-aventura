@@ -20,7 +20,7 @@ export class Camera2D {
     this.shakeOffsetY = 0;
 
     // Aproximação moderada estilo Referência (Image 2), compensada automaticamente em telas ultrawide Android (20:9)
-    this.baseZoom = 1.14;
+    this.baseZoom = 1.12;
     this._viewportAspect = BASE_LOGICAL_ASPECT;
     this.zoom = this.baseZoom;
     this._targetZoom = this.baseZoom;
@@ -64,7 +64,7 @@ export class Camera2D {
     }
     const cx = target.x + target.w * 0.5 - this.width * 0.5;
     // Enquadramento ligeiramente mais elevado (BOLT e NEXO em destaque, plataformas e céu amplamente visíveis)
-    const cy = target.y + target.h * 0.5 - this.height * 0.54;
+    const cy = target.y + target.h * 0.5 - this.height * 0.61;
     this.x = this._clamp(cx, 0, Math.max(0, this.bounds.width - this.width));
     this.y = this._clamp(cy, 0, Math.max(0, this.bounds.height - this.height));
     this._targetZoom = this.baseZoom;
@@ -96,11 +96,11 @@ export class Camera2D {
       const desiredLook = (target.facing || 1) * 76;
       this.lookAheadX += (desiredLook - this.lookAheadX) * Math.min(1, dt * 6.4);
 
-      const desiredLookY = target.vy > 240 ? 44 : (target.vy < -160 ? -30 : 0);
+      const desiredLookY = target.vy > 220 ? 64 : (target.vy < -150 ? -46 : 0);
       this.lookAheadY += (desiredLookY - this.lookAheadY) * Math.min(1, dt * 4.5);
 
       const desiredX = target.x + target.w * 0.5 + this.lookAheadX - this.width * 0.5;
-      const desiredY = target.y + target.h * 0.5 + this.lookAheadY - this.height * 0.54;
+      const desiredY = target.y + target.h * 0.5 + this.lookAheadY - this.height * 0.61;
 
       const deltaX = desiredX - this.x;
       const deltaY = desiredY - this.y;
@@ -113,7 +113,7 @@ export class Camera2D {
     }
 
     const lerpX = 1 - Math.exp(-8.5 * dt);
-    const lerpY = 1 - Math.exp(-6.5 * dt);
+    const lerpY = 1 - Math.exp(-7.4 * dt);
 
     this.x += (targetX - this.x) * lerpX;
     this.y += (targetY - this.y) * lerpY;

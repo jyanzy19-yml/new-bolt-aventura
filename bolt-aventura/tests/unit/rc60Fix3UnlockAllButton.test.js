@@ -12,19 +12,27 @@ function createMem() {
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
 }
 
-test('Botão de liberar tudo aparece nas Configurações e desbloqueia todos os 7 mundos, 44 fases e 9 skins com persistência', async () => {
-  const htmlBefore = buildSettingsHtml({
+test('Botão de liberar tudo fica oculto em release (qaAvailable:false), aparece em QA e desbloqueia sem corromper o save', async () => {
+  const baseSettings = {
     masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, voiceVolume: 0.8,
     touchScale: 1, touchOpacity: 0.64, leftHandedTouch: false, hapticsEnabled: true,
     graphicsQuality: 'high', muted: false, adaptiveQuality: true, showPerfHud: false, qaUnlockAllLevels: false
-  }, { qaAvailable: false, allContentUnlocked: false });
-  assert.ok(htmlBefore.includes('id="btn-unlock-all-content"'), 'Botão de desbloqueio total deve existir nas Configurações');
-  assert.ok(htmlBefore.toLowerCase().includes('liberar mundos, fases e skins'));
+  };
+
+  const releaseHtml = buildSettingsHtml(baseSettings, { qaAvailable: false, allContentUnlocked: false });
+  assert.equal(releaseHtml.includes('id="btn-unlock-all-content"'), false);
+
+  const qaBefore = buildSettingsHtml(baseSettings, { qaAvailable: true, allContentUnlocked: false });
+  assert.ok(qaBefore.includes('id="btn-unlock-all-content"'));
+  assert.ok(qaBefore.includes('LIBERAR MUNDOS, FASES E SKINS'));
 
   const mem = createMem();
   const save = new SaveSystem({ storageAdapter: mem });
   const prog = new CampaignProgress(save, getLevelOrder);
   await prog.load();
+  prog.addCrystals(320);
+  prog.addSecret('SEC_W1_1', { name: 'Memória', lore: 'Registro' });
+  await prog.persist();
 
   assert.equal(prog.isAllContentUnlocked(), false);
   const res = prog.unlockAllContent();
@@ -33,23 +41,18 @@ test('Botão de liberar tudo aparece nas Configurações e desbloqueia todos os 
   assert.equal(prog.isAllContentUnlocked(), true);
   assert.equal(prog.hasSavedCampaign(), true);
 
-  for (const wid of WORLD_IDS) {
-    assert.equal(prog.isWorldUnlocked(wid), true, `Mundo ${wid} deve estar desbloqueado`);
-  }
-  assert.equal(prog.isLevelUnlocked(FINAL_BOSS_LEVEL_ID), true, 'Batalha Final deve estar desbloqueada');
-  for (const skin of COSMETICS) {
-    assert.equal(prog.selectCosmetic(skin.id), true, `Skin ${skin.id} deve poder ser selecionada`);
-  }
+  for (const wid of WORLD_IDS) assert.equal(prog.isWorldUnlocked(wid), true);
+  assert.equal(prog.isLevelUnlocked(FINAL_BOSS_LEVEL_ID), true);
+  for (const skin of COSMETICS) assert.equal(prog.selectCosmetic(skin.id), true);
 
+  prog.unlockAllContent();
   await prog.persist();
   const reloaded = new CampaignProgress(save, getLevelOrder);
   await reloaded.load();
-  assert.equal(reloaded.isAllContentUnlocked(), true, 'Desbloqueio total deve persistir após recarregar o save');
+  assert.equal(reloaded.isAllContentUnlocked(), true);
+  assert.equal(reloaded.state.chrono_crystals, 320);
+  assert.ok(reloaded.state.collected_secrets.includes('SEC_W1_1'));
 
-  const htmlAfter = buildSettingsHtml({
-    masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, voiceVolume: 0.8,
-    touchScale: 1, touchOpacity: 0.64, leftHandedTouch: false, hapticsEnabled: true,
-    graphicsQuality: 'high', muted: false, adaptiveQuality: true, showPerfHud: false, qaUnlockAllLevels: false
-  }, { qaAvailable: false, allContentUnlocked: true });
-  assert.ok(htmlAfter.toLowerCase().includes('tudo liberado'));
+  const qaAfter = buildSettingsHtml(baseSettings, { qaAvailable: true, allContentUnlocked: true });
+  assert.ok(qaAfter.includes('TUDO LIBERADO'));
 });

@@ -1,6 +1,7 @@
 import { drawCelestialAndArchitectureLayers } from '../worlds/WorldEnvironments.js';
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from '../core/constants.js';
 import { drawTiledPlatformClip, drawSheetFrame } from './SpriteSheetRegistry.js';
+import { drawDarkFantasyBackgroundLayers } from './DarkFantasyParallax.js';
 
 const _bgGradCache = new Map();
 const _skyGradCache = new Map();
@@ -30,7 +31,10 @@ function getCachedSkyGradient(ctx, theme) {
   return grad;
 }
 
-export function drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets = null, lowParticleMode = false) {
+export function drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets = null, lowParticleMode = false, levelId = null) {
+  if (theme?.id === 'W4' && drawDarkFantasyBackgroundLayers(ctx, camera, time, assets, levelId || 'W4-L1', lowParticleMode)) {
+    return;
+  }
   const wl = (theme.id || 'W1').toLowerCase();
   const bgImg = assets?.get?.(`bg_${wl}`);
   const midImg = assets?.get?.(`mid_${wl}`);
@@ -189,55 +193,9 @@ function _drawWorldEcosystemAndWeather(ctx, theme, camera, time, lowParticleMode
   ctx.restore();
 }
 
-// Camada 7: Moldura de primeiro plano por universo (1.22x speed, restrita aos 18px inferiores)
-export function drawForegroundDepthLayer(ctx, theme, camera, lowParticleMode = false) {
-  if (lowParticleMode) return;
-  const wid = theme?.id || 'W1';
-  const shift = Math.floor(((camera.x * 1.22) % 320 + 320) % 320);
-  ctx.save();
-  ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
-  for (let x = -shift; x < LOGICAL_WIDTH + 320; x += 320) {
-    if (wid === 'W1') {
-      // Tubulações industriais com filete ciano
-      ctx.fillRect(x, LOGICAL_HEIGHT - 12, 110, 12);
-      ctx.fillStyle = 'rgba(0, 229, 255, 0.28)';
-      ctx.fillRect(x + 8, LOGICAL_HEIGHT - 10, 94, 2);
-      ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
-    } else if (wid === 'W2') {
-      // Cristas suaves de areia no primeiro plano
-      ctx.beginPath();
-      ctx.moveTo(x, LOGICAL_HEIGHT);
-      ctx.quadraticCurveTo(x + 70, LOGICAL_HEIGHT - 18, x + 150, LOGICAL_HEIGHT);
-      ctx.closePath();
-      ctx.fill();
-    } else if (wid === 'W6') {
-      // Trilho neon sintético discreto
-      ctx.fillRect(x + 12, LOGICAL_HEIGHT - 10, 120, 10);
-      ctx.fillStyle = 'rgba(255, 78, 205, 0.35)';
-      ctx.fillRect(x + 12, LOGICAL_HEIGHT - 11, 120, 2);
-      ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
-    } else if (wid === 'W7') {
-      // Bancos baixos de neve com brilho frio
-      ctx.beginPath();
-      ctx.moveTo(x, LOGICAL_HEIGHT);
-      ctx.quadraticCurveTo(x + 64, LOGICAL_HEIGHT - 17, x + 132, LOGICAL_HEIGHT);
-      ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = 'rgba(224, 242, 254, 0.22)';
-      ctx.fillRect(x + 28, LOGICAL_HEIGHT - 9, 68, 2);
-      ctx.fillStyle = 'rgba(4, 7, 15, 0.56)';
-    } else {
-      // Silhueta natural / arquitetônica (W3, W4, W5, FINAL)
-      ctx.beginPath();
-      ctx.moveTo(x, LOGICAL_HEIGHT);
-      ctx.lineTo(x + 28, LOGICAL_HEIGHT - 16);
-      ctx.lineTo(x + 92, LOGICAL_HEIGHT - 12);
-      ctx.lineTo(x + 124, LOGICAL_HEIGHT);
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-  ctx.restore();
+// Camada 7 removida intencionalmente (design limpo estilo Apple Knight 2 — substituída por vinheta degradê nas bordas)
+export function drawForegroundDepthLayer() {
+  return false;
 }
 
 export function drawTexturedSolid(ctx, s, theme, assets = null, allSolids = null) {
@@ -333,7 +291,7 @@ function _drawWallJumpEdgeMarkers(ctx, s, theme, allSolids = null) {
   ctx.restore();
 }
 
-export function drawSpecialPlatform(ctx, sp, time, assets = null) {
+export function drawSpecialPlatform(ctx, sp, time, assets = null, { reduceEffects = false } = {}) {
   const t = time || 0;
   if (sp.kind === 'crumbling') {
     const col = sp.state === 'broken' ? 6 + (Math.floor(t * 4) % 2)
@@ -406,7 +364,24 @@ export function drawSpecialPlatform(ctx, sp, time, assets = null) {
     ctx.strokeRect(sp.x + 1, sp.y + 1, sp.w - 2, sp.h - 2);
   } else if (sp.kind === 'bounce') {
     const col = 4 + Math.min(3, Math.floor((sp.bounceAnim || 0) * 3.9));
-    if (drawTiledPlatformClip(ctx, assets, 5, col, sp.x, sp.y, sp.w, sp.h)) return;
+    const drewSprite = drawTiledPlatformClip(ctx, assets, 5, col, sp.x, sp.y, sp.w, sp.h);
+    if (!reduceEffects) {
+      const floatUp = ((t * 22) % 14);
+      const chevronAlpha = Math.max(0, 0.55 * (1 - floatUp / 14));
+      const midX = Math.round(sp.x + sp.w * 0.5);
+      const chy = Math.round(sp.y - 4 - floatUp);
+      ctx.save();
+      ctx.strokeStyle = '#fde047';
+      ctx.globalAlpha = chevronAlpha;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(midX - 6, chy + 4);
+      ctx.lineTo(midX, chy);
+      ctx.lineTo(midX + 6, chy + 4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (drewSprite) return;
     const lift = sp.bounceAnim * 6;
     ctx.fillStyle = '#7c2d12';
     ctx.fillRect(sp.x + 4, sp.y + 6, sp.w - 8, sp.h - 6);
@@ -434,17 +409,65 @@ export function drawLockedDoor(ctx, door, assets = null, time = 0) {
   ctx.fillRect(door.x + door.w * 0.5 - 2, door.y + door.h * 0.45, 4, 10);
 }
 
-let _cachedVignette = null;
+const _vignetteCache = new WeakMap();
 
-export function drawForegroundVignette(ctx) {
-  if (!_cachedVignette) {
-    _cachedVignette = ctx.createRadialGradient(
-      LOGICAL_WIDTH * 0.5, LOGICAL_HEIGHT * 0.5, LOGICAL_WIDTH * 0.36,
-      LOGICAL_WIDTH * 0.5, LOGICAL_HEIGHT * 0.5, LOGICAL_WIDTH * 0.64
-    );
-    _cachedVignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    _cachedVignette.addColorStop(1, 'rgba(3, 6, 14, 0.34)');
+function _buildVignetteSet(ctx) {
+  const top = ctx.createLinearGradient(0, 0, 0, 68);
+  top.addColorStop(0, 'rgba(3, 5, 14, 0.20)');
+  top.addColorStop(0.55, 'rgba(3, 5, 14, 0.06)');
+  top.addColorStop(1, 'rgba(3, 5, 14, 0)');
+
+  const bottom = ctx.createLinearGradient(0, LOGICAL_HEIGHT, 0, LOGICAL_HEIGHT - 74);
+  bottom.addColorStop(0, 'rgba(3, 5, 14, 0.22)');
+  bottom.addColorStop(0.55, 'rgba(3, 5, 14, 0.07)');
+  bottom.addColorStop(1, 'rgba(3, 5, 14, 0)');
+
+  const left = ctx.createLinearGradient(0, 0, 72, 0);
+  left.addColorStop(0, 'rgba(3, 5, 14, 0.17)');
+  left.addColorStop(0.55, 'rgba(3, 5, 14, 0.05)');
+  left.addColorStop(1, 'rgba(3, 5, 14, 0)');
+
+  const right = ctx.createLinearGradient(LOGICAL_WIDTH, 0, LOGICAL_WIDTH - 72, 0);
+  right.addColorStop(0, 'rgba(3, 5, 14, 0.17)');
+  right.addColorStop(0.55, 'rgba(3, 5, 14, 0.05)');
+  right.addColorStop(1, 'rgba(3, 5, 14, 0)');
+
+  const radial = ctx.createRadialGradient(
+    LOGICAL_WIDTH * 0.5, LOGICAL_HEIGHT * 0.5, LOGICAL_WIDTH * 0.38,
+    LOGICAL_WIDTH * 0.5, LOGICAL_HEIGHT * 0.5, LOGICAL_WIDTH * 0.70
+  );
+  radial.addColorStop(0, 'rgba(2, 4, 12, 0)');
+  radial.addColorStop(0.65, 'rgba(2, 4, 12, 0.04)');
+  radial.addColorStop(1, 'rgba(2, 4, 12, 0.16)');
+
+  return { top, bottom, left, right, radial };
+}
+
+/**
+ * Vinheta escura fraca com degradê suave nas 4 bordas e cantos (estilo Apple Knight 2).
+ * Calibrada para preservar a nitidez do HUD e dos controles touch; cacheada por contexto (zero alocação por frame).
+ */
+export function drawForegroundVignette(ctx, { reduceEffects = false } = {}) {
+  if (!ctx || typeof ctx.createLinearGradient !== 'function' || typeof ctx.createRadialGradient !== 'function') {
+    return false;
   }
-  ctx.fillStyle = _cachedVignette;
+  let set = _vignetteCache.get(ctx);
+  if (!set) {
+    set = _buildVignetteSet(ctx);
+    _vignetteCache.set(ctx, set);
+  }
+  const prevAlpha = ctx.globalAlpha;
+  if (reduceEffects) ctx.globalAlpha = 0.55;
+  ctx.fillStyle = set.top;
+  ctx.fillRect(0, 0, LOGICAL_WIDTH, 68);
+  ctx.fillStyle = set.bottom;
+  ctx.fillRect(0, LOGICAL_HEIGHT - 74, LOGICAL_WIDTH, 74);
+  ctx.fillStyle = set.left;
+  ctx.fillRect(0, 0, 72, LOGICAL_HEIGHT);
+  ctx.fillStyle = set.right;
+  ctx.fillRect(LOGICAL_WIDTH - 72, 0, 72, LOGICAL_HEIGHT);
+  ctx.fillStyle = set.radial;
   ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+  if (reduceEffects) ctx.globalAlpha = prevAlpha;
+  return true;
 }

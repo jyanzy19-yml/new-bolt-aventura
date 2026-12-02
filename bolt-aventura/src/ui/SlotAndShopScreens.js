@@ -39,69 +39,83 @@ export function buildSaveSlotsHtml(summaries, mode = 'new_game') {
     const skin = getCosmeticById(slot.skinId);
     const prof = getWorldUiProfile(slot.currentWorldId || 'W1');
     const disabled = isContinue && !slot.occupied;
-    const statusBadge = slot.status === 'completed'
-      ? '<span class="stage-state-pill completed">CONCLUÍDA</span>'
+    const isDone = slot.status === 'completed';
+    const cardStateCls = isDone ? 'is-completed' : (slot.occupied ? 'is-active' : 'is-empty');
+    const statusBadge = isDone
+      ? '<span class="bolt-slot-pill is-done">✓ CONCLUÍDA</span>'
       : (slot.occupied
-          ? '<span class="stage-state-pill unlocked">EM ANDAMENTO</span>'
-          : '<span class="stage-state-pill locked">VAZIO</span>');
+          ? '<span class="bolt-slot-pill is-progress">EM ANDAMENTO</span>'
+          : '<span class="bolt-slot-pill is-empty">VAZIO</span>');
 
     return `
-      <div class="save-slot-card ${slot.occupied ? 'is-occupied' : 'is-empty'} ${slot.status === 'completed' ? 'is-completed' : ''}" style="border-color:${slot.occupied ? prof.primary : 'rgba(0,229,255,0.32)'}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
-          <strong class="hud-mono" style="color:${slot.occupied ? '#ffca28' : '#7dd3fc'};letter-spacing:0.1em">${slot.label}</strong>
+      <div class="save-slot-card bolt-slot-card ${cardStateCls}">
+        <div class="bolt-slot-card-head">
+          <strong class="bolt-slot-label hud-mono">${slot.label}</strong>
           ${statusBadge}
         </div>
 
         ${slot.occupied ? `
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <div class="skin-sprite-preview" style="margin:0;flex-shrink:0;background-image:url('./assets/sprites/skins/${skin.id}.png');background-position:0px 0px" aria-hidden="true"></div>
-            <div style="min-width:0;text-align:left">
-              <div style="font-weight:800;font-size:0.88rem;color:#f8fafc">${prof.name} · ${slot.currentLevelId}</div>
-              <div style="font-size:0.74rem;color:#7dd3fc">Skin: ${skin.name}</div>
-              <div class="hud-mono" style="font-size:0.68rem;color:#cbd5e1;margin-top:2px">
-                Mundos: ${slot.worldsCompleted}/7 · ◆ ${slot.fragmentsCount}/7 · ◈ ${slot.crystals}
+          <div class="bolt-slot-hero-row">
+            <div class="bolt-slot-avatar-box">
+              <div class="bolt-slot-avatar-sprite" style="background-image:url('./assets/sprites/skins/${skin.id}.png')" aria-hidden="true"></div>
+              <div class="bolt-slot-mini-pad" aria-hidden="true"></div>
+            </div>
+            <div class="bolt-slot-info">
+              <div class="bolt-slot-world-title">${prof.name} · ${slot.currentLevelId}</div>
+              <div class="bolt-slot-skin-name">Skin: ${skin.name}</div>
+              <div class="bolt-slot-stats-inline hud-mono">
+                <span>Mundos: ${slot.worldsCompleted}/7</span>
+                <span>·</span>
+                <span class="bolt-ico-frag">◆ ${slot.fragmentsCount}/7</span>
+                <span>·</span>
+                <span class="bolt-ico-cryst">◈ ${slot.crystals}</span>
               </div>
             </div>
           </div>
-          <div class="campaign-progress-track" style="margin-bottom:6px">
-            <div class="campaign-progress-fill" style="width:${slot.completionPct}%"></div>
+
+          <div class="bolt-slot-progress-track">
+            <div class="bolt-slot-progress-fill" style="width:${Math.max(2, slot.completionPct || 0)}%"></div>
           </div>
-          <div class="hud-mono" style="display:flex;justify-content:space-between;font-size:0.68rem;color:#94a3b8;margin-bottom:10px">
-            <span>Conclusão: ${slot.completionPct}%</span>
-            <span>Tempo: ${formatPlaytime(slot.playtimeSec)}</span>
+
+          <div class="bolt-slot-meta-row hud-mono">
+            <span>Conclusão: <strong>${slot.completionPct}%</strong></span>
+            <span>Tempo: <strong>${formatPlaytime(slot.playtimeSec)}</strong></span>
           </div>
-          <div class="hud-mono" style="font-size:0.66rem;color:#9eb3d4;margin-bottom:10px">
+          <div class="bolt-slot-date hud-mono">
             Última sessão: ${formatDateBr(slot.lastSavedAt)}
           </div>
         ` : `
-          <div class="empty-slot-preview">
-            <div style="font-size:1.7rem;color:#00e5ff;opacity:0.75">⚡</div>
-            <div style="font-weight:800;font-size:0.84rem;color:#e0f2fe">Núcleo Disponível</div>
-            <div style="font-size:0.72rem;color:#94a3b8">Pronto para iniciar uma campanha independente nos Sete Universos.</div>
+          <div class="bolt-slot-empty-inner">
+            <div class="bolt-slot-empty-bolt" aria-hidden="true">⚡</div>
+            <div class="bolt-slot-empty-title">Núcleo Disponível</div>
+            <div class="bolt-slot-empty-desc">Pronto para iniciar uma campanha independente nos Sete Universos.</div>
           </div>
         `}
 
-        <div style="display:flex;gap:6px">
+        <div class="bolt-slot-actions-row">
           <button
-            class="btn ${slot.occupied && isContinue ? 'btn-primary' : (isContinue ? '' : (slot.occupied ? 'btn-danger' : 'btn-primary'))}"
+            class="bolt-chamfer-btn ${slot.occupied ? (isContinue ? 'bolt-chamfer-cyan' : 'bolt-chamfer-danger') : (isContinue ? 'bolt-chamfer-muted' : 'bolt-chamfer-cyan')} bolt-slot-cta"
             data-pick-slot="${slot.slotId}"
             data-slot-occupied="${slot.occupied ? '1' : '0'}"
             type="button"
-            style="flex:1"
             ${disabled ? 'disabled' : ''}
           >
             ${isContinue
               ? (slot.occupied ? '▶ Continuar' : 'Slot Vazio')
-              : (slot.occupied ? '↻ Substituir' : '＋ Criar Campanha')}
+              : (slot.occupied ? '↻ Substituir' : '▶ Iniciar Novo Jogo')}
           </button>
           ${slot.occupied ? `
             <button
-              class="btn btn-ghost btn-sm"
+              class="bolt-chamfer-btn bolt-chamfer-ghost bolt-slot-trash"
               data-delete-slot="${slot.slotId}"
               type="button"
               title="Apagar campanha deste slot"
               aria-label="Apagar ${slot.label}"
-            >🗑</button>
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M9 3h6l1 2h4v2H4V5h4l1-2Zm1 6h2v9h-2V9Zm4 0h2v9h-2V9ZM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Z"/>
+              </svg>
+            </button>
           ` : ''}
         </div>
       </div>
@@ -109,19 +123,38 @@ export function buildSaveSlotsHtml(summaries, mode = 'new_game') {
   }).join('');
 
   return `
-    <div class="screen-card wide-panel holo-frame">
-      <div class="brand-hero">
-        <div>
-          <h2 style="margin:0">${isContinue ? 'Continuar Campanha — Selecione seu Slot' : 'Novo Jogo — Escolha um Slot de Campanha'}</h2>
-          <p class="brand-subtitle">
-            ${isContinue
-              ? 'Cada slot mantém progresso, skins, cristais e melhorias isolados. Após escolher o slot, selecione sua skin de BOLT.'
-              : 'Os três slots funcionam como campanhas independentes. Slots ocupados sempre pedem confirmação antes de substituir.'}
-          </p>
+    <div class="bolt-holo-screen-backdrop bolt-slots-backdrop">
+      <div class="bolt-chrome-top" aria-hidden="true">
+        <div class="bolt-chrome-brand">
+          <img src="./assets/ui/menu/menu_logo.png" alt="" class="bolt-chrome-mini-logo" draggable="false" />
+          <div class="bolt-chrome-motto-pill">SETE UNIVERSOS. SETE FRAGMENTOS. UMA ÚLTIMA ESPERANÇA.</div>
         </div>
-        <button id="btn-slots-back" class="btn btn-ghost btn-sm" type="button">◀ Menu Principal</button>
+        <div class="bolt-chrome-right-tag">MAIS<br/>MUNDOS<br/>AGUARDAM</div>
       </div>
-      <div class="save-slots-grid">${cards}</div>
+
+      <section class="bolt-menu-frame bolt-slots-frame" role="dialog" aria-label="${isContinue ? 'Continuar Campanha — Selecione seu Slot' : 'Novo Jogo — Selecione um Slot'}">
+        <header class="bolt-menu-frame-header">
+          <div class="bolt-menu-head-text">
+            <h2 class="bolt-menu-head-title">${isContinue ? 'Continuar Campanha – Selecione seu Slot' : 'Novo Jogo – Selecione um Slot'}</h2>
+            <p class="bolt-menu-head-sub">
+              ${isContinue
+                ? 'Cada slot mantém progresso, skins, cristais e melhorias isolados. Após escolher o slot, selecione sua skin de BOLT.'
+                : 'Os três slots funcionam como campanhas independentes. Slots ocupados sempre pedem confirmação antes de substituir.'}
+            </p>
+          </div>
+          <button id="btn-slots-back" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-head-back-btn" type="button">
+            <span>◀ Menu<br/>Principal</span>
+          </button>
+        </header>
+
+        <div class="bolt-slots-grid-3">${cards}</div>
+      </section>
+
+      <div class="bolt-chrome-bottom" aria-hidden="true">
+        <span class="bolt-chrome-wing">EXPLORAR · LUTAR · EVOLUIR · SEMPRE</span>
+        <span class="bolt-chrome-center">— A AVENTURA CONTINUA —</span>
+        <span class="bolt-chrome-wing">PEQUENOS PASSOS · GRANDES HORIZONTES</span>
+      </div>
     </div>
   `;
 }
@@ -140,61 +173,74 @@ export function buildWeaponShopHtml(progress) {
     const nextTierName = !maxed && u.tierNames ? u.tierNames[lvl + 1] : 'Nível Máximo';
 
     const levelPips = Array.from({ length: u.maxLevel }, (_, idx) => (
-      `<span class="shop-pip ${idx < lvl ? 'filled' : ''}" style="--pip-col:${weaponDef.color}"></span>`
+      `<span class="bolt-shop-pip ${idx < lvl ? 'filled' : ''}" style="--pip-col:${weaponDef.color}"></span>`
     )).join('');
 
     return `
-      <div class="shop-weapon-card" style="border-color:${weaponDef.color}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
-          <span class="hud-mono" style="color:${weaponDef.color};font-weight:800;font-size:0.74rem">${weaponDef.shortName}</span>
-          <span class="stage-state-pill ${maxed ? 'completed' : 'unlocked'}">NV ${lvl}/${u.maxLevel}</span>
+      <article class="bolt-shop-card ${maxed ? 'is-maxed' : ''}" style="--w-col:${weaponDef.color}">
+        <div class="bolt-shop-card-head">
+          <span class="hud-mono bolt-shop-short" style="color:${weaponDef.color}">${weaponDef.shortName}</span>
+          <span class="bolt-slot-pill ${maxed ? 'is-done' : 'is-progress'}">NV ${lvl}/${u.maxLevel}</span>
         </div>
-        <h3 style="margin:2px 0 4px;font-size:1.05rem">${weaponDef.name}</h3>
-        <div class="shop-pips-row" aria-label="Progresso de melhoria">${levelPips}</div>
-        <p style="margin:6px 0;font-size:0.76rem;color:#cbd5e1;line-height:1.38">${weaponDef.description}</p>
-        <div class="setting-item" style="margin-bottom:8px;padding:8px 10px">
-          <div style="font-size:0.74rem;color:#e2e8f0"><strong>Atual:</strong> ${u.levelDescriptions[lvl]}</div>
+        <h3 class="bolt-shop-weapon-name">${weaponDef.name}</h3>
+        <div class="bolt-shop-pips-row" aria-label="Progresso de melhoria">${levelPips}</div>
+        <p class="bolt-shop-desc">${weaponDef.description}</p>
+        <div class="bolt-shop-tier-box">
+          <div class="bolt-shop-tier-cur"><strong>Atual:</strong> ${u.levelDescriptions[lvl]}</div>
           ${!maxed
-            ? `<div style="font-size:0.74rem;color:#fde68a"><strong>Próxima (${nextTierName}):</strong> ${u.levelDescriptions[lvl + 1]}</div>`
-            : '<div style="font-size:0.74rem;color:#6ee7b7">Todas as melhorias desta arma estão instaladas!</div>'}
+            ? `<div class="bolt-shop-tier-next"><strong>Próxima (${nextTierName}):</strong> ${u.levelDescriptions[lvl + 1]}</div>`
+            : '<div class="bolt-shop-tier-max">✓ Todas as melhorias desta arma estão instaladas!</div>'}
         </div>
         <button
-          class="btn ${affordable ? 'btn-primary' : ''}"
+          class="bolt-chamfer-btn ${maxed ? 'bolt-chamfer-emerald' : (affordable ? 'bolt-chamfer-gold' : 'bolt-chamfer-muted')} bolt-shop-buy-btn"
           data-shop-buy="${u.id}"
           type="button"
-          style="width:100%"
           ${affordable ? '' : 'disabled'}
         >
           ${maxed
             ? '✓ Arma no Nível Máximo'
             : (affordable
                 ? `◈ Comprar Melhoria (${cost.crystals} Cristais)`
-                : `◈ Cristais Insuficientes (${cost.crystals} necessários)`)}
+                : `◈ Cristais Insuficientes (${cost.crystals})`)}
         </button>
-      </div>
+      </article>
     `;
   }).join('');
 
   return `
-    <div class="screen-card wide-panel holo-frame" style="border-color:#ffca28">
-      <div class="brand-hero">
-        <div>
-          <div class="hud-mono" style="color:#ffca28;font-size:0.74rem;font-weight:800;letter-spacing:0.12em">
-            LOJA PERMANENTE DE MELHORIAS · SLOT 0${slotId}
-          </div>
-          <h2 style="margin:2px 0 2px">Arsenal de BOLT — Oficina de Cristais</h2>
-          <p class="brand-subtitle">Cristais são moeda econômica obtida jogando (independente dos 7 Fragmentos de Coerência e isolada por slot).</p>
+    <div class="bolt-holo-screen-backdrop">
+      <div class="bolt-chrome-top" aria-hidden="true">
+        <div class="bolt-chrome-brand">
+          <img src="./assets/ui/menu/menu_logo.png" alt="" class="bolt-chrome-mini-logo" draggable="false" />
+          <div class="bolt-chrome-motto-pill">SETE UNIVERSOS. SETE FRAGMENTOS. UMA ÚLTIMA ESPERANÇA.</div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <div class="hud-pill" style="border-color:#00e5ff;padding:6px 12px;font-size:0.86rem">
-            ${renderCrystalSvg('#00e5ff', 18)}
-            <strong style="color:#00e5ff">${crystals} Cristais</strong>
-          </div>
-          <button id="btn-shop-back" class="btn btn-ghost btn-sm" type="button">◀ Menu Principal</button>
-        </div>
+        <div class="bolt-chrome-right-tag">OFICINA DE<br/>CRISTAIS</div>
       </div>
 
-      <div class="shop-weapons-grid">${cards}</div>
+      <section class="bolt-menu-frame bolt-shop-frame" role="region" aria-label="Loja Permanente de Melhorias">
+        <header class="bolt-menu-frame-header">
+          <div class="bolt-menu-head-text">
+            <div class="bolt-skins-eyebrow hud-mono">LOJA PERMANENTE DE MELHORIAS · SLOT 0${slotId}</div>
+            <h2 class="bolt-menu-head-title">ARSENAL DE BOLT — OFICINA DE CRISTAIS</h2>
+            <p class="bolt-menu-head-sub">Cristais são obtidos explorando e lutando (isolados por slot de campanha).</p>
+          </div>
+          <div class="bolt-shop-header-right">
+            <div class="bolt-crystal-counter hud-mono">
+              ${renderCrystalSvg('#00e5ff', 18)}
+              <strong>${crystals} CRISTAIS</strong>
+            </div>
+            <button id="btn-shop-back" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-head-back-btn" type="button">◀ Menu</button>
+          </div>
+        </header>
+
+        <div class="bolt-shop-grid-3">${cards}</div>
+      </section>
+
+      <div class="bolt-chrome-bottom" aria-hidden="true">
+        <span class="bolt-chrome-wing">EXPLORAR · LUTAR · EVOLUIR · SEMPRE</span>
+        <span class="bolt-chrome-center">— A AVENTURA CONTINUA —</span>
+        <span class="bolt-chrome-wing">PEQUENOS PASSOS · GRANDES HORIZONTES</span>
+      </div>
     </div>
   `;
 }

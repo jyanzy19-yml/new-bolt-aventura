@@ -41,6 +41,9 @@ export class AudioManager {
     this._musicBuffers = new Map();
     this._buffersLoading = false;
     this._lastSfxTime = new Map();
+    this._activeSfxVoices = 0;
+    this._maxConcurrentSfx = 10;
+    this._dialogueDucking = false;
     this.adaptive = new AdaptiveMusicEngine();
     this.soundscape = new SoundscapeEngine();
     this.voices = new BoltVoiceEngine();
@@ -110,7 +113,13 @@ export class AudioManager {
   }
 
   setDialogueVoiceMute(muted) {
+    this._dialogueDucking = Boolean(muted);
     this.voices.setDialogueMuted(muted);
+    if (this.ctx && this.musicGain && !this.settings.muted) {
+      const now = this.ctx.currentTime;
+      const factor = this._dialogueDucking ? 0.22 : 0.45;
+      this.musicGain.gain.setTargetAtTime(this.settings.musicVolume * factor, now, 0.08);
+    }
   }
 
   playEnvironmentalCue(cueType, opts = {}) {
@@ -281,18 +290,30 @@ export class AudioManager {
 
   _playLoopingBuffer(buffer) {
     if (!this.ctx || !this.musicGain) return;
+    // Trilhas musicais completas (>= 20s, como music_w4.mp3 de 65s) tocam limpas em loop sem camada procedural competindo
+    // e com ganho normalizado (0.62 vs 0.85 dos loops WAV) para equilibrar com SFX e vozes de BOLT.
+    const isLongCustomTrack = Boolean(buffer && typeof buffer.duration === 'number' && buffer.duration >= 20);
+    if (isLongCustomTrack) {
+      this.adaptive?.stop?.();
+    }
+    const targetTrackGain = isLongCustomTrack ? 0.62 : 0.85;
     const now = this.ctx.currentTime;
     const src = this.ctx.createBufferSource();
     const fadeGain = this.ctx.createGain();
     src.buffer = buffer;
     src.loop = true;
+    src.loopStart = 0;
+    if (typeof buffer?.duration === 'number' && buffer.duration > 0) {
+      src.loopEnd = buffer.duration;
+    }
     fadeGain.gain.setValueAtTime(0.001, now);
-    fadeGain.gain.linearRampToValueAtTime(0.85, now + 0.25);
+    fadeGain.gain.linearRampToValueAtTime(targetTrackGain, now + 0.35);
     src.connect(fadeGain);
     fadeGain.connect(this.musicGain);
     src.start(now);
     this._musicSource = src;
     this._musicTrackGain = fadeGain;
+    this._currentTrackTargetGain = targetTrackGain;
   }
 
   _clearProceduralTimer() {
@@ -315,8 +336,8 @@ export class AudioManager {
           const now = this.ctx.currentTime;
           gain.gain.cancelScheduledValues(now);
           gain.gain.setValueAtTime(Math.max(0.001, gain.gain.value), now);
-          gain.gain.linearRampToValueAtTime(0.0001, now + 0.12);
-          src.stop(now + 0.14);
+          gain.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+          src.stop(now + 0.37);
         } else {
           src.stop();
         }
@@ -374,6 +395,10 @@ export class AudioManager {
     const scale = Math.max(0.1, Math.min(1.0, Number(volumeScale) || 1.0));
 
     const mappedKey = kind === 'unlock' ? 'key' : kind;
+    if (this._activeSfxVoices >= this._maxConcurrentSfx && kind !== 'victory' && kind !== 'hurt') {
+      return;
+    }
+
     const buf = this._sfxBuffers.get(mappedKey);
     if (buf) {
       const src = this.ctx.createBufferSource();
@@ -385,6 +410,8 @@ export class AudioManager {
       gain.gain.value = (kind === 'ui' ? 0.55 : 0.88) * scale;
       src.connect(gain);
       gain.connect(this.sfxGain);
+      this._activeSfxVoices += 1;
+      src.onended = () => { this._activeSfxVoices = Math.max(0, this._activeSfxVoices - 1); };
       src.start(now);
       return;
     }

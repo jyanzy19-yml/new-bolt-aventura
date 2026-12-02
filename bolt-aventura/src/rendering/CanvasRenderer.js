@@ -1,14 +1,16 @@
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT, DEFAULT_MAX_DPR } from '../core/constants.js';
 import { drawBoltCharacter, drawEnemyCharacter, drawBossCharacter, drawNexoCompanion } from './CharacterArt.js';
 import { traceRoundedRect } from './CanvasPrimitives.js';
-import { drawWorldParallaxAndAtmosphere, drawTexturedSolid, drawSpecialPlatform, drawLockedDoor, drawForegroundVignette, drawForegroundDepthLayer } from './WorldArt.js';
+import { drawWorldParallaxAndAtmosphere, drawTexturedSolid, drawSpecialPlatform, drawLockedDoor, drawForegroundVignette } from './WorldArt.js';
 import { drawSheetFrame, drawTiledPlatformClip } from './SpriteSheetRegistry.js';
+import { drawDarkFantasyPlayableStructure } from './DarkFantasyParallax.js';
 
 export class CanvasRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.maxDpr = DEFAULT_MAX_DPR;
+    this.renderScale = 1.0;
     this.drawCalls = 0;
     this.viewportAspect = LOGICAL_WIDTH / LOGICAL_HEIGHT;
     this._viewTransform = null;
@@ -22,6 +24,13 @@ export class CanvasRenderer {
     this.resize();
   }
 
+  setRenderScale(scale) {
+    const next = Math.max(0.75, Math.min(1.0, Number(scale) || 1.0));
+    if (Math.abs(next - this.renderScale) < 0.01) return;
+    this.renderScale = next;
+    this.resize();
+  }
+
   resize() {
     if (!this.canvas || typeof window === 'undefined') return;
     const parent = this.canvas.parentElement;
@@ -29,7 +38,7 @@ export class CanvasRenderer {
     const availH = Math.max(1, (parent && parent.clientHeight) || window.innerHeight || LOGICAL_HEIGHT);
 
     // Preenchimento 100% da tela sem bordas pretas (cover proporcional preservando pixel art nítida)
-    const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr) * (this.renderScale || 1.0);
     const backingW = Math.max(1, Math.round(availW * dpr));
     const backingH = Math.max(1, Math.round(availH * dpr));
     const coverScale = Math.max(availW / LOGICAL_WIDTH, availH / LOGICAL_HEIGHT);
@@ -66,16 +75,16 @@ export class CanvasRenderer {
       );
     }
     this.drawCalls = 0;
-    this._nexoBubbleCache = { key: '', lines: [], bw: 0, bh: 0, headerH: 0 };
     ctx.imageSmoothingEnabled = false;
     const {
       theme, camera, physics, hazards, checkpoints, collectibles,
       interactions, props = [], ecosystem = null, destructibles = null, worldMoments = null, synergy = null, cinematic = null, player, nexo = null, enemies, boss, combat, particles,
-      cosmeticId, time, alpha = 1, fadeAlpha = 0, assets = null, lowParticleMode = false
+      cosmeticId, time, alpha = 1, fadeAlpha = 0, assets = null, lowParticleMode = false,
+      reduceEffects = false, highContrastTelegraphs = false, levelId = null
     } = scene;
 
     // 1. Multi-layer Parallax, World Weather & Spontaneous Phenomena
-    drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets, lowParticleMode);
+    drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets, lowParticleMode, levelId);
     if (worldMoments) {
       worldMoments.renderBackgroundPhenomena(ctx, theme, time, lowParticleMode);
       this.drawCalls += 2;
@@ -91,7 +100,9 @@ export class CanvasRenderer {
       ctx.scale(camera.zoom, camera.zoom);
       ctx.translate(-LOGICAL_WIDTH * 0.5, -LOGICAL_HEIGHT * 0.5);
     }
-    ctx.translate(-Math.round(camera.x + camera.shakeOffsetX), -Math.round(camera.y + camera.shakeOffsetY));
+    const sxOff = reduceEffects ? 0 : camera.shakeOffsetX;
+    const syOff = reduceEffects ? 0 : camera.shakeOffsetY;
+    ctx.translate(-Math.round(camera.x + sxOff), -Math.round(camera.y + syOff));
 
     // 2. Grounded Environmental Props (4-frame animated PNG sheet with static fallback)
     const propAnim = assets?.get?.('world_props_anim');
@@ -139,6 +150,10 @@ export class CanvasRenderer {
     const owCol = Math.floor((time || 0) * 8) % 8;
     for (const p of physics.oneWayPlatforms) {
       if (!camera.isVisible(p.x, p.y, p.w, p.h)) continue;
+      if (theme?.id === 'W4' && drawDarkFantasyPlayableStructure(ctx, p, assets, levelId || 'W4-L1')) {
+        this.drawCalls += 2;
+        continue;
+      }
       if (!drawTiledPlatformClip(ctx, assets, 0, owCol, p.x, p.y, p.w, p.h)) {
         ctx.fillStyle = theme.accent;
         ctx.fillRect(p.x, p.y, p.w, 6);
@@ -151,7 +166,7 @@ export class CanvasRenderer {
     // 5. Special world platforms (PNG multi-frame sprites)
     for (const sp of physics.specialPlatforms) {
       if (!camera.isVisible(sp.x, sp.y, sp.w, sp.h)) continue;
-      drawSpecialPlatform(ctx, sp, time, assets);
+      drawSpecialPlatform(ctx, sp, time, assets, { reduceEffects });
       this.drawCalls += 3;
     }
 
@@ -425,20 +440,20 @@ export class CanvasRenderer {
     // 12. Collectibles (raster sprites with bobbing motion)
     for (const item of collectibles.items) {
       if (item.collected || !camera.isVisible(item.x, item.y, item.w, item.h)) continue;
-      this._drawCollectible(ctx, item, time, entSheet, entAtlas, entRow, entFH);
+      this._drawCollectible(ctx, item, time, entSheet, entAtlas, entRow, entFH, reduceEffects);
       this.drawCalls += 1;
     }
 
     // 13. Enemies
     for (const enemy of enemies) {
       if (enemy.dead || !camera.isVisible(enemy.x, enemy.y, enemy.w, enemy.h)) continue;
-      drawEnemyCharacter(ctx, enemy, assets);
+      drawEnemyCharacter(ctx, enemy, assets, { highContrastTelegraphs });
       this.drawCalls += 4;
     }
 
     // 14. Boss
     if (boss && !boss.dead) {
-      drawBossCharacter(ctx, boss, assets);
+      drawBossCharacter(ctx, boss, assets, { highContrastTelegraphs, reduceEffects });
       this.drawCalls += 6;
     }
 
@@ -599,14 +614,9 @@ export class CanvasRenderer {
 
     ctx.restore();
 
-    // 17b. Subtle Foreground Parallax Framing
-    drawForegroundDepthLayer(ctx, theme, camera, lowParticleMode);
-
-    // 18. Subtle Atmospheric Vignette (never obscures center gameplay)
-    if (!lowParticleMode) {
-      drawForegroundVignette(ctx);
-      this.drawCalls++;
-    }
+    // 18. Soft Multi-Edge Dark Gradient Vignette (Camada 7 removida para leitura limpa estilo Apple Knight 2)
+    drawForegroundVignette(ctx, { reduceEffects });
+    this.drawCalls++;
 
     // 18b. World Set-Piece Lighting Overlay & Cinematic Direction (Letterbox / Title Cards / Flourish)
     if (worldMoments) {
@@ -665,10 +675,27 @@ export class CanvasRenderer {
     return this._nexoBubbleCache;
   }
 
-  _drawCollectible(ctx, item, time, entSheet, entAtlas, entRow = 0, forcedEntFH = null) {
+  _drawCollectible(ctx, item, time, entSheet, entAtlas, entRow = 0, forcedEntFH = null, reduceEffects = false) {
     const bob = Math.sin(time * 4.5 + item.x * 0.03) * 3.5;
     const cx = item.x + item.w * 0.5;
     const cy = item.y + item.h * 0.5 + bob;
+
+    if (!reduceEffects) {
+      const glowCol =
+        item.kind === 'crystal' ? '#00e5ff' :
+        item.kind === 'shield' ? '#38bdf8' :
+        item.kind === 'key' ? '#fbbf24' :
+        item.kind === 'secret' ? '#ffd700' : '#2ee59d';
+      const pulse = 0.14 + 0.10 * Math.sin(time * 5.2 + item.x * 0.04);
+      const rad = item.kind === 'secret' || item.kind === 'key' ? 18 : 14;
+      ctx.save();
+      ctx.globalAlpha = pulse;
+      ctx.fillStyle = glowCol;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
 
     if (entSheet && entAtlas) {
       const spriteName =

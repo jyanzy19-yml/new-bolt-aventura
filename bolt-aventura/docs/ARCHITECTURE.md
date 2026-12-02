@@ -32,3 +32,7 @@
 1. Mapear dependentes via `scripts/audit_architecture.py` antes de mover ou extrair qualquer módulo.
 2. Preservar fachadas públicas (ex.: `UIManager` delegando para `HudController`, `Game` delegando para `GameplayEventBridge`).
 3. Executar em sequência: `python3 scripts/validate_project.py`, `python3 scripts/audit_assets.py`, `python3 scripts/audit_architecture.py` e, em ambiente com Node 18+, `npm test`, `npm run build` e `npm run smoke`.
+
+## Evolução Modular (`1.0.0-rc64`)
+- `src/core/GameStateMachine.js`: máquina de estados macro explícita com validação e reconciliação anti-travamento.
+- `src/app/PauseController.js`, `src/app/RunState.js`, `src/app/LevelFlow.js`: decomposição de `Game.js` preservando o DAG estrito validado por `scripts/audit_architecture.py`.

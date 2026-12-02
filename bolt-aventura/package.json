@@ -1,7 +1,7 @@
 {
   "name": "bolt-aventura",
-  "version": "1.0.0-rc63",
-  "description": "BOLT · AVENTURA — Release 1.0 RC63: 7 Spritesheets Elementares 100% Originais em Estilo Cyber-Arcane Chrono 32-bit Integradas (Itens, Portais, Baús, Plataformas, Armadilhas, Armas, NPCs/Fauna e VFX Pixel Art) com Alinhamento Zero-Bug.",
+  "version": "1.0.0-rc73",
+  "description": "BOLT · AVENTURA — Release 1.0 RC73 (Polimento Final): Unificação Holográfica das 10 Telas Restantes, Áudio Normalizado + Crossfade 0.35s, Correção de Alinhamento da Barra de HP de Inimigos, Feedback de Coleta/Bounce, Vinheta Refinada, Otimização de Peso (<25 MB) e Documentação 100% Sincronizada.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
@@ -23,11 +23,14 @@
     "verify": "npm test && python3 scripts/validate_project.py && python3 scripts/audit_assets.py && python3 scripts/audit_architecture.py && node scripts/gen_inventory.mjs --check && node scripts/smoke.mjs --quick",
     "playbot": "node scripts/playbot.mjs",
     "playbot:report": "node scripts/playbot.mjs --md=docs/BALANCE_REPORT.md --json=playbot-out/report.json",
-    "audit:arch": "python3 scripts/audit_architecture.py"
+    "audit:arch": "python3 scripts/audit_architecture.py",
+    "check:ids": "node scripts/check_identifiers.mjs",
+    "soak": "node scripts/soak.mjs --levels=W1-L1,W1-L2,W3-L3,W4-L2,W5-L4,W6-L3 --seconds=60",
+    "lint": "npx eslint -c eslint.config.mjs src scripts tests"
   },
   "devDependencies": {
-    "vite": "^6.0.0",
-    "playwright": "^1.49.0"
+    "vite": "6.0.0",
+    "playwright": "1.49.0"
   },
   "optionalDependencies": {
     "@capacitor/core": "^6.0.0",

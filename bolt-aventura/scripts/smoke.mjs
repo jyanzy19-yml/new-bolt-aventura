@@ -116,6 +116,8 @@ async function playLevel(page, id, tap, shotPath) {
     const g = window.__BOLT_GAME__; const p = g.player;
     return {
       state: g.state,
+      frameErrors: g.loop?.frameErrorCount || 0,
+      lastFrameError: g.loop?.frameErrors?.at?.(-1)?.message || '',
       x: p.x,
       y: p.y,
       finite: Number.isFinite(p.x) && Number.isFinite(p.y),
@@ -123,6 +125,7 @@ async function playLevel(page, id, tap, shotPath) {
       autoFire: g.combat?.autoFireEnabled ?? false
     };
   });
+  if (st.frameErrors > 0) fail(id, `GameLoop registrou ${st.frameErrors} erro(s) de frame: ${st.lastFrameError}`);
   if (!st.finite) fail(id, `posição do jogador inválida: ${JSON.stringify(st)}`);
   if (st.y > 2000 || st.y < -500) fail(id, `jogador fora do mundo: y=${Math.round(st.y)}`);
   if (id !== 'TUTORIAL' && Math.abs(st.x - startX) < 1) fail(id, `jogador não se moveu via controles touch (x=${Math.round(st.x)})`);

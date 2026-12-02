@@ -35,7 +35,7 @@ Estados oficiais: `IDEA`, `PLANNED`, `IN_PROGRESS`, `IMPLEMENTED`, `TESTED`, `VE
 | `amb_w3` | World Bundle `W3` | audio | `./assets/audio/amb_w3.wav` | AUDIO | 100.0 | `TESTED` / `PROVISIONAL` |
 | `bg_w4` | World Bundle `W4` | image | `./assets/backgrounds/bg_w4.png` | 960×360 | 34.5 | `TESTED` / `PROVISIONAL` |
 | `boss_w4` | World Bundle `W4` | image | `./assets/sprites/boss_w4.png` | 288×96 | 16.0 | `TESTED` / `PROVISIONAL` |
-| `music_w4` | World Bundle `W4` | audio | `./assets/audio/music_w4.wav` | AUDIO | 267.9 | `TESTED` / `PROVISIONAL` |
+| `music_w4` | World Bundle `W4` | audio | `./assets/audio/music_w4.mp3` | AUDIO | 267.9 | `TESTED` / `PROVISIONAL` |
 | `enemies_w4` | World Bundle `W4` | image | `./assets/sprites/enemies_w4.png` | 144×240 | 27.9 | `TESTED` / `PROVISIONAL` |
 | `mid_w4` | World Bundle `W4` | image | `./assets/backgrounds/mid_w4.png` | 960×240 | 11.9 | `TESTED` / `PROVISIONAL` |
 | `amb_w4` | World Bundle `W4` | audio | `./assets/audio/amb_w4.wav` | AUDIO | 100.0 | `TESTED` / `PROVISIONAL` |

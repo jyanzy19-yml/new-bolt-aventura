@@ -15,7 +15,7 @@ const rows = ALL_LEVELS.map((l) => {
   const keys = (l.items || []).filter((i) => i.kind === 'key').length;
   const reach = checkLevelReachability(l);
   const special = (l.specialPlatforms || []).length;
-  return `| \`${l.level_id}\` | ${l.world_id} | ${l.title} | ${l.par_time_sec} | ${l.bounds.width} | ${(l.enemies || []).length} | ${(l.moving || []).length} | ${special} | ${(l.checkpoints || []).length} | ${keys}/${(l.lockedDoors || []).length} | ${l.boss ? `\`${l.boss.id}\`` : '—'} | ${reach.ok ? 'sim' : 'NÃO'} |`;
+  return `| \`${l.level_id}\` | ${l.world_id} | ${l.title} | ${l.par_time_sec} | ${l.bounds.width} | ${l.bounds.height} | ${(l.enemies || []).length} | ${(l.moving || []).length} | ${special} | ${(l.checkpoints || []).length} | ${keys}/${(l.lockedDoors || []).length} | ${l.boss ? `\`${l.boss.id}\`` : '—'} | ${reach.ok ? 'sim' : 'NÃO'} |`;
 });
 const total = ALL_LEVELS.length;
 const text = `# Inventário de Fases — BOLT · AVENTURA (\`${pkg.version}\`)
@@ -25,8 +25,8 @@ const text = `# Inventário de Fases — BOLT · AVENTURA (\`${pkg.version}\`)
 > Status de evidência: alcançabilidade = **VALIDADO** (\`npm test\`); fluxo completo jogável por humano = **PENDENTE**.
 > \`Meta (s)\` é um tempo-par **PROVISIONAL** (ainda não calibrado por playbot/humano).
 
-| ID | Mundo | Título | Meta (s) | Largura (px) | Inimigos | Móveis | Plat. especiais | Checkpoints | Chaves/Portas | Chefe | Alcançável |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| ID | Mundo | Título | Meta (s) | Largura (px) | Altura (px) | Inimigos | Móveis | Plat. especiais | Checkpoints | Chaves/Portas | Chefe | Alcançável |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
 ${rows.join('\n')}
 `;
 if (process.argv.includes('--check')) {

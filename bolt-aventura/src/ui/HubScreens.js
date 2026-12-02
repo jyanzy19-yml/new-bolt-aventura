@@ -12,6 +12,26 @@ import { COLLECTION_CATALOG, NARRATIVE_CHRONICLES } from '../systems/Encyclopedi
 import { HIDDEN_STORIES } from '../systems/HiddenStoriesCatalog.js';
 import { getWorldUiProfile, renderWorldLandmarkSvg, renderCrystalSvg } from './MenuVisuals.js';
 
+function wrapHoloBackdrop(tagRight, innerHtml) {
+  return `
+    <div class="bolt-holo-screen-backdrop">
+      <div class="bolt-chrome-top" aria-hidden="true">
+        <div class="bolt-chrome-brand">
+          <img src="./assets/ui/menu/menu_logo.png" alt="" class="bolt-chrome-mini-logo" draggable="false" />
+          <div class="bolt-chrome-motto-pill">SETE UNIVERSOS. SETE FRAGMENTOS. UMA ÚLTIMA ESPERANÇA.</div>
+        </div>
+        <div class="bolt-chrome-right-tag">${tagRight}</div>
+      </div>
+      ${innerHtml}
+      <div class="bolt-chrome-bottom" aria-hidden="true">
+        <span class="bolt-chrome-wing">EXPLORAR · LUTAR · EVOLUIR · SEMPRE</span>
+        <span class="bolt-chrome-center">— A AVENTURA CONTINUA —</span>
+        <span class="bolt-chrome-wing">PEQUENOS PASSOS · GRANDES HORIZONTES</span>
+      </div>
+    </div>
+  `;
+}
+
 export function buildCentralHubHtml(progress, settings) {
   const qaAll = Boolean(settings.qaUnlockAllLevels);
   const finalUnlocked = progress.isLevelUnlocked(FINAL_BOSS_LEVEL_ID, qaAll);
@@ -26,27 +46,27 @@ export function buildCentralHubHtml(progress, settings) {
     const envStatus = computeWorldEnvironmentalStatus(w.id, progress.state);
     const puzSolved = (progress.state.solved_puzzles || []).includes(`PUZ_${w.id}`);
     const statusBadge = worldCompleted
-      ? '<span class="stage-state-pill completed">CONCLUÍDO</span>'
+      ? '<span class="bolt-slot-pill is-done">CONCLUÍDO</span>'
       : (unlocked
-          ? '<span class="stage-state-pill unlocked">DISPONÍVEL</span>'
-          : '<span class="stage-state-pill locked">BLOQUEADO</span>');
+          ? '<span class="bolt-slot-pill is-progress">DISPONÍVEL</span>'
+          : '<span class="bolt-slot-pill is-empty">BLOQUEADO</span>');
 
     return `
       <button
-        class="world-hub-card ${unlocked ? 'is-unlocked' : 'is-locked'} ${worldCompleted ? 'is-completed' : ''}"
+        class="world-hub-card bolt-hub-world-card ${unlocked ? 'is-unlocked' : 'is-locked'} ${worldCompleted ? 'is-completed' : ''}"
         data-open-world="${w.id}"
         type="button"
         style="--w-primary:${prof.primary};--w-glow:${prof.glow};--w-grad:${prof.gradient}"
         ${unlocked ? '' : 'disabled'}
       >
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-          <span class="hud-mono" style="font-weight:800;color:${prof.primary};font-size:0.7rem">MUNDO ${prof.number} · ${prof.themeWord.toUpperCase()}</span>
+          <span class="hud-mono" style="font-weight:800;color:${prof.primary};font-size:0.68rem">MUNDO ${prof.number} · ${prof.themeWord.toUpperCase()}</span>
           ${statusBadge}
         </div>
         <div class="world-hub-preview">${renderWorldLandmarkSvg(w.id)}</div>
-        <div style="font-weight:800;font-size:0.94rem">${idx + 1}. ${w.name}</div>
-        <div class="hud-mono" style="font-size:0.68rem;color:#93c5fd">Estado: ${envStatus.label} ${puzSolved ? '· ✓ Puzzle' : ''}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:0.72rem" class="hud-mono">
+        <div style="font-weight:800;font-size:0.88rem">${idx + 1}. ${w.name}</div>
+        <div class="hud-mono" style="font-size:0.66rem;color:#93c5fd">Estado: ${envStatus.label} ${puzSolved ? '· ✓ Puzzle' : ''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:0.7rem" class="hud-mono">
           <span>Fases: <strong>${doneCount}/6</strong></span>
           <span style="color:${hasFrag ? '#ffca28' : '#94a3b8'}">${hasFrag ? '◆ Fragmento' : '◇ Fragmento'}</span>
         </div>
@@ -54,69 +74,65 @@ export function buildCentralHubHtml(progress, settings) {
     `;
   }).join('');
 
-  return `
-    <div class="screen-card wide-panel holo-frame" style="border-color:${hub.accent}">
-      <div class="brand-hero">
-        <div>
-          <div class="hud-mono" style="color:${hub.accent};font-size:0.72rem;font-weight:800;letter-spacing:0.12em">
+  const bk = progress.computeCompletionBreakdown?.();
+  return wrapHoloBackdrop('HUB CENTRAL<br/>EVOLUTIVO', `
+    <section class="bolt-menu-frame bolt-hub-frame" style="border-color:${hub.accent}" role="region" aria-label="Hub Central Evolutivo">
+      <header class="bolt-menu-frame-header">
+        <div class="bolt-menu-head-text">
+          <div class="bolt-stages-eyebrow hud-mono" style="color:${hub.accent}">
             HUB CENTRAL EVOLUTIVO · ESTÁGIO ${hub.level + 1}/5 (${hub.code}) · RESTAURAÇÃO ${hub.restorationPct}%
           </div>
-          <h2 style="margin:2px 0 2px">${hub.title}</h2>
-          <p class="brand-subtitle">${hub.subtitle}</p>
+          <h2 class="bolt-menu-head-title">${hub.title}</h2>
+          <p class="bolt-menu-head-sub">${hub.subtitle}</p>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-          <button class="btn btn-primary btn-sm" data-level-id="${FINAL_BOSS_LEVEL_ID}" type="button" ${finalUnlocked ? '' : 'disabled'}>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+          <button class="bolt-chamfer-btn ${finalUnlocked ? 'bolt-chamfer-gold' : 'bolt-chamfer-muted'}" data-level-id="${FINAL_BOSS_LEVEL_ID}" type="button" ${finalUnlocked ? '' : 'disabled'}>
             ⚡ Arquiteto Temporal ${finalUnlocked ? '' : `(${progress.state.fragments.length}/7 ◆)`}
           </button>
-          <button id="btn-back-menu" class="btn btn-ghost btn-sm" type="button">◀ Menu</button>
+          <button id="btn-back-menu" class="bolt-chamfer-btn bolt-chamfer-cyan" type="button">◀ Menu</button>
         </div>
-      </div>
+      </header>
 
-      <div class="hub-evolution-banner" style="background:${hub.lighting};border-color:${hub.accent}">
+      <div class="hub-evolution-banner bolt-holo-banner" style="background:${hub.lighting};border-color:${hub.accent}">
         <div style="flex:1;min-width:210px">
-          <div style="font-size:0.8rem;color:#e0f2fe;line-height:1.4;margin-bottom:6px">
+          <div style="font-size:0.78rem;color:#e0f2fe;line-height:1.38;margin-bottom:6px">
             <strong style="color:#00e5ff">NEXO:</strong> “${hub.nexoComment}”
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.7rem" class="hud-mono">
-            <span class="hud-pill" style="border-color:#00e5ff">◈ ${progress.state.chrono_crystals || 0} Cristais</span>
-            <span class="hud-pill" style="border-color:#ffca28">⚙ ${progress.state.upgrade_components || 0} Componentes</span>
-            <span class="hud-pill" style="border-color:#2ee59d">✓ ${hub.missionsDone}/14 Expedições</span>
-            <span class="hud-pill" style="border-color:#c084fc">❖ ${hub.puzzlesDone}/7 Puzzles</span>
-            <span class="hud-pill" style="border-color:#fbbf24">📖 ${(progress.state.discovered_stories || []).length}/${HIDDEN_STORIES.length} Histórias</span>
-            <span class="hud-pill" style="border-color:#38bdf8">◎ ${(progress.state.mastery_trials_completed || []).length} Anéis Crono</span>
+          <div class="bolt-overlay-stats-strip hud-mono" style="justify-content:flex-start">
+            <span class="bolt-stat-chip is-cyan">◈ ${progress.state.chrono_crystals || 0} Cristais</span>
+            <span class="bolt-stat-chip is-gold">⚙ ${progress.state.upgrade_components || 0} Comp.</span>
+            <span class="bolt-stat-chip is-emerald">✓ ${hub.missionsDone}/14 Exped.</span>
+            <span class="bolt-stat-chip">❖ ${hub.puzzlesDone}/7 Puzzles</span>
+            <span class="bolt-stat-chip">📖 ${(progress.state.discovered_stories || []).length}/${HIDDEN_STORIES.length} Hist.</span>
           </div>
         </div>
-        <div style="width:260px;max-width:42vw;flex-shrink:0">
+        <div style="width:230px;max-width:38vw;flex-shrink:0">
           ${renderHubEvolutionSvg(hub, progress.state.fragments || [])}
         </div>
       </div>
 
-      ${(() => {
-        const bk = progress.computeCompletionBreakdown?.();
-        if (!bk) return '';
-        return `
-          <div class="hub-completion-strip hud-mono" aria-label="Progresso 100% do Slot">
-            <span><strong>SLOT 0${progress.activeSlotId || 1} · ${bk.overallPct}%</strong></span>
-            <span>Fases ${bk.mainLevelsCleared}/42</span>
-            <span>Ranks S: ${bk.sRanks}</span>
-            <span>Baús ${bk.chests}/${bk.totalChests}</span>
-            <span>Bestiário ${bk.bestiary}/${bk.totalBestiary}</span>
-            <span style="color:${bk.eternitySkinUnlocked ? '#ffd700' : '#94a3b8'}">${bk.eternitySkinUnlocked ? '★ Unidade Infinita Desbloqueada' : '☆ 9ª Skin: Derrote o Arquiteto'}</span>
-          </div>
-        `;
-      })()}
+      ${bk ? `
+        <div class="bolt-completion-bar hud-mono" aria-label="Progresso 100% do Slot">
+          <span><strong>SLOT 0${progress.activeSlotId || 1} · ${bk.overallPct}%</strong></span>
+          <span>Fases ${bk.mainLevelsCleared}/42</span>
+          <span>Ranks S: ${bk.sRanks}</span>
+          <span>Baús ${bk.chests}/${bk.totalChests}</span>
+          <span>Bestiário ${bk.bestiary}/${bk.totalBestiary}</span>
+          <span style="color:${bk.eternitySkinUnlocked ? '#ffd700' : '#94a3b8'}">${bk.eternitySkinUnlocked ? '★ Unidade Infinita Desbloqueada' : '☆ 9ª Skin: Derrote o Arquiteto'}</span>
+        </div>
+      ` : ''}
 
-      <div class="hub-nav-bar" role="navigation" aria-label="Setores do Hub Central">
-        <button id="hub-open-expeditions" class="btn btn-sm" type="button">🧭 Expedições (${hub.missionsDone}/14)</button>
-        <button id="hub-open-equipment" class="btn btn-sm" type="button">⚙ Equipamentos & Melhorias</button>
-        <button id="hub-open-encyclopedia" class="btn btn-sm" type="button">📘 Enciclopédia & Coleções (${(progress.state.unlocked_collections || []).length}/14)</button>
-        <button id="hub-open-skins" class="btn btn-sm" type="button">🛡 Skins (${progress.state.unlocked_cosmetics.length}/9)</button>
-        <button id="hub-talk-nexo" class="btn btn-ghost btn-sm" type="button">💬 Falar com NPCs do Hub</button>
+      <div class="bolt-hub-nav" role="navigation" aria-label="Setores do Hub Central">
+        <button id="hub-open-expeditions" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">🧭 Expedições (${hub.missionsDone}/14)</button>
+        <button id="hub-open-equipment" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">⚙ Equipamentos & NEXO</button>
+        <button id="hub-open-encyclopedia" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">📘 Enciclopédia (${(progress.state.unlocked_collections || []).length}/14)</button>
+        <button id="hub-open-skins" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">🛡 Skins (${progress.state.unlocked_cosmetics.length}/9)</button>
+        <button id="hub-talk-nexo" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">💬 NPCs do Hub</button>
       </div>
 
-      <div class="world-hub-grid">${worldCards}</div>
-    </div>
-  `;
+      <div class="world-hub-grid bolt-hub-scroll-grid">${worldCards}</div>
+    </section>
+  `);
 }
 
 export function buildExpeditionsHtml(progress) {
@@ -126,59 +142,60 @@ export function buildExpeditionsHtml(progress) {
     const prof = getWorldUiProfile(m.worldId);
     const unlocked = progress.isWorldUnlocked(m.worldId);
     return `
-      <div class="bestiary-card" style="border-color:${done ? '#2ee59d' : prof.primary};opacity:${unlocked ? 1 : 0.52}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-          <span class="hud-mono" style="font-size:0.68rem;color:${prof.primary}">${m.worldId} · ${m.category.toUpperCase()}</span>
-          <span class="stage-state-pill ${done ? 'completed' : (unlocked ? 'unlocked' : 'locked')}">${done ? 'CONCLUÍDA' : (unlocked ? 'ATIVA' : 'BLOQUEADA')}</span>
+      <article class="bolt-codex-card ${done ? 'is-done' : ''}" style="--card-col:${done ? '#2ee59d' : prof.primary};opacity:${unlocked ? 1 : 0.54}">
+        <div class="bolt-codex-card-head">
+          <span class="hud-mono" style="font-size:0.66rem;color:${prof.primary};font-weight:800">${m.worldId} · ${m.category.toUpperCase()}</span>
+          <span class="bolt-slot-pill ${done ? 'is-done' : (unlocked ? 'is-progress' : 'is-empty')}">${done ? 'CONCLUÍDA' : (unlocked ? 'ATIVA' : 'BLOQUEADA')}</span>
         </div>
-        <div style="font-weight:800;font-size:0.9rem;margin-bottom:4px">${m.title}</div>
-        <div style="font-size:0.75rem;color:#cbd5e1;margin-bottom:6px">${m.context}</div>
-        <div style="font-size:0.74rem;color:#fef08a;margin-bottom:4px"><strong>Objetivo:</strong> ${m.objective}</div>
-        <div class="hud-mono" style="font-size:0.68rem;color:#94a3b8">Local: ${m.locationHint}</div>
-        <div class="hud-mono" style="font-size:0.7rem;color:#67e8f9;margin-top:4px">
+        <div class="bolt-codex-title">${m.title}</div>
+        <div class="bolt-codex-body">${m.context}</div>
+        <div class="bolt-codex-obj"><strong>Objetivo:</strong> ${m.objective}</div>
+        <div class="hud-mono bolt-codex-meta">Local: ${m.locationHint}</div>
+        <div class="hud-mono bolt-codex-reward">
           Recompensa: ◈ +${m.reward.crystals} · ⚙ +${m.reward.components} · Artefato Colecionável
         </div>
-      </div>
+      </article>
     `;
   }).join('');
 
-  return `
-    <div class="screen-card wide-panel holo-frame">
-      <div class="brand-hero">
-        <div>
-          <h2 style="margin:0">Expedições e Missões Secundárias (${doneSet.size}/${EXPEDITION_MISSIONS.length})</h2>
-          <p class="brand-subtitle">Atividades opcionais nos sete universos que desbloqueiam componentes, artefatos e restauração ambiental.</p>
+  return wrapHoloBackdrop('EXPEDIÇÕES<br/>DOS MUNDOS', `
+    <section class="bolt-menu-frame bolt-hub-frame" role="region" aria-label="Expedições e Missões Secundárias">
+      <header class="bolt-menu-frame-header">
+        <div class="bolt-menu-head-text">
+          <div class="bolt-skins-eyebrow hud-mono">MISSÕES SECUNDÁRIAS · ${doneSet.size}/${EXPEDITION_MISSIONS.length} CONCLUÍDAS</div>
+          <h2 class="bolt-menu-head-title">EXPEDIÇÕES NOS SETE UNIVERSOS</h2>
+          <p class="bolt-menu-head-sub">Atividades opcionais que desbloqueiam componentes, artefatos e restauração ambiental.</p>
         </div>
-        <button id="btn-back-hub" class="btn btn-primary btn-sm" type="button">◀ Hub Central</button>
-      </div>
-      <div class="bestiary-grid">${cards}</div>
-    </div>
-  `;
+        <button id="btn-back-hub" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-head-back-btn" type="button">◀ Hub Central</button>
+      </header>
+      <div class="bolt-codex-grid bolt-hub-scroll-grid">${cards}</div>
+    </section>
+  `);
 }
 
 export function buildEquipmentHtml(progress) {
   const selectedAb = progress.state.selected_nexo_ability || 'emp_pulse';
   const weaponCards = WEAPON_LIST.map((w) => `
-    <div class="bestiary-card" style="border-color:${w.color}">
-      <div class="hud-mono" style="color:${w.color};font-size:0.7rem;font-weight:800">ARMA PRINCIPAL</div>
-      <div style="font-weight:800;font-size:0.92rem;margin:2px 0">${w.name}</div>
-      <div style="font-size:0.75rem;color:#cbd5e1">${w.description}</div>
-    </div>
+    <article class="bolt-codex-card" style="--card-col:${w.color}">
+      <div class="hud-mono" style="color:${w.color};font-size:0.66rem;font-weight:800">ARMA PRINCIPAL</div>
+      <div class="bolt-codex-title">${w.name}</div>
+      <div class="bolt-codex-body">${w.description}</div>
+    </article>
   `).join('');
 
   const abilityCards = NEXO_ABILITIES.map((ab) => {
     const active = selectedAb === ab.id;
     return `
-      <div class="bestiary-card" style="border-color:${active ? '#ffca28' : ab.color}">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="hud-mono" style="color:${ab.color};font-size:0.7rem;font-weight:800">HABILIDADE NEXO</span>
-          <button class="btn btn-sm ${active ? 'btn-primary' : ''}" data-select-nexo-ab="${ab.id}" type="button">
+      <article class="bolt-codex-card ${active ? 'is-highlight' : ''}" style="--card-col:${active ? '#ffca28' : ab.color}">
+        <div class="bolt-codex-card-head">
+          <span class="hud-mono" style="color:${ab.color};font-size:0.66rem;font-weight:800">HABILIDADE NEXO</span>
+          <button class="bolt-chamfer-btn ${active ? 'bolt-chamfer-emerald' : 'bolt-chamfer-cyan'} bolt-mini-cta" data-select-nexo-ab="${ab.id}" type="button">
             ${active ? '✓ Ativa' : 'Selecionar'}
           </button>
         </div>
-        <div style="font-weight:800;font-size:0.92rem;margin:4px 0">${ab.name}</div>
-        <div style="font-size:0.75rem;color:#cbd5e1">${ab.description}</div>
-      </div>
+        <div class="bolt-codex-title">${ab.name}</div>
+        <div class="bolt-codex-body">${ab.description}</div>
+      </article>
     `;
   }).join('');
 
@@ -188,38 +205,50 @@ export function buildEquipmentHtml(progress) {
     const affordable = canAffordUpgrade(progress.state, u.id);
     const maxed = lvl >= u.maxLevel;
     return `
-      <div class="bestiary-card" style="border-color:${maxed ? '#2ee59d' : 'rgba(0,229,255,0.4)'}">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span class="hud-mono" style="font-size:0.68rem;color:#38bdf8">${u.statLabel.toUpperCase()}</span>
-          <span class="stage-state-pill ${maxed ? 'completed' : 'unlocked'}">NV ${lvl}/${u.maxLevel}</span>
+      <article class="bolt-codex-card ${maxed ? 'is-done' : ''}" style="--card-col:${maxed ? '#2ee59d' : '#00e5ff'}">
+        <div class="bolt-codex-card-head">
+          <span class="hud-mono" style="font-size:0.66rem;color:#38bdf8;font-weight:800">${u.statLabel.toUpperCase()}</span>
+          <span class="bolt-slot-pill ${maxed ? 'is-done' : 'is-progress'}">NV ${lvl}/${u.maxLevel}</span>
         </div>
-        <div style="font-weight:800;font-size:0.88rem;margin-bottom:4px">${u.name}</div>
-        <div style="font-size:0.74rem;color:#e2e8f0;margin-bottom:4px"><strong>Atual:</strong> ${u.levelDescriptions[lvl]}</div>
-        ${!maxed ? `<div style="font-size:0.74rem;color:#fde68a;margin-bottom:8px"><strong>Próximo:</strong> ${u.levelDescriptions[lvl + 1]}</div>` : '<div style="font-size:0.74rem;color:#6ee7b7;margin-bottom:8px">Melhoria máxima instalada.</div>'}
-        <button class="btn btn-sm ${affordable ? 'btn-primary' : ''}" data-buy-upgrade="${u.id}" type="button" ${affordable ? '' : 'disabled'} style="width:100%">
+        <div class="bolt-codex-title">${u.name}</div>
+        <div class="bolt-codex-body"><strong>Atual:</strong> ${u.levelDescriptions[lvl]}</div>
+        ${!maxed
+          ? `<div class="bolt-codex-obj"><strong>Próximo:</strong> ${u.levelDescriptions[lvl + 1]}</div>`
+          : '<div class="bolt-shop-tier-max">✓ Melhoria máxima instalada.</div>'}
+        <button
+          class="bolt-chamfer-btn ${maxed ? 'bolt-chamfer-emerald' : (affordable ? 'bolt-chamfer-gold' : 'bolt-chamfer-muted')} bolt-shop-buy-btn"
+          data-buy-upgrade="${u.id}"
+          type="button"
+          ${affordable ? '' : 'disabled'}
+        >
           ${maxed ? '✓ Máximo' : `Melhorar (◈ ${cost.crystals}${cost.components ? ` · ⚙ ${cost.components}` : ''})`}
         </button>
-      </div>
+      </article>
     `;
   }).join('');
 
-  return `
-    <div class="screen-card wide-panel holo-frame">
-      <div class="brand-hero">
-        <div>
-          <h2 style="margin:0">Oficina de Equipamentos e Melhorias</h2>
-          <p class="brand-subtitle">Recursos disponíveis: <strong style="color:#00e5ff">◈ ${progress.state.chrono_crystals || 0} Cristais</strong> · <strong style="color:#ffca28">⚙ ${progress.state.upgrade_components || 0} Componentes</strong></p>
+  return wrapHoloBackdrop('EQUIPAMENTOS<br/>& NEXO', `
+    <section class="bolt-menu-frame bolt-hub-frame" role="region" aria-label="Oficina de Equipamentos e Melhorias">
+      <header class="bolt-menu-frame-header">
+        <div class="bolt-menu-head-text">
+          <div class="bolt-skins-eyebrow hud-mono">OFICINA TÁTICA · BOLT & NEXO</div>
+          <h2 class="bolt-menu-head-title">EQUIPAMENTOS E MELHORIAS</h2>
+          <p class="bolt-menu-head-sub">
+            Recursos: <strong style="color:#38e8ff">◈ ${progress.state.chrono_crystals || 0} Cristais</strong> ·
+            <strong style="color:#ffca28">⚙ ${progress.state.upgrade_components || 0} Componentes</strong>
+          </p>
         </div>
-        <button id="btn-back-hub" class="btn btn-primary btn-sm" type="button">◀ Hub Central</button>
+        <button id="btn-back-hub" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-head-back-btn" type="button">◀ Hub Central</button>
+      </header>
+
+      <div class="bolt-hub-scroll-area">
+        <h3 class="bolt-section-subhead">ARSENAL DE BOLT (3 ARMAS) & HABILIDADES DO NEXO (3)</h3>
+        <div class="bolt-codex-grid" style="margin-bottom:10px">${weaponCards}${abilityCards}</div>
+        <h3 class="bolt-section-subhead is-gold">MELHORIAS EQUILIBRADAS</h3>
+        <div class="bolt-codex-grid">${upgCards}</div>
       </div>
-
-      <h3 style="margin:6px 0;color:#00e5ff">Arsenal de BOLT (3 Armas) & Habilidades do NEXO (3)</h3>
-      <div class="bestiary-grid" style="margin-bottom:12px">${weaponCards}${abilityCards}</div>
-
-      <h3 style="margin:10px 0 6px;color:#ffca28">Melhorias Equilibradas</h3>
-      <div class="bestiary-grid">${upgCards}</div>
-    </div>
-  `;
+    </section>
+  `);
 }
 
 export function buildEncyclopediaHtml(progress, activeTab = 'chronicles') {
@@ -228,46 +257,47 @@ export function buildEncyclopediaHtml(progress, activeTab = 'chronicles') {
   const seenBosses = progress.state.discovered_bosses || [];
   const metNpcs = progress.state.met_npcs || [];
   const memoryEntries = Object.entries(progress.state.memory_archive || {});
+  const bk = progress.computeCompletionBreakdown?.();
 
   let contentHtml = '';
   if (activeTab === 'collections') {
-    contentHtml = `<div class="bestiary-grid">${COLLECTION_CATALOG.map((c) => {
+    contentHtml = `<div class="bolt-codex-grid">${COLLECTION_CATALOG.map((c) => {
       const owned = unlockedCols.has(c.id);
       return `
-        <div class="bestiary-card ${owned ? '' : 'undiscovered'}" style="border-color:${owned ? c.color : 'rgba(255,255,255,0.14)'}">
+        <article class="bolt-codex-card ${owned ? '' : 'is-undiscovered'}" style="--card-col:${owned ? c.color : 'rgba(148,163,184,0.3)'}">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
             ${renderCrystalSvg(owned ? c.color : '#64748b', 22)}
             <div>
-              <div style="font-weight:800;font-size:0.88rem">${owned ? c.name : 'Artefato Não Descoberto'}</div>
-              <div class="hud-mono" style="font-size:0.68rem;color:${c.color}">${c.worldId} · ${owned ? 'OBTIDO' : 'PENDENTE'}</div>
+              <div class="bolt-codex-title" style="margin:0">${owned ? c.name : 'Artefato Não Descoberto'}</div>
+              <div class="hud-mono" style="font-size:0.66rem;color:${c.color}">${c.worldId} · ${owned ? 'OBTIDO' : 'PENDENTE'}</div>
             </div>
           </div>
-          <div style="font-size:0.75rem;color:#cbd5e1">${owned ? c.description : c.hint}</div>
-        </div>
+          <div class="bolt-codex-body">${owned ? c.description : c.hint}</div>
+        </article>
       `;
     }).join('')}</div>`;
   } else if (activeTab === 'chronicles') {
-    contentHtml = `<div class="bestiary-grid">${NARRATIVE_CHRONICLES.map((ch) => {
+    contentHtml = `<div class="bolt-codex-grid">${NARRATIVE_CHRONICLES.map((ch) => {
       const ok = ch.isUnlocked(progress.state);
       return `
-        <div class="bestiary-card ${ok ? '' : 'undiscovered'}" style="border-color:${ok ? '#00e5ff' : 'rgba(255,255,255,0.14)'}">
-          <div class="hud-mono" style="font-size:0.68rem;color:#ffca28">${ch.category.toUpperCase()}</div>
-          <div style="font-weight:800;font-size:0.9rem;margin:3px 0">${ok ? ch.title : 'Registro Bloqueado (Sem Spoiler)'}</div>
-          <div style="font-size:0.76rem;color:#d6e4f7;line-height:1.45">${ok ? ch.body : ch.unlockHint}</div>
-        </div>
+        <article class="bolt-codex-card ${ok ? '' : 'is-undiscovered'}" style="--card-col:${ok ? '#00e5ff' : 'rgba(148,163,184,0.3)'}">
+          <div class="hud-mono" style="font-size:0.66rem;color:#ffca28;font-weight:800">${ch.category.toUpperCase()}</div>
+          <div class="bolt-codex-title">${ok ? ch.title : 'Registro Bloqueado (Sem Spoiler)'}</div>
+          <div class="bolt-codex-body">${ok ? ch.body : ch.unlockHint}</div>
+        </article>
       `;
     }).join('')}</div>`;
   } else if (activeTab === 'worlds') {
-    contentHtml = `<div class="bestiary-grid">${FRAGMENT_CATALOG.map((f) => {
+    contentHtml = `<div class="bolt-codex-grid">${FRAGMENT_CATALOG.map((f) => {
       const owned = progress.state.fragments.includes(f.id);
       const env = computeWorldEnvironmentalStatus(f.worldId, progress.state);
       const prof = getWorldUiProfile(f.worldId);
       return `
-        <div class="bestiary-card" style="border-color:${prof.primary}">
-          <div class="hud-mono" style="font-size:0.7rem;color:${prof.primary}">${f.worldId} · ${env.label.toUpperCase()}</div>
-          <div style="font-weight:800;font-size:0.92rem;margin:2px 0">${f.worldName}</div>
-          <div style="font-size:0.75rem;color:#cbd5e1">${owned ? f.lore : 'Derrote o Guardião deste universo para recuperar o fragmento e registrar sua história completa.'}</div>
-        </div>
+        <article class="bolt-codex-card" style="--card-col:${prof.primary}">
+          <div class="hud-mono" style="font-size:0.68rem;color:${prof.primary};font-weight:800">${f.worldId} · ${env.label.toUpperCase()}</div>
+          <div class="bolt-codex-title">${f.worldName}</div>
+          <div class="bolt-codex-body">${owned ? f.lore : 'Derrote o Guardião deste universo para recuperar o fragmento e registrar sua história completa.'}</div>
+        </article>
       `;
     }).join('')}</div>`;
   } else if (activeTab === 'bestiary') {
@@ -276,71 +306,77 @@ export function buildEncyclopediaHtml(progress, activeTab = 'chronicles') {
       const seen = seenEnemies.includes(def.id);
       const tierTag = def.tier === 'elite' ? ' · 👑 ELITE' : (def.tier === 'specialist' ? ' · ⚙ ESPEC.' : (def.tier === 'neutral' ? ' · 🌿 NEUTRA' : ''));
       return `
-        <div class="bestiary-card ${seen ? '' : 'undiscovered'}" style="${seen ? `border-color:${def.accent}` : ''}">
-          <div class="hud-mono" style="font-size:0.68rem;color:${seen ? def.accent : '#94a3b8'}">${def.world}${tierTag} · ${seen ? `HP ${def.hp}` : 'NÃO CATALOGADO'}</div>
-          <div style="font-weight:800;font-size:0.84rem">${seen ? def.name : '???'}</div>
-        </div>
+        <article class="bolt-codex-card ${seen ? '' : 'is-undiscovered'}" style="--card-col:${seen ? def.accent : 'rgba(148,163,184,0.3)'}">
+          <div class="hud-mono" style="font-size:0.66rem;color:${seen ? def.accent : '#94a3b8'};font-weight:800">${def.world}${tierTag} · ${seen ? `HP ${def.hp}` : 'NÃO CATALOGADO'}</div>
+          <div class="bolt-codex-title">${seen ? def.name : '???'}</div>
+        </article>
       `;
     }).join('');
     const bossCards = Object.values(BOSS_DEFS).map((b) => {
       const seen = seenBosses.includes(b.id);
       return `
-        <div class="bestiary-card ${seen ? '' : 'undiscovered'}" style="${seen ? `border-color:${b.color}` : ''}">
-          <div class="hud-mono" style="font-size:0.68rem;color:#ffca28">${b.world} · CHEFE</div>
-          <div style="font-weight:800;font-size:0.86rem">${seen ? `👑 ${b.name}` : '👑 ??? (Não Encontrado)'}</div>
-        </div>
+        <article class="bolt-codex-card ${seen ? '' : 'is-undiscovered'}" style="--card-col:${seen ? b.color : 'rgba(148,163,184,0.3)'}">
+          <div class="hud-mono" style="font-size:0.66rem;color:#ffca28;font-weight:800">${b.world} · CHEFE</div>
+          <div class="bolt-codex-title">${seen ? `👑 ${b.name}` : '👑 ??? (Não Encontrado)'}</div>
+        </article>
       `;
     }).join('');
-    contentHtml = `<div class="bestiary-grid">${bossCards}${enemyCards}</div>`;
+    contentHtml = `<div class="bolt-codex-grid">${bossCards}${enemyCards}</div>`;
   } else {
     contentHtml = `
-      <div class="bestiary-grid">
+      <div class="bolt-codex-grid">
         ${memoryEntries.map(([id, m]) => `
-          <div class="bestiary-card" style="border-color:#ffd700">
-            <strong style="color:#ffd700">★ ${m.name || id}</strong>
-            <div style="font-size:0.76rem;color:#d6e4f7;margin-top:4px">${m.lore}</div>
-          </div>
-        `).join('') || '<p style="color:#9eb3d4">Nenhum Registro de Memória encontrado ainda.</p>'}
+          <article class="bolt-codex-card" style="--card-col:#ffd700">
+            <strong style="color:#ffd700;font-size:0.84rem">★ ${m.name || id}</strong>
+            <div class="bolt-codex-body" style="margin-top:4px">${m.lore}</div>
+          </article>
+        `).join('') || '<p style="color:#9eb3d4;font-size:0.78rem;margin:4px 0">Nenhum Registro de Memória encontrado ainda.</p>'}
       </div>
-      <h3 style="margin:14px 0 6px;color:#00e5ff">Histórias Escondidas & Objetos com Passado (${(progress.state.discovered_stories || []).length}/${HIDDEN_STORIES.length})</h3>
-      <div class="bestiary-grid">
+      <h3 class="bolt-section-subhead" style="margin-top:10px">HISTÓRIAS ESCONDIDAS & OBJETOS COM PASSADO (${(progress.state.discovered_stories || []).length}/${HIDDEN_STORIES.length})</h3>
+      <div class="bolt-codex-grid">
         ${HIDDEN_STORIES.map((st) => {
           const ok = (progress.state.discovered_stories || []).includes(st.id);
           return `
-            <div class="bestiary-card ${ok ? '' : 'undiscovered'}" style="border-color:${ok ? st.color : 'rgba(255,255,255,0.14)'}">
-              <div class="hud-mono" style="font-size:0.68rem;color:${st.color}">${st.worldId} · ${ok ? st.objectLabel : 'OBJETO NÃO ENCONTRADO'}</div>
-              <div style="font-weight:800;font-size:0.86rem;margin:2px 0">${ok ? st.title : '???'}</div>
-              <div style="font-size:0.74rem;color:#cbd5e1;line-height:1.4">${ok ? st.vignette : `Explore ${st.levelHint} para descobrir este objeto com passado.`}</div>
-            </div>
+            <article class="bolt-codex-card ${ok ? '' : 'is-undiscovered'}" style="--card-col:${ok ? st.color : 'rgba(148,163,184,0.3)'}">
+              <div class="hud-mono" style="font-size:0.66rem;color:${st.color};font-weight:800">${st.worldId} · ${ok ? st.objectLabel : 'OBJETO NÃO ENCONTRADO'}</div>
+              <div class="bolt-codex-title">${ok ? st.title : '???'}</div>
+              <div class="bolt-codex-body">${ok ? st.vignette : `Explore ${st.levelHint} para descobrir este objeto com passado.`}</div>
+            </article>
           `;
         }).join('')}
       </div>
-      <div class="hud-mono" style="margin-top:10px;font-size:0.74rem;color:#93c5fd">
+      <div class="hud-mono bolt-codex-meta" style="margin-top:8px">
         NPCs conhecidos: ${metNpcs.length ? metNpcs.join(' · ') : 'Converse com habitantes nos universos para registrá-los.'}
         · Criaturas catalogadas: ${(progress.state.discovered_creatures || []).length}
       </div>
     `;
   }
 
-  return `
-    <div class="screen-card wide-panel holo-frame">
-      <div class="brand-hero">
-        <div>
-          <h2 style="margin:0">Enciclopédia de NEXO & Coleções</h2>
-          <p class="brand-subtitle">Coleções (${unlockedCols.size}/${COLLECTION_CATALOG.length}) · Fragmentos (${progress.state.fragments.length}/7) · Inimigos (${seenEnemies.length}/${Object.keys(ENEMY_ARCHETYPES).length}) · Chefes (${seenBosses.length}/8)</p>
+  return wrapHoloBackdrop('ARQUIVO &<br/>CONQUISTAS', `
+    <section class="bolt-menu-frame bolt-hub-frame" role="region" aria-label="Enciclopédia de NEXO, Conquistas e Progresso">
+      <header class="bolt-menu-frame-header">
+        <div class="bolt-menu-head-text">
+          <div class="bolt-skins-eyebrow hud-mono">
+            ARQUIVO DE NEXO · SLOT 0${progress.activeSlotId || 1}${bk ? ` · PROGRESSO TOTAL ${bk.overallPct}%` : ''}
+          </div>
+          <h2 class="bolt-menu-head-title">ENCICLOPÉDIA, CONQUISTAS & BESTIÁRIO</h2>
+          <p class="bolt-menu-head-sub">
+            Coleções (${unlockedCols.size}/${COLLECTION_CATALOG.length}) · Fragmentos (${progress.state.fragments.length}/7) ·
+            Inimigos (${seenEnemies.length}/${Object.keys(ENEMY_ARCHETYPES).length}) · Chefes (${seenBosses.length}/8)
+          </p>
         </div>
-        <button id="btn-back-enc" class="btn btn-primary btn-sm" type="button">◀ Voltar</button>
+        <button id="btn-back-enc" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-head-back-btn" type="button">◀ Voltar</button>
+      </header>
+
+      <div class="bolt-codex-tabs" role="tablist">
+        <button class="bolt-codex-tab ${activeTab === 'chronicles' ? 'active' : ''}" data-enc-tab="chronicles" type="button">Crônicas & História</button>
+        <button class="bolt-codex-tab ${activeTab === 'collections' ? 'active' : ''}" data-enc-tab="collections" type="button">Conquistas (${unlockedCols.size}/14)</button>
+        <button class="bolt-codex-tab ${activeTab === 'worlds' ? 'active' : ''}" data-enc-tab="worlds" type="button">Sete Universos</button>
+        <button class="bolt-codex-tab ${activeTab === 'bestiary' ? 'active' : ''}" data-enc-tab="bestiary" type="button">Bestiário & Chefes</button>
+        <button class="bolt-codex-tab ${activeTab === 'records' ? 'active' : ''}" data-enc-tab="records" type="button">Registros & NPCs (${memoryEntries.length})</button>
       </div>
 
-      <div class="codex-tabs" role="tablist">
-        <button class="codex-tab-btn ${activeTab === 'chronicles' ? 'active' : ''}" data-enc-tab="chronicles" type="button">Crônicas & Personagens</button>
-        <button class="codex-tab-btn ${activeTab === 'collections' ? 'active' : ''}" data-enc-tab="collections" type="button">Coleções (${unlockedCols.size}/14)</button>
-        <button class="codex-tab-btn ${activeTab === 'worlds' ? 'active' : ''}" data-enc-tab="worlds" type="button">Sete Universos</button>
-        <button class="codex-tab-btn ${activeTab === 'bestiary' ? 'active' : ''}" data-enc-tab="bestiary" type="button">Bestiário & Chefes</button>
-        <button class="codex-tab-btn ${activeTab === 'records' ? 'active' : ''}" data-enc-tab="records" type="button">Registros & NPCs (${memoryEntries.length})</button>
-      </div>
-
-      ${contentHtml}
-    </div>
-  `;
+      <div class="bolt-hub-scroll-area">${contentHtml}</div>
+    </section>
+  `);
 }

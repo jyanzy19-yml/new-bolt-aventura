@@ -6,7 +6,7 @@
 | `music_w1.wav` | W1 — Cybercore (Origem) | Industrial Sci-Fi 4/4 (122 BPM) — Synth bass ressonante, percussão industrial, arpejos | 7.87 | 0.115 | 0.850 | 0.0000 | `TESTED` / `PROVISIONAL` |
 | `music_w2.wav` | W2 — Egito Futurista (Memória) | Deserto Ancestral Hijaz 4/4 (112 BPM) — Oud Karplus-Strong, Darbuka Maqsum, drone grave | 8.57 | 0.123 | 0.850 | 0.0000 | `TESTED` / `PROVISIONAL` |
 | `music_w3.wav` | W3 — Cidade dos Segredos (Verdade) | Noir Jazz Swing 1920s (96 BPM) — Contrabaixo walking, Rhodes m9, vassourinhas swing, sopro | 10.00 | 0.150 | 0.699 | 0.0000 | `TESTED` / `PROVISIONAL` |
-| `music_w4.wav` | W4 — Dark Fantasy (Medo) | Valsa Sombria 3/4 (84 BPM) — Violoncelos/cordas graves, tambor de moldura, melodia melancólica | 8.57 | 0.150 | 0.614 | 0.0000 | `TESTED` / `PROVISIONAL` |
+| `music_w4.mp3` | W4 — Dark Fantasy (Medo) | Valsa Sombria 3/4 (84 BPM) — Violoncelos/cordas graves, tambor de moldura, melodia melancólica | 8.57 | 0.150 | 0.614 | 0.0000 | `TESTED` / `PROVISIONAL` |
 | `music_w5.wav` | W5 — Reino Medieval (Luz) | Folk Pastoral 6/8 (114 BPM) — Harpa/alaúde Karplus-Strong, flauta com sopro, bodhrán | 6.32 | 0.150 | 0.477 | 0.0000 | `TESTED` / `PROVISIONAL` |
 | `music_w6.wav` | W6 — Vaporwave / Las Vegas (Ilusão) | Synthwave 80s 4/4 (114 BPM) — Pads Maj7, caixa gated-reverb, baixo oitavado, lead retrô | 8.42 | 0.150 | 0.842 | 0.0000 | `TESTED` / `PROVISIONAL` |
 | `music_w7.wav` | W7 — Natal / NY Futurista (Equilíbrio) | Inverno Orquestral-Futurista 4/4 (104 BPM) — Piano elétrico, cordas, celesta, Motivo de BOLT | 9.23 | 0.150 | 0.777 | 0.0000 | `TESTED` / `PROVISIONAL` |

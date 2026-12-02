@@ -29,9 +29,13 @@ export function drawBoltCharacter(ctx, player, cosmeticId, weapon, alpha = 1, as
           })
     : null;
 
-  // Tamanho visual do sprite ligeiramente maior que a hitbox (34x48 -> sprite 62x76)
-  const spriteDrawW = Math.round(w * 1.82);
-  const spriteDrawH = Math.round(h * 1.58);
+  // Tamanho visual do sprite ligeiramente maior que a hitbox (34x48 -> sprite 62x76).
+  // Compensa uniformemente a margem extra do braço estendido nas poses de disparo para que o corpo
+  // de BOLT mantenha EXATAMENTE a mesma altura e proporção das animações de repouso/corrida.
+  const isShootingAnim = rect && (rect.row === 2 || (rect.row === 10 && rect.col <= 1));
+  const shootParityScale = isShootingAnim ? 1.14 : 1.0;
+  const spriteDrawW = Math.round(w * 1.82 * shootParityScale);
+  const spriteDrawH = Math.round(h * 1.58 * shootParityScale);
 
   // Efeito por código 1: Pós-imagens espectrais (afterimages) durante Dash / Wall Jump
   for (const ghost of player.dashAfterimages) {
@@ -351,9 +355,12 @@ function _drawCosmeticAccessory(ctx, cosmeticId, x, y, w, skin, facing) {
 function _drawHeldWeapon(ctx, weapon, facing, x, y, w, recoilTimer, assets = null) {
   if (!weapon) return;
   const baseCol = weapon.id === 'triple' ? 2 : (weapon.id === 'laser' ? 4 : 0);
-  const col = baseCol + (recoilTimer > 0 ? 1 : 0);
-  const drawX = facing > 0 ? x + w - 11 : x - 21;
-  if (drawSheetFrame(ctx, assets, 'weapons_and_projectiles', col, 0, drawX, y + 14, 32, 32, facing < 0)) {
+  const isFiring = recoilTimer > 0;
+  const col = baseCol + (isFiring ? 1 : 0);
+  const kickX = isFiring ? -facing * Math.min(4, Math.round(recoilTimer * 28)) : 0;
+  const kickY = isFiring ? -1 : 0;
+  const drawX = (facing > 0 ? x + w - 10 : x - 22) + kickX;
+  if (drawSheetFrame(ctx, assets, 'weapons_and_projectiles', col, 0, drawX, y + 13 + kickY, 32, 32, facing < 0)) {
     return;
   }
   const kick = recoilTimer > 0 ? -facing * 3 : 0;
@@ -378,7 +385,7 @@ function _drawHeldWeapon(ctx, weapon, facing, x, y, w, recoilTimer, assets = nul
   }
 }
 
-export function drawEnemyCharacter(ctx, enemy, assets = null) {
+export function drawEnemyCharacter(ctx, enemy, assets = null, { highContrastTelegraphs = false } = {}) {
   const wl = (enemy.def.world || 'W1').toLowerCase();
   let sheet = assets?.get?.(`enemies_${wl}`);
   let atlas = assets?.get?.('enemies_atlas');
@@ -417,39 +424,57 @@ export function drawEnemyCharacter(ctx, enemy, assets = null) {
       const sy = rowIdx * fh;
       const cx = Math.round(enemy.x + enemy.w * 0.5);
       const by = Math.round(enemy.y + enemy.h);
-      const drawW = Math.max(42, enemy.w + 12);
-      const drawH = Math.max(42, enemy.h + 10);
+      // Inimigos significativamente maiores com proporção 1:1 consistente ao quadro 96x96 e pés ancorados no solo
+      const baseDim = Math.max(enemy.w, enemy.h);
+      const drawW = Math.round(Math.max(62, baseDim * 1.62));
+      const drawH = drawW;
       const strideBob = enemy.animator ? Math.round(enemy.animator.bobY) : 0;
       ctx.save();
       ctx.translate(cx, by + strideBob);
       if (enemy.tiltRad) ctx.rotate(enemy.tiltRad);
       ctx.scale((enemy.facing < 0 ? -1 : 1) * (enemy.scaleX || 1), enemy.scaleY || 1);
-      ctx.drawImage(sheet, sx, sy, fw, fh, -drawW * 0.5, -drawH, drawW, drawH);
+      ctx.drawImage(sheet, sx, sy, fw, fh, -drawW * 0.5, -drawH + 2, drawW, drawH);
       ctx.restore();
 
+      const visualTopY = Math.round(by - drawH);
       if (enemy.telegraphing) {
         ctx.save();
-        ctx.fillStyle = '#ffca28';
-        ctx.font = 'bold 13px monospace';
-        ctx.fillText('!', cx - 3, Math.round(enemy.y) - 6);
+        if (highContrastTelegraphs) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, Math.round(by - drawH * 0.5), drawW * 0.48, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(cx - 11, visualTopY - 24, 22, 16);
+          ctx.fillStyle = '#ffee00';
+          ctx.font = 'bold 14px monospace';
+          ctx.fillText('!!', cx - 8, visualTopY - 11);
+        } else {
+          ctx.fillStyle = 'rgba(6, 10, 22, 0.75)';
+          ctx.fillRect(cx - 7, visualTopY - 22, 14, 14);
+          ctx.fillStyle = '#ffca28';
+          ctx.font = 'bold 13px monospace';
+          ctx.fillText('!', cx - 3, visualTopY - 11);
+        }
         ctx.restore();
       } else if (enemy.state === 'alert' || enemy.alertTimer > 0) {
         ctx.save();
         ctx.fillStyle = '#00e5ff';
         ctx.font = 'bold 12px monospace';
-        ctx.fillText('!', cx - 3, Math.round(enemy.y) - 6);
+        ctx.fillText('!', cx - 3, visualTopY - 11);
         ctx.restore();
       } else if (enemy.state === 'observe') {
         ctx.save();
         ctx.fillStyle = '#fde68a';
         ctx.font = 'bold 12px monospace';
-        ctx.fillText('…', cx - 4, Math.round(enemy.y) - 6);
+        ctx.fillText('…', cx - 4, visualTopY - 11);
         ctx.restore();
       } else if (enemy.state === 'investigate') {
         ctx.save();
         ctx.fillStyle = '#cbd5e1';
         ctx.font = 'bold 12px monospace';
-        ctx.fillText('?', cx - 3, Math.round(enemy.y) - 6);
+        ctx.fillText('?', cx - 3, visualTopY - 11);
         ctx.restore();
       }
       if (enemy.state === 'defend') {
@@ -457,15 +482,21 @@ export function drawEnemyCharacter(ctx, enemy, assets = null) {
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.arc(cx, Math.round(enemy.y + enemy.h * 0.5), Math.max(enemy.w, enemy.h) * 0.62, 0, Math.PI * 2);
+        ctx.arc(cx, Math.round(by - drawH * 0.5), drawW * 0.48, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
       if (enemy.health.hp < enemy.health.maxHp) {
-        ctx.fillStyle = 'rgba(0,0,0,0.68)';
-        ctx.fillRect(Math.round(enemy.x), Math.round(enemy.y) - 8, enemy.w, 4);
+        const barW = Math.round(drawW * 0.72);
+        const barX = Math.round(cx - barW * 0.5);
+        const barY = visualTopY - 8;
+        ctx.fillStyle = 'rgba(5, 8, 20, 0.86)';
+        ctx.fillRect(barX - 1, barY - 1, barW + 2, 6);
+        const fillW = Math.max(2, Math.round(barW * Math.max(0, Math.min(1, enemy.health.ratio))));
         ctx.fillStyle = '#ff4d6d';
-        ctx.fillRect(Math.round(enemy.x), Math.round(enemy.y) - 8, enemy.w * enemy.health.ratio, 4);
+        ctx.fillRect(barX, barY, fillW, 4);
+        ctx.fillStyle = 'rgba(255, 220, 230, 0.55)';
+        ctx.fillRect(barX, barY, fillW, 1);
       }
       return;
     }
@@ -665,7 +696,7 @@ export function drawEnemyCharacter(ctx, enemy, assets = null) {
   ctx.restore();
 }
 
-export function drawBossCharacter(ctx, boss, assets = null) {
+export function drawBossCharacter(ctx, boss, assets = null, { highContrastTelegraphs = false, reduceEffects = false } = {}) {
   const bKey = `boss_${(boss.def.world || 'W1').toLowerCase()}`;
   const bSheet = assets?.get?.(bKey);
   if (bSheet) {
@@ -690,9 +721,9 @@ export function drawBossCharacter(ctx, boss, assets = null) {
 
     ctx.save();
     // Aura pulsante de fase & anel de vulnerabilidade
-    const auraColor = boss.vulnerable ? '#2ee59d' : (boss.phase === 3 ? '#ff4d6d' : (boss.phase === 2 ? boss.def.accent : boss.def.color));
+    const auraColor = (highContrastTelegraphs && boss.telegraphing) ? '#ffee00' : (boss.vulnerable ? '#2ee59d' : (boss.phase === 3 ? '#ff4d6d' : (boss.phase === 2 ? boss.def.accent : boss.def.color)));
     ctx.strokeStyle = auraColor;
-    ctx.globalAlpha = boss.phase >= 2 || boss.vulnerable ? (0.36 + Math.sin(boss.animTime * 8) * 0.18) : 0.18;
+    ctx.globalAlpha = (highContrastTelegraphs && boss.telegraphing) ? 0.92 : (reduceEffects ? 0.22 : (boss.phase >= 2 || boss.vulnerable ? (0.36 + Math.sin(boss.animTime * 8) * 0.18) : 0.18));
     ctx.lineWidth = boss.vulnerable ? 4 : 3;
     ctx.beginPath();
     ctx.arc(cx, auraCy, drawW * 0.48, 0, Math.PI * 2);
@@ -730,12 +761,16 @@ export function drawBossCharacter(ctx, boss, assets = null) {
     ctx.textAlign = 'center';
     const bannerY = Math.max(24, footY - drawH - 10);
     if (boss.telegraphing) {
-      ctx.fillStyle = '#ffca28';
-      ctx.font = '800 13px monospace';
+      ctx.fillStyle = 'rgba(6, 10, 24, 0.84)';
+      ctx.fillRect(cx - 56, bannerY - 12, 112, 16);
+      ctx.fillStyle = highContrastTelegraphs ? '#ffee00' : '#ffca28';
+      ctx.font = '800 12px monospace';
       ctx.fillText('⚠ TELEGRAPH', cx, bannerY);
     } else if (boss.vulnerable) {
+      ctx.fillStyle = 'rgba(6, 18, 24, 0.84)';
+      ctx.fillRect(cx - 74, bannerY - 12, 148, 16);
       ctx.fillStyle = '#2ee59d';
-      ctx.font = '800 13px monospace';
+      ctx.font = '800 12px monospace';
       ctx.fillText('★ VULNERÁVEL (+40%)', cx, bannerY);
     }
     ctx.restore();

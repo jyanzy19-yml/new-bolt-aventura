@@ -16,6 +16,9 @@ export const DEFAULT_SETTINGS = Object.freeze({
   graphicsQuality: 'ultra',
   joystickDeadzone: 0.14,
   maxDpr: 2,
+  reduceEffects: false,
+  highContrastTelegraphs: false,
+  batterySaver30fps: false,
   showPerfHud: false,
   qaUnlockAllLevels: false
 });

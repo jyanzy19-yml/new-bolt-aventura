@@ -48,6 +48,17 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsInlineLimit: 4096,
-    sourcemap: true
+    sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const m = id.match(/src\/levels\/data\/(world\d)\.js$/);
+          if (m) return `levels-${m[1]}`;
+          if (id.includes('src/rendering/')) return 'engine-rendering';
+          if (id.includes('src/audio/')) return 'engine-audio';
+          return undefined;
+        }
+      }
+    }
   }
 });

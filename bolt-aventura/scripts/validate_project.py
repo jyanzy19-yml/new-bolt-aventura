@@ -265,6 +265,11 @@ def audit_assets_and_manifest():
                     last = int.from_bytes(raw[-2:], "little", signed=True)
                     if abs(first - last) > 64:
                         errors.append(f"Loop edge discontinuity ({abs(first-last)}) in {item['src']}")
+        elif item["type"] == "audio" and str(p).endswith(".mp3"):
+            wav_checked += 1
+            raw_mp3 = p.read_bytes()
+            if len(raw_mp3) < 4096 or not (raw_mp3[:3] == b"ID3" or (raw_mp3[0] == 0xFF and (raw_mp3[1] & 0xE0) == 0xE0)):
+                errors.append(f"Invalid MP3 header/size in {item['src']}")
         elif item["type"] == "json":
             json.loads(p.read_text(encoding="utf-8"))
 
@@ -302,9 +307,11 @@ def audit_pwa_toolchain_and_perf():
     if "[...this.solids]" in phys_js:
         errors.append("PhysicsWorld.js still allocates [...this.solids] per call!")
     game_js = (ROOT / "src" / "app" / "Game.js").read_text(encoding="utf-8")
+    run_state_p = ROOT / "src" / "app" / "RunState.js"
+    run_state_js = run_state_p.read_text(encoding="utf-8") if run_state_p.exists() else ""
     save_js = (ROOT / "src" / "save" / "SaveSystem.js").read_text(encoding="utf-8")
-    if "clearEnemyProjectiles()" not in game_js:
-        errors.append("Game.js missing clearEnemyProjectiles() on boss:defeated")
+    if "clearEnemyProjectiles()" not in (game_js + run_state_js):
+        errors.append("Game.js/RunState.js missing clearEnemyProjectiles() on boss:defeated")
     if "_isValidEnvelopeRaw(" not in save_js:
         errors.append("SaveSystem.js missing _isValidEnvelopeRaw() backup guard")
     world_art_js = (ROOT / "src" / "rendering" / "WorldArt.js").read_text(encoding="utf-8")

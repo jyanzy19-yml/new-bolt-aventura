@@ -22,8 +22,10 @@ export class PerformanceMonitor {
     this.p99FrameMs = 16.67;
     this.heapMb = null;
     this.lowParticleMode = false;
+    this.adaptiveRenderScale = 1.0;
     this.loadTimeMs = 0;
     this.spikeCount = 0;
+    this.frameErrorCount = 0;
   }
 
   recordFrame(frameMs, updateMs, renderMs) {
@@ -57,11 +59,17 @@ export class PerformanceMonitor {
       if (this.p95FrameMs > 26) {
         this._slowWindows++;
         this._fastWindows = 0;
-        if (this._slowWindows >= 3) this.lowParticleMode = true;
+        if (this._slowWindows >= 3) {
+          this.lowParticleMode = true;
+          this.adaptiveRenderScale = 0.85;
+        }
       } else if (this.p95FrameMs < 19) {
         this._fastWindows++;
         this._slowWindows = 0;
-        if (this._fastWindows >= 6) this.lowParticleMode = false;
+        if (this._fastWindows >= 6) {
+          this.lowParticleMode = false;
+          this.adaptiveRenderScale = 1.0;
+        }
       }
 
       if (typeof performance !== 'undefined' && performance.memory?.usedJSHeapSize) {
@@ -96,8 +104,10 @@ export class PerformanceMonitor {
       drawCalls: this.drawCalls,
       heapMb: this.heapMb !== null ? Number(this.heapMb.toFixed(1)) : null,
       lowParticleMode: this.lowParticleMode,
+      adaptiveRenderScale: this.adaptiveRenderScale,
       loadTimeMs: this.loadTimeMs,
-      spikeCount: this.spikeCount
+      spikeCount: this.spikeCount,
+      frameErrorCount: this.frameErrorCount
     };
   }
 

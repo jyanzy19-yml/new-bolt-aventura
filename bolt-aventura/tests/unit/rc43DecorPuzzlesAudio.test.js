@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WORLD_ENVIRONMENT_SPECS, drawWorldFloraItem } from '../../src/worlds/WorldEnvironments.js';
-import { drawForegroundDepthLayer } from '../../src/rendering/WorldArt.js';
+import { drawForegroundDepthLayer, drawForegroundVignette } from '../../src/rendering/WorldArt.js';
 import { WORLD_PUZZLES } from '../../src/gameplay/puzzles/WorldPuzzleSystem.js';
 import { AudioManager } from '../../src/audio/AudioManager.js';
 import { WORLD_IDS } from '../../src/core/constants.js';
@@ -17,7 +17,9 @@ function createFakeCtx() {
     fill() { ops++; },
     stroke() { ops++; },
     fillRect() { ops++; },
-    strokeRect() { ops++; }
+    strokeRect() { ops++; },
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; }
   };
 }
 
@@ -32,13 +34,14 @@ test('Todos os 7 universos possuem decoração cultural de chão (Camada 5) e mo
       assert.ok(ctx.ops > 0, `${wid}:${kind} deve desenhar elementos visuais`);
     }
 
+    // Camada 7 removida intencionalmente (design limpo estilo Apple Knight 2); vinheta degradê nas bordas ativa
     const fgCtx = createFakeCtx();
-    drawForegroundDepthLayer(fgCtx, { id: wid }, { x: 120 }, false);
-    assert.ok(fgCtx.ops > 0, `Camada 7 de ${wid} deve renderizar no modo normal`);
+    assert.equal(drawForegroundDepthLayer(fgCtx, { id: wid }, { x: 120 }, false), false);
+    assert.equal(fgCtx.ops, 0, 'Camada 7 não deve obstruir a tela');
 
-    const ecoCtx = createFakeCtx();
-    drawForegroundDepthLayer(ecoCtx, { id: wid }, { x: 120 }, true);
-    assert.equal(ecoCtx.ops, 0, 'Camada 7 deve desligar no modo econômico Android');
+    const vigCtx = createFakeCtx();
+    assert.equal(drawForegroundVignette(vigCtx), true);
+    assert.equal(vigCtx.ops, 5, 'Vinheta escura fraca com degradê deve desenhar as 4 bordas + cantos radiais');
   }
 });
 

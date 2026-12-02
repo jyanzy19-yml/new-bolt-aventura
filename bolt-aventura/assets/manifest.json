@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc63",
+  "version": "1.0.0-rc73",
   "core": [
     {
       "id": "icon_192",
@@ -404,6 +404,78 @@
       "width": 480,
       "height": 124,
       "license": "Extracted Settings Golden Unlock Banner (480x124)"
+    },
+    {
+      "id": "ui_stage_w4_l1",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l1.png",
+      "width": 320,
+      "height": 84,
+      "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l1, 320x84 RGB)"
+    },
+    {
+      "id": "ui_stage_w4_l2",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l2.png",
+      "width": 320,
+      "height": 84,
+      "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l2, 320x84 RGB)"
+    },
+    {
+      "id": "ui_stage_w4_l3",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l3.png",
+      "width": 320,
+      "height": 84,
+      "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l3, 320x84 RGB)"
+    },
+    {
+      "id": "ui_stage_w4_l4",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l4.png",
+      "width": 320,
+      "height": 84,
+      "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l4, 320x84 RGB)"
+    },
+    {
+      "id": "ui_stage_w4_l5",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l5.png",
+      "width": 320,
+      "height": 84,
+      "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l5, 320x84 RGB)"
+    },
+    {
+      "id": "ui_stage_w4_l6",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l6.png",
+      "width": 320,
+      "height": 84,
+      "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l6, 320x84 RGB)"
+    },
+    {
+      "id": "ui_menus_cosmic_bg",
+      "type": "image",
+      "src": "./assets/ui/menus-cosmic-bg.png",
+      "width": 960,
+      "height": 540,
+      "license": "Extracted Cosmic Floating Castles UI Backdrop (960x540 RGB)"
+    },
+    {
+      "id": "ui_skin_pedestal_stage",
+      "type": "image",
+      "src": "./assets/ui/skin-pedestal-stage.png",
+      "width": 320,
+      "height": 280,
+      "license": "Extracted Holographic Skin Pedestal Chamber (320x280 RGB)"
+    },
+    {
+      "id": "ui_skin_legendary_bg",
+      "type": "image",
+      "src": "./assets/ui/skin-legendary-bg.png",
+      "width": 320,
+      "height": 168,
+      "license": "Extracted Legendary Skin Cosmic Nebula Backdrop (320x168 RGB)"
     }
   ],
   "worlds": {
@@ -596,8 +668,8 @@
         "id": "music_w4",
         "musicKey": "W4",
         "type": "audio",
-        "src": "./assets/audio/music_w4.wav",
-        "license": "Original Project Asset (NumPy/SciPy PCM Loop)"
+        "src": "./assets/audio/music_w4.mp3",
+        "license": "User-Supplied Custom Track (Dark Fantasy Remix, 0:00-1:05 Looping MP3 160kbps)"
       },
       {
         "id": "enemies_w4",
@@ -629,6 +701,206 @@
         "width": 1536,
         "height": 288,
         "license": "Approved Project Spritesheet (W4 Expanded Enemy Families 16x3 Multi-Frame, 1536x288 RGBA)"
+      },
+      {
+        "id": "df_sky_shadow_realm",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/01_sky/sky_shadow_realm.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 1 Sky (df_sky_shadow_realm)"
+      },
+      {
+        "id": "df_sky_soul_valley",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/01_sky/sky_soul_valley.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 1 Sky (df_sky_soul_valley)"
+      },
+      {
+        "id": "df_sky_forgotten_dungeon",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/01_sky/sky_forgotten_dungeon.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 1 Sky (df_sky_forgotten_dungeon)"
+      },
+      {
+        "id": "df_sky_abandoned_castle",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/01_sky/sky_abandoned_castle.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 1 Sky (df_sky_abandoned_castle)"
+      },
+      {
+        "id": "df_sky_floating_islands",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/01_sky/sky_floating_islands.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 1 Sky (df_sky_floating_islands)"
+      },
+      {
+        "id": "df_sky_dark_king_fortress",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/01_sky/sky_dark_king_fortress.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 1 Sky (df_sky_dark_king_fortress)"
+      },
+      {
+        "id": "df_moon_blue_giant",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/02_moon_stars/moon_stars_blue_giant.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 2 Moon+Stars+Constellations (blue_giant)"
+      },
+      {
+        "id": "df_moon_crescent",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/02_moon_stars/moon_stars_crescent.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 2 Moon+Stars+Constellations (crescent)"
+      },
+      {
+        "id": "df_moon_eclipse",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/02_moon_stars/moon_stars_eclipse.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 2 Moon+Stars+Constellations (eclipse)"
+      },
+      {
+        "id": "df_moon_crimson",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/02_moon_stars/moon_stars_crimson.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dark Fantasy Layer 2 Moon+Stars+Constellations (crimson)"
+      },
+      {
+        "id": "df_clouds_far",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/03_clouds/clouds_far.png",
+        "width": 960,
+        "height": 292,
+        "license": "Dark Fantasy Layer 3 Volumetric Clouds (df_clouds_far)"
+      },
+      {
+        "id": "df_clouds_mid",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/03_clouds/clouds_mid.png",
+        "width": 960,
+        "height": 292,
+        "license": "Dark Fantasy Layer 3 Volumetric Clouds (df_clouds_mid)"
+      },
+      {
+        "id": "df_clouds_near_mist",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/03_clouds/clouds_near_mist.png",
+        "width": 960,
+        "height": 152,
+        "license": "Dark Fantasy Layer 3 Volumetric Clouds (df_clouds_near_mist)"
+      },
+      {
+        "id": "df_mountains_floating_islands",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/04_mountains_islands/mountains_floating_islands.png",
+        "width": 960,
+        "height": 370,
+        "license": "Dark Fantasy Layer 4 Floating Islands & Waterfalls"
+      },
+      {
+        "id": "df_mountains_frozen_peaks",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/04_mountains_islands/mountains_frozen_peaks.png",
+        "width": 960,
+        "height": 370,
+        "license": "Dark Fantasy Layer 4 Canyon Mountains & Waterfalls"
+      },
+      {
+        "id": "df_castles_skyline",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/05_castles/castles_skyline.png",
+        "width": 960,
+        "height": 530,
+        "license": "Dark Fantasy Layer 5 Monumental Gothic Castles Skyline"
+      },
+      {
+        "id": "df_castle_altar_cathedral",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/05_castles/castle_altar_cathedral.png",
+        "width": 960,
+        "height": 360,
+        "license": "Dark Fantasy Layer 5 Ruined Cathedral Boss Hall"
+      },
+      {
+        "id": "df_near_medieval_village",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/06_near_buildings/near_medieval_village.png",
+        "width": 960,
+        "height": 320,
+        "license": "Dark Fantasy Layer 6 Near Medieval Village & Ruins (Zero Bridges)"
+      },
+      {
+        "id": "df_bridge_stone_arch",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/08_playable_platforms/bridge_stone_arch.png",
+        "width": 184,
+        "height": 162,
+        "license": "Dark Fantasy Layer 8 Playable Stone Arch Bridge"
+      },
+      {
+        "id": "df_plat_stone_voxel",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/08_playable_platforms/plat_stone_voxel.png",
+        "width": 160,
+        "height": 54,
+        "license": "Dark Fantasy Layer 8 Playable Voxel Stone Platform"
+      },
+      {
+        "id": "df_plat_floating_crystal",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/08_playable_platforms/plat_floating_crystal.png",
+        "width": 160,
+        "height": 62,
+        "license": "Dark Fantasy Layer 8 Playable Floating Crystal Platform"
+      },
+      {
+        "id": "df_bridge_wood_plank",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/08_playable_platforms/bridge_wood_plank.png",
+        "width": 184,
+        "height": 138,
+        "license": "Dark Fantasy Layer 8 Playable Medieval Wood Bridge"
+      },
+      {
+        "id": "df_bridge_chain_suspended",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/08_playable_platforms/bridge_chain_suspended.png",
+        "width": 184,
+        "height": 126,
+        "license": "Dark Fantasy Layer 8 Playable Chain Suspension Bridge"
+      },
+      {
+        "id": "df_plat_stone_stairs",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/08_playable_platforms/plat_stone_stairs.png",
+        "width": 160,
+        "height": 104,
+        "license": "Dark Fantasy Layer 8 Playable Stone Stairs"
+      },
+      {
+        "id": "df_castle_blood_citadel",
+        "type": "image",
+        "src": "./assets/scenery/dark_fantasy/05_castles/castle_blood_citadel.png",
+        "width": 960,
+        "height": 530,
+        "license": "Dark Fantasy Layer 5 Giant Crimson Gothic Citadel"
       }
     ],
     "W5": [

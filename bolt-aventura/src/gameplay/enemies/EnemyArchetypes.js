@@ -242,7 +242,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w1_micro_janitor: {
     id: 'w1_micro_janitor', world: 'W1', name: 'Micro-Zelador', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 24, h: 20, hp: 30, speed: 95, damage: 0, detectRange: 140, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_wander',
     color: '#38bdf8', accent: '#a5f3fc', flying: false, shieldedFront: false, crystalReward: 2
   },
 
@@ -262,7 +262,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w2_solar_ibis: {
     id: 'w2_solar_ibis', world: 'W2', name: 'Íbis Fotovoltaico', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 24, h: 20, hp: 30, speed: 115, damage: 0, detectRange: 150, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_flutter',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_flutter',
     color: '#fbbf24', accent: '#fef08a', flying: true, shieldedFront: false, crystalReward: 2
   },
 
@@ -282,7 +282,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w3_clockwork_cat: {
     id: 'w3_clockwork_cat', world: 'W3', name: 'Gato-Relógio', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 24, h: 20, hp: 30, speed: 125, damage: 0, detectRange: 145, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_wander',
     color: '#64748b', accent: '#f59e0b', flying: false, shieldedFront: false, crystalReward: 2
   },
 
@@ -302,7 +302,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w4_firefly_stag: {
     id: 'w4_firefly_stag', world: 'W4', name: 'Cervo de Vaga-Lumes', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 28, h: 28, hp: 35, speed: 105, damage: 0, detectRange: 155, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_wander',
     color: '#a855f7', accent: '#e879f9', flying: false, shieldedFront: false, crystalReward: 2
   },
 
@@ -322,7 +322,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w5_golden_hare: {
     id: 'w5_golden_hare', world: 'W5', name: 'Lebre Dourada', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 22, h: 18, hp: 30, speed: 135, damage: 0, detectRange: 150, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_wander',
     color: '#f59e0b', accent: '#fffbeb', flying: false, shieldedFront: false, crystalReward: 2
   },
 
@@ -342,7 +342,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w6_holo_koi: {
     id: 'w6_holo_koi', world: 'W6', name: 'Carpa Holográfica', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 26, h: 18, hp: 30, speed: 112, damage: 0, detectRange: 145, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_flutter',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_flutter',
     color: '#ff4ecd', accent: '#00f5ff', flying: true, shieldedFront: false, crystalReward: 2
   },
 
@@ -362,7 +362,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w7_snow_fox_bot: {
     id: 'w7_snow_fox_bot', world: 'W7', name: 'Raposa-Robô de Neve', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 26, h: 20, hp: 35, speed: 122, damage: 0, detectRange: 155, attackRange: 0,
-    telegraphSec: 0.3, attackCooldown: 2.0, behavior: 'ambient_wander',
+    telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_wander',
     color: '#f8fafc', accent: '#2dd4bf', flying: false, shieldedFront: false, crystalReward: 2
   }
 });

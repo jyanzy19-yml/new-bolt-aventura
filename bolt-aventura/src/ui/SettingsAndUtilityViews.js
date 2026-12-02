@@ -1,4 +1,6 @@
 import { getWorldUiProfile, renderCrystalSvg } from './MenuVisuals.js';
+import { CAMPAIGN_WORLDS, ALL_LEVELS } from '../levels/LevelRegistry.js';
+import { COSMETICS } from '../gameplay/player/Cosmetics.js';
 
 /**
  * Modo QA oculto por padrão em builds de jogadores.
@@ -209,9 +211,17 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
                 </label>
               </div>
 
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-battery-saver">Economia de bateria (30 FPS)</label>
+                <label class="bolt-switch">
+                  <input id="set-battery-saver" type="checkbox" ${settings.batterySaver30fps ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
               ${qaAvailable ? `
                 <div class="bolt-toggle-row bolt-qa-row">
-                  <label class="bolt-row-label" for="set-qa-unlock" style="color:#fde047">Modo QA (?qa=1): Desbloquear todas as fases</label>
+                  <label class="bolt-row-label" for="set-qa-unlock" style="color:#fde047">Modo QA (?qa=1): Desbloquear todos os ${ALL_LEVELS.length} níveis</label>
                   <label class="bolt-switch">
                     <input id="set-qa-unlock" type="checkbox" ${settings.qaUnlockAllLevels ? 'checked' : ''} />
                     <span class="bolt-switch-track"></span>
@@ -220,28 +230,55 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
               ` : ''}
             </div>
 
-            <div class="bolt-gold-unlock-panel">
-              <div class="bolt-gold-panel-head">
-                <span class="bolt-gold-lock-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-                    <path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6-9h-1V6a5 5 0 0 0-9.9-1h2.06A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Z"/>
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="bolt-gold-title">LIBERAR TODO O CONTEÚDO</h3>
-                  <p class="bolt-gold-sub">7 mundos · 42 fases · Batalha Final · 9 skins</p>
-                </div>
+            <div class="bolt-holo-panel">
+              <div class="bolt-panel-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5ZM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+                </svg>
+                <h3>ACESSIBILIDADE VISUAL</h3>
               </div>
 
-              <div class="bolt-gold-art-stage">
-                <img src="./assets/ui/settings-unlock-banner.png" alt="Os 7 Universos de BOLT AVENTURA" class="bolt-gold-banner-img" draggable="false" />
-                <button
-                  id="btn-unlock-all-content"
-                  class="bolt-gold-cta-btn ${allContentUnlocked ? 'is-unlocked' : ''}"
-                  type="button"
-                >${allContentUnlocked ? '✓ TUDO LIBERADO · RESTAURAR' : 'LIBERAR MUNDOS, FASES E SKINS'}</button>
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-reduce-effects">Reduzir efeitos e flashes</label>
+                <label class="bolt-switch">
+                  <input id="set-reduce-effects" type="checkbox" ${settings.reduceEffects ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-high-contrast">Alto contraste em avisos de ataque</label>
+                <label class="bolt-switch">
+                  <input id="set-high-contrast" type="checkbox" ${settings.highContrastTelegraphs ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
               </div>
             </div>
+
+            ${qaAvailable ? `
+              <div class="bolt-gold-unlock-panel">
+                <div class="bolt-gold-panel-head">
+                  <span class="bolt-gold-lock-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                      <path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm6-9h-1V6a5 5 0 0 0-9.9-1h2.06A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="bolt-gold-title">LIBERAR TODO O CONTEÚDO (QA)</h3>
+                    <p class="bolt-gold-sub">${CAMPAIGN_WORLDS.length} mundos · ${CAMPAIGN_WORLDS.reduce((acc, w) => acc + w.levels.length, 0)} fases de campanha (+ Tutorial e Final = ${ALL_LEVELS.length} níveis) · ${COSMETICS.length} skins</p>
+                  </div>
+                </div>
+
+                <div class="bolt-gold-art-stage">
+                  <img src="./assets/ui/settings-unlock-banner.png" alt="Os ${CAMPAIGN_WORLDS.length} Universos de BOLT AVENTURA" class="bolt-gold-banner-img" draggable="false" />
+                  <button
+                    id="btn-unlock-all-content"
+                    class="bolt-gold-cta-btn ${allContentUnlocked ? 'is-unlocked' : ''}"
+                    type="button"
+                  >${allContentUnlocked ? '✓ TUDO LIBERADO · RESTAURAR' : 'LIBERAR MUNDOS, FASES E SKINS'}</button>
+                </div>
+              </div>
+            ` : ''}
           </div>
         </div>
       </section>
@@ -259,21 +296,23 @@ export function buildPauseHtml(level, runStats = {}) {
   const elapsed = typeof runStats.elapsedSec === 'number' ? `${runStats.elapsedSec.toFixed(1)}s` : '—';
   const crystals = typeof runStats.crystals === 'number' ? runStats.crystals : 0;
   return `
-    <div class="screen-card holo-frame" style="max-width:480px;text-align:center">
-      <div class="hud-mono" style="color:#00e5ff;font-size:0.74rem;letter-spacing:0.14em;font-weight:800">SISTEMA EM PAUSA</div>
-      <h2 style="margin:4px 0 4px">JOGO PAUSADO</h2>
-      <p style="margin:0 0 10px;color:#cbd5e1;font-weight:700">${level?.title || ''}</p>
-      <div class="hud-mono" style="display:flex;justify-content:center;gap:14px;font-size:0.76rem;color:#9eb3d4;margin-bottom:14px">
-        <span>Tempo: <strong style="color:#f8fafc">${elapsed}</strong></span>
-        <span>Cristais: <strong style="color:#00e5ff">◈ ${crystals}</strong></span>
-      </div>
-      <div class="menu-grid" style="grid-template-columns:1fr">
-        <button id="pause-resume" class="btn btn-primary" type="button">▶ Retomar Gameplay</button>
-        <button id="pause-checkpoint" class="btn" type="button">🚩 Voltar ao Checkpoint</button>
-        <button id="pause-restart" class="btn" type="button">↻ Reiniciar Fase</button>
-        <button id="pause-settings" class="btn" type="button">⚙ Configurações</button>
-        <button id="pause-exit" class="btn btn-danger" type="button">⌂ Sair para o Menu Principal</button>
-      </div>
+    <div class="bolt-holo-overlay-backdrop">
+      <section class="bolt-menu-frame bolt-overlay-frame bolt-pause-frame" role="dialog" aria-modal="true" aria-label="Jogo Pausado">
+        <div class="bolt-overlay-eyebrow hud-mono">SISTEMA EM PAUSA · CONTROLE TÁTICO</div>
+        <h2 class="bolt-overlay-title">JOGO PAUSADO</h2>
+        <p class="bolt-overlay-sub">${level?.title || ''}</p>
+        <div class="bolt-overlay-stats-strip hud-mono">
+          <span class="bolt-stat-chip">⏱ Tempo: <strong>${elapsed}</strong></span>
+          <span class="bolt-stat-chip is-cyan">◈ Cristais: <strong>${crystals}</strong></span>
+        </div>
+        <div class="bolt-overlay-stack">
+          <button id="pause-resume" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-overlay-btn" type="button">▶ Retomar Gameplay</button>
+          <button id="pause-checkpoint" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">🚩 Voltar ao Checkpoint</button>
+          <button id="pause-restart" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">↻ Reiniciar Fase</button>
+          <button id="pause-settings" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">⚙ Configurações</button>
+          <button id="pause-exit" class="bolt-chamfer-btn bolt-chamfer-danger bolt-overlay-btn" type="button">⌂ Sair para o Menu Principal</button>
+        </div>
+      </section>
     </div>
   `;
 }
@@ -283,98 +322,118 @@ export function buildVictoryHtml({ level, elapsedSec, damageTaken, crystalsFound
   const rankColor = rank === 'S' ? '#ffd700' : (rank === 'A' ? '#2ee59d' : '#00e5ff');
   const totalSecrets = typeof totalSecretsInLevel === 'number' ? totalSecretsInLevel : (level.secrets?.length || 0);
   return `
-    <div class="screen-card holo-frame" style="max-width:560px;text-align:center;border-color:${prof.primary}">
-      <div class="hud-mono" style="color:${prof.primary};font-size:0.74rem;font-weight:800;letter-spacing:0.12em">
-        ${prof.name.toUpperCase()} · SETOR ESTABILIZADO
-      </div>
-      <h2 style="color:#2ee59d;margin:4px 0">VITÓRIA! FASE CONCLUÍDA</h2>
-      <p style="font-weight:700;margin:0 0 8px">${level.title}</p>
+    <div class="bolt-holo-overlay-backdrop">
+      <section class="bolt-menu-frame bolt-overlay-frame bolt-victory-frame" role="dialog" aria-modal="true" aria-label="Fase Concluída" style="--ov-accent:${prof.primary}">
+        <div class="bolt-overlay-eyebrow hud-mono" style="color:${prof.primary}">
+          ${prof.name.toUpperCase()} · SETOR ESTABILIZADO
+        </div>
+        <h2 class="bolt-overlay-title" style="color:#34f5c5">VITÓRIA! FASE CONCLUÍDA</h2>
+        <p class="bolt-overlay-sub">${level.title}</p>
 
-      <div style="font-size:2.4rem;font-weight:900;color:${rankColor};text-shadow:0 0 18px ${rankColor}55;margin:4px 0">
-        CLASSIFICAÇÃO ${rank}
-      </div>
+        <div class="bolt-victory-rank" style="color:${rankColor};text-shadow:0 0 22px ${rankColor}66">
+          CLASSIFICAÇÃO ${rank}
+        </div>
 
-      ${grantedFragment ? `
-        <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;margin:6px 0;border-radius:99px;background:rgba(255,202,40,0.16);border:1px solid #ffca28;color:#ffca28;font-weight:800">
-          ${renderCrystalSvg('#ffca28', 20)} <span>Fragmento Recuperado: ${grantedFragment}</span>
-        </div>
-      ` : ''}
+        ${grantedFragment ? `
+          <div class="bolt-fragment-banner">
+            ${renderCrystalSvg('#ffca28', 20)} <span>Fragmento Recuperado: ${grantedFragment}</span>
+          </div>
+        ` : ''}
 
-      <div class="settings-grid" style="grid-template-columns:repeat(2, 1fr);text-align:left;margin:12px 0">
-        <div class="setting-item">
-          <span style="color:#9eb3d4;font-size:0.74rem">TEMPO DE MISSÃO</span>
-          <strong class="hud-mono" style="font-size:1rem">${elapsedSec.toFixed(1)}s <span style="color:#94a3b8;font-size:0.76rem">(Meta: ${level.par_time_sec || 75}s)</span></strong>
+        <div class="bolt-victory-metrics-grid">
+          <div class="bolt-metric-box">
+            <span class="bolt-metric-label hud-mono">TEMPO DE MISSÃO</span>
+            <strong class="bolt-metric-val hud-mono">${elapsedSec.toFixed(1)}s <small>(Meta: ${level.par_time_sec || 75}s)</small></strong>
+          </div>
+          <div class="bolt-metric-box">
+            <span class="bolt-metric-label hud-mono">CRISTAIS GANHOS</span>
+            <strong class="bolt-metric-val hud-mono" style="color:#38e8ff">◈ ${crystalsFound}</strong>
+          </div>
+          <div class="bolt-metric-box">
+            <span class="bolt-metric-label hud-mono">SEGREDOS / REGISTROS</span>
+            <strong class="bolt-metric-val hud-mono" style="color:#ffd700">★ ${secretsFound}${totalSecrets > 0 ? `/${totalSecrets}` : ''}</strong>
+          </div>
+          <div class="bolt-metric-box">
+            <span class="bolt-metric-label hud-mono">DANO SOFRIDO</span>
+            <strong class="bolt-metric-val hud-mono" style="color:${damageTaken === 0 ? '#2ee59d' : '#f8fafc'}">${damageTaken} HP</strong>
+          </div>
         </div>
-        <div class="setting-item">
-          <span style="color:#9eb3d4;font-size:0.74rem">CRISTAIS GANHOS</span>
-          <strong class="hud-mono" style="font-size:1rem;color:#00e5ff">◈ ${crystalsFound}</strong>
-        </div>
-        <div class="setting-item">
-          <span style="color:#9eb3d4;font-size:0.74rem">SEGREDOS / REGISTROS</span>
-          <strong class="hud-mono" style="font-size:1rem;color:#ffd700">★ ${secretsFound}${totalSecrets > 0 ? `/${totalSecrets}` : ''}</strong>
-        </div>
-        <div class="setting-item">
-          <span style="color:#9eb3d4;font-size:0.74rem">DANO SOFRIDO</span>
-          <strong class="hud-mono" style="font-size:1rem;color:${damageTaken === 0 ? '#2ee59d' : '#f8fafc'}">${damageTaken} HP</strong>
-        </div>
-      </div>
 
-      <div class="screen-footer" style="justify-content:center">
-        <button id="vic-worlds" class="btn btn-ghost" type="button">Hub Central</button>
-        <button id="vic-menu" class="btn btn-ghost" type="button">Menu Principal</button>
-        <button id="vic-replay" class="btn" type="button">Jogar Novamente</button>
-        ${nextLevelId && nextLevelId !== level.level_id
-          ? `<button id="vic-next" class="btn btn-primary" type="button">Próxima Fase (${nextLevelId}) ▶</button>`
-          : `<button id="vic-credits" class="btn btn-primary" type="button">Ver Encerramento e Créditos</button>`}
-      </div>
+        <div class="bolt-overlay-actions">
+          <button id="vic-worlds" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">Hub Central</button>
+          <button id="vic-menu" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">Menu Principal</button>
+          <button id="vic-replay" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">↻ Jogar Novamente</button>
+          ${nextLevelId && nextLevelId !== level.level_id
+            ? `<button id="vic-next" class="bolt-chamfer-btn bolt-chamfer-emerald" type="button">Próxima Fase (${nextLevelId}) ▶</button>`
+            : `<button id="vic-credits" class="bolt-chamfer-btn bolt-chamfer-gold" type="button">Ver Encerramento e Créditos</button>`}
+        </div>
+      </section>
     </div>
   `;
 }
 
 export function buildDefeatHtml(level, hasCheckpoint = true) {
   return `
-    <div class="screen-card holo-frame" style="max-width:480px;text-align:center;border-color:#ff4d6d">
-      <div class="hud-mono" style="color:#ff8fa3;font-size:0.74rem;font-weight:800;letter-spacing:0.12em">
-        FALHA DE INTEGRIDADE ESTRUTURAL
-      </div>
-      <h2 style="color:#ff4d6d;margin:6px 0">SISTEMAS DE BOLT DESATIVADOS</h2>
-      <p style="color:#9eb3d4;margin-bottom:14px">${level?.title || ''}</p>
-      <div class="menu-grid" style="grid-template-columns:1fr">
-        <button id="def-checkpoint" class="btn btn-primary" type="button">
-          ${hasCheckpoint ? '🚩 Retornar ao Checkpoint Ativo' : '🚩 Retornar ao Ponto de Entrada'}
-        </button>
-        <button id="def-restart" class="btn" type="button">↻ Reiniciar Fase</button>
-        <button id="def-menu" class="btn btn-ghost" type="button">⌂ Voltar ao Menu Principal</button>
-      </div>
+    <div class="bolt-holo-overlay-backdrop">
+      <section class="bolt-menu-frame bolt-overlay-frame bolt-defeat-frame" role="dialog" aria-modal="true" aria-label="Sistemas de BOLT Desativados">
+        <div class="bolt-overlay-eyebrow hud-mono" style="color:#fda4af">FALHA DE INTEGRIDADE ESTRUTURAL</div>
+        <h2 class="bolt-overlay-title" style="color:#ff5c7c">SISTEMAS DE BOLT DESATIVADOS</h2>
+        <p class="bolt-overlay-sub">${level?.title || ''}</p>
+        <div class="bolt-overlay-stack">
+          <button id="def-checkpoint" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-overlay-btn" type="button">
+            ${hasCheckpoint ? '🚩 Retornar ao Checkpoint Ativo' : '🚩 Retornar ao Ponto de Entrada'}
+          </button>
+          <button id="def-restart" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">↻ Reiniciar Fase</button>
+          <button id="def-menu" class="bolt-chamfer-btn bolt-chamfer-danger bolt-overlay-btn" type="button">⌂ Voltar ao Menu Principal</button>
+        </div>
+      </section>
     </div>
   `;
 }
 
 export function buildCreditsHtml(progress) {
   return `
-    <div class="screen-card wide-panel holo-frame" style="max-width:640px;text-align:center">
-      <h2 class="hero-game-title" style="font-size:1.85rem">
-        <span class="title-bolt">B⚡LT</span><span class="title-dot">·</span><span class="title-aventura">AVENTURA</span>
-      </h2>
-      <p style="color:#ffca28;font-weight:800;letter-spacing:0.12em;margin:4px 0 14px">
-        ${progress.state.architect_defeated ? 'CAMPANHA CONCLUÍDA — EQUILÍBRIO RESTAURADO' : 'CRÉDITOS OFICIAIS · ANDROID'}
-      </p>
-
-      <div class="holo-frame" style="padding:18px;border-radius:14px;background:rgba(8,20,44,0.94);margin-bottom:14px">
-        <div class="hud-mono" style="color:#00e5ff;font-size:0.76rem;letter-spacing:0.14em;margin-bottom:4px">
-          CRIAÇÃO, DIREÇÃO E DESENVOLVIMENTO
+    <div class="bolt-holo-screen-backdrop">
+      <div class="bolt-chrome-top" aria-hidden="true">
+        <div class="bolt-chrome-brand">
+          <img src="./assets/ui/menu/menu_logo.png" alt="" class="bolt-chrome-mini-logo" draggable="false" />
+          <div class="bolt-chrome-motto-pill">SETE UNIVERSOS. SETE FRAGMENTOS. UMA ÚLTIMA ESPERANÇA.</div>
         </div>
-        <div style="font-size:2.1rem;font-weight:900;letter-spacing:0.1em;color:#ffca28;text-shadow:0 0 18px rgba(255,202,40,0.6)">
-          JUANZY10
-        </div>
+        <div class="bolt-chrome-right-tag">CRÉDITOS<br/>OFICIAIS</div>
       </div>
 
-      <div class="hud-mono" style="padding:10px;border-radius:10px;background:rgba(0,0,0,0.34);color:#9eb3d4;font-size:0.78rem">
-        Slot 0${progress.activeSlotId || 1} · ${progress.state.completed_level_ids.length} fases concluídas · ${progress.state.fragments.length}/7 fragmentos · ${progress.state.chrono_crystals || 0} cristais · ${progress.state.collected_secrets.length} registros.
-      </div>
+      <section class="bolt-menu-frame bolt-credits-frame" role="region" aria-label="Créditos de BOLT AVENTURA">
+        <div class="bolt-overlay-eyebrow hud-mono" style="color:#ffca28">
+          ${progress.state.architect_defeated ? 'CAMPANHA CONCLUÍDA — EQUILÍBRIO RESTAURADO' : 'CRÉDITOS OFICIAIS · ANDROID'}
+        </div>
+        <h2 class="hero-game-title" style="font-size:clamp(1.5rem, 4.2vh, 2.05rem);margin:2px 0">
+          <span class="title-bolt">B⚡LT</span><span class="title-dot">·</span><span class="title-aventura">AVENTURA</span>
+        </h2>
 
-      <div class="screen-footer" style="justify-content:center">
-        <button id="cred-back" class="btn btn-primary" type="button">Voltar ao Menu Principal</button>
+        <div class="bolt-credits-plaque">
+          <div class="hud-mono" style="color:#38e8ff;font-size:0.72rem;letter-spacing:0.14em;margin-bottom:4px">
+            CRIAÇÃO, DIREÇÃO E DESENVOLVIMENTO
+          </div>
+          <div class="bolt-credits-author">JUANZY10</div>
+        </div>
+
+        <div class="bolt-overlay-stats-strip hud-mono">
+          <span class="bolt-stat-chip">Slot 0${progress.activeSlotId || 1}</span>
+          <span class="bolt-stat-chip is-emerald">${progress.state.completed_level_ids.length} Fases</span>
+          <span class="bolt-stat-chip is-gold">◆ ${progress.state.fragments.length}/7 Fragmentos</span>
+          <span class="bolt-stat-chip is-cyan">◈ ${progress.state.chrono_crystals || 0} Cristais</span>
+          <span class="bolt-stat-chip">★ ${progress.state.collected_secrets.length} Registros</span>
+        </div>
+
+        <div class="bolt-overlay-actions">
+          <button id="cred-back" class="bolt-chamfer-btn bolt-chamfer-cyan" type="button">◀ Voltar ao Menu Principal</button>
+        </div>
+      </section>
+
+      <div class="bolt-chrome-bottom" aria-hidden="true">
+        <span class="bolt-chrome-wing">EXPLORAR · LUTAR · EVOLUIR · SEMPRE</span>
+        <span class="bolt-chrome-center">— A AVENTURA CONTINUA —</span>
+        <span class="bolt-chrome-wing">PEQUENOS PASSOS · GRANDES HORIZONTES</span>
       </div>
     </div>
   `;
@@ -382,13 +441,16 @@ export function buildCreditsHtml(progress) {
 
 export function buildConfirmModalHtml({ title, message, confirmId, confirmLabel = 'Confirmar', cancelId = 'btn-modal-cancel', danger = true }) {
   return `
-    <div class="screen-card holo-frame" role="dialog" aria-modal="true" style="max-width:460px">
-      <h2 style="margin-top:0;color:${danger ? '#ffca28' : '#00e5ff'}">${title}</h2>
-      <p style="color:#cbd5e1;line-height:1.45">${message}</p>
-      <div class="screen-footer">
-        <button id="${cancelId}" class="btn btn-ghost" type="button">Cancelar</button>
-        <button id="${confirmId}" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" type="button">${confirmLabel}</button>
-      </div>
+    <div class="bolt-holo-overlay-backdrop">
+      <section class="bolt-menu-frame bolt-overlay-frame bolt-modal-frame ${danger ? 'is-danger' : ''}" role="dialog" aria-modal="true" aria-label="${title}">
+        <div class="bolt-overlay-eyebrow hud-mono" style="color:${danger ? '#ffca28' : '#38e8ff'}">CONFIRMAÇÃO DO SISTEMA</div>
+        <h2 class="bolt-overlay-title" style="color:${danger ? '#ffca28' : '#38e8ff'}">${title}</h2>
+        <p class="bolt-modal-message">${message}</p>
+        <div class="bolt-overlay-actions">
+          <button id="${cancelId}" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">Cancelar</button>
+          <button id="${confirmId}" class="bolt-chamfer-btn ${danger ? 'bolt-chamfer-danger' : 'bolt-chamfer-cyan'}" type="button">${confirmLabel}</button>
+        </div>
+      </section>
     </div>
   `;
 }

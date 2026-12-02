@@ -1,5 +1,10 @@
 # BOLT · AVENTURA — Continuity Log
 
+## Snapshot — 2026-12-02 (Claude Code · IMPORT-RC73-IMMERSIVE-APK)
+
+- Branch `agent/claude/import-rc73-immersive-apk`: `bolt-aventura/` = **rc73** (Gemini; substitui rc65). Corrigidos 2 scripts com SyntaxError (`soak.mjs`, `gen_inventory.mjs`) e 3 testes (2 vazavam timer e travavam `npm test`). `npm test` 153/153; smoke e fuzz de toque OK em Chromium.
+- APK debug com modo imersivo nativo via CI; não validado em aparelho. Pendências: cheat "liberar tudo", lockfile, soak/playbot completo, playtest em Android real.
+
 ## Snapshot — 2026-12-02 (Claude Code · IMPORT-RC63-IMMERSIVE-APK)
 
 - Branch `agent/claude/import-rc63-immersive-apk`: `bolt-aventura/` = **rc63** (Gemini); só testes/inventário ajustados (2 testes defasados). `npm test` 132/132; smoke e fuzz de toque OK em Chromium.

@@ -2025,3 +2025,1513 @@
     gap: 5px;
   }
 }
+
+
+/* ==========================================================================
+   RC65 HOLOGRAPHIC MENUS OVERHAUL — FASES (106696), SKINS (106697), SLOTS (106698)
+   ========================================================================== */
+.bolt-holo-screen-backdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(30px + var(--safe-top))
+    calc(12px + var(--safe-right))
+    calc(22px + var(--safe-bottom))
+    calc(12px + var(--safe-left));
+  background:
+    radial-gradient(circle at 50% 45%, rgba(8, 18, 44, 0.36) 0%, rgba(4, 9, 24, 0.72) 100%),
+    url('../assets/ui/menus-cosmic-bg.png') center center / cover no-repeat;
+  overflow: hidden;
+  animation: settingsPanelFadeIn 0.22s ease-out both;
+}
+
+.bolt-chrome-top {
+  position: absolute;
+  top: calc(3px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  right: calc(14px + var(--safe-right));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bolt-chrome-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.bolt-chrome-mini-logo {
+  height: clamp(26px, 6.8vh, 46px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+}
+
+.bolt-chrome-motto-pill {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(6, 16, 40, 0.86);
+  border: 1px solid rgba(0, 229, 255, 0.62);
+  font-size: clamp(0.42rem, 0.92vh, 0.54rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #e0f7ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+.bolt-chrome-right-tag {
+  font-size: clamp(0.54rem, 1.3vh, 0.76rem);
+  line-height: 1.15;
+  letter-spacing: 0.1em;
+  color: #bae6fd;
+  font-weight: 800;
+  text-align: right;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 229, 255, 0.45);
+}
+
+.bolt-chrome-bottom {
+  position: absolute;
+  bottom: calc(2px + var(--safe-bottom));
+  left: calc(14px + var(--safe-left));
+  right: calc(14px + var(--safe-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(0.44rem, 1.05vh, 0.62rem);
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  color: #7dd3fc;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bolt-chrome-wing {
+  padding: 2px 12px;
+  background: rgba(7, 14, 34, 0.84);
+  border-top: 1px solid rgba(168, 85, 247, 0.65);
+  color: #e0f2fe;
+}
+
+.bolt-chrome-center {
+  color: #bae6fd;
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+}
+
+/* Shared Main Octagonal Translucent Holographic Frame */
+.bolt-menu-frame {
+  position: relative;
+  z-index: 3;
+  width: min(940px, 95vw);
+  max-height: calc(100% - 14px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.4vh, 12px);
+  padding: clamp(9px, 1.8vh, 15px) clamp(12px, 1.8vw, 18px);
+  background: linear-gradient(180deg, rgba(6, 15, 36, 0.90) 0%, rgba(4, 10, 26, 0.94) 100%);
+  border: 2px solid rgba(0, 229, 255, 0.85);
+  border-radius: 14px;
+  clip-path: polygon(
+    16px 0%, calc(100% - 16px) 0%, 100% 16px,
+    100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%,
+    0% calc(100% - 16px), 0% 16px
+  );
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.82),
+    0 0 26px rgba(0, 229, 255, 0.36),
+    inset 0 0 26px rgba(0, 185, 255, 0.14);
+  backdrop-filter: blur(7px);
+  overflow-y: auto;
+}
+
+.bolt-chamfer-gold {
+  background: linear-gradient(180deg, rgba(217, 130, 12, 0.95) 0%, rgba(146, 64, 14, 0.96) 100%);
+  border-color: #ffe066;
+  color: #fffbeb;
+  box-shadow: 0 0 18px rgba(255, 196, 32, 0.58), inset 0 1px 0 rgba(255, 247, 194, 0.55);
+}
+
+.bolt-chamfer-danger {
+  background: linear-gradient(180deg, rgba(185, 28, 60, 0.92) 0%, rgba(120, 16, 40, 0.95) 100%);
+  border-color: #fda4af;
+  color: #fff1f2;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+}
+
+.bolt-chamfer-muted {
+  background: linear-gradient(180deg, rgba(20, 32, 56, 0.82) 0%, rgba(12, 20, 38, 0.9) 100%);
+  border-color: rgba(100, 130, 168, 0.45);
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   1. STAGE SELECT (106696_2.png — ALL 7 WORLDS)
+   ========================================================================== */
+.bolt-stages-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: clamp(6px, 1.2vh, 9px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+  flex-wrap: wrap;
+}
+
+.bolt-stages-world-id {
+  min-width: 170px;
+}
+
+.bolt-stages-eyebrow {
+  font-size: clamp(0.58rem, 1.3vh, 0.72rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+}
+
+.bolt-stages-world-title {
+  margin: 1px 0 0;
+  font-size: clamp(1.02rem, 2.9vh, 1.48rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 229, 255, 0.42);
+  line-height: 1.05;
+}
+
+.bolt-stages-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bolt-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(14, 22, 46, 0.88);
+  border: 1.5px solid var(--pill-col, rgba(168, 85, 247, 0.72));
+  color: #f1f5f9;
+  font-size: clamp(0.56rem, 1.2vh, 0.68rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  clip-path: polygon(
+    7px 0%, calc(100% - 7px) 0%, 100% 7px,
+    100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%,
+    0% calc(100% - 7px), 0% 7px
+  );
+}
+
+.bolt-meta-pill small {
+  font-size: 0.9em;
+  color: #cbd5e1;
+}
+
+.bolt-meta-frag.is-owned {
+  border-color: #ffca28;
+  box-shadow: 0 0 12px rgba(255, 202, 40, 0.35);
+}
+
+.bolt-meta-guardian {
+  border-color: rgba(255, 202, 40, 0.72);
+  color: #fde68a;
+  background: rgba(34, 24, 10, 0.86);
+}
+
+.bolt-frag-gem {
+  color: var(--pill-col, #c084fc);
+  font-size: 1rem;
+  filter: drop-shadow(0 0 6px var(--pill-col, #c084fc));
+}
+
+.bolt-back-worlds-btn {
+  min-height: 34px;
+  padding: 6px 14px;
+}
+
+.bolt-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1.3vw, 12px);
+  flex: 1;
+  min-height: 0;
+}
+
+.bolt-stage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  padding: clamp(6px, 1.1vh, 9px);
+  border-radius: 10px;
+  border: 2px solid rgba(0, 229, 255, 0.45);
+  background: linear-gradient(180deg, rgba(8, 20, 44, 0.92) 0%, rgba(5, 13, 30, 0.96) 100%);
+  color: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+  min-height: 0;
+  touch-action: manipulation;
+  clip-path: polygon(
+    9px 0%, calc(100% - 9px) 0%, 100% 9px,
+    100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%,
+    0% calc(100% - 9px), 0% 9px
+  );
+  transition: transform 0.1s ease, filter 0.12s ease, box-shadow 0.14s ease;
+}
+
+.bolt-stage-card:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.bolt-stage-card:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.bolt-stage-card.is-completed {
+  border-color: #2ee59d;
+  box-shadow: 0 0 14px rgba(46, 229, 157, 0.28), inset 0 0 14px rgba(46, 229, 157, 0.12);
+}
+
+.bolt-stage-card.is-available {
+  border-color: #00e5ff;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.58), inset 0 0 18px rgba(0, 229, 255, 0.22);
+}
+
+.bolt-stage-card.is-boss {
+  border-color: #ffca28;
+  background: linear-gradient(180deg, rgba(36, 22, 10, 0.94) 0%, rgba(20, 12, 8, 0.97) 100%);
+  box-shadow: 0 0 18px rgba(255, 202, 40, 0.38), inset 0 0 16px rgba(255, 202, 40, 0.14);
+}
+
+.bolt-stage-card.is-locked {
+  opacity: 0.82;
+  cursor: not-allowed;
+}
+
+.bolt-stage-card.is-locked:not(.is-boss) {
+  border-color: rgba(100, 130, 168, 0.5);
+}
+
+.bolt-stage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.bolt-stage-code {
+  font-size: clamp(0.58rem, 1.3vh, 0.72rem);
+  font-weight: 800;
+  color: #e2f4ff;
+  letter-spacing: 0.04em;
+}
+
+.bolt-stage-card.is-boss .bolt-stage-code {
+  color: #ffe066;
+}
+
+.bolt-stage-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.54rem, 1.2vh, 0.66rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+}
+
+.bolt-stage-pill.is-completed {
+  background: rgba(16, 120, 82, 0.45);
+  border-color: #2ee59d;
+  color: #6ee7b7;
+}
+
+.bolt-stage-pill.is-available {
+  background: linear-gradient(180deg, rgba(0, 180, 240, 0.42), rgba(0, 110, 180, 0.5));
+  border-color: #67e8f9;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+}
+
+.bolt-stage-pill.is-locked {
+  background: rgba(51, 65, 85, 0.55);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #cbd5e1;
+}
+
+.bolt-stage-card.is-boss .bolt-stage-pill.is-locked {
+  background: rgba(88, 56, 16, 0.55);
+  border-color: rgba(255, 202, 40, 0.6);
+  color: #fde68a;
+}
+
+.bolt-rank-letter {
+  color: #fde047;
+}
+
+.bolt-stage-thumb {
+  position: relative;
+  width: 100%;
+  height: clamp(48px, 13.5vh, 78px);
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bolt-stage-card.is-locked .bolt-stage-thumb {
+  filter: brightness(0.58) saturate(0.75);
+}
+
+.bolt-stage-lock-overlay {
+  color: #e0f2fe;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 8px rgba(0, 229, 255, 0.55));
+}
+
+.bolt-stage-title {
+  font-size: clamp(0.72rem, 1.7vh, 0.92rem);
+  font-weight: 900;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.bolt-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(0.56rem, 1.25vh, 0.69rem);
+  color: #cbd5e1;
+  padding-top: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bolt-ico-cryst { color: #38bdf8; }
+.bolt-ico-star  { color: #facc15; }
+.bolt-ico-frag  { color: #67e8f9; }
+.bolt-stage-sep { opacity: 0.4; }
+.bolt-boss-meta { color: #fde68a; font-weight: 800; }
+
+/* ==========================================================================
+   2. SKINS / CHARACTER SELECT (106697_2.png)
+   ========================================================================== */
+.bolt-skins-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: clamp(5px, 1vh, 8px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+  flex-wrap: wrap;
+}
+
+.bolt-skins-eyebrow {
+  font-size: clamp(0.56rem, 1.25vh, 0.7rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffca28;
+}
+
+.bolt-skins-title {
+  margin: 1px 0 0;
+  font-size: clamp(0.95rem, 2.5vh, 1.32rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.bolt-skins-equipped-sub {
+  font-size: clamp(0.62rem, 1.35vh, 0.76rem);
+  color: #38e8ff;
+  font-weight: 700;
+}
+
+.bolt-skins-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bolt-skins-layout {
+  display: grid;
+  grid-template-columns: minmax(225px, 0.35fr) minmax(0, 0.65fr);
+  gap: clamp(8px, 1.4vw, 14px);
+  flex: 1;
+  min-height: 0;
+}
+
+.bolt-skin-stage-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(5px, 1vh, 8px);
+  padding: clamp(7px, 1.3vh, 10px);
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 229, 255, 0.72);
+  background: linear-gradient(180deg, rgba(7, 16, 38, 0.94) 0%, rgba(4, 10, 26, 0.96) 100%);
+  clip-path: polygon(
+    10px 0%, calc(100% - 10px) 0%, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%,
+    0% calc(100% - 10px), 0% 10px
+  );
+  box-shadow: inset 0 0 20px rgba(0, 180, 255, 0.16);
+  text-align: center;
+}
+
+.bolt-pedestal-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 112px;
+  border-radius: 8px;
+  background: url('../assets/ui/skin-pedestal-stage.png') center bottom / cover no-repeat;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  overflow: hidden;
+}
+
+.bolt-stage-status-pill {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  background: rgba(24, 18, 6, 0.92);
+  border: 1.5px solid #ffca28;
+  color: #ffe066;
+  font-size: clamp(0.52rem, 1.15vh, 0.64rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0% 50%);
+}
+
+.bolt-pedestal-canvas {
+  width: clamp(68px, 16vh, 96px);
+  height: clamp(90px, 21vh, 128px);
+  margin: 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85));
+}
+
+.bolt-stage-skin-name {
+  margin: 0;
+  font-size: clamp(0.78rem, 1.85vh, 0.98rem);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.bolt-stage-skin-hint {
+  margin: 1px 0 0;
+  font-size: clamp(0.56rem, 1.2vh, 0.66rem);
+  color: #7dd3fc;
+  line-height: 1.2;
+}
+
+.bolt-pose-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.bolt-pose-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(125, 175, 225, 0.45);
+  background: rgba(12, 24, 48, 0.9);
+  color: #cbd5e1;
+  font-size: clamp(0.48rem, 1.05vh, 0.58rem);
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.bolt-pose-btn.active {
+  border-color: #00e5ff;
+  background: rgba(0, 165, 225, 0.28);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+.bolt-pose-btn:active {
+  transform: scale(0.94);
+}
+
+.bolt-pose-ico {
+  display: inline-flex;
+  color: #7dd3fc;
+}
+
+.bolt-pose-btn.active .bolt-pose-ico {
+  color: #ffffff;
+}
+
+.bolt-stage-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 6px;
+}
+
+.bolt-stage-voice-btn,
+.bolt-stage-equip-btn {
+  min-height: 30px;
+  padding: 4px 8px;
+}
+
+.bolt-skins-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 10px);
+  min-height: 0;
+}
+
+.bolt-skin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: clamp(5px, 0.9vh, 8px) 6px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(180deg, rgba(10, 22, 48, 0.9) 0%, rgba(5, 13, 30, 0.95) 100%);
+  cursor: pointer;
+  text-align: center;
+  clip-path: polygon(
+    8px 0%, calc(100% - 8px) 0%, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%,
+    0% calc(100% - 8px), 0% 8px
+  );
+  transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bolt-skin-card:hover {
+  border-color: rgba(0, 229, 255, 0.85);
+}
+
+.bolt-skin-card:active {
+  transform: scale(0.96);
+}
+
+.bolt-skin-card.selected,
+.bolt-skin-card.is-inspecting {
+  border-color: #00e5ff;
+  background: linear-gradient(180deg, rgba(12, 36, 74, 0.95) 0%, rgba(6, 18, 42, 0.96) 100%);
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.55), inset 0 0 16px rgba(0, 229, 255, 0.18);
+}
+
+.bolt-skin-card.is-legendary {
+  border-color: #ffca28;
+  background:
+    linear-gradient(180deg, rgba(28, 14, 48, 0.35), rgba(14, 8, 24, 0.65)),
+    url('../assets/ui/skin-legendary-bg.png') center center / cover no-repeat;
+  box-shadow: 0 0 18px rgba(255, 196, 32, 0.45);
+}
+
+.bolt-skin-new-tag {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  color: #ffca28;
+  font-size: 0.52rem;
+  font-weight: 900;
+}
+
+.bolt-skin-card-name {
+  font-size: clamp(0.6rem, 1.35vh, 0.74rem);
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.bolt-skin-card.is-legendary .bolt-skin-card-name {
+  color: #ffe066;
+}
+
+.bolt-skin-card-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.bolt-skin-card-sprite {
+  width: 48px;
+  height: 64px;
+  background-size: 384px 704px;
+  background-position: 0px 0px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+}
+
+.bolt-skin-card-sprite.is-locked-dim {
+  filter: grayscale(0.75) brightness(0.62) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+}
+
+.bolt-skin-card-sprite.is-secret-silhouette {
+  filter: brightness(0.18) drop-shadow(0 0 8px rgba(192, 132, 252, 0.85));
+}
+
+.bolt-skin-card-btn {
+  width: 92%;
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 229, 255, 0.62);
+  background: rgba(8, 32, 68, 0.92);
+  color: #e0f7ff;
+  font-size: clamp(0.54rem, 1.2vh, 0.64rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  touch-action: manipulation;
+  clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0% 50%);
+}
+
+.bolt-skin-card-btn.is-equipped {
+  background: linear-gradient(180deg, rgba(14, 150, 128, 0.95), rgba(8, 96, 88, 0.96));
+  border-color: #34f5c5;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(46, 229, 157, 0.45);
+}
+
+.bolt-skin-card-btn.is-locked {
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.bolt-skin-card-btn.is-secret {
+  background: rgba(66, 40, 8, 0.92);
+  border-color: #ffca28;
+  color: #ffe066;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   3. SAVE SLOTS SELECT (106698_2.png)
+   ========================================================================== */
+.bolt-menu-frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: clamp(6px, 1.2vh, 10px);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.bolt-menu-head-title {
+  margin: 0;
+  font-size: clamp(1rem, 2.8vh, 1.45rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 229, 255, 0.35);
+}
+
+.bolt-menu-head-sub {
+  margin: 2px 0 0;
+  font-size: clamp(0.62rem, 1.45vh, 0.78rem);
+  color: #38e8ff;
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.bolt-head-back-btn {
+  min-width: 112px;
+  flex-shrink: 0;
+}
+
+.bolt-slots-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 14px);
+  flex: 1;
+  min-height: 0;
+}
+
+.bolt-slot-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2vh, 10px);
+  padding: clamp(9px, 1.6vh, 14px);
+  border-radius: 11px;
+  border: 2px solid rgba(0, 229, 255, 0.6);
+  background: linear-gradient(180deg, rgba(8, 20, 46, 0.92) 0%, rgba(5, 13, 30, 0.96) 100%);
+  clip-path: polygon(
+    11px 0%, calc(100% - 11px) 0%, 100% 11px,
+    100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%,
+    0% calc(100% - 11px), 0% 11px
+  );
+  transition: transform 0.1s ease, box-shadow 0.14s ease;
+}
+
+.bolt-slot-card.is-completed {
+  border-color: #2ee59d;
+  box-shadow: 0 0 20px rgba(46, 229, 157, 0.35), inset 0 0 18px rgba(46, 229, 157, 0.12);
+}
+
+.bolt-slot-card.is-active {
+  border-color: #00e5ff;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.38), inset 0 0 18px rgba(0, 229, 255, 0.14);
+}
+
+.bolt-slot-card.is-empty {
+  border-color: rgba(71, 118, 168, 0.55);
+  background: linear-gradient(180deg, rgba(7, 16, 36, 0.88) 0%, rgba(4, 10, 24, 0.94) 100%);
+}
+
+.bolt-slot-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bolt-slot-label {
+  font-size: clamp(0.84rem, 2vh, 1.06rem);
+  font-weight: 900;
+  color: #ffca28;
+  letter-spacing: 0.08em;
+}
+
+.bolt-slot-card.is-empty .bolt-slot-label {
+  color: #7dd3fc;
+}
+
+.bolt-slot-pill {
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.56rem, 1.25vh, 0.68rem);
+  font-weight: 900;
+  border: 1px solid transparent;
+}
+
+.bolt-slot-pill.is-done {
+  background: rgba(16, 120, 82, 0.45);
+  border-color: #2ee59d;
+  color: #6ee7b7;
+}
+
+.bolt-slot-pill.is-progress {
+  background: rgba(0, 120, 190, 0.38);
+  border-color: #38bdf8;
+  color: #bae6fd;
+}
+
+.bolt-slot-pill.is-empty {
+  background: rgba(51, 65, 85, 0.55);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #94a3b8;
+}
+
+.bolt-slot-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bolt-slot-avatar-box {
+  position: relative;
+  width: 60px;
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 60%, rgba(0, 229, 255, 0.24), rgba(5, 12, 28, 0.85));
+  border: 1px solid rgba(0, 229, 255, 0.35);
+}
+
+.bolt-slot-avatar-sprite {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 64px;
+  background-size: 384px 704px;
+  background-position: 0px 0px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.bolt-slot-mini-pad {
+  position: absolute;
+  bottom: 4px;
+  width: 46px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #7ef9ff 0%, #00b8ff 65%, transparent 100%);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.85);
+}
+
+.bolt-slot-info {
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bolt-slot-world-title {
+  font-size: clamp(0.76rem, 1.75vh, 0.94rem);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.bolt-slot-skin-name {
+  font-size: clamp(0.64rem, 1.4vh, 0.76rem);
+  color: #38e8ff;
+  font-weight: 700;
+}
+
+.bolt-slot-stats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: clamp(0.6rem, 1.3vh, 0.72rem);
+  color: #cbd5e1;
+}
+
+.bolt-slot-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 28, 56, 0.95);
+  border: 1px solid rgba(0, 215, 255, 0.45);
+  overflow: hidden;
+}
+
+.bolt-slot-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38e8ff, #a5f3fc);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+}
+
+.bolt-slot-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.6rem, 1.35vh, 0.74rem);
+  color: #cbd5e1;
+}
+
+.bolt-slot-date {
+  font-size: clamp(0.56rem, 1.2vh, 0.68rem);
+  color: #94a3b8;
+}
+
+.bolt-slot-empty-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(71, 118, 168, 0.35);
+  background: rgba(6, 14, 32, 0.72);
+  text-align: center;
+}
+
+.bolt-slot-empty-bolt {
+  font-size: clamp(1.5rem, 4.2vh, 2.2rem);
+  color: #ffd43b;
+  filter: drop-shadow(0 0 12px rgba(255, 202, 40, 0.75));
+}
+
+.bolt-slot-empty-title {
+  font-size: clamp(0.78rem, 1.85vh, 0.96rem);
+  font-weight: 900;
+  color: #f8fafc;
+}
+
+.bolt-slot-empty-desc {
+  font-size: clamp(0.62rem, 1.35vh, 0.74rem);
+  color: #94a3b8;
+  line-height: 1.32;
+}
+
+.bolt-slot-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bolt-slot-cta {
+  flex: 1;
+  min-height: 36px;
+  font-size: clamp(0.7rem, 1.6vh, 0.84rem);
+}
+
+.bolt-slot-trash {
+  width: 38px;
+  min-width: 38px;
+  min-height: 36px;
+  padding: 0;
+}
+
+@media (max-height: 410px) {
+  .bolt-chrome-top,
+  .bolt-chrome-bottom {
+    display: none;
+  }
+  .bolt-holo-screen-backdrop {
+    padding: calc(6px + var(--safe-top)) calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(8px + var(--safe-left));
+  }
+  .bolt-menu-frame {
+    padding: 7px 10px;
+    gap: 6px;
+    max-height: 100%;
+  }
+  .bolt-stage-thumb {
+    height: 46px;
+  }
+  .bolt-pedestal-viewport {
+    min-height: 86px;
+  }
+  .bolt-pedestal-canvas {
+    width: 60px;
+    height: 80px;
+  }
+  .bolt-skin-card-sprite {
+    width: 38px;
+    height: 50px;
+    background-size: 304px 558px;
+  }
+}
+
+
+/* ==========================================================================
+   RC73 FINAL POLISH — UNIFIED HOLOGRAPHIC OVERLAYS, SHOP, HUB & CODEX
+   ========================================================================== */
+.bolt-holo-overlay-backdrop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(12px + var(--safe-top))
+    calc(14px + var(--safe-right))
+    calc(12px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+  background: radial-gradient(circle at 50% 45%, rgba(6, 14, 34, 0.56) 0%, rgba(2, 6, 18, 0.80) 100%);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  animation: settingsPanelFadeIn 0.18s ease-out both;
+}
+
+.bolt-overlay-frame {
+  width: min(500px, 92vw);
+  text-align: center;
+  align-items: stretch;
+  gap: clamp(7px, 1.4vh, 11px);
+  padding: clamp(12px, 2.2vh, 18px) clamp(14px, 2.2vw, 22px);
+}
+
+.bolt-victory-frame {
+  width: min(600px, 94vw);
+  border-color: var(--ov-accent, #2ee59d);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(46, 229, 157, 0.36),
+    inset 0 0 24px rgba(46, 229, 157, 0.14);
+}
+
+.bolt-defeat-frame,
+.bolt-modal-frame.is-danger {
+  border-color: #ff4d6d;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.85),
+    0 0 26px rgba(255, 77, 109, 0.38),
+    inset 0 0 22px rgba(255, 77, 109, 0.14);
+}
+
+.bolt-credits-frame {
+  width: min(640px, 94vw);
+  text-align: center;
+  align-items: center;
+  gap: clamp(8px, 1.6vh, 13px);
+}
+
+.bolt-overlay-eyebrow {
+  font-size: clamp(0.58rem, 1.25vh, 0.72rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #38e8ff;
+}
+
+.bolt-overlay-title {
+  margin: 0;
+  font-size: clamp(1.06rem, 2.9vh, 1.48rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 12px rgba(0, 229, 255, 0.35);
+}
+
+.bolt-overlay-sub {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.5vh, 0.86rem);
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.bolt-overlay-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bolt-stat-chip {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(10, 22, 48, 0.88);
+  border: 1px solid rgba(100, 148, 200, 0.45);
+  color: #e2e8f0;
+  font-size: clamp(0.6rem, 1.3vh, 0.72rem);
+  font-weight: 700;
+}
+
+.bolt-stat-chip.is-cyan    { border-color: rgba(0, 229, 255, 0.65); color: #7ef9ff; }
+.bolt-stat-chip.is-gold    { border-color: rgba(255, 202, 40, 0.72); color: #fde68a; }
+.bolt-stat-chip.is-emerald { border-color: rgba(46, 229, 157, 0.72); color: #6ee7b7; }
+
+.bolt-overlay-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 9px);
+  width: 100%;
+}
+
+.bolt-overlay-btn {
+  width: 100%;
+  min-height: clamp(34px, 6.2vh, 42px);
+}
+
+.bolt-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.bolt-victory-rank {
+  font-size: clamp(1.4rem, 4vh, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.bolt-fragment-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 202, 40, 0.16);
+  border: 1.5px solid #ffca28;
+  color: #ffe066;
+  font-size: clamp(0.68rem, 1.5vh, 0.82rem);
+  font-weight: 800;
+}
+
+.bolt-victory-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  text-align: left;
+}
+
+.bolt-metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(8, 20, 44, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+}
+
+.bolt-metric-label {
+  font-size: clamp(0.54rem, 1.15vh, 0.66rem);
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+.bolt-metric-val {
+  font-size: clamp(0.76rem, 1.7vh, 0.94rem);
+  color: #f8fafc;
+}
+
+.bolt-metric-val small {
+  color: #94a3b8;
+  font-size: 0.8em;
+}
+
+.bolt-modal-message {
+  margin: 0;
+  font-size: clamp(0.72rem, 1.55vh, 0.86rem);
+  color: #dbeafe;
+  line-height: 1.45;
+}
+
+.bolt-credits-plaque {
+  width: 100%;
+  padding: clamp(10px, 2vh, 16px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(10, 24, 54, 0.92), rgba(5, 13, 32, 0.96));
+  border: 1.5px solid rgba(255, 202, 40, 0.65);
+  box-shadow: inset 0 0 18px rgba(255, 202, 40, 0.14);
+}
+
+.bolt-credits-author {
+  font-size: clamp(1.45rem, 4.2vh, 2.05rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffca28;
+  text-shadow: 0 0 18px rgba(255, 202, 40, 0.62);
+}
+
+/* Weapon Shop */
+.bolt-shop-frame {
+  border-color: rgba(255, 202, 40, 0.82);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.82),
+    0 0 26px rgba(255, 202, 40, 0.28),
+    inset 0 0 24px rgba(0, 185, 255, 0.12);
+}
+
+.bolt-shop-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.bolt-crystal-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(6, 22, 48, 0.92);
+  border: 1.5px solid #00e5ff;
+  color: #7ef9ff;
+  font-size: clamp(0.68rem, 1.5vh, 0.84rem);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+.bolt-shop-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 13px);
+  flex: 1;
+  min-height: 0;
+}
+
+.bolt-shop-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: clamp(8px, 1.5vh, 13px);
+  border-radius: 10px;
+  border: 2px solid var(--w-col, #00e5ff);
+  background: linear-gradient(180deg, rgba(9, 22, 48, 0.92), rgba(5, 13, 30, 0.96));
+  clip-path: polygon(
+    10px 0%, calc(100% - 10px) 0%, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%,
+    0% calc(100% - 10px), 0% 10px
+  );
+  box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.1);
+}
+
+.bolt-shop-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.bolt-shop-short {
+  font-size: clamp(0.6rem, 1.25vh, 0.72rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.bolt-shop-weapon-name {
+  margin: 0;
+  font-size: clamp(0.84rem, 2vh, 1.04rem);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.bolt-shop-pips-row {
+  display: flex;
+  gap: 5px;
+}
+
+.bolt-shop-pip {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(15, 28, 56, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.bolt-shop-pip.filled {
+  background: var(--pip-col, #00e5ff);
+  border-color: #ffffff;
+  box-shadow: 0 0 8px var(--pip-col, #00e5ff);
+}
+
+.bolt-shop-desc {
+  margin: 0;
+  font-size: clamp(0.62rem, 1.35vh, 0.74rem);
+  color: #cbd5e1;
+  line-height: 1.32;
+}
+
+.bolt-shop-tier-box {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(5, 13, 28, 0.82);
+  border: 1px solid rgba(100, 148, 200, 0.28);
+  font-size: clamp(0.6rem, 1.3vh, 0.72rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bolt-shop-tier-cur  { color: #e2e8f0; }
+.bolt-shop-tier-next { color: #fde68a; }
+.bolt-shop-tier-max  { color: #6ee7b7; font-weight: 700; }
+
+.bolt-shop-buy-btn {
+  width: 100%;
+  min-height: 34px;
+  font-size: clamp(0.62rem, 1.35vh, 0.74rem);
+}
+
+/* Hub, Expeditions, Equipment & Encyclopedia/Achievements */
+.bolt-hub-frame {
+  height: calc(100% - 10px);
+  overflow: hidden;
+}
+
+.bolt-hub-scroll-area,
+.bolt-hub-scroll-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.bolt-holo-banner {
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.bolt-completion-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(6, 16, 38, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  font-size: clamp(0.58rem, 1.25vh, 0.7rem);
+  color: #cbd5e1;
+}
+
+.bolt-hub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bolt-hub-nav .bolt-chamfer-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: clamp(0.6rem, 1.3vh, 0.72rem);
+}
+
+.bolt-codex-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bolt-codex-tab {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  background: rgba(10, 22, 48, 0.9);
+  color: #cbd5e1;
+  font-size: clamp(0.6rem, 1.3vh, 0.72rem);
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  clip-path: polygon(6px 0%, calc(100% - 6px) 0%, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0% calc(100% - 6px), 0% 6px);
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+
+.bolt-codex-tab.active {
+  border-color: #00e5ff;
+  background: linear-gradient(180deg, rgba(0, 175, 240, 0.35), rgba(0, 100, 175, 0.5));
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+}
+
+.bolt-codex-tab:active {
+  transform: scale(0.95);
+}
+
+.bolt-codex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+
+.bolt-codex-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--card-col, rgba(56, 189, 248, 0.42));
+  background: linear-gradient(180deg, rgba(9, 22, 48, 0.90), rgba(5, 13, 30, 0.95));
+  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+}
+
+.bolt-codex-card.is-undiscovered {
+  opacity: 0.62;
+  filter: saturate(0.45);
+}
+
+.bolt-codex-card.is-highlight {
+  box-shadow: 0 0 14px rgba(255, 202, 40, 0.34);
+}
+
+.bolt-codex-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.bolt-codex-title {
+  font-weight: 800;
+  font-size: clamp(0.74rem, 1.6vh, 0.88rem);
+  color: #ffffff;
+}
+
+.bolt-codex-body {
+  font-size: clamp(0.62rem, 1.35vh, 0.74rem);
+  color: #cbd5e1;
+  line-height: 1.36;
+}
+
+.bolt-codex-obj {
+  font-size: clamp(0.62rem, 1.35vh, 0.72rem);
+  color: #fef08a;
+}
+
+.bolt-codex-meta {
+  font-size: clamp(0.58rem, 1.2vh, 0.68rem);
+  color: #94a3b8;
+}
+
+.bolt-codex-reward {
+  font-size: clamp(0.6rem, 1.25vh, 0.7rem);
+  color: #67e8f9;
+  font-weight: 700;
+}
+
+.bolt-section-subhead {
+  margin: 4px 0 6px;
+  font-size: clamp(0.68rem, 1.45vh, 0.8rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #38e8ff;
+}
+
+.bolt-section-subhead.is-gold {
+  color: #ffca28;
+}
+
+.bolt-mini-cta {
+  min-height: 24px;
+  padding: 2px 9px;
+  font-size: 0.62rem;
+}
+
+@media (max-height: 410px) {
+  .bolt-overlay-frame {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+  .bolt-overlay-btn {
+    min-height: 30px;
+  }
+  .bolt-victory-metrics-grid {
+    gap: 5px;
+  }
+  .bolt-shop-grid-3 {
+    gap: 7px;
+  }
+  .bolt-codex-grid {
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 6px;
+  }
+}

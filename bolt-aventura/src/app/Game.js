@@ -1,10 +1,5 @@
-import {
-  ACTIONS,
-  GAME_STATES,
-  TUTORIAL_LEVEL_ID,
-  FINAL_BOSS_LEVEL_ID,
-  HIT_STOP_BOSS_PHASE_SEC
-} from '../core/constants.js';
+import { ACTIONS, GAME_STATES } from '../core/constants.js';
+import { GameStateMachine } from '../core/GameStateMachine.js';
 import { EventBus } from '../core/EventBus.js';
 import { GameLoop } from '../core/GameLoop.js';
 import { AppLifecycle } from '../core/AppLifecycle.js';
@@ -32,20 +27,16 @@ import { TouchControls } from '../input/TouchControls.js';
 import { PhysicsWorld } from '../gameplay/physics/PhysicsWorld.js';
 import { BoltController } from '../gameplay/player/BoltController.js';
 import { CombatSystem } from '../gameplay/combat/CombatSystem.js';
-import { EnemyEntity } from '../gameplay/enemies/EnemyBase.js';
-import { BossEntity } from '../gameplay/enemies/BossSystem.js';
 import { EncounterCoordinator } from '../gameplay/enemies/EncounterCoordinator.js';
-import { buildExpandedWorldEnemies } from '../gameplay/enemies/WorldEncounterSpawner.js';
 import { HazardSystem } from '../gameplay/world/HazardSystem.js';
 import { CheckpointSystem } from '../gameplay/world/CheckpointSystem.js';
 import { CollectibleSystem } from '../gameplay/world/CollectibleSystem.js';
 import { InteractionSystem } from '../gameplay/world/InteractionSystem.js';
 import { getWorldTheme } from '../levels/WorldThemes.js';
-import { getLevelById, getLevelOrder } from '../levels/LevelRegistry.js';
+import { getLevelOrder } from '../levels/LevelRegistry.js';
 import { SaveSystem } from '../save/SaveSystem.js';
 import { CampaignProgress } from '../save/CampaignProgress.js';
 import { SettingsStore } from '../save/SettingsStore.js';
-import { WORLD_INTROS, BOSS_DIALOGUES } from '../narrative/StoryData.js';
 import { DialogueManager } from '../narrative/DialogueManager.js';
 import { CutsceneManager } from '../narrative/CutsceneManager.js';
 import { AudioManager } from '../audio/AudioManager.js';
@@ -55,11 +46,16 @@ import { UIManager } from '../ui/UIManager.js';
 import { wireGameplayEvents } from './GameplayEventBridge.js';
 import { auditWorldDomainCompleteness } from './WorldDomainRegistry.js';
 import { SessionCoordinator } from './SessionCoordinator.js';
+import { PauseController } from './PauseController.js';
+import { RunState } from './RunState.js';
+import { LevelFlow } from './LevelFlow.js';
 
 export class Game {
   constructor(dom) {
     this.dom = dom;
-    this.state = GAME_STATES.BOOT;
+    this.stateMachine = new GameStateMachine(GAME_STATES.BOOT);
+    this._nexoSecretsScratch = [];
+    this._appliedRenderScale = 1.0;
     this.events = new EventBus();
     this.perf = new PerformanceMonitor();
     this.assets = new AssetLoader();
@@ -102,6 +98,9 @@ export class Game {
     this.combo = new ComboSystem();
     this.encounters = new EncounterCoordinator();
     this.session = new SessionCoordinator(this);
+    this.pauseController = new PauseController(this);
+    this.runState = new RunState(this);
+    this.levelFlow = new LevelFlow(this);
     this.banter = new NexoBanterSystem();
     this.cinematic = new CinematicDirector();
     this.particles = new ParticleSystem();
@@ -139,7 +138,7 @@ export class Game {
       onPuzzleClosed: () => this.handlePuzzleClosed(),
       onDeleteSaveSlot: (slotId, mode) => this.session.deleteSaveSlot(slotId, mode),
       onOpenCosmetics: (opts) => this.ui.renderCosmetics(this.progress, null, opts || {}),
-      onOpenArchive: () => this.ui.renderArchive(this.progress),
+      onOpenArchive: (tab = null) => this.ui.renderArchive(this.progress, tab),
       onSelectCosmetic: (skinId, opts) => this.selectCosmetic(skinId, opts),
       onOpenSettings: (returnTo) => {
         this._settingsReturnTo = returnTo || 'menu';
@@ -232,6 +231,14 @@ export class Game {
     });
 
     this._wireGameplayEvents();
+  }
+
+  get state() {
+    return this.stateMachine.current;
+  }
+
+  set state(nextState) {
+    this.stateMachine.transition(nextState);
   }
 
   async boot() {
@@ -375,11 +382,7 @@ export class Game {
   }
 
   async unlockAllContent() {
-    const res = this.progress.unlockAllContent();
-    await this.progress.persist();
-    this.audio.playSfx('victory');
-    this.ui.showToast('Todos os 7 mundos, 42 fases, Batalha Final e 9 skins foram liberados!', 2800);
-    return res;
+    return this.runState.unlockAllContent();
   }
 
   resetSettingsToDefault() {
@@ -389,17 +392,14 @@ export class Game {
   }
 
   _getPauseRunStats() {
-    return {
-      elapsedSec: this.elapsedLevelTime,
-      crystals: this.collectibles.crystalsCollectedInSession,
-      hasCheckpoint: Boolean(this.progress.state.active_checkpoint_id)
-    };
+    return this.pauseController.getPauseRunStats();
   }
 
   applySettingsPatch(patch, persist = true) {
     const values = persist ? this.settingsStore.update(patch) : this.settingsStore.values;
     this.audio.applySettings(values);
     this.renderer.setMaxDpr(values.maxDpr);
+    this.loop?.setTargetFps?.(values.batterySaver30fps ? 30 : 60);
     this.touchControls.applyVisualSettings({
       scale: values.touchScale,
       opacity: values.touchOpacity,
@@ -411,130 +411,8 @@ export class Game {
     }
   }
 
-  async loadAndPlayLevel(levelId, { ignoreSavedCheckpoint = false } = {}) {
-    this.audio.unlock(this.assets);
-    this.input.clearAllState();
-    this.touchControls.resetAll();
-    this.ui.hideScreens();
-
-    // O diálogo de introdução NÃO pode ser aguardado dentro da transição: o overlay de carregamento (z-index 40)
-    // só é escondido no finally e ficaria por cima do diálogo (z-index 25), bloqueando o toque em "Pular".
-    let pendingDialogue = null;
-    const transition = await this.scenes.transition(levelId, async (onProgress) => {
-      this.state = GAME_STATES.LOADING;
-      const level = getLevelById(levelId);
-      if (!level) throw new Error(`Fase inexistente: ${levelId}`);
-
-      await this.assets.prepareLevelAssets(level, onProgress, { audioContext: this.audio.ctx, skinId: this.progress.state.selected_cosmetic || 'bolt_original' });
-      this.assets.disposeLevelCache(level.world_id);
-
-      this.currentLevel = level;
-      this.currentTheme = getWorldTheme(level.visual_theme);
-      this.elapsedLevelTime = 0;
-      this.hitStopTimer = 0;
-    this.slowMoTimer = 0;
-    this.timeScale = 1.0;
-    this.fadeAlpha = 0;
-
-      this.physics.loadGeometry({
-        solids: level.solids,
-        oneWay: level.oneWay,
-        moving: level.moving,
-        specialPlatforms: level.specialPlatforms || [],
-        energyGates: level.energyGates,
-        lockedDoors: level.lockedDoors || [],
-        bounds: level.bounds
-      });
-      this.camera.setBounds(level.bounds.width, level.bounds.height);
-      if (level.boss?.arena) {
-        this.camera.setBossArenaLock(level.boss.arena);
-      }
-      this.hazards.load(level.hazards);
-      this.ecosystem.load(level, this.settingsStore.values.graphicsQuality, this.progress.state);
-      this.worldMoments.load(level, this.settingsStore.values.graphicsQuality);
-      this.synergy.load(level, this.progress.state.mastery_trials_completed || []);
-      this.banter.resetForLevel();
-      this.cinematic.reset();
-      this._syncEquipmentModifiers();
-
-      const savedCp = (!ignoreSavedCheckpoint && this.progress.state.current_level_id === level.level_id)
-        ? this.progress.state.active_checkpoint_id
-        : null;
-      this.checkpoints.load(level.checkpoints, level.spawn, savedCp);
-      this.collectibles.load(level.items, level.secrets, this.progress.state.collected_secrets);
-      const mergedNpcs = [...(level.npcs || []), ...(this.ecosystem.ambientNpcs || [])];
-      this.interactions.load(mergedNpcs, level.goalPortal);
-      this.destructibles.load(level, this.progress.state, mergedNpcs);
-
-      const baseEnemies = level.enemies.map((e) => new EnemyEntity(e));
-      const extraEnemies = buildExpandedWorldEnemies(level, baseEnemies);
-      this.enemies = [...baseEnemies, ...extraEnemies];
-      this.boss = level.boss ? new BossEntity(level.boss.id, level.boss.x, level.boss.y, level.boss.arena) : null;
-      if (this.boss) {
-        this.progress.recordBossEncounter(this.boss.id);
-      }
-
-      this.combat.reset();
-      this.encounters.reset();
-      this.particles.clear();
-
-      this.player.spawnAt(this.checkpoints.respawnPoint.x, this.checkpoints.respawnPoint.y, true, { resetStats: true, physicsWorld: this.physics });
-      this.nexo.snapToPlayer(this.player);
-      this.nexo.clearSpeech();
-      this.tutorialDirector.start(level, this.player, this.nexo, this.physics, this.interactions, this.touchControls);
-      this.camera.snapTo(this.player);
-
-      this.progress.state.current_level_id = level.level_id;
-      await this.progress.persist();
-
-      this.audio.startWorldMusic(level.audio.world, level.audio.isBoss, this.assets, this.boss?.id || null);
-      this.audio.startWorldAmbience(level.audio.world, this.assets);
-      this.ui.setHudVisible(true);
-      this.ui.setTouchVisible(this._shouldShowTouchControls());
-      this.fadeAlpha = 0.9;
-      this.state = GAME_STATES.PLAYING;
-      this.loop.resetClock();
-      if (this.boss) {
-        this.cinematic.showBossEntrance(this.boss.def, this.camera);
-      } else if (level.level_id !== TUTORIAL_LEVEL_ID) {
-        this.cinematic.showRegionCard(this.currentTheme, this.ecosystem.envStatus?.label || '');
-        this.banter.onEnterWorld(level.world_id, this.nexo, this.progress.state.fragments.length);
-      }
-
-      const introFlag = `intro_${level.world_id}`;
-      if (level.level_id === FINAL_BOSS_LEVEL_ID) {
-        const bIntroFlag = `boss_intro_${this.boss?.id || 'boss_final_architect'}`;
-        if (!this.progress.state.narrative_flags[introFlag]) {
-          const intro = WORLD_INTROS.FINAL;
-          this.progress.setFlag(introFlag, true);
-          this.progress.setFlag(bIntroFlag, true);
-          await this.progress.persist();
-          if (intro) {
-            pendingDialogue = intro;
-          }
-        }
-      } else if (level.level_id.endsWith('-L1') && !this.progress.state.narrative_flags[introFlag]) {
-        const intro = WORLD_INTROS[level.world_id];
-        if (intro) {
-          this.progress.setFlag(introFlag, true);
-          await this.progress.persist();
-          pendingDialogue = intro;
-        }
-      } else if (this.boss) {
-        const bIntroFlag = `boss_intro_${this.boss.id}`;
-        const bDlg = BOSS_DIALOGUES[this.boss.id]?.intro;
-        if (bDlg && !this.progress.state.narrative_flags[bIntroFlag]) {
-          this.progress.setFlag(bIntroFlag, true);
-          await this.progress.persist();
-          pendingDialogue = bDlg;
-        }
-      }
-    });
-
-    if (transition?.ok && pendingDialogue && this.currentLevel?.level_id === levelId) {
-      this.state = GAME_STATES.DIALOGUE;
-      await this.dialogue.open(pendingDialogue);
-    }
+  async loadAndPlayLevel(levelId, opts = {}) {
+    return this.levelFlow.loadAndPlayLevel(levelId, opts);
   }
 
   toggleMute() {
@@ -588,70 +466,15 @@ export class Game {
   }
 
   togglePause() {
-    if (this.state === GAME_STATES.PLAYING) {
-      this.state = GAME_STATES.PAUSED;
-      this.combat.setAutoFire(false, this.events);
-      this.input.clearAllState();
-      this.touchControls.resetAll();
-      this.ui.setTouchVisible(false);
-      this.ui.renderPauseMenu(this.currentLevel, this._getPauseRunStats());
-    } else if (this.state === GAME_STATES.PAUSED) {
-      this.resumeGameplay();
-    }
+    return this.pauseController.togglePause();
   }
 
   resumeGameplay() {
-    if (!this.currentLevel) return;
-    this.ui.hideScreens();
-    this.input.clearAllState();
-    this.touchControls.resetAll();
-    this.state = GAME_STATES.PLAYING;
-    this.ui.setTouchVisible(this._shouldShowTouchControls());
-    this.loop.resetClock();
+    return this.pauseController.resumeGameplay();
   }
 
   respawnAtCheckpoint() {
-    if (!this.currentLevel) return;
-    this.ui.hideScreens();
-    this.combat.reset();
-    this.encounters.reset();
-    this.particles.clear();
-    this.physics.resetTransientGeometry();
-    this.hitStopTimer = 0;
-    this.slowMoTimer = 0;
-    this.timeScale = 1.0;
-    this.fadeAlpha = 0;
-
-    const rp = this.checkpoints.respawnPoint;
-    this.player.spawnAt(rp.x, rp.y, true, { physicsWorld: this.physics });
-    this.nexo.snapToPlayer(this.player);
-    this.nexo.clearSpeech();
-    this.banter.resetForLevel();
-    this.cinematic.reset();
-    this.synergy.postDashTimer = 0;
-    this.synergy.empMarked.clear();
-    this.combo.reset();
-
-    // Prevent spawn-trapping by returning any enemy standing too close to checkpoint back to its home point
-    this.hazards.resetTimers();
-    for (const enemy of this.enemies) {
-      if (!enemy.dead && Math.hypot(enemy.x - rp.x, enemy.y - rp.y) < 150) {
-        enemy.resetToHome();
-      }
-    }
-    this.fadeAlpha = 0.7;
-
-    if (this.boss && !this.boss.dead && this.currentLevel.boss) {
-      this.boss = new BossEntity(this.currentLevel.boss.id, this.currentLevel.boss.x, this.currentLevel.boss.y, this.currentLevel.boss.arena);
-      if (this.interactions.goalPortal) {
-        this.interactions.goalPortal.unlocked = false;
-      }
-    }
-    this.camera.snapTo(this.player);
-    this.input.clearAllState();
-    this.touchControls.resetAll();
-    this.state = GAME_STATES.PLAYING;
-    this.ui.setTouchVisible(this._shouldShowTouchControls());
+    return this.runState.respawnAtCheckpoint();
   }
 
   _update(dt) {
@@ -667,6 +490,7 @@ export class Game {
       }
     }
 
+    this.stateMachine.reconcile({ dialogueActive: Boolean(this.dialogue?.active), hasLevel: Boolean(this.currentLevel) });
     if (this.state !== GAME_STATES.PLAYING || !this.currentLevel) {
       this.input.endFrame();
       return;
@@ -748,8 +572,13 @@ export class Game {
       touchControls: this.touchControls,
       events: this.events
     });
+    this._nexoSecretsScratch.length = 0;
+    for (let i = 0; i < this.collectibles.items.length; i++) {
+      const it = this.collectibles.items[i];
+      if (it.kind === 'secret') this._nexoSecretsScratch.push(it);
+    }
     this.nexo.update(dt, this.player, {
-      secrets: this.collectibles.items.filter((i) => i.kind === 'secret'),
+      secrets: this._nexoSecretsScratch,
       npcs: this.interactions.npcs
     });
 
@@ -821,9 +650,23 @@ export class Game {
       fragmentsCount: this.progress.state.fragments.length
     });
     this.cinematic.update(dt);
-    const activeThreats = this.enemies.filter((e) => !e.dead && Math.hypot(e.x - this.player.x, e.y - this.player.y) < 420).length;
+    let activeThreats = 0;
+    let aliveEnemies = 0;
+    for (let i = 0; i < this.enemies.length; i++) {
+      const e = this.enemies[i];
+      if (e.dead) continue;
+      aliveEnemies++;
+      if (Math.hypot(e.x - this.player.x, e.y - this.player.y) < 420) activeThreats++;
+    }
     const combatMood = (this.boss && !this.boss.dead) ? 1.0 : Math.min(0.88, activeThreats * 0.35);
-    const nearSecret = this.collectibles.items.find((i) => i.kind === 'secret' && !i.collected && Math.hypot(i.x - this.player.x, i.y - this.player.y) < 260);
+    let nearSecret = null;
+    for (let i = 0; i < this.collectibles.items.length; i++) {
+      const it = this.collectibles.items[i];
+      if (it.kind === 'secret' && !it.collected && Math.hypot(it.x - this.player.x, it.y - this.player.y) < 260) {
+        nearSecret = it;
+        break;
+      }
+    }
     const isSubterranean = this.player.y > 565;
     const tensionMood = (this.player.health.ratio < 0.35 || isSubterranean) ? 0.65 : 0;
     this.audio.setAdaptiveContext?.({
@@ -844,7 +687,7 @@ export class Game {
     this.camera.update(this.player, dt);
 
     this.perf.setSceneCounts({
-      entities: 1 + this.enemies.filter((e) => !e.dead).length + (this.boss && !this.boss.dead ? 1 : 0),
+      entities: 1 + aliveEnemies + (this.boss && !this.boss.dead ? 1 : 0),
       particles: this.particles.activeCount,
       projectiles: this.combat.projectiles.length,
       drawCalls: this.renderer.drawCalls
@@ -896,8 +739,16 @@ export class Game {
       alpha,
       fadeAlpha: this.fadeAlpha,
       assets: this.assets,
-      lowParticleMode: this.settingsStore.values.adaptiveQuality && this.perf.lowParticleMode
+      lowParticleMode: Boolean(this.settingsStore.values.reduceEffects) || (this.settingsStore.values.adaptiveQuality && this.perf.lowParticleMode),
+      reduceEffects: Boolean(this.settingsStore.values.reduceEffects),
+      highContrastTelegraphs: Boolean(this.settingsStore.values.highContrastTelegraphs),
+      levelId: this.currentLevel?.level_id || null
     });
+    const desiredScale = this.settingsStore.values.adaptiveQuality ? (this.perf.adaptiveRenderScale || 1.0) : 1.0;
+    if (desiredScale !== this._appliedRenderScale) {
+      this._appliedRenderScale = desiredScale;
+      this.renderer.setRenderScale?.(desiredScale);
+    }
   }
 
   async _handleLevelVictory() {
@@ -908,62 +759,16 @@ export class Game {
     wireGameplayEvents(this);
   }
 
-  _handleBossDefeated({ id, fragmentName }) {
-    this.combat.clearEnemyProjectiles();
-    this.hitStopTimer = Math.max(this.hitStopTimer, HIT_STOP_BOSS_PHASE_SEC);
-    this.slowMoTimer = 0.75;
-    this.timeScale = 0.30;
-    this.camera.shake(12, 0.4);
-    this.audio.playSfx('victory');
-    const guardianRewards = {
-      boss_w1_guardian: 40,
-      boss_w2_guardian: 45,
-      boss_w3_guardian: 50,
-      boss_w4_guardian: 55,
-      boss_w5_guardian: 60,
-      boss_w6_guardian: 65,
-      boss_w7_guardian: 70,
-      boss_final_architect: 100
-    };
-    const crystalBonus = guardianRewards[id] || 40;
-    this.progress.addCrystals(crystalBonus);
-    this.collectibles.recordBonusCrystals(crystalBonus);
-    if (this.boss) {
-      const bx = this.boss.x + this.boss.w * 0.5;
-      const by = this.boss.y + this.boss.h * 0.5;
-      this.particles.burst(bx, by, { count: 28, color: '#ffd700', speed: 260, life: 0.55 });
-      this.particles.burst(bx, by, { count: 18, color: '#00e5ff', speed: 190, life: 0.45 });
-      this.particles.spawnText(bx, by - 36, `+${crystalBonus} ◈`, '#ffca28', { scale: 1.25 });
-    }
-    this.interactions.unlockGoal();
-    this.cinematic.showFragmentFlourish(fragmentName, '#ffca28');
-    this.ui.showToast(`${fragmentName} liberado! Atravesse o Portal!`, 3500);
-
-    const vicDlg = BOSS_DIALOGUES[id]?.victory;
-    if (vicDlg && this.state === GAME_STATES.PLAYING) {
-      this.state = GAME_STATES.DIALOGUE;
-      this.input.clearAllState();
-      this.touchControls.resetAll();
-      this.dialogue.open(vicDlg);
-    }
+  _handleBossDefeated(payload) {
+    return this.runState.handleBossDefeated(payload);
   }
 
   _handleSuspend() {
-    this.input.clearAllState();
-    this.touchControls.resetAll();
-    this.audio.suspend();
-    if (this.state === GAME_STATES.PLAYING) {
-      this.togglePause();
-    }
-    this.loop.setPaused(true);
+    return this.pauseController.handleSuspend();
   }
 
   _handleResume() {
-    this.input.clearAllState();
-    this.touchControls.resetAll();
-    this.audio.resume();
-    this.loop.setPaused(false);
-    this.loop.resetClock();
+    return this.pauseController.handleResume();
   }
 
   _vibrate(pattern) {
