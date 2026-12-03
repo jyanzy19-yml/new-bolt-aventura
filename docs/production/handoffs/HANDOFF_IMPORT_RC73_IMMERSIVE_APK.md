@@ -42,3 +42,6 @@ Novidades do Gemini: `LevelFlow.js`, `CHANGELOG.md`, `eslint.config.mjs`, `scrip
 - Aparelho físico (barras ocultas, FPS, memória, toque real); APK é debug. `npm run build` (Vite) só no CI. `scripts/soak.mjs` do Gemini e playbot completo (44 fases) não executados. Sem `package-lock.json`.
 
 NEXT OWNER: usuário (instalar APK e testar) → ChatGPT (review read-only).
+
+## Atualização — instalação do APK falhou no aparelho ("problema no arquivo")
+Usuário autorizou `contents: write`. `android-apk.yml`: passo de verificação (`unzip -t`, `apksigner verify`, `aapt badging`) e publicação do `.apk` direto em Releases (`apk-latest`, prerelease, com SHA-256), evitando o zip de artefato. Causa raiz não confirmada (suspeita: download/extração incompleto). Não validado em aparelho.
