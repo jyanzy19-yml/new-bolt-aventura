@@ -205,9 +205,59 @@ export class EcosystemSystem {
         isHiddenStory: true
       });
     }
+    if (this.worldId === 'W4' && !level.boss) {
+      const medievalNpcRoster = {
+        'W4-L1': [
+          { row: 5, name: 'Camponês da Vila', lines: ['A Peste das Cinzas tomou a vila quando a fenda se abriu. Há passagens secretas pelos telhados!'], blessing: { kind: 'crystals', amount: 15, label: 'Moedas da Vila (+15 ◈)' } },
+          { row: 0, name: 'Ferreiro Medieval', lines: ['Minhas bigornas ainda guardam fogo anão. Use a Forja Mágica próxima para imbuir suas armas!'], blessing: { kind: 'shield', label: 'Têmpera de Ferro (Escudo!)' } }
+        ],
+        'W4-L2': [
+          { row: 2, name: 'Alquimista do Brejo', lines: ['Cuidado com o Basilisco e com Morgatha sob as sete luas! Tome este tônico verde-alquimia.'], blessing: { kind: 'heal', amount: 45, label: 'Poção de Alquimia (+45 HP)' } },
+          { row: 9, name: 'Viajante Misterioso', lines: ['Rei Valdrik foi sepultado vivo antes de Malakor usurpar o altar... Procure os sinos no Mosteiro.'] }
+        ],
+        'W4-L3': [
+          { row: 3, name: 'Monge do Mosteiro', lines: ['Toque os sinos de bronze para destravar os portões antigos do claustro. Que a luz o guie.'], blessing: { kind: 'heal', amount: 50, label: 'Bênção do Claustro (+50 HP)' } },
+          { row: 7, name: 'Bibliotecário Real', lines: ['Estes manuscritos revelam os padrões de Valdrik e Malakor. Conhecimento é a lâmina mais afiada!'], blessing: { kind: 'crystals', amount: 25, label: 'Pergaminho Raro (+25 ◈)' } }
+        ],
+        'W4-L4': [
+          { row: 4, name: 'Cavaleiro Sobrevivente', lines: ['Grimvold guarda os Campos da Guerra Eterna! Se tiver coragem, enfrente o Torneio das Trevas adiante.'], blessing: { kind: 'shield', label: 'Juramento do Cavaleiro (Escudo!)' } },
+          { row: 1, name: 'Comerciante de Relíquias', lines: ['Relíquias dos antigos reinos em troca de Cristais Crono!'], isShopMerchant: true }
+        ],
+        'W4-L5': [
+          { row: 6, name: 'Guardião de Masmorra', lines: ['As forjas do Reino Subterrâneo despertaram Tharagon. Use as polias e pontes levadiças com cuidado!'] },
+          { row: 8, name: 'Prisioneiro Libertado', lines: ['Obrigado por chegar tão fundo! Leve estes cristais escondidos dos salões anões!'], blessing: { kind: 'crystals', amount: 30, label: 'Tesouro do Prisioneiro (+30 ◈)' } }
+        ]
+      };
+      const stageNpcs = medievalNpcRoster[level.level_id] || [];
+      stageNpcs.forEach((ndef, nIdx) => {
+        const anchor = baseSolids[Math.min(baseSolids.length - 1, Math.floor(baseSolids.length * (0.28 + nIdx * 0.36)))] || baseSolids[0];
+        if (!anchor) return;
+        const nx = Math.round(anchor.x + Math.min(anchor.w - 48, Math.max(24, anchor.w * 0.45)));
+        this.ambientNpcs.push({
+          id: `w4_med_npc_${level.level_id}_${nIdx}`,
+          name: ndef.name, role: 'medieval_civilian', medievalNpcRow: ndef.row,
+          bodyColor: '#1e1b4b', cloakColor: '#c084fc', headStyle: 'hat',
+          x: nx, homeX: nx, minX: anchor.x + 16, maxX: anchor.x + anchor.w - 48,
+          y: Math.round(anchor.y - 52), w: 36, h: 52, facing: -1, animPhase: nIdx * 1.1, surprisedTimer: 0,
+          status: 'CANON', lines: ndef.lines, blessing: ndef.blessing || null, interacted: false,
+          isAmbientNpc: true, isShopMerchant: Boolean(ndef.isShopMerchant)
+        });
+      });
+      const highSpots = [...(level.solids || []).filter((s) => s.isHighPlateau && s.w >= 220), ...(level.oneWay || []).filter((o) => o.w >= 140 && o.x >= 450 && o.x + o.w <= boundsW - 550)];
+      const shopPlat = highSpots.length ? highSpots[Math.floor(highSpots.length * 0.25)] : (baseSolids[Math.min(baseSolids.length - 1, 2)] || null);
+      if (shopPlat) {
+        const mx = Math.round(shopPlat.x + shopPlat.w * 0.5 - 16);
+        this.ambientNpcs.push({ id: `df_shop_merchant_${level.level_id}`, name: 'MERCADOR ARCANO', role: 'shop_merchant', bodyColor: '#3b0764', cloakColor: '#e879f9', headStyle: 'hat', x: mx, homeX: mx, minX: shopPlat.x + 12, maxX: shopPlat.x + shopPlat.w - 44, y: Math.round(shopPlat.y - 52), w: 36, h: 52, facing: -1, animPhase: 0, surprisedTimer: 0, status: 'CANON', lines: ['Bem-vindo ao Empório das Sombras!'], interacted: false, isAmbientNpc: true, isShopMerchant: true });
+      }
+      const sagePlat = highSpots.filter((o) => !shopPlat || Math.abs(o.x - shopPlat.x) > 700).sort((a, b) => a.y - b.y)[0] || null;
+      if (sagePlat) {
+        const sx = Math.round(sagePlat.x + sagePlat.w * 0.5 - 16);
+        this.ambientNpcs.push({ id: `df_tower_sage_${level.level_id}`, name: 'Vigília das Torres', role: 'tower_sage', bodyColor: '#1e1b4b', cloakColor: '#a855f7', headStyle: 'crown', x: sx, homeX: sx, minX: sagePlat.x + 16, maxX: sagePlat.x + sagePlat.w - 44, y: Math.round(sagePlat.y - 44), w: 32, h: 44, facing: -1, animPhase: 1.2, surprisedTimer: 0, status: 'CANON', blessing: { kind: 'crystals', amount: 25, label: 'Relíquia das Alturas (+25 ◈)' }, lines: ['Poucos escalam até o alto das muralhas de Dark Fantasy sem temer o eclipse.', 'Leve estes cristais arcanos — e procure o Mercador na Tenda Gótica para reforçar seu arsenal.'], interacted: false, isAmbientNpc: true });
+      }
+    }
   }
 
-  update(dt, player, camera = null) {
+  update(dt, player, _camera = null) {
     if (!player) return;
     const px = player.x + player.w * 0.5;
     const py = player.y + player.h * 0.5;

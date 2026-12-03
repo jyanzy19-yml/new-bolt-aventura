@@ -76,7 +76,7 @@ export class NexoBanterSystem {
     return active;
   }
 
-  update(dt, { player, nexo, worldId, fragmentsCount = 0 }) {
+  update(dt, { player, nexo, fragmentsCount = 0 }) {
     if (this.cooldown > 0) this.cooldown = Math.max(0, this.cooldown - dt);
     if (this.rapidKillTimer > 0) {
       this.rapidKillTimer = Math.max(0, this.rapidKillTimer - dt);

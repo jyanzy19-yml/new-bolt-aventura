@@ -22,7 +22,8 @@ test('Todos os 7 mundos possuem perfis visuais exclusivos e correspondem ao cat√
   const primaries = new Set();
   const gradients = new Set();
   for (const world of CAMPAIGN_WORLDS) {
-    assert.equal(world.levels.length, 6, `${world.id} deve ter 6 fases`);
+    const expectedLevels = world.id === 'W4' ? 9 : 6;
+    assert.equal(world.levels.length, expectedLevels, `${world.id} deve ter ${expectedLevels} fases`);
     const profile = WORLD_UI_PROFILES[world.id];
     assert.ok(profile, `Perfil visual ausente para ${world.id}`);
     primaries.add(profile.primary);

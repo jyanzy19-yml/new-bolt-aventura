@@ -2,6 +2,7 @@ import { drawCelestialAndArchitectureLayers } from '../worlds/WorldEnvironments.
 import { LOGICAL_WIDTH, LOGICAL_HEIGHT } from '../core/constants.js';
 import { drawTiledPlatformClip, drawSheetFrame } from './SpriteSheetRegistry.js';
 import { drawDarkFantasyBackgroundLayers } from './DarkFantasyParallax.js';
+import { drawDarkFantasyAutoTiledSolid } from '../worlds/dark_fantasy/DarkFantasyTilesetRenderer.js';
 
 const _bgGradCache = new Map();
 const _skyGradCache = new Map();
@@ -198,7 +199,11 @@ export function drawForegroundDepthLayer() {
   return false;
 }
 
-export function drawTexturedSolid(ctx, s, theme, assets = null, allSolids = null) {
+export function drawTexturedSolid(ctx, s, theme, assets = null, allSolids = null, camera = null, levelId = null) {
+  if (theme?.id === 'W4' && drawDarkFantasyAutoTiledSolid(ctx, s, assets, allSolids, camera, levelId || 'W4-L1')) {
+    _drawWallJumpEdgeMarkers(ctx, s, theme, allSolids);
+    return;
+  }
   const tileAtlas = assets?.get?.('world_tiles');
   if (tileAtlas && s.w >= 40 && s.h >= 24) {
     const idx = WORLD_TILE_INDEX[theme.id] ?? 0;
@@ -212,27 +217,27 @@ export function drawTexturedSolid(ctx, s, theme, assets = null, allSolids = null
       ctx.fillRect(s.x, s.y + 7, s.w, s.h - 7);
     }
 
-    // Row 0 / Row 1 alternating weathered/ornamental variation for top surface
-    for (let tx = s.x; tx < s.x + s.w; tx += 64) {
-      const drawW = Math.min(64, s.x + s.w - tx);
-      const variantRow = hasMultiRow && ((Math.floor(tx / 64) + Math.floor(s.y / 64)) % 3 === 1) ? 1 : 0;
-      ctx.drawImage(tileAtlas, sx, variantRow * 64, drawW, topH, tx, s.y, drawW, topH);
+    const visMinX = camera ? camera.x - 64 : s.x, visMaxX = camera ? camera.x + (camera.width || LOGICAL_WIDTH) + 64 : s.x + s.w;
+    const visMinY = camera ? camera.y - 64 : s.y, visMaxY = camera ? camera.y + (camera.height || LOGICAL_HEIGHT) + 64 : s.y + s.h;
+    const startTx = s.x + Math.max(0, Math.floor((visMinX - s.x) / 64) * 64), endTx = Math.min(s.x + s.w, visMaxX);
+    if (s.y + topH >= visMinY && s.y <= visMaxY) {
+      for (let tx = startTx; tx < endTx; tx += 64) {
+        const drawW = Math.min(64, s.x + s.w - tx);
+        const variantRow = hasMultiRow && ((Math.floor(tx / 64) + Math.floor(s.y / 64)) % 3 === 1) ? 1 : 0;
+        ctx.drawImage(tileAtlas, sx, variantRow * 64, drawW, topH, tx, s.y, drawW, topH);
+      }
     }
-
-    // Row 2 deep underground structural tile below 64px (zero flat empty blocks!)
     if (s.h > 64) {
       if (hasMultiRow) {
-        for (let ty = s.y + 64; ty < s.y + s.h; ty += 64) {
+        const startTy = (s.y + 64) + Math.max(0, Math.floor((visMinY - (s.y + 64)) / 64) * 64), endTy = Math.min(s.y + s.h, visMaxY);
+        for (let ty = startTy; ty < endTy; ty += 64) {
           const drawH = Math.min(64, s.y + s.h - ty);
-          for (let tx = s.x; tx < s.x + s.w; tx += 64) {
+          for (let tx = startTx; tx < endTx; tx += 64) {
             const drawW = Math.min(64, s.x + s.w - tx);
             ctx.drawImage(tileAtlas, sx, 128, drawW, drawH, tx, ty, drawW, drawH);
           }
         }
-      } else {
-        ctx.fillStyle = theme.platformDark;
-        ctx.fillRect(s.x, s.y + 64, s.w, s.h - 64);
-      }
+      } else { ctx.fillStyle = theme.platformDark; ctx.fillRect(s.x, s.y + 64, s.w, s.h - 64); }
     }
     _drawWallJumpEdgeMarkers(ctx, s, theme, allSolids);
     return;

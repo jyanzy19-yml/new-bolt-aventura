@@ -1,5 +1,5 @@
 export const FALLBACK_MANIFEST = Object.freeze({
-  version: '1.0.0-rc73',
+  version: '1.0.0-rc78',
   core: [
     { id: 'icon_192', type: 'image', src: './icons/icon-192.png' },
     { id: 'bolt_skins_atlas', type: 'json', src: './assets/sprites/bolt-skins-atlas.json' },
@@ -62,9 +62,19 @@ export const FALLBACK_MANIFEST = Object.freeze({
     { id: 'ui_stage_w4_l4', type: 'image', src: './assets/ui/stages/w4_l4.png' },
     { id: 'ui_stage_w4_l5', type: 'image', src: './assets/ui/stages/w4_l5.png' },
     { id: 'ui_stage_w4_l6', type: 'image', src: './assets/ui/stages/w4_l6.png' },
+    { id: 'ui_stage_w4_l7', type: 'image', src: './assets/ui/stages/w4_l7.png' },
+    { id: 'ui_stage_w4_l8', type: 'image', src: './assets/ui/stages/w4_l8.png' },
+    { id: 'ui_stage_w4_l9', type: 'image', src: './assets/ui/stages/w4_l9.png' },
     { id: 'ui_menus_cosmic_bg', type: 'image', src: './assets/ui/menus-cosmic-bg.png' },
     { id: 'ui_skin_pedestal_stage', type: 'image', src: './assets/ui/skin-pedestal-stage.png' },
-    { id: 'ui_skin_legendary_bg', type: 'image', src: './assets/ui/skin-legendary-bg.png' }
+    { id: 'ui_skin_legendary_bg', type: 'image', src: './assets/ui/skin-legendary-bg.png' },
+    { id: 'world_fragments_anim', type: 'image', src: './assets/sprites/objects/world_fragments_anim.png' },
+    { id: 'ui_shop_item_crimson_elixir', type: 'image', src: './assets/ui/shop/item_crimson_elixir.png' },
+    { id: 'ui_shop_item_obsidian_aegis', type: 'image', src: './assets/ui/shop/item_obsidian_aegis.png' },
+    { id: 'ui_shop_item_umbral_tonic', type: 'image', src: './assets/ui/shop/item_umbral_tonic.png' },
+    { id: 'ui_shop_item_rune_core', type: 'image', src: './assets/ui/shop/item_rune_core.png' },
+    { id: 'ui_shop_item_raven_amulet', type: 'image', src: './assets/ui/shop/item_raven_amulet.png' },
+    { id: 'ui_shop_item_overcharge_prism', type: 'image', src: './assets/ui/shop/item_overcharge_prism.png' }
   ],
   worlds: {},
   skins: {},
@@ -90,7 +100,8 @@ export class AssetLoader {
   constructor() {
     this.cache = new Map();
     this.inFlight = new Map();
-    this.worldOwnedKeys = new Map(); // worldId -> Set<assetId>
+    this.worldOwnedKeys = new Map();
+    this.stageOwnedKeys = new Map(); // worldId -> Set<assetId>
     this.coreKeys = new Set();
     this.cutsceneKeys = new Map(); // cutsceneId -> Set<assetId>
     this.loadedSkinKeys = new Map(); // skinId -> assetId
@@ -324,14 +335,21 @@ export class AssetLoader {
     onProgress(0.1, `Preparando bundle de ${worldId} (${levelData.level_id})...`);
 
     const worldBundle = Array.isArray(this.manifest?.worlds?.[worldId]) ? this.manifest.worlds[worldId] : [];
+    const stageBundle = Array.isArray(this.manifest?.stageBundles?.[levelData.level_id]) ? this.manifest.stageBundles[levelData.level_id] : [];
     const owned = this.worldOwnedKeys.get(worldId) || new Set();
     this.worldOwnedKeys.set(worldId, owned);
+    const stageOwned = this.stageOwnedKeys.get(levelData.level_id) || new Set();
+    this.stageOwnedKeys.set(levelData.level_id, stageOwned);
+    const combinedBundle = [
+      ...worldBundle.map((item) => ({ item, ownerSet: owned })),
+      ...stageBundle.map((item) => ({ item, ownerSet: stageOwned }))
+    ];
 
-    const totalTasks = Math.max(1, worldBundle.length);
+    const totalTasks = Math.max(1, combinedBundle.length);
     let done = 0;
     let loadedAssets = 0;
 
-    await Promise.all(worldBundle.map(async (item) => {
+    await Promise.all(combinedBundle.map(async ({ item, ownerSet }) => {
       try {
         let value = null;
         if (item.type === 'audio') {
@@ -342,16 +360,17 @@ export class AssetLoader {
           value = await this._loadItem(item);
         }
         if (value !== null) {
-          owned.add(item.id);
+          ownerSet.add(item.id);
           loadedAssets++;
         }
       } catch (err) {
         this.errors.push({ id: item.id, error: err?.message || String(err) });
       } finally {
         done++;
-        onProgress(0.15 + (done / totalTasks) * 0.72, `Carregando ${worldId}: ${item.id} (${done}/${totalTasks})`);
+        onProgress(0.15 + (done / totalTasks) * 0.72, `Carregando ${levelData.level_id}: ${item.id} (${done}/${totalTasks})`);
       }
     }));
+    this.disposeStageCache(levelData.level_id);
 
     // Ensure only the active BOLT skin spritesheet is loaded in RAM (evicts previous skin)
     const targetSkin = skinId || this.activeSkinId;
@@ -373,6 +392,18 @@ export class AssetLoader {
 
     onProgress(1, 'Pronto.');
     return { worldId, loadedAssets, bundleSize: worldBundle.length };
+  }
+
+  disposeStageCache(exceptLevelId = null) {
+    let evicted = 0;
+    for (const [lvlId, keySet] of [...this.stageOwnedKeys.entries()]) {
+      if (lvlId === exceptLevelId) continue;
+      for (const key of keySet) {
+        if (!this.coreKeys.has(key) && this.cache.delete(key)) evicted++;
+      }
+      this.stageOwnedKeys.delete(lvlId);
+    }
+    return evicted;
   }
 
   disposeLevelCache(exceptWorldId = null) {

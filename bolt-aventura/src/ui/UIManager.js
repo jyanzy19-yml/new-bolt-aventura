@@ -8,6 +8,7 @@ import { buildExpeditionsHtml, buildEquipmentHtml, buildEncyclopediaHtml } from 
 import { WorldSelectScreen } from './WorldSelectScreen.js';
 import { PuzzleModal } from './PuzzleModal.js';
 import { buildSaveSlotsHtml, buildWeaponShopHtml } from './SlotAndShopScreens.js';
+import { buildDarkFantasyShopHtml } from './DarkFantasyShopModal.js';
 import { isQaModeAvailable, buildSettingsHtml, buildPauseHtml, buildVictoryHtml, buildDefeatHtml, buildCreditsHtml, buildConfirmModalHtml } from './SettingsAndUtilityViews.js';
 import { HudController } from './HudController.js';
 
@@ -223,6 +224,13 @@ export class UIManager {
     });
   }
 
+  renderDarkFantasyShop(progress, opts = {}) {
+    this._activeScreenType = 'df_shop'; this._mountScreen(buildDarkFantasyShopHtml(progress, opts), { fullBleedMain: true });
+    this._bind('btn-df-shop-close', () => this.actions.onCloseDarkFantasyShop?.());
+    this.dom.screenLayer?.querySelectorAll('[data-df-buy]').forEach((btn) => { btn.addEventListener('click', () => { if (!btn.disabled) this.actions.onBuyDarkFantasyItem?.(btn.getAttribute('data-df-buy')); }); });
+    this.dom.screenLayer?.querySelectorAll('[data-df-use]').forEach((btn) => { btn.addEventListener('click', () => { if (!btn.disabled) this.actions.onUseDarkFantasyItem?.(btn.getAttribute('data-df-use')); }); });
+  }
+
   renderWeaponShop(progress) {
     this._activeScreenType = 'weapon_shop';
     this._mountScreen(buildWeaponShopHtml(progress), { fullBleedMain: true });
@@ -316,6 +324,7 @@ export class UIManager {
     const activeWorld = CAMPAIGN_WORLDS.find((w) => w.id === worldId) || CAMPAIGN_WORLDS[0];
     const prof = getWorldUiProfile(activeWorld.id);
     const hasFrag = prof.fragmentId && progress.state.fragments.includes(prof.fragmentId);
+    const totalStages = activeWorld.levels.length || 6;
     const doneCount = activeWorld.levels.filter((l) => progress.state.completed_level_ids.includes(l.level_id)).length;
     const widLower = activeWorld.id.toLowerCase();
     const guardianShort = (prof.guardian || '').split('—')[0].trim().toUpperCase();
@@ -335,7 +344,7 @@ export class UIManager {
       const unlocked = progress.isLevelUnlocked(lvl.level_id, qaAll);
       const done = progress.state.completed_level_ids.includes(lvl.level_id);
       const rank = progress.state.level_ranks?.[lvl.level_id] || '';
-      const isBoss = idx === 5;
+      const isBoss = Boolean(lvl.boss) || idx === totalStages - 1;
       const stateClass = done ? 'is-completed' : (unlocked ? 'is-available' : 'is-locked');
       const pillClass = done ? 'is-completed' : (unlocked ? 'is-available' : 'is-locked');
       const stateLabel = done
@@ -363,7 +372,7 @@ export class UIManager {
             <span class="bolt-stage-code hud-mono">
               ${isBoss
                 ? `<span class="bolt-crown-ico" aria-hidden="true">👑</span> GUARDIÃO · ${lvl.level_id}`
-                : `FASE ${idx + 1}/6 · ${lvl.level_id}`}
+                : `FASE ${idx + 1}/${totalStages} · ${lvl.level_id}`}
             </span>
             <span class="bolt-stage-pill ${pillClass}">${stateLabel}</span>
           </div>
@@ -406,7 +415,7 @@ export class UIManager {
           <header class="bolt-stages-header">
             <div class="bolt-stages-world-id">
               <div class="bolt-stages-eyebrow hud-mono">
-                UNIVERSO ${prof.number} · <span style="color:${prof.primary}">${prof.themeWord.toUpperCase()}</span> · ${doneCount}/6 FASES CONCLUÍDAS
+                UNIVERSO ${prof.number} · <span style="color:${prof.primary}">${prof.themeWord.toUpperCase()}</span> · ${doneCount}/${totalStages} FASES CONCLUÍDAS
               </div>
               <h2 class="bolt-stages-world-title">${activeWorld.name.toUpperCase()}</h2>
             </div>
@@ -427,7 +436,7 @@ export class UIManager {
             </button>
           </header>
 
-          <div class="bolt-stages-grid">${stageCards}</div>
+          <div class="bolt-stages-grid ${totalStages > 6 ? 'is-nine-stages' : ''}">${stageCards}</div>
         </section>
 
         <div class="bolt-chrome-bottom" aria-hidden="true">
@@ -902,7 +911,7 @@ export class UIManager {
     this._bind('vic-worlds', () => this.actions.onOpenWorldSelect?.());
     this._bind('vic-menu', () => this.actions.onExitToMenu());
     this._bind('vic-replay', () => this.actions.onRestartLevel());
-    this._bind('vic-next', () => this.actions.onStartLevel(payload.nextLevelId));
+    this._bind('vic-next', () => this.actions.onProceedAfterVictory ? this.actions.onProceedAfterVictory(payload.level?.world_id) : this.actions.onOpenWorldSelect?.());
     this._bind('vic-credits', () => this.actions.onOpenCredits());
   }
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc73",
+  "version": "1.0.0-rc78",
   "core": [
     {
       "id": "icon_192",
@@ -410,7 +410,7 @@
       "type": "image",
       "src": "./assets/ui/stages/w4_l1.png",
       "width": 320,
-      "height": 84,
+      "height": 180,
       "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l1, 320x84 RGB)"
     },
     {
@@ -418,7 +418,7 @@
       "type": "image",
       "src": "./assets/ui/stages/w4_l2.png",
       "width": 320,
-      "height": 84,
+      "height": 180,
       "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l2, 320x84 RGB)"
     },
     {
@@ -426,7 +426,7 @@
       "type": "image",
       "src": "./assets/ui/stages/w4_l3.png",
       "width": 320,
-      "height": 84,
+      "height": 180,
       "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l3, 320x84 RGB)"
     },
     {
@@ -434,7 +434,7 @@
       "type": "image",
       "src": "./assets/ui/stages/w4_l4.png",
       "width": 320,
-      "height": 84,
+      "height": 180,
       "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l4, 320x84 RGB)"
     },
     {
@@ -442,7 +442,7 @@
       "type": "image",
       "src": "./assets/ui/stages/w4_l5.png",
       "width": 320,
-      "height": 84,
+      "height": 180,
       "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l5, 320x84 RGB)"
     },
     {
@@ -450,7 +450,7 @@
       "type": "image",
       "src": "./assets/ui/stages/w4_l6.png",
       "width": 320,
-      "height": 84,
+      "height": 180,
       "license": "Extracted Dark Fantasy Stage Thumbnail (w4_l6, 320x84 RGB)"
     },
     {
@@ -476,6 +476,86 @@
       "width": 320,
       "height": 168,
       "license": "Extracted Legendary Skin Cosmic Nebula Backdrop (320x168 RGB)"
+    },
+    {
+      "id": "world_fragments_anim",
+      "type": "image",
+      "src": "./assets/sprites/objects/world_fragments_anim.png",
+      "width": 512,
+      "height": 512,
+      "license": "Original 8x8 Animated Dimensional World Fragments Sheet"
+    },
+    {
+      "id": "ui_shop_item_crimson_elixir",
+      "type": "image",
+      "src": "./assets/ui/shop/item_crimson_elixir.png",
+      "width": 64,
+      "height": 64,
+      "license": "Dark Fantasy Shop Item (item_crimson_elixir)"
+    },
+    {
+      "id": "ui_shop_item_obsidian_aegis",
+      "type": "image",
+      "src": "./assets/ui/shop/item_obsidian_aegis.png",
+      "width": 64,
+      "height": 64,
+      "license": "Dark Fantasy Shop Item (item_obsidian_aegis)"
+    },
+    {
+      "id": "ui_shop_item_umbral_tonic",
+      "type": "image",
+      "src": "./assets/ui/shop/item_umbral_tonic.png",
+      "width": 64,
+      "height": 64,
+      "license": "Dark Fantasy Shop Item (item_umbral_tonic)"
+    },
+    {
+      "id": "ui_shop_item_rune_core",
+      "type": "image",
+      "src": "./assets/ui/shop/item_rune_core.png",
+      "width": 64,
+      "height": 64,
+      "license": "Dark Fantasy Shop Item (item_rune_core)"
+    },
+    {
+      "id": "ui_shop_item_raven_amulet",
+      "type": "image",
+      "src": "./assets/ui/shop/item_raven_amulet.png",
+      "width": 64,
+      "height": 64,
+      "license": "Dark Fantasy Shop Item (item_raven_amulet)"
+    },
+    {
+      "id": "ui_shop_item_overcharge_prism",
+      "type": "image",
+      "src": "./assets/ui/shop/item_overcharge_prism.png",
+      "width": 64,
+      "height": 64,
+      "license": "Dark Fantasy Shop Item (item_overcharge_prism)"
+    },
+    {
+      "id": "ui_stage_w4_l7",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l7.png",
+      "width": 320,
+      "height": 180,
+      "license": "W4 Stage 7 Thumbnail"
+    },
+    {
+      "id": "ui_stage_w4_l8",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l8.png",
+      "width": 320,
+      "height": 180,
+      "license": "W4 Stage 8 Thumbnail"
+    },
+    {
+      "id": "ui_stage_w4_l9",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l9.png",
+      "width": 320,
+      "height": 180,
+      "license": "W4 Stage 9 Thumbnail"
     }
   ],
   "worlds": {
@@ -901,6 +981,232 @@
         "width": 960,
         "height": 530,
         "license": "Dark Fantasy Layer 5 Giant Crimson Gothic Citadel"
+      },
+      {
+        "id": "enemies_w4_expansion",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w4_expansion.png",
+        "width": 1536,
+        "height": 384,
+        "license": "Original 16-Frame W4 Expansion Enemies 1"
+      },
+      {
+        "id": "enemies_w4_expansion_atlas",
+        "type": "json",
+        "src": "./assets/sprites/enemies-w4-expansion-atlas.json",
+        "license": "Original W4 Expansion Enemy Atlas 1"
+      },
+      {
+        "id": "enemies_w4_expansion2",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w4_expansion2.png",
+        "width": 1536,
+        "height": 384,
+        "license": "Original 16-Frame W4 Expansion Enemies 2"
+      },
+      {
+        "id": "enemies_w4_expansion2_atlas",
+        "type": "json",
+        "src": "./assets/sprites/enemies-w4-expansion2-atlas.json",
+        "license": "Original W4 Expansion Enemy Atlas 2"
+      },
+      {
+        "id": "w4_merchant_anim",
+        "type": "image",
+        "src": "./assets/sprites/npcs/w4_merchant_anim.png",
+        "width": 512,
+        "height": 64,
+        "license": "Original 8-Frame Arcane Merchant"
+      },
+      {
+        "id": "w4_shop_stall_anim",
+        "type": "image",
+        "src": "./assets/sprites/objects/w4_shop_stall_anim.png",
+        "width": 1280,
+        "height": 128,
+        "license": "Original 8-Frame Gothic Shop Stall"
+      },
+      {
+        "id": "w4_relic_chest_anim",
+        "type": "image",
+        "src": "./assets/sprites/objects/w4_relic_chest_anim.png",
+        "width": 512,
+        "height": 64,
+        "license": "Original 8-Frame Gothic Relic Chest"
+      },
+      {
+        "id": "w4_gothic_props_anim",
+        "type": "image",
+        "src": "./assets/sprites/objects/w4_gothic_props_anim.png",
+        "width": 512,
+        "height": 384,
+        "license": "Original 6x8 Animated Gothic Props"
+      },
+      {
+        "id": "w4_medieval_tileset",
+        "type": "image",
+        "src": "./assets/tiles/w4_medieval_tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Original 4x4 W4 Architectural Auto-Tiling Tileset"
+      },
+      {
+        "id": "enemies_w4_medieval",
+        "type": "image",
+        "src": "./assets/sprites/enemies_w4_medieval.png",
+        "width": 1536,
+        "height": 576,
+        "license": "Original 16-Frame W4 Medieval Creatures Sheet (6x16)"
+      },
+      {
+        "id": "enemies_w4_medieval_atlas",
+        "type": "json",
+        "src": "./assets/sprites/enemies-w4-medieval-atlas.json",
+        "license": "Original W4 Medieval Creatures Atlas"
+      },
+      {
+        "id": "boss_w4_grimvold",
+        "type": "image",
+        "src": "./assets/sprites/boss_w4_grimvold.png",
+        "width": 3072,
+        "height": 192,
+        "license": "Original 16-Frame Secondary Boss Grimvold"
+      },
+      {
+        "id": "boss_w4_tharagon",
+        "type": "image",
+        "src": "./assets/sprites/boss_w4_tharagon.png",
+        "width": 3072,
+        "height": 192,
+        "license": "Original 16-Frame Secondary Boss Tharagon"
+      },
+      {
+        "id": "boss_w4_morgatha",
+        "type": "image",
+        "src": "./assets/sprites/boss_w4_morgatha.png",
+        "width": 3072,
+        "height": 192,
+        "license": "Original 16-Frame Secondary Boss Morgatha"
+      },
+      {
+        "id": "boss_w4_valdrik",
+        "type": "image",
+        "src": "./assets/sprites/boss_w4_valdrik.png",
+        "width": 3072,
+        "height": 192,
+        "license": "Original 16-Frame Secondary Boss Valdrik"
+      },
+      {
+        "id": "w4_medieval_npcs_anim",
+        "type": "image",
+        "src": "./assets/sprites/npcs/w4_medieval_npcs_anim.png",
+        "width": 512,
+        "height": 640,
+        "license": "Original 10x8 Medieval NPCs Sheet"
+      },
+      {
+        "id": "w4_medieval_npcs_atlas",
+        "type": "json",
+        "src": "./assets/sprites/npcs/w4-medieval-npcs-atlas.json",
+        "license": "Original 10 Medieval NPCs Atlas"
+      },
+      {
+        "id": "sfx_w4_bell",
+        "type": "audio",
+        "src": "./assets/audio/w4_bell.wav",
+        "sfxKey": "w4_bell",
+        "license": "Original Dark Fantasy Medieval SFX (w4_bell)"
+      },
+      {
+        "id": "sfx_w4_gate",
+        "type": "audio",
+        "src": "./assets/audio/w4_gate.wav",
+        "sfxKey": "w4_gate",
+        "license": "Original Dark Fantasy Medieval SFX (w4_gate)"
+      },
+      {
+        "id": "sfx_w4_chains",
+        "type": "audio",
+        "src": "./assets/audio/w4_chains.wav",
+        "sfxKey": "w4_chains",
+        "license": "Original Dark Fantasy Medieval SFX (w4_chains)"
+      },
+      {
+        "id": "sfx_w4_forge",
+        "type": "audio",
+        "src": "./assets/audio/w4_forge.wav",
+        "sfxKey": "w4_forge",
+        "license": "Original Dark Fantasy Medieval SFX (w4_forge)"
+      },
+      {
+        "id": "sfx_w4_roar",
+        "type": "audio",
+        "src": "./assets/audio/w4_roar.wav",
+        "sfxKey": "w4_roar",
+        "license": "Original Dark Fantasy Medieval SFX (w4_roar)"
+      },
+      {
+        "id": "sfx_w4_swamp",
+        "type": "audio",
+        "src": "./assets/audio/w4_swamp.wav",
+        "sfxKey": "w4_swamp",
+        "license": "Original Dark Fantasy Medieval SFX (w4_swamp)"
+      },
+      {
+        "id": "w4_mechanisms_sheet",
+        "type": "image",
+        "src": "./assets/sprites/objects/w4_mechanisms_sheet.png",
+        "width": 512,
+        "height": 256,
+        "license": "Original 4x2 W4 Medieval Mechanisms Sheet"
+      },
+      {
+        "id": "w4_medieval_props_sheet",
+        "type": "image",
+        "src": "./assets/sprites/objects/w4_medieval_props_sheet.png",
+        "width": 512,
+        "height": 256,
+        "license": "Original 4x2 W4 Medieval Props & Destructibles Sheet"
+      },
+      {
+        "id": "w4_props_ceiling",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/ceiling_hanging/props_ceiling_sheet.png",
+        "width": 512,
+        "height": 128,
+        "license": "Dark Fantasy Ceiling-Hanging Props (4x1)"
+      },
+      {
+        "id": "w4_props_wall",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/wall_mounted/props_wall_sheet.png",
+        "width": 384,
+        "height": 256,
+        "license": "Dark Fantasy Wall-Mounted Props (3x2)"
+      },
+      {
+        "id": "w4_props_furniture",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/ground_furniture/props_furniture_sheet.png",
+        "width": 512,
+        "height": 128,
+        "license": "Dark Fantasy Ground Furniture Props (4x1)"
+      },
+      {
+        "id": "w4_props_ruins",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/vegetation_and_ruins/props_ruins_sheet.png",
+        "width": 512,
+        "height": 128,
+        "license": "Dark Fantasy Vegetation & Ruin Props (4x1)"
+      },
+      {
+        "id": "w4_nine_landmarks_anim",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/interactive/w4_nine_landmarks_anim.png",
+        "width": 768,
+        "height": 768,
+        "license": "8 Animated Magical Medieval Landmarks (8x8 frames)"
       }
     ],
     "W5": [
@@ -1408,5 +1714,705 @@
       "height": 1408,
       "license": "Approved Project Spritesheet (skin_legendary_eternity — 10 Movements Multi-Frame, 768x1408 RGBA)"
     }
+  },
+  "stageBundles": {
+    "W4-L1": [
+      {
+        "id": "df_stage_w4_l1_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/01_eldoria/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L1 Eldoria"
+      },
+      {
+        "id": "df_stage_w4_l1_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_01_plague_lavender.png",
+        "width": 240,
+        "height": 240,
+        "license": "Eldoria Moon"
+      },
+      {
+        "id": "w4_tiles_village",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/village_stone_oak/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Eldoria Tileset"
+      },
+      {
+        "id": "df_bridge_village",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/village_stone_oak/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Eldoria Bridge"
+      },
+      {
+        "id": "df_subbiome_ashen_catacombs",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/07_ashen_catacombs/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "Sub-Biome Criptas das Cinzas"
+      },
+      {
+        "id": "df_anim_w4_headless_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/headless_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_headless_knight)"
+      },
+      {
+        "id": "df_anim_w4_bridge_troll",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bridge_troll/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_bridge_troll)"
+      },
+      {
+        "id": "df_anim_w4_ancestral_werewolf",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/ancestral_werewolf/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_ancestral_werewolf)"
+      },
+      {
+        "id": "df_anim_w4_plague_doctor",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/plague_doctor_wraith/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_plague_doctor)"
+      },
+      {
+        "id": "df_arch_roof_balcony",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/roof_balcony.png",
+        "width": 240,
+        "height": 64,
+        "license": "Original W4 Architectural Platform (Eldoria Telhado/Varanda)"
+      }
+    ],
+    "W4-L2": [
+      {
+        "id": "df_stage_w4_l2_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/02_sylvandor/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L2 Sylvandor"
+      },
+      {
+        "id": "df_stage_w4_l2_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_02_swamp_crescent.png",
+        "width": 240,
+        "height": 240,
+        "license": "Sylvandor Moon"
+      },
+      {
+        "id": "w4_tiles_swamp",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/swamp_moss_timber/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Sylvandor Tileset"
+      },
+      {
+        "id": "df_bridge_swamp",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/swamp_moss_timber/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Sylvandor Bridge"
+      },
+      {
+        "id": "df_anim_w4_basilisk",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/basilisk/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_basilisk)"
+      },
+      {
+        "id": "df_anim_w4_ancestral_werewolf",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/ancestral_werewolf/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_ancestral_werewolf)"
+      },
+      {
+        "id": "df_anim_w4_swamp_hag",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/swamp_hag_stalker/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_swamp_hag)"
+      },
+      {
+        "id": "df_anim_w4_crystal_dryad",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/crystal_dryad/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_crystal_dryad)"
+      },
+      {
+        "id": "df_arch_forest_branch",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/forest_branch.png",
+        "width": 240,
+        "height": 80,
+        "license": "Original W4 Architectural Platform (Sylvandor Galho Gigante)"
+      },
+      {
+        "id": "df_arch_hollow_trunk",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/sylvandor_trunk.png",
+        "width": 240,
+        "height": 110,
+        "license": "Original W4 Architectural Platform (Sylvandor Arco Tronco Oco)"
+      }
+    ],
+    "W4-L3": [
+      {
+        "id": "df_stage_w4_l3_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/03_arvand/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L3 Arvand Subterranean"
+      },
+      {
+        "id": "w4_tiles_dwarven",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/dwarven_megalith_bronze/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Arvand Tileset"
+      },
+      {
+        "id": "df_bridge_dwarven",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/dwarven_megalith_bronze/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Arvand Bridge"
+      },
+      {
+        "id": "df_anim_w4_basilisk",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/basilisk/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_basilisk)"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_royal_gargoyle)"
+      },
+      {
+        "id": "df_anim_w4_dwarven_golem",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/dwarven_automaton_golem/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_dwarven_golem)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      }
+    ],
+    "W4-L4": [
+      {
+        "id": "df_stage_w4_l4_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/04_aquaria/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L4 Aquaria"
+      },
+      {
+        "id": "df_stage_w4_l4_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_02_swamp_crescent.png",
+        "width": 240,
+        "height": 240,
+        "license": "Aquaria Moon"
+      },
+      {
+        "id": "w4_tiles_aquaria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/aquaria_canal_travertine/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Dedicated Tileset w4_tiles_aquaria"
+      },
+      {
+        "id": "df_bridge_aquaria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/aquaria_canal_travertine/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Dedicated Bridge df_bridge_aquaria"
+      },
+      {
+        "id": "df_anim_w4_bridge_troll",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bridge_troll/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_bridge_troll)"
+      },
+      {
+        "id": "df_anim_w4_mountain_harpie",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/mountain_harpie/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_mountain_harpie)"
+      },
+      {
+        "id": "df_anim_w4_swamp_hag",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/swamp_hag_stalker/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_swamp_hag)"
+      },
+      {
+        "id": "df_anim_w4_tide_sentinel",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/tide_sentinel/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_tide_sentinel)"
+      },
+      {
+        "id": "df_arch_roof_balcony",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/roof_balcony.png",
+        "width": 240,
+        "height": 64,
+        "license": "Original W4 Architectural Platform (Eldoria Telhado/Varanda)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_arch_aqueduct",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/aquaria_aqueduct.png",
+        "width": 240,
+        "height": 110,
+        "license": "Original W4 Architectural Platform (Aquaria Comporta/Aqueduto)"
+      }
+    ],
+    "W4-L5": [
+      {
+        "id": "df_stage_w4_l5_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/05_valtherion/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L5 Valtherion"
+      },
+      {
+        "id": "df_stage_w4_l5_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_03_monastery_runic.png",
+        "width": 240,
+        "height": 240,
+        "license": "Valtherion Runic Moon"
+      },
+      {
+        "id": "w4_tiles_valtherion",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/valtherion_arcane_marble/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Dedicated Tileset w4_tiles_valtherion"
+      },
+      {
+        "id": "df_bridge_valtherion",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/valtherion_arcane_marble/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Dedicated Bridge df_bridge_valtherion"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_royal_gargoyle)"
+      },
+      {
+        "id": "df_anim_w4_bell_zealot",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bell_tower_zealot/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_bell_zealot)"
+      },
+      {
+        "id": "df_anim_w4_arcane_scholar",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/arcane_scholar/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_arcane_scholar)"
+      },
+      {
+        "id": "df_arch_library_shelf",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/library_shelf.png",
+        "width": 240,
+        "height": 50,
+        "license": "Original W4 Architectural Platform (Valtherion Estante)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      }
+    ],
+    "W4-L6": [
+      {
+        "id": "df_stage_w4_l6_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/06_aurelion/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L6 Aurelion"
+      },
+      {
+        "id": "df_stage_w4_l6_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_01_plague_lavender.png",
+        "width": 240,
+        "height": 240,
+        "license": "Aurelion Moon"
+      },
+      {
+        "id": "w4_tiles_aurelion",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/aurelion_alpine_granite/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Dedicated Tileset w4_tiles_aurelion"
+      },
+      {
+        "id": "df_bridge_aurelion",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/aurelion_alpine_granite/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Dedicated Bridge df_bridge_aurelion"
+      },
+      {
+        "id": "df_subbiome_eclipse_spires",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/08_eclipse_spires/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "Sub-Biome Torreoes da Vigilia"
+      },
+      {
+        "id": "df_anim_w4_mountain_harpie",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/mountain_harpie/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_mountain_harpie)"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_royal_gargoyle)"
+      },
+      {
+        "id": "df_anim_w4_bell_zealot",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bell_tower_zealot/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_bell_zealot)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_arch_alpine_ledge",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/aurelion_ledge.png",
+        "width": 240,
+        "height": 106,
+        "license": "Original W4 Architectural Platform (Aurelion Saliencia Alpina)"
+      }
+    ],
+    "W4-L7": [
+      {
+        "id": "df_stage_w4_l7_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/07_ignis/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L7 Ignis Subterranean Forge"
+      },
+      {
+        "id": "w4_tiles_ignis",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/ignis_foundry_copper/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Dedicated Tileset w4_tiles_ignis"
+      },
+      {
+        "id": "df_bridge_ignis",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/ignis_foundry_copper/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Dedicated Bridge df_bridge_ignis"
+      },
+      {
+        "id": "df_anim_w4_bridge_troll",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bridge_troll/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_bridge_troll)"
+      },
+      {
+        "id": "df_anim_w4_dwarven_golem",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/dwarven_automaton_golem/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_dwarven_golem)"
+      },
+      {
+        "id": "df_anim_w4_ember_forgemaster",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/ember_forgemaster/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_ember_forgemaster)"
+      },
+      {
+        "id": "df_arch_forge_catwalk",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/forge_catwalk.png",
+        "width": 240,
+        "height": 40,
+        "license": "Original W4 Architectural Platform (Ignis Passarela Ferro)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      }
+    ],
+    "W4-L8": [
+      {
+        "id": "df_stage_w4_l8_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/08_noctheria/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L8 Noctheria"
+      },
+      {
+        "id": "df_stage_w4_l8_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_04_war_blood.png",
+        "width": 240,
+        "height": 240,
+        "license": "Noctheria Blood Moon"
+      },
+      {
+        "id": "w4_tiles_warfield",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/warfield_fortress_iron/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Noctheria Tileset"
+      },
+      {
+        "id": "df_bridge_warfield",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/warfield_fortress_iron/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Noctheria Bridge"
+      },
+      {
+        "id": "df_anim_w4_headless_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/headless_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_headless_knight)"
+      },
+      {
+        "id": "df_anim_w4_ancestral_werewolf",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/ancestral_werewolf/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_ancestral_werewolf)"
+      },
+      {
+        "id": "df_anim_w4_imperial_paladin",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/imperial_paladin/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_imperial_paladin)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_arch_imperial_balcony",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/noctheria_balcony.png",
+        "width": 240,
+        "height": 110,
+        "license": "Original W4 Architectural Platform (Noctheria Varanda Imperial)"
+      }
+    ],
+    "W4-L9": [
+      {
+        "id": "df_stage_w4_l9_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/09_eclipsia/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L9 Eclipsia Castle of Malakor"
+      },
+      {
+        "id": "df_stage_w4_l9_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_06_palace_shattered.png",
+        "width": 240,
+        "height": 240,
+        "license": "Eclipsia Shattered Eclipse"
+      },
+      {
+        "id": "df_stage_w4_l5_moon_ref",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_05_eclipse_total.png",
+        "width": 240,
+        "height": 240,
+        "license": "Total Eclipse"
+      },
+      {
+        "id": "w4_tiles_monastery",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/monastery_palace_marble/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Eclipsia Tileset"
+      },
+      {
+        "id": "df_bridge_monastery",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/monastery_palace_marble/bridge.png",
+        "width": 368,
+        "height": 64,
+        "license": "Eclipsia Bridge"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_royal_gargoyle)"
+      },
+      {
+        "id": "df_anim_w4_arcane_scholar",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/arcane_scholar/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_arcane_scholar)"
+      },
+      {
+        "id": "df_anim_w4_imperial_paladin",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/imperial_paladin/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-State Real Pose Sheet (w4_imperial_paladin)"
+      },
+      {
+        "id": "df_arch_eclipse_float",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/eclipse_float.png",
+        "width": 240,
+        "height": 56,
+        "license": "Original W4 Architectural Platform (Eclipsia Laje Flutuante)"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_arch_imperial_balcony",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/noctheria_balcony.png",
+        "width": 240,
+        "height": 110,
+        "license": "Original W4 Architectural Platform (Noctheria Varanda Imperial)"
+      }
+    ]
   }
 }

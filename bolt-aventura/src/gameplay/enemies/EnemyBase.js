@@ -4,6 +4,7 @@ import { BALANCE_CONFIG } from '../../config/BalanceConfig.js';
 import { getEnemyArchetype } from './EnemyArchetypes.js';
 import { getEnemyPersonality } from './EnemyAIProfiles.js';
 import { EnemyAnimator } from '../../animation/EnemyAnimator.js';
+import { tickDarkFantasyLifelikeBehavior } from '../../worlds/dark_fantasy/DarkFantasyCreatureAI.js';
 
 export class EnemyEntity {
   constructor({ id, archetypeId, x, y, patrolWidth = 160 }) {
@@ -32,6 +33,9 @@ export class EnemyEntity {
     this.telegraphing = false;
     this.animTime = Math.random() * 5;
     this.dead = false;
+    this.deathAnimTimer = 0;
+    this.deathAnimDuration = 0.65;
+    this.idleLookTimer = 1.4 + Math.random() * 1.8;
     this.diveTargetX = x;
     this.diveTargetY = y;
 
@@ -129,14 +133,27 @@ export class EnemyEntity {
       if (res.killed) {
         this.dead = true;
         this.state = 'dead';
+        this.deathAnimTimer = this.deathAnimDuration;
+        this.vx *= 0.25;
         events?.emit('enemy:killed', { id: this.id, archetypeId: this.archetypeId, x: this.x + this.w * 0.5, y: this.y + this.h * 0.5 });
       }
     }
     return res;
   }
 
+  updateDeathAnimation(dt) {
+    if (!this.dead || this.deathAnimTimer <= 0) return false;
+    this.deathAnimTimer = Math.max(0, this.deathAnimTimer - dt);
+    this.animTime += dt;
+    this.animator?.update?.(dt, this);
+    return true;
+  }
+
   update(dt, player, physicsWorld, combatSystem, events, encounterCoordinator = null) {
-    if (this.dead) return;
+    if (this.dead) {
+      this.updateDeathAnimation(dt);
+      return;
+    }
     this.animTime += dt;
     this.health.update(dt);
     if (this.cooldown > 0) this.cooldown = Math.max(0, this.cooldown - dt);
@@ -158,6 +175,9 @@ export class EnemyEntity {
     if (dist > 780) return;
 
     this.telegraphing = this.state === 'telegraph';
+    if (this.def.world === 'W4') {
+      tickDarkFantasyLifelikeBehavior(this, dt, { player });
+    }
 
     switch (this.state) {
       case 'ambient': {

@@ -12,7 +12,7 @@ export class Camera2D {
     this.lookAheadX = 0;
     this.lookAheadY = 0;
     this.deadZoneX = 38;
-    this.deadZoneY = 22;
+    this.deadZoneY = 18;
     this.bossArenaLock = null;
     this.shakeTime = 0;
     this.shakeIntensity = 0;
@@ -91,12 +91,12 @@ export class Camera2D {
       const playerCenter = target.x + target.w * 0.5;
       const focusX = arenaCenter * 0.65 + playerCenter * 0.35;
       targetX = focusX - this.width * 0.5;
-      targetY = Math.max(0, this.bounds.height - this.height);
+      targetY = Number.isFinite(this.bossArenaLock.floorY) ? Math.max(0, this.bossArenaLock.floorY - this.height + 150) : Math.max(0, this.bounds.height - this.height);
     } else {
       const desiredLook = (target.facing || 1) * 76;
       this.lookAheadX += (desiredLook - this.lookAheadX) * Math.min(1, dt * 6.4);
 
-      const desiredLookY = target.vy > 220 ? 64 : (target.vy < -150 ? -46 : 0);
+      const desiredLookY = target.vy > 210 ? 78 : (target.vy < -145 ? -54 : 0);
       this.lookAheadY += (desiredLookY - this.lookAheadY) * Math.min(1, dt * 4.5);
 
       const desiredX = target.x + target.w * 0.5 + this.lookAheadX - this.width * 0.5;
@@ -113,7 +113,7 @@ export class Camera2D {
     }
 
     const lerpX = 1 - Math.exp(-8.5 * dt);
-    const lerpY = 1 - Math.exp(-7.4 * dt);
+    const lerpY = 1 - Math.exp(-8.2 * dt);
 
     this.x += (targetX - this.x) * lerpX;
     this.y += (targetY - this.y) * lerpY;

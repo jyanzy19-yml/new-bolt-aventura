@@ -9,9 +9,9 @@ import { BALANCE_CONFIG } from '../../src/config/BalanceConfig.js';
 
 const ROOT = process.cwd();
 
-test('Todos os 56 arquétipos possuem telegraph >= 0.4s e BOLT possui invulnerabilidade pós-dano ativa', () => {
+test('Todos os 79 arquétipos possuem telegraph >= 0.4s e BOLT possui invulnerabilidade pós-dano ativa', () => {
   const entries = Object.entries(ENEMY_ARCHETYPES);
-  assert.equal(entries.length, 56);
+  assert.equal(entries.length, 79);
   for (const [id, def] of entries) {
     assert.ok(def.telegraphSec >= 0.4, `Arquétipo ${id} possui telegraphSec < 0.4 (${def.telegraphSec})`);
   }

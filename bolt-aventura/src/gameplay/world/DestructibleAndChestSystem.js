@@ -27,24 +27,22 @@ export class DestructibleAndChestSystem {
     const wideSolids = (level.solids || []).filter((s) => s.y > 0 && s.w >= 170 && s.x >= 500 && s.x + s.w <= boundsW - 650);
     const highOneWays = (level.oneWay || []).filter((o) => o.w >= 110 && o.x >= 550 && o.x + o.w <= boundsW - 650);
 
-    // 1. Baú Crono (em plataforma elevada de exploração / Wall Jump)
-    const chestAnchor = highOneWays.length
-      ? highOneWays[Math.floor(highOneWays.length * 0.55)]
-      : (wideSolids[Math.floor(wideSolids.length * 0.65)] || null);
-    if (chestAnchor) {
-      const chestId = `CHEST_${level.level_id}`;
-      const wIdx = Math.max(1, Number((this.worldId || 'W1').slice(1)) || 1);
-      this.chests.push({
-        id: chestId,
-        x: Math.round(chestAnchor.x + chestAnchor.w * 0.5 - 18),
-        y: Math.round(chestAnchor.y - 34),
-        w: 36,
-        h: 34,
-        opened: openedSet.has(chestId),
-        rewardCrystals: 15 + Math.min(10, wIdx * 2),
-        openAnim: openedSet.has(chestId) ? 1 : 0
-      });
+    const wIdx = Math.max(1, Number((this.worldId || 'W1').slice(1)) || 1);
+    const chestAnchors = [];
+    if (this.worldId === 'W4') {
+      const highSpots = [...highOneWays, ...wideSolids.filter((s) => s.isHighPlateau)].sort((a, b) => a.y - b.y);
+      for (const cand of highSpots) {
+        if (chestAnchors.every((p) => Math.abs(p.x - cand.x) > 950)) { chestAnchors.push(cand); if (chestAnchors.length >= 3) break; }
+      }
     }
+    if (!chestAnchors.length) {
+      const fallback = highOneWays.length ? highOneWays[Math.floor(highOneWays.length * 0.55)] : (wideSolids[Math.floor(wideSolids.length * 0.65)] || null);
+      if (fallback) chestAnchors.push(fallback);
+    }
+    chestAnchors.forEach((anchor, cIdx) => {
+      const chestId = cIdx === 0 ? `CHEST_${level.level_id}` : `CHEST_${level.level_id}_TOWER_${cIdx}`;
+      this.chests.push({ id: chestId, x: Math.round(anchor.x + anchor.w * 0.5 - 18), y: Math.round(anchor.y - 34), w: 36, h: 34, opened: openedSet.has(chestId), rewardCrystals: (cIdx === 0 ? 15 : 22) + Math.min(10, wIdx * 2), openAnim: openedSet.has(chestId) ? 1 : 0, isGothicRelic: this.worldId === 'W4' });
+    });
 
     // 2. Caixas Destrutíveis Temáticas (2-3 distribuídas sobre pisos sólidos)
     const crateSlots = [0.24, 0.52, 0.78];
@@ -243,7 +241,12 @@ export class DestructibleAndChestSystem {
     for (const crate of this.crates) {
       if (crate.broken || !camera.isVisible(crate.x, crate.y, crate.w, crate.h)) continue;
       const frame = crate.hp < crate.maxHp ? 'crate_damaged' : 'crate_intact';
-      if (!drawSprite(frame, crate.x - 8, crate.y - 12, 48, 48)) {
+      const w4PropImg = this.worldId === 'W4' ? assets?.get?.('w4_medieval_props_sheet') : null;
+      if (w4PropImg && w4PropImg.width >= 512) {
+        const isBarrel = (crate.id || '').endsWith('_1') || (crate.id || '').endsWith('_3');
+        const col = crate.hp < crate.maxHp ? 1 : (isBarrel ? 0 : 2);
+        ctx.drawImage(w4PropImg, col * 128, 0, 128, 128, Math.round(crate.x - 10), Math.round(crate.y - 14), 52, 52);
+      } else if (!drawSprite(frame, crate.x - 8, crate.y - 12, 48, 48)) {
         ctx.fillStyle = crate.hp < crate.maxHp ? '#f59e0b' : '#475569';
         ctx.fillRect(crate.x, crate.y, crate.w, crate.h);
       }
@@ -260,7 +263,11 @@ export class DestructibleAndChestSystem {
         ctx.arc(chest.x + chest.w * 0.5, chest.y + chest.h * 0.5, 24, 0, Math.PI * 2);
         ctx.stroke();
       }
-      if (!drawSprite(chest.opened ? 'chest_open' : 'chest_closed', chest.x - 10, chest.y - 16, 56, 56, chest.opened ? chest.openAnim : null)) {
+      const relicSheet = chest.isGothicRelic ? assets?.get?.('w4_relic_chest_anim') : null;
+      if (relicSheet && relicSheet.width >= 512) {
+        const col = chest.opened ? 4 + Math.min(3, Math.floor((chest.openAnim || 0) * 3.9)) : (Math.floor((time || 0) * 6) % 4);
+        ctx.drawImage(relicSheet, col * 64, 0, 64, 64, Math.round(chest.x - 12), Math.round(chest.y - 22), 60, 60);
+      } else if (!drawSprite(chest.opened ? 'chest_open' : 'chest_closed', chest.x - 10, chest.y - 16, 56, 56, chest.opened ? chest.openAnim : null)) {
         ctx.fillStyle = chest.opened ? '#ffca28' : '#1d4ed8';
         ctx.fillRect(chest.x, chest.y, chest.w, chest.h);
       }

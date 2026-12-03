@@ -41,6 +41,10 @@ def iter_manifest_images(m):
         for it in lst:
             if it.get('type') == 'image':
                 yield it
+    for st_id, lst in (m.get('stageBundles') or {}).items():
+        for it in lst:
+            if it.get('type') == 'image':
+                yield it
     for sid, it in (m.get('skins') or {}).items():
         if it.get('type') == 'image':
             yield it
@@ -53,6 +57,30 @@ def frame_layout(item_id, size):
         return 8, 11
     if item_id.startswith('boss_') and W == 3072 and H == 192:
         return 16, 1
+    if item_id == 'enemies_w4_medieval' and W == 1536 and H == 576:
+        return 16, 6
+    if item_id == 'w4_medieval_npcs_anim' and W == 512 and H == 640:
+        return 8, 10
+    if (item_id.startswith('df_anim_w4_') or item_id == 'w4_nine_landmarks_anim') and W == 768 and H == 768:
+        return 8, 8
+    if item_id == 'enemies_w4_biome_extra' and W == 1536 and H == 384:
+        return 16, 4
+    if item_id in ('enemies_w4_expansion', 'enemies_w4_expansion2') and W == 1536 and H == 384:
+        return 16, 4
+    if item_id == 'world_fragments_anim' and W == 512 and H == 512:
+        return 8, 8
+    if item_id in ('w4_props_ceiling', 'w4_props_furniture', 'w4_props_ruins') and W == 512 and H == 128:
+        return 4, 1
+    if item_id == 'w4_props_wall' and W == 384 and H == 256:
+        return 3, 2
+    if item_id in ('w4_mechanisms_sheet', 'w4_medieval_props_sheet') and W == 512 and H == 256:
+        return 4, 2
+    if item_id == 'w4_gothic_props_anim' and W == 512 and H == 384:
+        return 8, 6
+    if item_id in ('w4_merchant_anim', 'w4_relic_chest_anim') and W == 512 and H == 64:
+        return 8, 1
+    if item_id == 'w4_shop_stall_anim' and W == 1280 and H == 128:
+        return 8, 1
     if item_id.startswith('enemies_extra_') and W == 1536 and H == 288:
         return 16, 3
     if item_id.startswith('enemies_') and W == 1536 and H == 480:

@@ -196,6 +196,8 @@ export function wireGameplayEvents(game) {
     }
     if (killed && game.state === GAME_STATES.PLAYING) {
       game.state = GAME_STATES.DEFEAT;
+      game.audio.stopMusic();
+      game.audio.stopAmbience();
       game.combat.setAutoFire(false, events);
       game.input.clearAllState();
       game.touchControls.resetAll();
@@ -298,6 +300,31 @@ export function wireGameplayEvents(game) {
 
   events.on('boss:defeated', (payload) => {
     game._handleBossDefeated(payload);
+  });
+
+  events.on('w4:subbossAwaken', ({ def }) => {
+    game.audio.playSfx('w4_roar');
+    game.ui.showToast(`CHEFE SECUNDÁRIO: ${def.name}!`, 2600);
+    if (def.introLines?.length && game.state === GAME_STATES.PLAYING) {
+      game.state = GAME_STATES.DIALOGUE;
+      game.dialogue.open({ speaker: def.name, status: 'CANON', lines: def.introLines });
+    }
+  });
+
+  events.on('w4:subbossDefeated', async ({ boss, def }) => {
+    game.audio.playSfx('victory');
+    game.camera.shake(10, 0.35);
+    game.particles.burst(boss.x + boss.w * 0.5, boss.y + boss.h * 0.5, { count: 30, color: def.accent, speed: 250, life: 0.5 });
+    game.progress.addCrystals(def.crystalReward || 60);
+    game.collectibles?.recordBonusCrystals?.(def.crystalReward || 60);
+    if (game.progress.state) {
+      game.progress.state.w4_defeated_subbosses = [...new Set([...(game.progress.state.w4_defeated_subbosses || []), def.id])];
+      await game.progress.persist();
+    }
+    if (def.defeatLines?.length && game.state === GAME_STATES.PLAYING) {
+      game.state = GAME_STATES.DIALOGUE;
+      game.dialogue.open({ speaker: def.name, status: 'CANON', lines: def.defeatLines });
+    }
   });
 
   events.on('checkpoint:activated', async ({ id, x, y }) => {

@@ -93,7 +93,7 @@ test('blink_and_cast enemy never teleports inside a solid wall', () => {
       { x: 160, y: 260, w: 80, h: 140 } // Solid wall right where blink target would land
     ]
   });
-  const bolt = new BoltController(420, 350);
+  new BoltController(420, 350);
   const combat = new CombatSystem();
   const caster = new EnemyEntity({ id: 'c1', archetypeId: 'w2_hieroglyph_caster', x: 300, y: 360, patrolWidth: 300 });
   caster._executeAttack(120, 0, 120, world, combat);
@@ -127,7 +127,7 @@ test('AudioManager upgrades playing procedural world track to WAV buffer after l
   audio.stopMusic();
 });
 
-test('All 16 lockedDoors have overhead bulkheads and zero EnergyGates intersect OneWay platforms', () => {
+test('All 18 lockedDoors have overhead bulkheads and zero EnergyGates intersect OneWay platforms', () => {
   let verifiedDoors = 0;
   for (const lvl of ALL_LEVELS) {
     for (const door of lvl.lockedDoors || []) {
@@ -144,5 +144,5 @@ test('All 16 lockedDoors have overhead bulkheads and zero EnergyGates intersect 
       }
     }
   }
-  assert.equal(verifiedDoors, 16);
+  assert.equal(verifiedDoors, 18);
 });

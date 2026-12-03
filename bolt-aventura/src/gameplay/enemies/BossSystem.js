@@ -65,7 +65,7 @@ export const BOSS_DEFS = Object.freeze({
 });
 
 export class BossEntity {
-  constructor(bossId, spawnX, spawnY, arenaBounds) {
+  constructor(bossId, spawnX, spawnY, arenaBounds, { delayedTrigger = false } = {}) {
     const def = BOSS_DEFS[bossId] || BOSS_DEFS.boss_w1_guardian;
     this.id = def.id;
     this.def = def;
@@ -80,8 +80,10 @@ export class BossEntity {
 
     this.health = new HealthComponent(def.hp, 0);
     this.phase = 1;
-    this.state = 'intro';
-    this.stateTimer = 0.85;
+    this.delayedTrigger = Boolean(delayedTrigger);
+    this.dormant = this.delayedTrigger;
+    this.state = this.dormant ? 'dormant' : 'intro';
+    this.stateTimer = this.dormant ? 0 : 0.85;
     this.patternIndex = 0;
     this.activePattern = def.patterns[0];
     this.vulnerable = false;
@@ -91,8 +93,16 @@ export class BossEntity {
     this.animator = new BossAnimator();
   }
 
+  awaken() {
+    if (!this.dormant || this.dead) return false;
+    this.dormant = false;
+    this.state = 'intro';
+    this.stateTimer = 0.85;
+    return true;
+  }
+
   takeDamage(amount, { armorBreak = false } = {}, events) {
-    if (this.dead || this.state === 'intro') return { applied: false };
+    if (this.dead || this.state === 'intro' || this.state === 'dormant') return { applied: false };
     const cfg = BALANCE_CONFIG.combat;
     const isCritical = this.vulnerable;
     const mult = isCritical ? cfg.bossVulnerableMultiplier : (armorBreak ? cfg.bossArmorBreakMultiplier : cfg.bossNormalMultiplier);
@@ -146,6 +156,11 @@ export class BossEntity {
     const phaseSpeed = 1 + (this.phase - 1) * 0.22;
 
     switch (this.state) {
+      case 'dormant': {
+        this.vx = 0;
+        this.facing = dx >= 0 ? 1 : -1;
+        break;
+      }
       case 'intro': {
         this.stateTimer -= dt;
         if (this.stateTimer <= 0) {

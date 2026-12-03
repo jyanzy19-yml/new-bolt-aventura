@@ -1,16 +1,16 @@
-# Limitações Conhecidas e Pendências Reais — `1.0.0-rc73`
+# Limitações Conhecidas e Pendências Reais — `1.0.0-rc78`
 
 Legenda de evidência: **VALIDADO (estático)** · **PENDENTE (execução local/dispositivo)** · **PROVISIONAL**.
 
-## O que foi executado e validado neste ciclo (`1.0.0-rc73`)
-- `python3 scripts/validate_project.py` (v10) → **VALIDADO (estático):** 164 módulos ES (`0` imports quebrados, `0` símbolos ausentes, `0` ciclos), 42/42 fases únicas de campanha (+ Tutorial e Batalha Final = 44 níveis), 312 plataformas especiais, 56 famílias de inimigos, 8 chefes, 125 PNGs + 38 WAVs/MP3 e 62 bindings DOM.
-- `python3 scripts/audit_assets.py` → **VALIDADO (estático):** 125 imagens do manifest auditadas (`0` erros, `0` avisos).
-- `python3 scripts/audit_architecture.py` → **VALIDADO (estático):** DAG estrito de 15 domínios (`104` módulos `src/`, `0` ciclos de domínio), `0` imports mortos, `0` órfãos, paridade `64/64` do `FALLBACK_MANIFEST` e `0` assets duplicados.
-- Verificação física de alcançabilidade (espelho de `src/levels/LevelReach.js`, sem Dash) → **VALIDADO (estático):** 42/42 fases 100% alcançáveis após a expansão vertical global (`1280–1360 px` em `W1–W3, W5–W7` e `1480–1600 px` em `W4`).
+## O que foi executado e validado neste ciclo (`1.0.0-rc78`)
+- **Reconstrução integral do level design das 9 fases de Dark Fantasy (`W4-L1`..`W4-L9`):** 9 topologias arquitetônicas 100% distintas construídas por seções (incluindo **Eclipsia** expandida de `1280×680` para um castelo monumental de **7 seções · `10480×2140`** culminando na Arena Final de **MALAKOR** com despertar tardio `delayedTrigger: true`).
+- **10 novas plataformas arquitetônicas e elevadores medievais (`assets/dark_fantasy/platforms/`):** `0,0000%` de halo claro sobre `#080512`, registradas em `stageBundles`.
+- `python3 scripts/validate_project.py` (v10) → **VALIDADO (estático):** `188` módulos ES (`0` quebrados, `0` ciclos), `45/45` fases únicas, `79` arquétipos, `8/8` chefes, `240` PNGs + `44` WAVs verificados e `62` bindings DOM.
+- `python3 scripts/audit_assets.py` → **VALIDADO (estático):** `217` imagens do manifest auditadas (`0` erros, `0` avisos).
+- `python3 scripts/audit_architecture.py` → **VALIDADO (estático):** DAG estrito de `15` domínios, `0` ciclos, `0` órfãos e paridade `74/74` do `FALLBACK_MANIFEST`.
+- Alcançabilidade física sem Dash (`maxRunSpeed = 228 px/s`) → **VALIDADO (estático):** `45/45` fases (incluindo todas as 7 seções de *Eclipsia*), checkpoints, chaves, escudos e segredos alcançáveis.
+- Isolamento (`SHA-256`) → **VALIDADO:** `32/32` arquivos protegidos dos outros 6 universos, `BoltController.js` e `WeaponDefs.js` `100%` idênticos vs. `rc74`.
 
 ## Pendências reais (fora do sandbox Python)
-1. **Suíte Node.js (`npm test`) e auditorias Node (`node --check`, `node scripts/check_identifiers.mjs`, `node scripts/gen_inventory.mjs --check`, `npm run lint`):** 61 arquivos de teste (160 casos `test()`) exigem execução local em Node 18+ → **PENDENTE**.
-2. **Lockfile (`package-lock.json`):** executar `npm install --package-lock-only` localmente para gerar e commitar o lockfile determinístico → **PENDENTE**.
-3. **Build de produção (`npm run build`), Smoke (`npm run smoke:quick`), Soak (`npm run soak`) e Playbot (`npm run playbot:report`):** requerem Node/Vite e Playwright/Chromium em máquina local/CI → **PENDENTE**.
-4. **Empacotamento e telemetria em Android físico (Capacitor):** nenhum APK foi compilado neste ambiente e nenhuma medição real de FPS, p95, decodificação em tempo real de `music_w4.mp3` ou heap em hardware Android foi coletada → **PENDENTE** (seguir `docs/ANDROID_VALIDATION_PROTOCOL.md`).
-5. **Playtest humano e calibragem final:** tempos-par (`par_time_sec`) após a expansão vertical estilo Apple Knight 2, equilíbrio de recompensas das 14 expedições/6 melhorias e sensação dos 7 set-pieces jogáveis seguem **PROVISIONAL** até validação jogada por humano.
+1. **Suíte Node.js (`npm test`) e checagens Node:** 73 arquivos de teste (190 casos `test()`) exigem execução local em Node 18+ → **PENDENTE**.
+2. **Build (`npm run build`), Smoke (`npm run smoke:quick`), Soak (`npm run soak`) e Android (Capacitor):** requerem Node/Vite/Playwright e dispositivo Android físico → **PENDENTE**.

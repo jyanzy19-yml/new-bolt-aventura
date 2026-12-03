@@ -65,7 +65,7 @@ test('DestructibleAndChestSystem: Baús Crono, Caixas Destrutíveis (tiro/Dash) 
   assert.equal(prog.state.chrono_crystals, 17);
   const bk = prog.computeCompletionBreakdown();
   assert.equal(bk.chests, 1);
-  assert.equal(bk.totalBestiary, 56);
+  assert.equal(bk.totalBestiary, 79);
 });
 
 test('Tutorial atualizado ensina Wall Jump, Disparo Contínuo (Toggle Fire) e 3 habilidades de NEXO', () => {

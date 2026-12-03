@@ -1,0 +1,32 @@
+{
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "frames": [
+    "idle0",
+    "idle1",
+    "decel",
+    "run0",
+    "run1",
+    "run2",
+    "run3",
+    "run_shoot0",
+    "run_shoot1",
+    "jump",
+    "fall",
+    "land",
+    "dash",
+    "telegraph",
+    "attack",
+    "hurt"
+  ],
+  "worlds": {
+    "W4": [
+      "w4_headless_knight",
+      "w4_bridge_troll",
+      "w4_basilisk",
+      "w4_mountain_harpie",
+      "w4_ancestral_werewolf",
+      "w4_royal_gargoyle"
+    ]
+  }
+}

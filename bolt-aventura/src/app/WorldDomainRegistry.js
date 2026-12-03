@@ -75,7 +75,8 @@ export function auditWorldDomainCompleteness() {
   for (const wid of WORLD_IDS) {
     const d = DOMAIN_MAP.get(wid);
     if (!d) { issues.push(`${wid}: domínio ausente`); continue; }
-    if (d.levels.length !== 6) issues.push(`${wid}: esperado 6 fases, encontrado ${d.levels.length}`);
+    const expectedLevels = wid === 'W4' ? 9 : 6; // W4 Dark Fantasy tem 9 fases (rc78)
+    if (d.levels.length !== expectedLevels) issues.push(`${wid}: esperado ${expectedLevels} fases, encontrado ${d.levels.length}`);
     if (d.enemies.length < 5) issues.push(`${wid}: esperado >= 5 arquétipos, encontrado ${d.enemies.length}`);
     if (!d.boss) issues.push(`${wid}: guardião ausente`);
     if (!d.bossDialogues?.intro || !d.bossDialogues?.victory) issues.push(`${wid}: diálogos de guardião incompletos`);

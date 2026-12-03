@@ -13,10 +13,10 @@ function createMem() {
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
 }
 
-test('Full end-to-end campaign progression: Tutorial -> 42 levels -> 7 Fragments -> Unlock & Defeat Architect -> Save/Reload', async () => {
+test('Full end-to-end campaign progression: Tutorial -> 45 levels -> 7 Fragments -> Unlock & Defeat Architect -> Save/Reload', async () => {
   assert.equal(CAMPAIGN_WORLDS.length, 7);
-  assert.equal(ALL_LEVELS.length, 44);
-  assert.equal(Object.keys(ENEMY_ARCHETYPES).length, 56);
+  assert.equal(ALL_LEVELS.length, 47);
+  assert.equal(Object.keys(ENEMY_ARCHETYPES).length, 79);
   assert.equal(Object.keys(BOSS_DEFS).length, 8);
   assert.equal(COSMETICS.length, 9);
 
@@ -24,7 +24,7 @@ test('Full end-to-end campaign progression: Tutorial -> 42 levels -> 7 Fragments
   const save = new SaveSystem({ storageAdapter: mem });
   const prog = new CampaignProgress(save, getLevelOrder);
 
-  // Clear Tutorial + all 42 levels across the 7 worlds
+  // Clear Tutorial + all 45 levels across the 7 worlds
   for (const lvl of ALL_LEVELS) {
     assert.ok(getLevelById(lvl.level_id));
     if (lvl.level_id === FINAL_BOSS_LEVEL_ID) continue;

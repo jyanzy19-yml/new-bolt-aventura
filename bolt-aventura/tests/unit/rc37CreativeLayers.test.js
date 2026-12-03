@@ -89,7 +89,7 @@ test('Anéis Crono (Mastery Trial), NexoBanterSystem, WorldMomentsSystem, Cinema
   assert.ok(moments.setPieceDef && moments.setPieceDef.id === 'setpiece_w7_aurora');
   const cin = new CinematicDirector();
   cin.showFragmentFlourish('Fragmento da Origem');
-  assert.ok(cin.flourishTimer > 0 && cin.banner !== null);
+  assert.ok(cin.flourishTimer > 0 && cin.fragmentShowcase !== null);
   cin.update(0.5);
   assert.ok(cin.letterboxRatio > 0);
 });

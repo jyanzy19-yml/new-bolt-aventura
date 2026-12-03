@@ -4,7 +4,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BALANCE_CONFIG } from '../../src/config/BalanceConfig.js';
 import { BoltController } from '../../src/gameplay/player/BoltController.js';
-import { BoltAnimator } from '../../src/animation/BoltAnimator.js';
 import { PhysicsWorld } from '../../src/gameplay/physics/PhysicsWorld.js';
 import { drawBoltCharacter } from '../../src/rendering/CharacterArt.js';
 

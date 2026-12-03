@@ -337,7 +337,7 @@ export function buildVictoryHtml({ level, elapsedSec, damageTaken, crystalsFound
           <button id="vic-menu" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">Menu Principal</button>
           <button id="vic-replay" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">↻ Jogar Novamente</button>
           ${nextLevelId && nextLevelId !== level.level_id
-            ? `<button id="vic-next" class="bolt-chamfer-btn bolt-chamfer-emerald" type="button">Próxima Fase (${nextLevelId}) ▶</button>`
+            ? '<button id="vic-next" class="bolt-chamfer-btn bolt-chamfer-emerald" type="button">Prosseguir ▶</button>'
             : `<button id="vic-credits" class="bolt-chamfer-btn bolt-chamfer-gold" type="button">Ver Encerramento e Créditos</button>`}
         </div>
       </section>

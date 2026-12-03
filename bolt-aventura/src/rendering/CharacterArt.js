@@ -386,6 +386,30 @@ function _drawHeldWeapon(ctx, weapon, facing, x, y, w, recoilTimer, assets = nul
 }
 
 export function drawEnemyCharacter(ctx, enemy, assets = null, { highContrastTelegraphs = false } = {}) {
+  const df8x8Top = enemy.def.world === 'W4' ? assets?.get?.(`df_anim_${enemy.archetypeId}`) : null;
+  if (df8x8Top && df8x8Top.width >= 768 && df8x8Top.height >= 768) {
+    const fw8 = 96, fh8 = 96;
+    let row8 = 0, nFrames = 8, fps8 = 8;
+    if (enemy.dead || enemy.state === 'dead') { row8 = 7; nFrames = 8; fps8 = 9; }
+    else if ((enemy.health?.hitFlashTimer || 0) > 0 || (enemy.staggerTimer || 0) > 0) { row8 = 6; nFrames = 6; fps8 = 12; }
+    else if (enemy.state === 'attack') { row8 = 5; nFrames = 8; fps8 = 12; }
+    else if (enemy.telegraphing || enemy.state === 'telegraph') { row8 = 4; nFrames = 6; fps8 = 10; }
+    else if (!enemy.def.flying && !enemy.onGround && (enemy.vy || 0) >= -40) { row8 = 3; nFrames = 6; fps8 = 10; }
+    else if (!enemy.def.flying && !enemy.onGround && (enemy.vy || 0) < -40) { row8 = 2; nFrames = 6; fps8 = 10; }
+    else if (Math.abs(enemy.vx || 0) > 12 || enemy.def.flying) { row8 = 1; nFrames = 8; fps8 = 11; }
+    const col8 = (enemy.dead && enemy.deathAnimDuration)
+      ? Math.min(nFrames - 1, Math.floor((1 - Math.max(0, (enemy.deathAnimTimer || 0) / enemy.deathAnimDuration)) * nFrames))
+      : (Math.floor((enemy.animTime || 0) * fps8) % nFrames);
+    const cx = Math.round(enemy.x + enemy.w * 0.5);
+    const by = Math.round(enemy.y + enemy.h);
+    const drawW = Math.round(Math.max(84, Math.max(enemy.w, enemy.h) * 1.92));
+    ctx.save();
+    ctx.translate(cx, by);
+    ctx.scale(enemy.facing < 0 ? -1 : 1, 1);
+    ctx.drawImage(df8x8Top, col8 * fw8, row8 * fh8, fw8, fh8, -drawW * 0.5, -drawW + 2, drawW, drawW);
+    ctx.restore();
+    return;
+  }
   const wl = (enemy.def.world || 'W1').toLowerCase();
   let sheet = assets?.get?.(`enemies_${wl}`);
   let atlas = assets?.get?.('enemies_atlas');
@@ -397,14 +421,40 @@ export function drawEnemyCharacter(ctx, enemy, assets = null, { highContrastTele
     const expIds = expAtlas?.worlds?.[enemy.def.world] || [];
     const expRow = expIds.indexOf(enemy.archetypeId);
     if (expSheet && expAtlas && expRow >= 0) {
-      sheet = expSheet;
-      atlas = expAtlas;
-      worldIds = expIds;
-      rowIdx = expRow;
+      sheet = expSheet; atlas = expAtlas; worldIds = expIds; rowIdx = expRow;
+    } else if (enemy.def.world === 'W4') {
+      for (const [sKey, aKey] of [['enemies_w4_expansion', 'enemies_w4_expansion_atlas'], ['enemies_w4_expansion2', 'enemies_w4_expansion2_atlas'], ['enemies_w4_medieval', 'enemies_w4_medieval_atlas'], ['enemies_w4_biome_extra', 'enemies_w4_biome_extra_atlas']]) {
+        const bSheet = assets?.get?.(sKey); const bAtlas = assets?.get?.(aKey);
+        const bIds = bAtlas?.worlds?.W4 || []; const bRow = bIds.indexOf(enemy.archetypeId);
+        if (bSheet && bAtlas && bRow >= 0) { sheet = bSheet; atlas = bAtlas; worldIds = bIds; rowIdx = bRow; break; }
+      }
     }
   }
   if (sheet && atlas) {
     if (rowIdx >= 0) {
+      const df8x8 = enemy.def.world === 'W4' ? assets?.get?.(`df_anim_${enemy.archetypeId}`) : null;
+      if (df8x8 && df8x8.width >= 768 && df8x8.height >= 768) {
+        const fw8 = 96, fh8 = 96;
+        let row8 = 0, nFrames = 8, fps8 = 8;
+        if (enemy.dead || enemy.state === 'dead') { row8 = 7; nFrames = 8; fps8 = 9; }
+        else if ((enemy.health?.hitFlashTimer || 0) > 0 || (enemy.staggerTimer || 0) > 0) { row8 = 6; nFrames = 6; fps8 = 12; }
+        else if (enemy.state === 'attack') { row8 = 5; nFrames = 8; fps8 = 12; }
+        else if (enemy.telegraphing || enemy.state === 'telegraph') { row8 = 4; nFrames = 6; fps8 = 10; }
+        else if (!enemy.def.flying && !enemy.onGround && (enemy.vy || 0) >= -40) { row8 = 3; nFrames = 6; fps8 = 10; }
+        else if (!enemy.def.flying && !enemy.onGround && (enemy.vy || 0) < -40) { row8 = 2; nFrames = 6; fps8 = 10; }
+        else if (Math.abs(enemy.vx || 0) > 12 || enemy.def.flying) { row8 = 1; nFrames = 8; fps8 = 11; }
+        const col8 = Math.floor((enemy.animTime || 0) * fps8) % nFrames;
+        const cx = Math.round(enemy.x + enemy.w * 0.5);
+        const by = Math.round(enemy.y + enemy.h);
+        const drawW = Math.round(Math.max(82, Math.max(enemy.w, enemy.h) * 1.92));
+        ctx.save();
+        ctx.translate(cx, by);
+        ctx.scale(enemy.facing < 0 ? -1 : 1, 1);
+        ctx.drawImage(df8x8, col8 * fw8, row8 * fh8, fw8, fh8, -drawW * 0.5, -drawW + 2, drawW, drawW);
+        ctx.restore();
+        return;
+      }
+
       const frames = atlas.frames || ['idle0', 'idle1', 'decel', 'run0', 'run1', 'run2', 'run3', 'run_shoot0', 'run_shoot1', 'jump', 'fall', 'land', 'dash', 'telegraph', 'attack', 'hurt'];
       const cols = frames.length || 16;
       const rows = worldIds.length || 5;
@@ -426,7 +476,7 @@ export function drawEnemyCharacter(ctx, enemy, assets = null, { highContrastTele
       const by = Math.round(enemy.y + enemy.h);
       // Inimigos significativamente maiores com proporção 1:1 consistente ao quadro 96x96 e pés ancorados no solo
       const baseDim = Math.max(enemy.w, enemy.h);
-      const drawW = Math.round(Math.max(62, baseDim * 1.62));
+      const drawW = Math.round(Math.max(76, baseDim * 1.86));
       const drawH = drawW;
       const strideBob = enemy.animator ? Math.round(enemy.animator.bobY) : 0;
       ctx.save();

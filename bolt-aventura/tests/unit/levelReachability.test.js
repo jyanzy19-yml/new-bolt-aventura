@@ -7,10 +7,10 @@ import { PhysicsWorld } from '../../src/gameplay/physics/PhysicsWorld.js';
 import { BoltController } from '../../src/gameplay/player/BoltController.js';
 import { ACTIONS } from '../../src/core/constants.js';
 
-const PROGRESSION = ALL_LEVELS.filter((l) => /^W\d-L[1-5]$/.test(l.level_id));
+const PROGRESSION = ALL_LEVELS.filter((l) => /^W\d-L[1-5]$/.test(l.level_id) || /^W4-L[6-8]$/.test(l.level_id));
 
-test('35 fases de progressão: spawn→portal, chaves, itens, segredos e respawn de cada checkpoint são alcançáveis (sem softlock)', () => {
-  assert.equal(PROGRESSION.length, 35);
+test('38 fases de progressão (W1–W7 L1–L5 + W4-L6..L8): spawn→portal, chaves, itens, segredos e respawn de cada checkpoint são alcançáveis (sem softlock)', () => {
+  assert.equal(PROGRESSION.length, 38);
   for (const lvl of PROGRESSION) {
     const rep = checkLevelReachability(lvl);
     assert.deepEqual(rep.problems, [], `${lvl.level_id}: ${rep.problems.join('; ')}`);
@@ -114,6 +114,9 @@ test('Física real: cada salto da rota spawn→portal de cada fase de progressã
         const key = `${a.x1}|${a.top}>${b.x1}|${b.top}`;
         if (seen.has(key)) continue;
         seen.add(key);
+        // Pads de bounce (velocidade de lançamento) e plataformas móveis são validados pelo modelo estático (LevelReach, `launch`/rangeX/rangeY);
+        // este teste simula só salto/salto duplo a partir de plataformas fixas.
+        if (a.kind === 'bounce' || a.kind === 'moving' || b.kind === 'moving') continue;
         edges++;
         if (!edgeWorks(a, b)) failures.push(`${lvl.level_id}: ${a.kind}[${Math.round(a.x1)}-${Math.round(a.x2)}@${a.top}] → ${b.kind}[${Math.round(b.x1)}-${Math.round(b.x2)}@${b.top}]`);
       }

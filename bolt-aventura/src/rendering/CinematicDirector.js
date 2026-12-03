@@ -13,6 +13,7 @@ export class CinematicDirector {
     this.banner = null; // { kicker, title, subtitle, color, timer, maxTimer }
     this.flourishTimer = 0;
     this.flourishColor = '#ffca28';
+    this.fragmentShowcase = null;
   }
 
   reset() {
@@ -20,6 +21,7 @@ export class CinematicDirector {
     this.targetLetterbox = 0;
     this.banner = null;
     this.flourishTimer = 0;
+    this.fragmentShowcase = null;
   }
 
   showRegionCard(theme, envLabel = '') {
@@ -49,18 +51,10 @@ export class CinematicDirector {
     camera?.triggerCinematicFocus?.({ duration: 1.5, zoom: 1.05 });
   }
 
-  showFragmentFlourish(fragmentName, color = '#ffca28') {
-    this.flourishTimer = 2.2;
-    this.flourishColor = color;
-    this.banner = {
-      kicker: '◆ FRAGMENTO DIMENSIONAL RECUPERADO',
-      title: fragmentName || 'Fragmento do Núcleo',
-      subtitle: 'O equilíbrio entre os universos se fortalece!',
-      color,
-      timer: 3.0,
-      maxTimer: 3.0
-    };
-    this.targetLetterbox = 0.75;
+  showFragmentFlourish(fragmentName, color = '#ffca28', { worldId = 'W1', isNew = true } = {}) {
+    this.flourishTimer = 3.2; this.flourishColor = color;
+    this.fragmentShowcase = { worldId: worldId || 'W1', fragmentName: fragmentName || 'Fragmento do Núcleo', color, isNew: Boolean(isNew), timer: 4.8, maxTimer: 4.8 };
+    this.banner = null; this.targetLetterbox = 0.65;
   }
 
   showDiscoveryBanner(title, subtitle, color = '#00e5ff') {
@@ -81,13 +75,12 @@ export class CinematicDirector {
         this.banner = null;
         this.targetLetterbox = 0;
       }
-    } else {
+    } else if (!this.fragmentShowcase) {
       this.targetLetterbox = 0;
     }
 
-    if (this.flourishTimer > 0) {
-      this.flourishTimer = Math.max(0, this.flourishTimer - dt);
-    }
+    if (this.flourishTimer > 0) this.flourishTimer = Math.max(0, this.flourishTimer - dt);
+    if (this.fragmentShowcase) { this.fragmentShowcase.timer -= dt; if (this.fragmentShowcase.timer <= 0) { this.fragmentShowcase = null; this.targetLetterbox = 0; } }
 
     const blend = Math.min(1, dt * 6.5);
     this.letterboxRatio += (this.targetLetterbox - this.letterboxRatio) * blend;
@@ -115,7 +108,7 @@ export class CinematicDirector {
     ctx.restore();
   }
 
-  renderOverlay(ctx, time) {
+  renderOverlay(ctx, time, assets = null) {
     if (!ctx) return;
     ctx.save();
 
@@ -180,6 +173,29 @@ export class CinematicDirector {
       ctx.textAlign = 'left';
     }
 
+    if (this.fragmentShowcase) {
+      const fs = this.fragmentShowcase, elapsed = fs.maxTimer - fs.timer, pop = Math.min(1, elapsed / 0.35);
+      const scalePop = pop < 1 ? (0.4 + 0.72 * Math.sin(pop * Math.PI * 0.62)) : 1.0;
+      const alpha = Math.max(0, Math.min(1, Math.min(pop * 1.4, Math.min(1, fs.timer / 0.45))));
+      const cx = LOGICAL_WIDTH * 0.5, iconCy = 76;
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.save(); ctx.translate(cx, iconCy); ctx.rotate((time || 0) * 0.85); ctx.fillStyle = fs.color || '#ffca28';
+      for (let i = 0; i < 10; i++) { ctx.globalAlpha = alpha * (i % 2 === 0 ? 0.24 : 0.14); ctx.beginPath(); ctx.moveTo(0, 0); const a0 = (i / 10) * Math.PI * 2; ctx.lineTo(Math.cos(a0) * 76, Math.sin(a0) * 76); ctx.lineTo(Math.cos(a0 + 0.16) * 76, Math.sin(a0 + 0.16) * 76); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+      const halo = ctx.createRadialGradient(cx, iconCy, 6, cx, iconCy, 56); halo.addColorStop(0, fs.color || '#ffca28'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = alpha * 0.85; ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, iconCy, 56, 0, Math.PI * 2); ctx.fill();
+      const worldRowMap = { W1: 0, W2: 1, W3: 2, W4: 3, W5: 4, W6: 5, W7: 6, FINAL: 7 };
+      const fragSheet = assets?.get?.('world_fragments_anim'); const sz = Math.round(78 * scalePop); const bobY = Math.round(Math.sin((time || 0) * 4.5) * 4);
+      ctx.globalAlpha = alpha;
+      if (fragSheet && fragSheet.width >= 512) ctx.drawImage(fragSheet, (Math.floor((time || 0) * 8) % 8) * 64, (worldRowMap[fs.worldId] ?? 0) * 64, 64, 64, Math.round(cx - sz * 0.5), Math.round(iconCy - sz * 0.5 + bobY), sz, sz);
+      const pillW = 368, pillH = 44, px = Math.round(cx - pillW * 0.5), py = 124;
+      ctx.fillStyle = 'rgba(8, 12, 30, 0.90)'; ctx.strokeStyle = fs.color || '#ffca28'; ctx.lineWidth = 2;
+      traceRoundedRect(ctx, px, py, pillW, pillH, 10); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = fs.color || '#ffca28'; ctx.font = '800 10px ui-monospace, monospace';
+      ctx.fillText(fs.isNew ? '◆ FRAGMENTO CONQUISTADO E REGISTRADO ◆' : '◆ FRAGMENTO DO MUNDO JÁ CONQUISTADO ◆', cx, py + 15);
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 15px "Segoe UI", system-ui, sans-serif'; ctx.fillText(fs.fragmentName, cx, py + 34);
+      ctx.restore();
+    }
     ctx.restore();
   }
 }

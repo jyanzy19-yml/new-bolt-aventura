@@ -129,6 +129,15 @@ export class SessionCoordinator {
     g.ui.renderLevelSelect(g.progress, g.settingsStore.values);
   }
 
+  openWorldStagesAfterVictory(worldId = null) {
+    const g = this.game; this._nextNavToken(); g.state = GAME_STATES.MENU;
+    g.combat.setAutoFire(false, g.events); g.input.clearAllState(); g.touchControls.resetAll();
+    g.audio.stopMusic(); g.audio.stopAmbience(); g.ui.setHudVisible(false); g.ui.setTouchVisible(false);
+    const wid = worldId || g.currentLevel?.world_id || 'W1';
+    if (wid === 'FINAL') { g.ui.renderLevelSelect(g.progress, g.settingsStore.values); return; }
+    g.ui.renderWorldStages(wid, g.progress, g.settingsStore.values);
+  }
+
   openCredits() {
     const g = this.game;
     this._nextNavToken();
@@ -186,6 +195,8 @@ export class SessionCoordinator {
     g.touchControls.resetAll();
     g.ui.setTouchVisible(false);
     g.player.animator?.triggerVictory?.();
+    g.audio.stopMusic();
+    g.audio.stopAmbience();
     g.audio.playSfx('victory');
     g.audio.playBoltVoice?.(g.progress.state.selected_cosmetic, 'victory', { force: true });
 

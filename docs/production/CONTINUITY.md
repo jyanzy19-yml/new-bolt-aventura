@@ -1,5 +1,10 @@
 # BOLT · AVENTURA — Continuity Log
 
+## Snapshot — 2026-12-03 (Claude Code · IMPORT-RC78-IMMERSIVE-APK)
+
+- Branch `agent/claude/import-rc78-immersive-apk`: `bolt-aventura/` = **rc78** (Gemini; W4 Dark Fantasy com 9 fases; 47 níveis). O pacote original tinha bugs de runtime (renderer, chefe, áudio, save, física de 2 saltos, checkpoints) — corrigidos e documentados no handoff. `npm test` 180/180, lint/validadores OK, smoke e fuzz de toque OK.
+- `scripts/level-architect.mjs` agora pula W4 (level design manual). APK debug via CI (imersivo nativo + release `apk-latest`); não validado em aparelho.
+
 ## Snapshot — 2026-12-02 (Claude Code · IMPORT-RC73-IMMERSIVE-APK)
 
 - Branch `agent/claude/import-rc73-immersive-apk`: `bolt-aventura/` = **rc73** (Gemini; substitui rc65). Corrigidos 2 scripts com SyntaxError (`soak.mjs`, `gen_inventory.mjs`) e 3 testes (2 vazavam timer e travavam `npm test`). `npm test` 153/153; smoke e fuzz de toque OK em Chromium.

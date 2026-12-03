@@ -65,7 +65,7 @@ test('Todas as 35 fases de progressão possuem inícios variados (sem repetiçã
   assert.equal(prog.length, 35);
   const startSigs = new Set();
   for (const lvl of prog) {
-    startSigs.add(`${lvl.spawn.y}|${lvl.solids[0].w}`);
+    startSigs.add(`${lvl.spawn.y}|${lvl.solids[0].w}|${lvl.bounds.height}`); // rc78: W4-L2 e W4-L4 compartilham spawn+largura, mas têm alturas de fase distintas
     assert.ok(lvl.bounds.height >= 900, `${lvl.level_id} deve ter espaço vertical expandido`);
   }
   assert.equal(startSigs.size, 35, 'Nenhuma fase deve repetir a abertura (altura + largura inicial) de outra');

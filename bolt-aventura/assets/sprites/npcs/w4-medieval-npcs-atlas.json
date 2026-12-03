@@ -1,0 +1,26 @@
+{
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": [
+    "idle0",
+    "idle1",
+    "idle2",
+    "idle3",
+    "move0",
+    "move1",
+    "interact0",
+    "interact1"
+  ],
+  "npcs": [
+    "w4_blacksmith",
+    "w4_relic_merchant",
+    "w4_alchemist",
+    "w4_monk",
+    "w4_surviving_knight",
+    "w4_peasant",
+    "w4_dungeon_keeper",
+    "w4_librarian",
+    "w4_prisoner",
+    "w4_mysterious_traveler"
+  ]
+}

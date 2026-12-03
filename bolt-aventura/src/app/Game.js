@@ -11,6 +11,9 @@ import { DestructibleAndChestSystem } from '../gameplay/world/DestructibleAndChe
 import { verifyAnimationAssets } from '../animation/AnimationCatalog.js';
 import { computeHubState } from '../systems/HubEvolution.js';
 import { evaluateExpeditions } from '../systems/ExpeditionSystem.js';
+import { purchaseDarkFantasyItem, useInventoryDarkFantasyItem, hasOwnedDarkFantasyRelic } from '../gameplay/world/DarkFantasyShop.js';
+import { DarkFantasySubBossManager } from '../gameplay/enemies/DarkFantasySubBossSystem.js';
+import { DarkFantasyWorldSystems } from '../gameplay/world/DarkFantasyWorldSystems.js';
 import { getUpgradeDef, getNextUpgradeCost, computeWeaponModifiers, computeNexoModifiers } from '../gameplay/equipment/EquipmentUpgradeSystem.js';
 import { WorldMomentsSystem } from '../systems/WorldMomentsSystem.js';
 import { SynergySystem } from '../gameplay/combat/SynergySystem.js';
@@ -92,6 +95,8 @@ export class Game {
     this.interactions = new InteractionSystem();
     this.ecosystem = new EcosystemSystem();
     this.destructibles = new DestructibleAndChestSystem();
+    this.w4SubBosses = new DarkFantasySubBossManager();
+    this.w4WorldSystems = new DarkFantasyWorldSystems();
     this.ecosystem.onCreatureDiscovered = (kind) => this.progress.recordCreatureDiscovered(kind);
     this.worldMoments = new WorldMomentsSystem();
     this.synergy = new SynergySystem();
@@ -127,6 +132,10 @@ export class Game {
       getSkinVoiceInfo: (skinId) => this.audio.voices.getProfile(skinId),
       onNewGame: (slotId) => this.startNewGame(slotId),
       onStartLevel: (id) => this.loadAndPlayLevel(id),
+      onProceedAfterVictory: (worldId) => this.session.openWorldStagesAfterVictory(worldId),
+      onBuyDarkFantasyItem: (itemId) => this.buyDarkFantasyShopItem(itemId),
+      onUseDarkFantasyItem: (itemId) => this.useDarkFantasyShopItem(itemId),
+      onCloseDarkFantasyShop: () => this.closeDarkFantasyShop(),
       onOpenLevelSelect: () => this.ui.renderLevelSelect(this.progress, this.settingsStore.values),
       onOpenWorldSelect: () => this.openWorldSelectHub(),
       onRetryBoot: () => this.boot(),
@@ -265,9 +274,14 @@ export class Game {
 
         const unlockOnce = () => {
           this.audio.unlock(this.assets);
+          if (this.state === GAME_STATES.MENU && !this.audio._musicSource) this.audio.startMenuMusic(this.assets);
           window.removeEventListener('pointerdown', unlockOnce);
+          window.removeEventListener('keydown', unlockOnce);
+          window.removeEventListener('touchstart', unlockOnce);
         };
         window.addEventListener('pointerdown', unlockOnce);
+        window.addEventListener('keydown', unlockOnce);
+        window.addEventListener('touchstart', unlockOnce);
         document.addEventListener('fullscreenchange', () => this.renderer.resize());
         this._bootListenersAttached = true;
       }
@@ -290,6 +304,7 @@ export class Game {
       this.ui.setLoadingProgress(1.0, coreReport.errors?.length ? 'Pronto com avisos de recurso.' : 'Sistemas prontos!');
       this.ui.updateOrientationGuard(window.innerWidth >= window.innerHeight);
       this.ui.hideLoading();
+      this.audio.unlock(this.assets);
       this.enterMenu();
       this.loop.start();
     } catch (err) {
@@ -302,6 +317,7 @@ export class Game {
     this.combat.setWeaponModifiers(computeWeaponModifiers(this.progress.state));
     this.nexo.applyModifiers(computeNexoModifiers(this.progress.state));
     this.nexo.setActiveAbility(this.progress.state.selected_nexo_ability || 'emp_pulse');
+    if (this.player) this.player.dashCooldownScale = hasOwnedDarkFantasyRelic(this.progress.state, 'df_raven_amulet') ? 0.82 : 1.0;
   }
 
   async selectNexoAbility(abilityId) {
@@ -358,6 +374,23 @@ export class Game {
     }
     this.handlePuzzleClosed();
   }
+
+  openDarkFantasyShop(statusMessage = '') {
+    if (!this.currentLevel) return;
+    this.state = GAME_STATES.PAUSED; this.combat.setAutoFire(false, this.events); this.input.clearAllState(); this.touchControls.resetAll(); this.ui.setTouchVisible(false);
+    this.ui.renderDarkFantasyShop(this.progress, { statusMessage });
+  }
+  async buyDarkFantasyShopItem(itemId) {
+    const res = purchaseDarkFantasyItem({ progress: this.progress, player: this.player, nexo: this.nexo, combat: this.combat, itemId });
+    if (res.ok) { await this.progress.persist(); this.audio.playSfx('shop_buy'); this.ui.showToast(res.message, 2000); this.ui.renderDarkFantasyShop(this.progress, { statusMessage: res.message }); }
+    else { this.audio.playSfx('shop_denied'); this.ui.renderDarkFantasyShop(this.progress, { statusMessage: res.reason }); }
+  }
+  async useDarkFantasyShopItem(itemId) {
+    const res = useInventoryDarkFantasyItem({ progress: this.progress, player: this.player, nexo: this.nexo, combat: this.combat, itemId });
+    if (res.ok) { await this.progress.persist(); this.audio.playSfx('collect'); this.ui.showToast(res.message, 2000); this.ui.renderDarkFantasyShop(this.progress, { statusMessage: res.message }); }
+    else { this.audio.playSfx('ui_cancel'); this.ui.renderDarkFantasyShop(this.progress, { statusMessage: res.reason }); }
+  }
+  closeDarkFantasyShop() { this.ui.hideScreens(); if (this.currentLevel && this.state === GAME_STATES.PAUSED) this.resumeGameplay(); }
 
   handlePuzzleClosed() {
     this.ui.hideScreens();
@@ -554,6 +587,16 @@ export class Game {
     this.checkpoints.update(this.player, this.events);
     this.collectibles.update(this.player, this.physics, this.events);
     this.destructibles.update(simDt, this.player, this.combat, this.events);
+    this.w4SubBosses.update(simDt, this.player, this.combat, this.events);
+    this.w4WorldSystems.update(simDt, this.player, { audio: this.audio, particles: this.particles, ui: this.ui, progress: this.progress, events: this.events });
+    for (const p of this.combat.projectiles) {
+      if (p.active && p.owner === 'player' && this.w4SubBosses.hitWithProjectile(p, this.events)) {
+        if (!p.piercing) p.active = false;
+      }
+    }
+    for (const bm of this.combat.beams) {
+      if (bm.life >= bm.maxLife - dt * 1.5) this.w4SubBosses.hitWithBeam(bm.x1, bm.y1, bm.x2, bm.y2, 34, this.events);
+    }
     this.interactions.update(this.player);
 
     this.encounters.update(dt);
@@ -561,6 +604,13 @@ export class Game {
       enemy.update(dt, this.player, this.physics, this.combat, this.events, this.encounters);
     }
     if (this.boss) {
+      if (this.boss.dormant && this.boss.arena && this.player.x >= this.boss.arena.minX + 16) {
+        this.boss.awaken();
+        this.camera.setBossArenaLock(this.boss.arena);
+        this.progress.recordBossEncounter(this.boss.id);
+        this.cinematic?.showBossEntrance?.(this.boss.def, this.camera);
+        this.audio?.startWorldMusic?.(this.currentLevel?.audio?.world || 'W4', true, this.assets, this.boss.id);
+      }
       this.boss.update(dt, this.player, this.physics, this.combat, this.events);
     }
     this.tutorialDirector.update(dt, {
@@ -582,12 +632,15 @@ export class Game {
       npcs: this.interactions.npcs
     });
 
+    if (this.w4WorldSystems.active && !this.interactions.nearbyInteractable && this.input.consumeBuffered(ACTIONS.INTERACT)) {
+      this.w4WorldSystems.tryInteract(this.player, { progress: this.progress, combat: this.combat, audio: this.audio, particles: this.particles, ui: this.ui, events: this.events });
+    }
     if (this.interactions.nearbyInteractable && this.input.consumeBuffered(ACTIONS.INTERACT)) {
       const npc = this.interactions.nearbyInteractable;
       this.player.animator?.triggerInteract?.();
       this.input.clearAllState();
       this.touchControls.resetAll();
-      if (npc.isHiddenStory && npc.story) {
+      if (npc.isShopMerchant) { this.audio.playSfx('ui_confirm'); this.openDarkFantasyShop(); } else if (npc.isHiddenStory && npc.story) {
         npc.interacted = true;
         const st = npc.story;
         const isNew = this.progress.recordHiddenStory(st.id, st.crystals);
@@ -725,6 +778,8 @@ export class Game {
       props: this.currentLevel?.props || [],
       ecosystem: this.ecosystem,
       destructibles: this.destructibles,
+      w4WorldSystems: this.w4WorldSystems,
+      w4SubBosses: this.w4SubBosses,
       worldMoments: this.worldMoments,
       synergy: this.synergy,
       cinematic: this.cinematic,

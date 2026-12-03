@@ -42,6 +42,14 @@ export const ACTIONS = Object.freeze({
 
 export const WORLD_IDS = Object.freeze(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7']);
 
+/** Fase do chefe de cada mundo: W4 (Dark Fantasy) tem 9 fases e o chefe MALAKOR fica em W4-L9; os demais em L6. */
+export function getWorldBossLevelId(worldId) {
+  return worldId === 'W4' ? 'W4-L9' : `${worldId}-L6`;
+}
+export function isWorldBossLevelId(levelId) {
+  return WORLD_IDS.some((wid) => getWorldBossLevelId(wid) === levelId);
+}
+
 export const SAVE_SCHEMA_VERSION = 3;
 export const SAVE_SLOT_IDS = Object.freeze([1, 2, 3]);
 export const CAMPAIGN_ID = 'main';

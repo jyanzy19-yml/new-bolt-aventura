@@ -1,6 +1,7 @@
-import { CAMPAIGN_ID, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID, SAVE_SLOT_IDS, WORLD_IDS } from '../core/constants.js';
+import { CAMPAIGN_ID, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID, SAVE_SLOT_IDS, WORLD_IDS, getWorldBossLevelId, isWorldBossLevelId } from '../core/constants.js';
 import { BALANCE_CONFIG } from '../config/BalanceConfig.js';
 import { COSMETICS } from '../gameplay/player/Cosmetics.js';
+import { ENEMY_ARCHETYPES } from '../gameplay/enemies/EnemyArchetypes.js';
 import { getSlotSaveKey } from './SaveSystem.js';
 
 const RANK_PRIORITY = { B: 1, A: 2, S: 3 };
@@ -34,6 +35,10 @@ export function createDefaultCampaignProgress() {
     discovered_stories: [],
     mastery_trials_completed: [],
     opened_chests: [],
+    df_inventory: {},
+    df_owned_relics: [],
+    w4_defeated_subbosses: [],
+    w4_completed_events: [],
     energized_relays: [],
     slot_id: 1,
     playtime_sec: 0,
@@ -171,7 +176,7 @@ export class CampaignProgress {
           st.active_checkpoint_id !== null
         )
       );
-      const worldsCompleted = WORLD_IDS.filter((wid) => st.completed_level_ids.includes(`${wid}-L6`)).length;
+      const worldsCompleted = WORLD_IDS.filter((wid) => st.completed_level_ids.includes(getWorldBossLevelId(wid)) || (wid === 'W4' && st.completed_level_ids.includes('W4-L6') && (st.fragments || []).includes('FRAG_MEDO'))).length;
       const status = !occupied ? 'empty' : (st.architect_defeated ? 'completed' : 'in_progress');
       const curWorld = (st.current_level_id || 'W1-L1').startsWith('W')
         ? st.current_level_id.split('-')[0]
@@ -235,7 +240,7 @@ export class CampaignProgress {
     if (idx <= 0) return idx === 0;
     const prevWorld = order[idx - 1];
     const hasPrevFrag = this.state.fragments.includes(frags[idx - 1]);
-    const hasPrevBossClear = this.state.completed_level_ids.includes(`${prevWorld}-L6`);
+    const hasPrevBossClear = this.state.completed_level_ids.includes(getWorldBossLevelId(prevWorld)) || (prevWorld === 'W4' && this.state.completed_level_ids.includes('W4-L6') && (this.state.fragments || []).includes('FRAG_MEDO'));
     const anyUnlockedInWorld = this.state.unlocked_level_ids.some((id) => id.startsWith(`${worldId}-`));
     return Boolean(hasPrevFrag || hasPrevBossClear || anyUnlockedInWorld);
   }
@@ -414,7 +419,7 @@ export class CampaignProgress {
 
   computeCompletionBreakdown() {
     const st = this.state;
-    const mainLevelsCleared = st.completed_level_ids.filter((id) => /^W[1-7]-L[1-6]$/.test(id)).length;
+    const mainLevelsCleared = st.completed_level_ids.filter((id) => /^W[1-7]-L[1-9]$/.test(id)).length;
     const sRanks = Object.values(st.level_ranks || {}).filter((r) => r === 'S').length;
     const fragments = st.fragments.length;
     const chests = (st.opened_chests || []).length;
@@ -423,7 +428,7 @@ export class CampaignProgress {
     const missions = (st.completed_missions || []).length;
     const bestiary = (st.discovered_enemies || []).length;
     const overallPct = Math.min(100, Math.round((
-      (mainLevelsCleared / 42) * 45 +
+      (mainLevelsCleared / 45) * 45 +
       (fragments / 7) * 20 +
       (Math.min(35, chests) / 35) * 10 +
       (Math.min(14, stories) / 14) * 10 +
@@ -432,7 +437,7 @@ export class CampaignProgress {
     )));
     return {
       mainLevelsCleared,
-      totalMainLevels: 42,
+      totalMainLevels: 45,
       sRanks,
       fragments,
       chests,
@@ -444,7 +449,7 @@ export class CampaignProgress {
       missions,
       totalMissions: 14,
       bestiary,
-      totalBestiary: 56,
+      totalBestiary: Object.keys(ENEMY_ARCHETYPES).length,
       overallPct,
       eternitySkinUnlocked: st.unlocked_cosmetics.includes('skin_legendary_eternity')
     };
@@ -498,6 +503,14 @@ export class CampaignProgress {
     return true;
   }
 
+  grantWorldFragment(fragmentId) {
+    if (!fragmentId) return { granted: false, alreadyOwned: false };
+    if (!Array.isArray(this.state.fragments)) this.state.fragments = [];
+    if (this.state.fragments.includes(fragmentId)) return { granted: false, alreadyOwned: true };
+    this.state.fragments.push(fragmentId);
+    return { granted: true, alreadyOwned: false };
+  }
+
   completeLevel(levelId, { worldId = null, grantedFragment = null, rank = 'A' } = {}) {
     if (!this.state.completed_level_ids.includes(levelId)) {
       this.state.completed_level_ids.push(levelId);
@@ -512,11 +525,11 @@ export class CampaignProgress {
     if (grantedFragment && !this.state.fragments.includes(grantedFragment)) {
       this.state.fragments.push(grantedFragment);
     }
-    if (worldId && (grantedFragment || levelId.endsWith('-L6'))) {
+    if (worldId && (grantedFragment || isWorldBossLevelId(levelId))) {
       this.state.world_states[worldId] = 'restored';
     }
 
-    if (worldId && levelId.endsWith('-L6')) {
+    if (worldId && isWorldBossLevelId(levelId)) {
       const skin = COSMETICS.find((c) => c.worldId === worldId);
       if (skin && !this.state.unlocked_cosmetics.includes(skin.id)) {
         this.state.unlocked_cosmetics.push(skin.id);
@@ -571,6 +584,10 @@ export class CampaignProgress {
     clean.discovered_stories = [...new Set(clean.discovered_stories || [])];
     clean.mastery_trials_completed = [...new Set(clean.mastery_trials_completed || [])];
     clean.opened_chests = [...new Set(clean.opened_chests || [])];
+    clean.df_inventory = (clean.df_inventory && typeof clean.df_inventory === 'object') ? { ...clean.df_inventory } : {};
+    clean.df_owned_relics = [...new Set(clean.df_owned_relics || [])];
+    clean.w4_defeated_subbosses = [...new Set(clean.w4_defeated_subbosses || [])];
+    clean.w4_completed_events = [...new Set(clean.w4_completed_events || [])];
     clean.energized_relays = [...new Set(clean.energized_relays || [])];
     clean.recently_unlocked_cosmetics = [...new Set(clean.recently_unlocked_cosmetics || [])];
     clean.playtime_sec = Math.max(0, Number(clean.playtime_sec) || 0);

@@ -3535,3 +3535,42 @@
     gap: 6px;
   }
 }
+
+/* RC74 — Dark Fantasy In-Level Shop & Post-Boss Dialogue */
+.bolt-df-shop-backdrop { background: radial-gradient(circle at 50% 45%, rgba(28, 8, 52, 0.72) 0%, rgba(8, 3, 20, 0.88) 100%); }
+.bolt-df-shop-frame { width: min(880px, 95vw); max-height: calc(100% - 14px); border-color: rgba(232, 121, 249, 0.86); background: linear-gradient(180deg, rgba(20, 8, 42, 0.94) 0%, rgba(10, 4, 24, 0.97) 100%); box-shadow: 0 20px 54px rgba(0, 0, 0, 0.88), 0 0 32px rgba(192, 132, 252, 0.36), inset 0 0 28px rgba(168, 85, 247, 0.16); }
+.bolt-df-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, 1.2vw, 12px); flex: 1; min-height: 0; overflow-y: auto; }
+.bolt-df-shop-card { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: clamp(7px, 1.3vh, 11px); border-radius: 10px; border: 1.5px solid var(--item-col, #c084fc); background: linear-gradient(180deg, rgba(28, 12, 54, 0.92), rgba(13, 6, 28, 0.96)); clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0% calc(100% - 9px), 0% 9px); }
+.bolt-df-shop-top { display: flex; align-items: center; gap: 8px; }
+.bolt-df-shop-icon-wrap { width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; background: radial-gradient(circle, rgba(168, 85, 247, 0.28), rgba(8, 4, 20, 0.92)); border: 1px solid rgba(232, 121, 249, 0.45); display: flex; align-items: center; justify-content: center; }
+.bolt-df-shop-icon { width: 42px; height: 42px; image-rendering: pixelated; object-fit: contain; }
+.bolt-df-shop-meta { min-width: 0; flex: 1; text-align: left; }
+.bolt-df-shop-cat { font-size: 0.58rem; font-weight: 900; letter-spacing: 0.08em; }
+.bolt-df-shop-name { margin: 1px 0; font-size: clamp(0.74rem, 1.65vh, 0.88rem); font-weight: 900; color: #ffffff; }
+.bolt-df-shop-price { font-size: 0.68rem; color: #fde047; font-weight: 800; }
+.bolt-df-shop-desc { margin: 0; font-size: clamp(0.6rem, 1.3vh, 0.72rem); color: #e2d9f3; line-height: 1.32; text-align: left; }
+.bolt-df-shop-actions { display: flex; gap: 6px; }
+.bolt-df-buy-btn, .bolt-df-use-btn { flex: 1; min-height: 30px; padding: 4px 8px; font-size: clamp(0.58rem, 1.25vh, 0.7rem); }
+.dialogue-card { border: 2px solid rgba(232, 121, 249, 0.82) !important; background: linear-gradient(180deg, rgba(14, 10, 34, 0.95) 0%, rgba(6, 10, 26, 0.97) 100%) !important; box-shadow: 0 18px 46px rgba(0, 0, 0, 0.88), 0 0 28px rgba(192, 132, 252, 0.35), inset 0 0 22px rgba(0, 229, 255, 0.14) !important; }
+@media (max-height: 410px) { .bolt-df-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* RC77 — Compact 3x3 Landscape Stage Grid for 9-Level Dark Fantasy (W4) */
+.bolt-stages-grid.is-nine-stages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 0.8vw, 9px);
+  overflow-y: auto;
+}
+.bolt-stages-grid.is-nine-stages .bolt-stage-card {
+  padding: clamp(4px, 0.7vh, 6px);
+  gap: 2px;
+}
+.bolt-stages-grid.is-nine-stages .bolt-stage-thumb {
+  min-height: clamp(34px, 9vh, 68px);
+}
+.bolt-stages-grid.is-nine-stages .bolt-stage-title {
+  font-size: clamp(0.62rem, 1.35vh, 0.78rem);
+}
+.bolt-stages-grid.is-nine-stages .bolt-stage-footer {
+  font-size: clamp(0.54rem, 1.1vh, 0.64rem);
+}

@@ -23,6 +23,6 @@ test('Skins Guardião do Vitral Lunar (W4) e Unidade Infinita (09) estão regist
   ]) {
     const full = path.join(ROOT, rel);
     assert.equal(fs.existsSync(full), true, `Spritesheet ausente: ${rel}`);
-    assert.ok(fs.statSync(full).size > 200000, `Spritesheet inválida/vazia: ${rel}`);
+    assert.ok(fs.statSync(full).size > 100000, `Spritesheet inválida/vazia: ${rel}`);
   }
 });

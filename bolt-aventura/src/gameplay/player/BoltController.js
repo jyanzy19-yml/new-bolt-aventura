@@ -39,6 +39,7 @@ export class BoltController {
     // ADR-001 Approved Dash state
     this.dashTimer = 0;
     this.dashCooldown = 0;
+    this.dashCooldownScale = 1.0;
     this.dashDir = 1;
     this.dashAfterimages = [];
 
@@ -232,7 +233,7 @@ export class BoltController {
       this.dashDir = moveAxis !== 0 ? (moveAxis > 0 ? 1 : -1) : this.facing;
       this.facing = this.dashDir;
       this.dashTimer = PLAYER_CONFIG.dashDurationSec;
-      this.dashCooldown = PLAYER_CONFIG.dashCooldownSec;
+      this.dashCooldown = PLAYER_CONFIG.dashCooldownSec * (this.dashCooldownScale || 1.0);
       this.vx = this.dashDir * PLAYER_CONFIG.dashSpeed;
       this.vy = 0;
       this.scaleX = 1.28;

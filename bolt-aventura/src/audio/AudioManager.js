@@ -36,6 +36,7 @@ export class AudioManager {
     this._musicStep = 0;
     this._currentTrack = null;
     this._desiredTrack = null;
+    this._trackSeq = 0;
 
     this._sfxBuffers = new Map();
     this._musicBuffers = new Map();
@@ -218,8 +219,9 @@ export class AudioManager {
     if (this._currentTrack === trackKey && !decodedBuf && this._musicTimer) {
       // Allow late WAV fetch/upgrade once AudioContext is unlocked
       if (assetLoader && this.ctx && worldId !== 'MENU' && !isBoss) {
+        const upgradeSeq = this._trackSeq;
         assetLoader.loadWorldAudioBuffer(worldId, this.ctx).then((buf) => {
-          if (buf && this._currentTrack === trackKey && !this._musicSource) {
+          if (buf && upgradeSeq === this._trackSeq && this._currentTrack === trackKey && !this._musicSource) {
             this._clearProceduralTimer();
             this._playLoopingBuffer(buf);
           }
@@ -229,7 +231,9 @@ export class AudioManager {
     }
 
     this.stopMusic();
+    this._desiredTrack = { worldId, isBoss };
     this._currentTrack = trackKey;
+    const mySeq = this._trackSeq;
     this._musicStep = 0;
     if (worldId !== 'MENU') {
       this.adaptive.start({ worldId, bossId: isBoss ? (bossId || `boss_${worldId.toLowerCase()}_guardian`) : null });
@@ -246,7 +250,7 @@ export class AudioManager {
     // 2. Request world WAV buffer asynchronously if not loaded yet
     if (assetLoader && this.ctx && worldId !== 'MENU' && !isBoss) {
       assetLoader.loadWorldAudioBuffer(worldId, this.ctx).then((buf) => {
-        if (buf && this._currentTrack === trackKey && !this._musicSource) {
+        if (buf && mySeq === this._trackSeq && this._currentTrack === trackKey && !this._musicSource) {
           this._clearProceduralTimer();
           this._playLoopingBuffer(buf);
         }
@@ -344,6 +348,8 @@ export class AudioManager {
       } catch (_) {}
     }
     this._currentTrack = null;
+    this._desiredTrack = null;
+    this._trackSeq = (this._trackSeq || 0) + 1;
   }
 
   playSurfaceStep(material = 'metal', { volumeScale = 0.48 } = {}) {

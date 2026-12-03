@@ -9,6 +9,7 @@ export class CombatSystem {
     this.autoFireEnabled = false;
     this.weaponModifiers = { pistol: { cooldownMult: 1, rangeBonus: 0 }, triple: { cooldownMult: 1, rangeBonus: 0 }, laser: { cooldownMult: 1, rangeBonus: 0 } };
     this.overchargeActive = false;
+    this.temporaryDamageMultiplier = 1.0;
     this.projectiles = [];
     this.beams = [];
     this.muzzleFlashes = [];
@@ -157,7 +158,7 @@ export class CombatSystem {
     if (weapon.type === 'projectile') {
       const postDashImpulse = weapon.id === 'triple' && Boolean(synergy?.isPostDashImpulseReady);
       const spreadScale = postDashImpulse ? 0.62 : 1.0;
-      const dmgMult = postDashImpulse ? 1.15 : 1.0;
+      const dmgMult = (postDashImpulse ? 1.15 : 1.0) * (this.temporaryDamageMultiplier || 1.0);
       if (postDashImpulse) {
         events?.emit('synergy:triggered', { kind: 'impulse', x: muzzleX, y: muzzleY });
       }
@@ -217,7 +218,7 @@ export class CombatSystem {
         if (enemy.dead) continue;
         if (segmentIntersectsRect(muzzleX, muzzleY, endX, muzzleY, enemy)) {
           const resonant = Boolean(synergy?.consumeEmpResonance?.(enemy.id));
-          const finalDmg = resonant ? Math.round(weapon.damage * 1.25) : weapon.damage;
+          const finalDmg = Math.round((resonant ? weapon.damage * 1.25 : weapon.damage) * (this.temporaryDamageMultiplier || 1.0));
           enemy.takeDamage(finalDmg, { armorBreak: true, sourceX: muzzleX }, events);
           events?.emit('combat:impact', { x: enemy.x + enemy.w * 0.5, y: muzzleY, color: resonant ? '#00e5ff' : weapon.color });
           if (resonant) {
@@ -227,7 +228,7 @@ export class CombatSystem {
       }
       destructibles?.hitWithBeam?.(muzzleX, muzzleY, endX, muzzleY, weapon.damage, events);
       if (boss && !boss.dead && segmentIntersectsRect(muzzleX, muzzleY, endX, muzzleY, boss)) {
-        boss.takeDamage(weapon.damage, { armorBreak: true, sourceX: muzzleX }, events);
+        boss.takeDamage(Math.round(weapon.damage * (this.temporaryDamageMultiplier || 1.0)), { armorBreak: true, sourceX: muzzleX }, events);
         events?.emit('combat:impact', { x: boss.x + boss.w * 0.5, y: muzzleY, color: weapon.color });
       }
 

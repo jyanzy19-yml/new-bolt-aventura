@@ -29,6 +29,7 @@ export default [
         process: 'readonly',
         globalThis: 'readonly',
         caches: 'readonly',
+        indexedDB: 'readonly',
         self: 'readonly'
       }
     },

@@ -70,7 +70,7 @@ test('InputManager dispara wasPressed(ACTIONS.SHOOT) apenas na borda de toque pa
 test('Evolução Global dos 7 Mundos e 42 Fases: expansão vertical/diagonal, 70 segredos e arenas de chefe multi-nível', () => {
   assert.equal(CAMPAIGN_WORLDS.length, 7);
   const progression = ALL_LEVELS.filter((l) => /^W\d-L[1-5]$/.test(l.level_id));
-  const bosses = ALL_LEVELS.filter((l) => /^W\d-L6$/.test(l.level_id));
+  const bosses = ALL_LEVELS.filter((l) => l.boss && l.world_id !== 'FINAL');
   assert.equal(progression.length, 35);
   assert.equal(bosses.length, 7);
 
@@ -84,6 +84,7 @@ test('Evolução Global dos 7 Mundos e 42 Fases: expansão vertical/diagonal, 70
   assert.equal(totalSecrets, 70);
 
   for (const bLvl of bosses) {
+    if (bLvl.world_id === 'W4') { assert.ok(bLvl.bounds.width >= 10000, 'W4-L9 (castelo de MALAKOR) tem 7 seções'); continue; }
     assert.equal(bLvl.bounds.width, 1280);
     assert.equal(bLvl.bounds.height, 680);
     assert.ok(bLvl.oneWay.length >= 3, `${bLvl.level_id} arena de chefe deve ter plataformas táticas`);

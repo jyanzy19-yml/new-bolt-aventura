@@ -1,5 +1,53 @@
 # Changelog — BOLT · AVENTURA
 
+## [1.0.0-rc78] — 2026-12-03
+
+### Reconstrução Avançada do Level Design das 9 Fases Dark Fantasy (9 Topologias Autorais · 10 Plataformas Arquitetônicas Zero-Halo · Eclipsia 7 Seções + Despertar Tardio de MALAKOR)
+- **Upgrade de Engine (`BossSystem.js`, `LevelFlow.js`, `Game.js`, `Camera2D.js`, `DarkFantasyParallaxRenderer.js`):** suporte nativo a `boss.delayedTrigger` (`dormant` → `awaken`) e enquadramento de câmera via `arena.floorY`, permitindo exploração livre de castelo antes de travar a Arena Final de **MALAKOR**, além de suporte a 10 estilos semânticos de plataformas arquitetônicas e elevadores medievais (`DarkFantasyParallax.js` + `CanvasRenderer.js`).
+- **10 Novas Plataformas Arquitetônicas & Elevadores (`assets/dark_fantasy/platforms/*.png`, `0,0000%` halo):** `roof_balcony`, `forest_branch`, `sylvandor_trunk`, `aquaria_aqueduct`, `library_shelf`, `aurelion_ledge`, `forge_catwalk`, `noctheria_balcony`, `eclipse_float` e `medieval_elevator`, integradas aos `stageBundles` por fase.
+- **Reconstrução Integral de `src/levels/data/world4.js` (9 Topologias 100% Distintas):**
+  - `W4-L1` **Eldoria**: entrada medieval, bifurcação prédio interno (`160 px` livres) vs. telhados conectados, sótão comercial secreto, moinho sobre pontes e Torre do Sino em zigue-zague (4 andares).
+  - `W4-L2` **Sylvandor**: túnel em tronco oco, travessia aérea de galhos sem chão, clareira de cristais, ruínas quebradiças e escalada de `+720 px` na Árvore Colossal até saída na copa.
+  - `W4-L3` **Arvand**: entrada descendente na montanha, cidade subterrânea em 3 andares (chave/porta), grande abismo com pontes em 2 alturas, complexo de 4 elevadores e núcleo cristalino.
+  - `W4-L4` **Aquária**: margens/pontes, distrito dos canais (telhados vs. balsas), aqueduto elevado, eclusas hidráulicas móveis e subida da Grande Cascata até ponte elevada.
+  - `W4-L5` **Valtherion**: escadaria monumental, biblioteca vertical de 3 andares (chave/porta), galeria arcana fásica, laboratórios internos com elevadores e torre do Observatório (`+660 px`).
+  - `W4-L6` **Aurelion**: encosta alpina (`2480 px` de altura), fortaleza com túnel de bastião, abismo de pontes em 2 altitudes, mosteiro vertical com elevadores e observatório no pico (`y=840`).
+  - `W4-L7` **Ignis**: oficina transitável interna, galpões de 3 andares (chave/porta), complexo das duas fornalhas, engenharia arcana de pistões/elevadores e núcleo da forja.
+  - `W4-L8` **Noctheria**: avenida imperial, arcada monumental, Catedral vertical de 4 galerias, jardins reais corrompidos em bifurcação e salões do Palácio Imperial.
+  - `W4-L9` **Eclipsia (`10480×2140`)**: reconstruída de uma sala plana para **7 seções completas** (Portões → Pátio Suspenso → Torres do Eclipse → Salões Monumentais → Jardins Suspensos → Câmara do Eclipse → **Arena Final de MALAKOR** limpa e tática com 2 fásicas + laje central).
+- **Validação Completa:** `45/45` fases alcançáveis sem Dash, `0` violações de ancoragem de props, `32/32` arquivos protegidos dos outros 6 mundos idênticos por `SHA-256` e todos os 3 auditores oficiais em `exit 0`.
+
+## [1.0.0-rc77] — 2026-12-03
+
+### Expansão Completa em 9 Níveis do Universo 4 — Dark Fantasy (70% Fantasia Medieval Mágica · 30% Dark Fantasy · 15 Inimigos Multi-Pose 8×8 · IA Vida Própria · 9 Tilesets & Pontes Dedicados · VFX por Bioma · 0% Alteração nos Outros 6 Mundos)
+- **9 Níveis Oficiais Completos (`W4-L1`..`W4-L9` em `world4.js` + `DarkFantasyBiomeRegistry.js`):** **Eldoria** (Vila), **Sylvandor** (Floresta dos Cristais), **Arvand** (Reino Subterrâneo 100% fechado), **Aquária** (Cidade das Águas), **Valtherion** (Palácio dos Magos), **Aurelion** (Cidade das Montanhas — `2400 px` de verticalidade extrema), **Ignis** (Forja dos Encantamentos 100% fechada), **Noctheria** (Reino do Crepúsculo com corrupção gradual) e **Eclipsia** (Castelo de **MALAKOR**, chefe principal preservado + `FRAG_MEDO`).
+- **9 Cenários + 9 Tilesets Auto-Tiling + 9 Pontes Dedicadas + 8 Marcos Animados (`0,0000%` halo, saturação equilibrada `balanced_pixel_grade`):** cada um dos 9 níveis carrega sob demanda (`stageBundles['W4-L1']..['W4-L9']`) seu próprio cenário, tileset `4×4`, ponte coerente, lua zero-halo (zero céu/lua em *Arvand* e *Ignis*) e marcos animados (`w4_nine_landmarks_anim.png`).
+- **15 Criaturas Multi-Pose `8×8` Reais (`768×768`, 8 estados: `idle`, `move`, `jump`, `fall`, `telegraph`, `attack`, `hurt`, `death`) + IA com Vida Própria (`DarkFantasyCreatureAI.js`):** 79 arquétipos totais (`31` em Dark Fantasy), incluindo as 5 novas criaturas assinatura (*Guardião de Cristal*, *Sentinela das Marés*, *Arcanista*, *Mestre Forjador* e *Paladino Imperial Corrompido*), vigília autônoma fora de combate, alerta de esquadrão e reprodução completa da animação de derrota (`deathAnimTimer`).
+- **VFX Ambientais por Bioma (`DarkFantasyVfxSystem.js`) + UI 3×3 para 9 Fases (`UIManager.js` + `menus.css`) + Ancoragem Rígida (`DarkFantasyPropPlacer.js`):** zero alocação no hot loop com suporte a `reduceEffects`, grade compacta `.is-nine-stages` no Android Paisagem e zero props de teto no céu aberto.
+- **Isolamento 100% comprovado (`SHA-256`):** `32/32` arquivos dos outros 6 universos (`W1–W3, W5–W7`), `BoltController.js` e `WeaponDefs.js` permaneceram intocados.
+
+## [1.0.0-rc75] — 2026-12-03
+
+### Expansão Integral Medieval do Universo 4 — Dark Fantasy (Zero-Halo · Tileset Auto-Tiling · 6 Biomas · 6 Criaturas · 4 Chefes Secundários · 10 NPCs · 7 Mecânicas · 6 Eventos · 0% Alteração nos Outros 6 Mundos)
+- **Recorte Zero-Halo validado (`<= 0,0018%` vs teto `0,05%`):** pipeline de flood-fill + limpeza interna + descontaminação de cor + contorno escuro `1 px` em 100% dos 15 novos conjuntos PNG de W4.
+- **Tileset Arquitetônico Auto-Tiling (`assets/tiles/w4_medieval_tileset.png` + `WorldArt._drawW4ArchitecturalSolid`):** 4 topos caminháveis chanfrados, quinas/laterais expostas para Wall Jump, 4 preenchimentos profundos anti-repetição e 4 sub-materiais por bioma (Vila, Pântano, Mosteiro/Palácio e Reino Anão), com culling espacial de tiles para 60 FPS no Android.
+- **6 Biomas Medievais Exclusivos (`stages/w4_l1..w4_l6/scene.png`):** Vila da Peste, Pântano das Bruxas, Mosteiro do Fim, Campos da Guerra Eterna, Reino Subterrâneo e Palácio do Rei Esquecido, preservando Z-Order `Nuvens < Lua < Cenário` e sem Camada 7.
+- **6 Novas Criaturas Medievais (`enemies_w4_medieval.png`, 6×16 frames):** Cavaleiro Sem Cabeça, Troll das Pontes, Basilisco, Harpia das Montanhas, Lobisomem Ancestral e Gárgula Real (`70` arquétipos no jogo / `22` em W4).
+- **4 Chefes Secundários Completos (`DarkFantasySubBossSystem.js`, 4 folhas 16-frames `192×192`):** Grimvold (Carrasco Real), Tharagon (Serpente Ancestral segmentada), Morgatha (Bruxa das Sete Luas) e Valdrik (Rei Sepultado 2 fases), mantendo **MALAKOR** intacto como chefe principal.
+- **10 NPCs Medievais (`w4_medieval_npcs_anim.png`, 10×8 frames):** Ferreiro, Comerciante de Relíquias, Alquimista, Monge, Cavaleiro Sobrevivente, Camponês, Guardião de Masmorra, Bibliotecário, Prisioneiro e Viajante Misterioso.
+- **7 Mecânicas Exclusivas, 6 Eventos Especiais, Props/Mecanismos PNG & 6 SFX Medievais (`DarkFantasyWorldSystems.js`, `w4_mechanisms_sheet.png`, `w4_medieval_props_sheet.png`):** Pontes Levadiças, Catapultas, Plataformas Suspensas por Polia, Forjas Mágicas, Portões com Sino, Torneio das Trevas, Ciclo Dia/Noite, 6 eventos narrativos e 6 WAVs exclusivos (`w4_bell`, `w4_gate`, `w4_chains`, `w4_forge`, `w4_roar`, `w4_swamp`).
+- **Isolamento 100% comprovado:** zero alterações nos outros 6 universos (`W1–W3, W5–W7`), na física base de BOLT ou nas armas globais.
+
+## [1.0.0-rc74] — 2026-12-02
+
+### Super Expansão Dark Fantasy, Remake Alinhado da Skin W4, Verticalidade Extrema (1900–2300px) & Upgrade de Motor
+- **Ordem Z-Order exata (`DarkFantasyParallax.js`):** Céu → Todas as 3 camadas de Nuvens → **Lua/Eclipse exclusivo da fase NA FRENTE das nuvens** → Montanhas → **Cenário exclusivo da fase (`w4_l1`..`w4_l6`)** → Construções próximas → Terreno jogável & Chão muito alto → Vinheta degradê suave (Camada 7 removida).
+- **6 Cenários + 6 Luas/Eclipses Exclusivos (`W4-L1`..`W4-L6`) + `stageBundles` sob demanda (`AssetLoader.js`):** descarte automático de texturas ao trocar de fase (`disposeStageCache`).
+- **Remake completo de `assets/sprites/skins/skin_w4_dark.png` (`768×1408`):** auditoria numérica aprovada (`footY_dev = 0 px`, `headCX_dev = 1 px`, variação de altura `2,44%`) e ciclo de pernas idêntico entre `run` e `run_shoot`.
+- **16 arquétipos únicos em Dark Fantasy (`64` no jogo):** 8 novos inimigos em 2 folhas animadas de 16 quadros (`enemies_w4_expansion.png` e `enemies_w4_expansion2.png`) + 6 props góticos animados (`w4_gothic_props_anim.png`).
+- **Verticalidade extrema (`1900–2300 px`) + Chão sólido muito alto (`isHighPlateau`) + Culling de tiles (`drawTexturedSolid`):** 3 Baús Góticos por fase, Mercador Arcano + Tenda Gótica da Loja In-Level (6 itens PNG + inventário), Sábio das Torres e alcançabilidade 42/42 sem Dash.
+- **Áudio, Movimentação, Progressão, Diálogos Pós-Chefe e Fragmentos:** nova `music_menu.wav` (16 s) iniciando automaticamente, parada total ao vencer/morrer (`_trackSeq`), `maxRunSpeed: 228`, botão "Prosseguir ▶" indo para Seleção de Fases, 8 diálogos pós-chefe exclusivos e Fragmentos PNG animados (8×8) no topo central sem duplicação.
+
 ## [1.0.0-rc73] — 2026-12-02
 
 ### Polimento Final — UI Holográfica Unificada, Game Feel, Áudio, Otimização (< 25 MB) e Documentação

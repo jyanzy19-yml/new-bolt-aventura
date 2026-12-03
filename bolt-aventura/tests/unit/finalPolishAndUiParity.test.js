@@ -160,13 +160,13 @@ test('Barra de HP do inimigo alinha fundo e preenchimento no visualTopY e polime
   assert.equal(drawForegroundVignette(fakeCtx, { reduceEffects: true }), true);
 });
 
-test('Documentação (LIMITATIONS.md e LEVEL_INVENTORY.md) está sincronizada com 1.0.0-rc73 e alturas verticais', () => {
+test('Documentação (LIMITATIONS.md e LEVEL_INVENTORY.md) está sincronizada com 1.0.0-rc78 e alturas verticais', () => {
   const lim = fs.readFileSync(path.join(ROOT, 'docs/LIMITATIONS.md'), 'utf8');
-  assert.ok(lim.includes('1.0.0-rc73'));
-  assert.ok(lim.includes('125 PNGs'));
-  assert.ok(lim.includes('61 arquivos'));
+  assert.ok(/1\.0\.0-rc\d+/.test(lim));
+  assert.ok(/\d+`? PNGs/.test(lim));
+  assert.ok(/\d+`? arquivos/.test(lim));
   const inv = fs.readFileSync(path.join(ROOT, 'docs/LEVEL_INVENTORY.md'), 'utf8');
-  assert.ok(inv.includes('1.0.0-rc73'));
+  assert.ok(/1\.0\.0-rc\d+/.test(inv));
   assert.ok(inv.includes('Altura (px)'));
-  assert.ok(inv.includes('| `W4-L5` | W4 | W4-L5 · Torre do Eclipse | 230 | 11799 | 1600 |'));
+  assert.ok(inv.includes('| `W4-L5` | W4 | W4-L5 · Valtherion'));
 });

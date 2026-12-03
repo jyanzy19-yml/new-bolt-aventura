@@ -1,7 +1,7 @@
-# Inventário de Fases — BOLT · AVENTURA (`1.0.0-rc73`)
+# Inventário de Fases — BOLT · AVENTURA (`1.0.0-rc78`)
 
 > **Arquivo gerado** por `node scripts/gen_inventory.mjs` a partir de `src/levels/data/*.js`. Não edite à mão.
-> 44 fases registradas. A coluna "Alcançável" vem de `src/levels/LevelReach.js` (física real do BOLT, **sem Dash**).
+> 47 fases registradas. A coluna "Alcançável" vem de `src/levels/LevelReach.js` (física real do BOLT, **sem Dash**).
 > Status de evidência: alcançabilidade = **VALIDADO** (`npm test`); fluxo completo jogável por humano = **PENDENTE**.
 > `Meta (s)` é um tempo-par **PROVISIONAL** (ainda não calibrado por playbot/humano).
 
@@ -26,12 +26,15 @@
 | `W3-L4` | W3 | W3-L4 · Relojoaria Cifrada | 190 | 10130 | 1340 | 18 | 1 | 10 | 6 | 1/1 | — | sim |
 | `W3-L5` | W3 | W3-L5 · Cofre Central da Verdade | 205 | 11379 | 1360 | 20 | 1 | 12 | 7 | 1/1 | — | sim |
 | `W3-L6` | W3 | W3-L6 · Tribunal do Guardião da Verdade | 95 | 1280 | 680 | 0 | 1 | 0 | 1 | 0/0 | `boss_w3_guardian` | sim |
-| `W4-L1` | W4 | W4-L1 · Floresta de Bruma | 115 | 8573 | 1480 | 13 | 0 | 7 | 6 | 0/0 | — | sim |
-| `W4-L2` | W4 | W4-L2 · Ponte das Lanternas | 135 | 8464 | 1510 | 14 | 1 | 9 | 5 | 0/0 | — | sim |
-| `W4-L3` | W4 | W4-L3 · Catacumbas de Obsidiana | 160 | 9500 | 1540 | 17 | 1 | 9 | 6 | 1/1 | — | sim |
-| `W4-L4` | W4 | W4-L4 · Bastilha dos Espinhos | 205 | 10227 | 1570 | 19 | 1 | 10 | 7 | 0/0 | — | sim |
-| `W4-L5` | W4 | W4-L5 · Torre do Eclipse | 230 | 11799 | 1600 | 20 | 1 | 13 | 7 | 1/1 | — | sim |
-| `W4-L6` | W4 | W4-L6 · Altar do Guardião do Medo | 100 | 1280 | 680 | 0 | 0 | 1 | 1 | 0/0 | `boss_w4_guardian` | sim |
+| `W4-L1` | W4 | W4-L1 · Eldoria — Vila dos Antigos Reinos | 115 | 8640 | 1920 | 11 | 0 | 1 | 4 | 0/0 | — | sim |
+| `W4-L2` | W4 | W4-L2 · Sylvandor — Floresta dos Cristais | 135 | 8820 | 2120 | 10 | 0 | 6 | 4 | 0/0 | — | sim |
+| `W4-L3` | W4 | W4-L3 · Arvand — Reino Subterrâneo | 230 | 9560 | 2380 | 10 | 4 | 5 | 5 | 1/1 | — | sim |
+| `W4-L4` | W4 | W4-L4 · Aquária — Cidade das Águas | 135 | 9180 | 2160 | 10 | 4 | 4 | 5 | 0/0 | — | sim |
+| `W4-L5` | W4 | W4-L5 · Valtherion — Palácio dos Magos | 160 | 9640 | 2280 | 9 | 2 | 5 | 5 | 1/1 | — | sim |
+| `W4-L6` | W4 | W4-L6 · Aurelion — Cidade das Montanhas | 160 | 9480 | 2480 | 10 | 3 | 4 | 5 | 1/1 | — | sim |
+| `W4-L7` | W4 | W4-L7 · Ignis — Forja dos Encantamentos | 230 | 9720 | 2280 | 8 | 4 | 7 | 5 | 1/1 | — | sim |
+| `W4-L8` | W4 | W4-L8 · Noctheria — Reino do Crepúsculo | 205 | 9880 | 2240 | 11 | 1 | 6 | 5 | 0/0 | — | sim |
+| `W4-L9` | W4 | W4-L9 · Eclipsia — Castelo de MALAKOR | 240 | 10480 | 2140 | 8 | 2 | 6 | 5 | 0/0 | `boss_w4_guardian` | sim |
 | `W5-L1` | W5 | W5-L1 · Muralha Dourada | 130 | 8065 | 1280 | 13 | 0 | 5 | 5 | 0/0 | — | sim |
 | `W5-L2` | W5 | W5-L2 · Aqueduto Crepuscular | 145 | 9094 | 1300 | 14 | 1 | 7 | 6 | 0/0 | — | sim |
 | `W5-L3` | W5 | W5-L3 · Pátio dos Grifos | 160 | 9167 | 1320 | 17 | 1 | 7 | 6 | 1/1 | — | sim |

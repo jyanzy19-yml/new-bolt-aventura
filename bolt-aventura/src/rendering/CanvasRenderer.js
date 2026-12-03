@@ -4,6 +4,7 @@ import { traceRoundedRect } from './CanvasPrimitives.js';
 import { drawWorldParallaxAndAtmosphere, drawTexturedSolid, drawSpecialPlatform, drawLockedDoor, drawForegroundVignette } from './WorldArt.js';
 import { drawSheetFrame, drawTiledPlatformClip } from './SpriteSheetRegistry.js';
 import { drawDarkFantasyPlayableStructure } from './DarkFantasyParallax.js';
+import { renderDarkFantasyAmbientVfx } from '../worlds/dark_fantasy/DarkFantasyVfxSystem.js';
 
 export class CanvasRenderer {
   constructor(canvas) {
@@ -78,7 +79,7 @@ export class CanvasRenderer {
     ctx.imageSmoothingEnabled = false;
     const {
       theme, camera, physics, hazards, checkpoints, collectibles,
-      interactions, props = [], ecosystem = null, destructibles = null, worldMoments = null, synergy = null, cinematic = null, player, nexo = null, enemies, boss, combat, particles,
+      interactions, props = [], ecosystem = null, destructibles = null, w4WorldSystems = null, w4SubBosses = null, worldMoments = null, synergy = null, cinematic = null, player, nexo = null, enemies, boss, combat, particles,
       cosmeticId, time, alpha = 1, fadeAlpha = 0, assets = null, lowParticleMode = false,
       reduceEffects = false, highContrastTelegraphs = false, levelId = null
     } = scene;
@@ -142,8 +143,65 @@ export class CanvasRenderer {
         (s.x <= 0 || s.x + s.w >= worldW - 24);
       if (isOuterBoundaryWall) continue;
       if (!camera.isVisible(s.x, s.y, s.w, s.h)) continue;
-      drawTexturedSolid(ctx, s, theme, assets, physics.solids);
+      drawTexturedSolid(ctx, s, theme, assets, physics.solids, camera, levelId);
       this.drawCalls += 3;
+    }
+
+    if (theme?.id === 'W4' && Array.isArray(props) && props.length) {
+      const gPropSheet = assets?.get?.('w4_gothic_props_anim');
+      if (gPropSheet && gPropSheet.width >= 512) {
+        const gCol = Math.floor((time || 0) * 7) % 8;
+        const propRowMap = { df_brazier: 0, df_lantern: 1, df_banner: 2, df_gargoyle: 3, df_cage: 4, df_obelisk: 5 };
+        const medPropsImg = assets?.get?.('w4_medieval_props_sheet');
+        const mechPropsImg = assets?.get?.('w4_mechanisms_sheet');
+        const ceilPropsImg = assets?.get?.('w4_props_ceiling');
+        const wallPropsImg = assets?.get?.('w4_props_wall');
+        const furnPropsImg = assets?.get?.('w4_props_furniture');
+        const ruinPropsImg = assets?.get?.('w4_props_ruins');
+        const landmarksImg = assets?.get?.('w4_nine_landmarks_anim');
+        const lmCol = Math.floor((time || 0) * 8) % 8;
+        const lmMap = { df_lm_windmill: 0, df_lm_fountain: 1, df_lm_crystals: 2, df_lm_waterwheel: 3, df_lm_spellbook: 4, df_lm_portal: 5, df_lm_ignis_gear: 6, df_lm_corrupt_pil: 7 };
+        const medPropMap = { df_barrel: [0, 0], df_crate: [2, 0], df_cart: [3, 0], df_banquet_table: [0, 1], df_armor_stand: [1, 1], df_stone_tomb: [2, 1], df_candelabra: [3, 1] };
+        const ceilPropMap = { df_belfry_bell: 0, df_chandelier: 1, df_hanging_cage: 2, df_pulley_weight: 3 };
+        const wallPropMap = { df_wall_tapestry: [0, 0], df_wall_banner: [1, 0], df_wall_torch: [2, 0], df_wall_signpost: [0, 1], df_stained_window: [1, 1], df_weapon_trophy: [2, 1] };
+        const furnPropMap = { df_plague_bed: 0, df_oak_chairs: 1, df_village_well: 2, df_dwarven_anvil: 3 };
+        const ruinPropMap = { df_treasure_hoard: 0, df_saint_statue: 1, df_giant_mushrooms: 2, df_lantern_stump: 3 };
+        for (let i = 0; i < props.length; i++) {
+          const pr = props[i];
+          const pw = pr.w || 52, ph = pr.h || 56;
+          const isCeil = ceilPropMap[pr.kind] !== undefined;
+          const drawY = isCeil ? Math.round(pr.y) : Math.round(pr.y - ph);
+          if (!camera.isVisible(pr.x, drawY, pw, ph + 16)) continue;
+          const pRow = propRowMap[pr.kind];
+          if (pRow !== undefined) {
+            ctx.drawImage(gPropSheet, gCol * 64, pRow * 64, 64, 64, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (isCeil && ceilPropsImg && ceilPropsImg.width >= 512) {
+            ctx.drawImage(ceilPropsImg, ceilPropMap[pr.kind] * 128, 0, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (wallPropMap[pr.kind] && wallPropsImg && wallPropsImg.width >= 384) {
+            const [wc, wr] = wallPropMap[pr.kind];
+            ctx.drawImage(wallPropsImg, wc * 128, wr * 128, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (furnPropMap[pr.kind] !== undefined && furnPropsImg && furnPropsImg.width >= 512) {
+            ctx.drawImage(furnPropsImg, furnPropMap[pr.kind] * 128, 0, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (lmMap[pr.kind] !== undefined && landmarksImg && landmarksImg.width >= 768) {
+            ctx.drawImage(landmarksImg, lmCol * 96, lmMap[pr.kind] * 96, 96, 96, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (ruinPropMap[pr.kind] !== undefined && ruinPropsImg && ruinPropsImg.width >= 512) {
+            ctx.drawImage(ruinPropsImg, ruinPropMap[pr.kind] * 128, 0, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (pr.kind === 'df_cauldron' && mechPropsImg && mechPropsImg.width >= 512) {
+            ctx.drawImage(mechPropsImg, 3 * 128, 128, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (medPropMap[pr.kind] && medPropsImg && medPropsImg.width >= 512) {
+            const [mc, mr] = medPropMap[pr.kind];
+            ctx.drawImage(medPropsImg, mc * 128, mr * 128, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          }
+        }
+      }
     }
 
     // 4. One-way platforms (PNG multi-frame sprite with fallback)
@@ -174,6 +232,10 @@ export class CanvasRenderer {
     const mvCol = Math.floor((time || 0) * 10) % 8;
     for (const m of physics.movingPlatforms) {
       if (!camera.isVisible(m.x, m.y, m.w, m.h)) continue;
+      if (theme?.id === 'W4' && drawDarkFantasyPlayableStructure(ctx, { ...m, playableStyle: m.playableStyle || 'df_elevator' }, assets, levelId || 'W4-L1')) {
+        this.drawCalls += 2;
+        continue;
+      }
       if (!drawTiledPlatformClip(ctx, assets, 1, mvCol, m.x, m.y, m.w, m.h)) {
         ctx.fillStyle = theme.platformFill;
         ctx.fillRect(m.x, m.y, m.w, m.h);
@@ -364,6 +426,28 @@ export class CanvasRenderer {
     // 11. NPCs (população variada por universo com silhuetas, vestimentas e animações próprias)
     for (const npc of interactions.npcs) {
       if (!camera.isVisible(npc.x, npc.y, npc.w, npc.h)) continue;
+      if (npc.isShopMerchant) {
+        const nx = Math.round(npc.x); const ny = Math.round(npc.y); const fIdx = Math.floor((time || 0) * 6) % 8;
+        const stallImg = assets?.get?.('w4_shop_stall_anim'); const merchImg = assets?.get?.('w4_merchant_anim');
+        if (stallImg && stallImg.width >= 1280) ctx.drawImage(stallImg, fIdx * 160, 0, 160, 128, nx - 78, ny + npc.h - 102, 132, 106);
+        if (merchImg && merchImg.width >= 512) ctx.drawImage(merchImg, fIdx * 64, 0, 64, 64, nx - 12, ny + npc.h - 62, 62, 62);
+        const bob = Math.sin((time || 0) * 4.5) * 3;
+        ctx.save(); ctx.fillStyle = 'rgba(18, 6, 38, 0.88)'; ctx.fillRect(nx - 26, ny - 26 + bob, 92, 16); ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 1.4; ctx.strokeRect(nx - 26, ny - 26 + bob, 92, 16); ctx.fillStyle = '#fde047'; ctx.font = '800 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('★ LOJA [INT]', nx + 20, ny - 15 + bob); ctx.restore();
+        this.drawCalls += 3; continue;
+      }
+      if (typeof npc.medievalNpcRow === 'number') {
+        const medSheet = assets?.get?.('w4_medieval_npcs_anim');
+        if (medSheet && medSheet.width >= 512) {
+          const mCol = npc.interacted ? (6 + (Math.floor((time || 0) * 5) % 2)) : (Math.floor((time || 0) * 5 + (npc.animPhase || 0)) % 4);
+          ctx.drawImage(medSheet, mCol * 64, npc.medievalNpcRow * 64, 64, 64, Math.round(npc.x - 14), Math.round(npc.y + npc.h - 62), 62, 62);
+          const bob = Math.sin((time || 0) * 4) * 3;
+          ctx.fillStyle = npc.interacted ? '#2ee59d' : '#fde047';
+          ctx.font = 'bold 12px monospace';
+          ctx.fillText(npc.interacted ? '✓' : '!', Math.round(npc.x + npc.w * 0.5 - 4), Math.round(npc.y - 10 + bob));
+          this.drawCalls += 2;
+          continue;
+        }
+      }
       if (npc.isAmbientNpc) {
         const nx = Math.round(npc.x);
         const ny = Math.round(npc.y);
@@ -432,6 +516,8 @@ export class CanvasRenderer {
     }
 
     // 11b. Interactive Chrono Chests, Destructible Crates & Diegetic Relays
+    if (w4WorldSystems) { w4WorldSystems.renderWorld(ctx, camera, time, assets); this.drawCalls += 4; }
+    if (w4SubBosses) { w4SubBosses.render(ctx, camera, time, assets); this.drawCalls += 3; }
     if (destructibles) {
       destructibles.render(ctx, camera, time, assets);
       this.drawCalls += 2;
@@ -446,7 +532,7 @@ export class CanvasRenderer {
 
     // 13. Enemies
     for (const enemy of enemies) {
-      if (enemy.dead || !camera.isVisible(enemy.x, enemy.y, enemy.w, enemy.h)) continue;
+      if ((enemy.dead && !(enemy.deathAnimTimer > 0)) || !camera.isVisible(enemy.x, enemy.y, enemy.w, enemy.h)) continue;
       drawEnemyCharacter(ctx, enemy, assets, { highContrastTelegraphs });
       this.drawCalls += 4;
     }
@@ -614,6 +700,8 @@ export class CanvasRenderer {
 
     ctx.restore();
 
+    if (theme?.id === 'W4') { renderDarkFantasyAmbientVfx(ctx, camera, time, levelId || 'W4-L1', reduceEffects); }
+    if (w4WorldSystems) { w4WorldSystems.renderDayNightOverlay(ctx, reduceEffects); }
     // 18. Soft Multi-Edge Dark Gradient Vignette (Camada 7 removida para leitura limpa estilo Apple Knight 2)
     drawForegroundVignette(ctx, { reduceEffects });
     this.drawCalls++;
@@ -623,7 +711,7 @@ export class CanvasRenderer {
       worldMoments.renderWorldOverlay(ctx, player, nexo, camera);
     }
     if (cinematic) {
-      cinematic.renderOverlay(ctx, time);
+      cinematic.renderOverlay(ctx, time, assets);
       this.drawCalls += 2;
     }
 

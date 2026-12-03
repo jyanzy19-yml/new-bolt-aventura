@@ -59,6 +59,7 @@ export class RunState {
     g.input.clearAllState();
     g.touchControls.resetAll();
     g.state = GAME_STATES.PLAYING;
+    if (g.currentLevel?.audio) { g.audio.startWorldMusic(g.currentLevel.audio.world, g.currentLevel.audio.isBoss, g.assets, g.boss?.id || null); g.audio.startWorldAmbience(g.currentLevel.audio.world, g.assets); }
     g.ui.setTouchVisible(g._shouldShowTouchControls());
   }
 
@@ -84,8 +85,12 @@ export class RunState {
       g.particles.spawnText(bx, by - 36, `+${crystalBonus} ◈`, '#ffca28', { scale: 1.25 });
     }
     g.interactions.unlockGoal();
-    g.cinematic.showFragmentFlourish(fragmentName, '#ffca28');
-    g.ui.showToast(`${fragmentName} liberado! Atravesse o Portal!`, 3500);
+    const worldId = g.currentLevel?.world_id || 'W1';
+    const grantedFragId = g.currentLevel?.granted_fragment || null;
+    const fragResult = grantedFragId ? (g.progress.grantWorldFragment ? g.progress.grantWorldFragment(grantedFragId) : { granted: true }) : { granted: false, alreadyOwned: false };
+    if (fragResult.granted) g.progress.persist?.().catch?.(() => {});
+    g.cinematic.showFragmentFlourish(fragmentName, g.currentTheme?.accent || '#ffca28', { worldId, isNew: fragResult.granted || !fragResult.alreadyOwned });
+    g.ui.showToast(fragResult.alreadyOwned ? `${fragmentName} já registrado! Atravesse o Portal!` : `${fragmentName} conquistado e registrado!`, 3800);
 
     const vicDlg = BOSS_DIALOGUES[id]?.victory;
     if (vicDlg && g.state === GAME_STATES.PLAYING) {

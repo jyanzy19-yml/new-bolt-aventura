@@ -78,5 +78,18 @@ export function buildExpandedWorldEnemies(level, baseEnemies = []) {
     addByArchetype(roster.elite, 0.80, 'elite');
   }
 
+  if (level.world_id === 'W4') {
+    const stageRosters = {
+      1: ['w4_headless_knight', 'w4_ancestral_werewolf', 'w4_briar_scarecrow'],
+      2: ['w4_basilisk', 'w4_bridge_troll', 'w4_ancestral_werewolf'],
+      3: ['w4_mountain_harpie', 'w4_royal_gargoyle', 'w4_cursed_skeleton'],
+      4: ['w4_headless_knight', 'w4_bridge_troll', 'w4_glass_inquisitor'],
+      5: ['w4_basilisk', 'w4_royal_gargoyle', 'w4_obsidian_golem']
+    };
+    const picks = stageRosters[stageNum] || stageRosters[1];
+    addByArchetype(picks[0], 0.34, 'df_exp_a');
+    addByArchetype(picks[1], 0.62, 'df_exp_b');
+    addByArchetype(picks[2], 0.86, 'df_exp_c');
+  }
   return spawned;
 }

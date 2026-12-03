@@ -5,7 +5,6 @@ import path from 'node:path';
 import { InputManager } from '../../src/input/InputManager.js';
 import { TouchControls } from '../../src/input/TouchControls.js';
 import { Camera2D } from '../../src/core/Camera2D.js';
-import { CanvasRenderer } from '../../src/rendering/CanvasRenderer.js';
 import { ACTIONS } from '../../src/core/constants.js';
 
 const ROOT = process.cwd();

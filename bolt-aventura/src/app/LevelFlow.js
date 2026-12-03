@@ -52,7 +52,8 @@ export class LevelFlow {
         bounds: level.bounds
       });
       g.camera.setBounds(level.bounds.width, level.bounds.height);
-      if (level.boss?.arena) {
+      const bossDelayed = Boolean(level.boss?.delayedTrigger);
+      if (level.boss?.arena && !bossDelayed) {
         g.camera.setBossArenaLock(level.boss.arena);
       }
       g.hazards.load(level.hazards);
@@ -71,12 +72,14 @@ export class LevelFlow {
       const mergedNpcs = [...(level.npcs || []), ...(g.ecosystem.ambientNpcs || [])];
       g.interactions.load(mergedNpcs, level.goalPortal);
       g.destructibles.load(level, g.progress.state, mergedNpcs);
+      g.w4SubBosses?.load?.(level, g.progress.state);
+      g.w4WorldSystems?.load?.(level, g.progress.state);
 
       const baseEnemies = level.enemies.map((e) => new EnemyEntity(e));
       const extraEnemies = buildExpandedWorldEnemies(level, baseEnemies);
       g.enemies = [...baseEnemies, ...extraEnemies];
-      g.boss = level.boss ? new BossEntity(level.boss.id, level.boss.x, level.boss.y, level.boss.arena) : null;
-      if (g.boss) {
+      g.boss = level.boss ? new BossEntity(level.boss.id, level.boss.x, level.boss.y, level.boss.arena, { delayedTrigger: bossDelayed }) : null;
+      if (g.boss && !bossDelayed) {
         g.progress.recordBossEncounter(g.boss.id);
       }
 
@@ -104,7 +107,7 @@ export class LevelFlow {
       g.state = GAME_STATES.PLAYING;
       g.loop.resetClock();
 
-      if (g.boss) {
+      if (g.boss && !bossDelayed) {
         g.cinematic.showBossEntrance(g.boss.def, g.camera);
       } else if (level.level_id !== TUTORIAL_LEVEL_ID) {
         g.cinematic.showRegionCard(g.currentTheme, g.ecosystem.envStatus?.label || '');
@@ -128,7 +131,7 @@ export class LevelFlow {
           await g.progress.persist();
           pendingDialogue = intro;
         }
-      } else if (g.boss) {
+      } else if (g.boss && !bossDelayed) {
         const bIntroFlag = `boss_intro_${g.boss.id}`;
         const bDlg = BOSS_DIALOGUES[g.boss.id]?.intro;
         if (bDlg && !g.progress.state.narrative_flags[bIntroFlag]) {

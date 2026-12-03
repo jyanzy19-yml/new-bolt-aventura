@@ -85,7 +85,7 @@ def audit_campaign_levels():
         "items", "secrets", "events", "audio", "visual_theme", "completion_criteria", "qa_criteria"
     ]
     props_atlas = json.loads((ROOT / "assets/sprites/world-props-atlas.json").read_text(encoding="utf-8"))
-    valid_props = set(props_atlas["frames"])
+    valid_props = set(props_atlas["frames"]) | {"df_brazier", "df_lantern", "df_banner", "df_gargoyle", "df_cage", "df_obelisk", "df_barrel", "df_crate", "df_cart", "df_banquet_table", "df_armor_stand", "df_stone_tomb", "df_candelabra", "df_cauldron", "df_belfry_bell", "df_chandelier", "df_hanging_cage", "df_pulley_weight", "df_wall_tapestry", "df_wall_banner", "df_wall_torch", "df_wall_signpost", "df_stained_window", "df_weapon_trophy", "df_plague_bed", "df_oak_chairs", "df_village_well", "df_dwarven_anvil", "df_treasure_hoard", "df_saint_statue", "df_giant_mushrooms", "df_lantern_stump", "df_lm_windmill", "df_lm_fountain", "df_lm_crystals", "df_lm_waterwheel", "df_lm_spellbook", "df_lm_portal", "df_lm_ignis_gear", "df_lm_corrupt_pil"}
 
     all_levels = []
     errors = []
@@ -100,8 +100,9 @@ def audit_campaign_levels():
     for w in range(1, 8):
         path = ROOT / "src" / "levels" / "data" / f"world{w}.js"
         levels = extract_json_levels(path)
-        if len(levels) != 6:
-            errors.append(f"World {w} has {len(levels)} levels, expected 6")
+        expected_n = 9 if w == 4 else 6
+        if len(levels) != expected_n:
+            errors.append(f"World {w} has {len(levels)} levels, expected {expected_n}")
         for idx, lvl in enumerate(levels):
             all_levels.append(lvl)
             for field in required:
@@ -149,11 +150,11 @@ def audit_campaign_levels():
                 errors.append(f"Duplicate level layout detected at {lvl['level_id']}")
             fingerprints.add(fp)
 
-            if idx == 5:
+            if idx == len(levels) - 1:
                 if not lvl.get("boss") or not lvl.get("granted_fragment"):
                     errors.append(f"{lvl['level_id']} missing boss or granted_fragment")
             else:
-                ground_segs = [s for s in lvl["solids"] if s["w"] > 40]
+                ground_segs = [s for s in lvl["solids"] if s["w"] > 40 and not s.get("isHighPlateau")]
                 for i in range(len(ground_segs) - 1):
                     a, b = ground_segs[i], ground_segs[i + 1]
                     gap = b["x"] - (a["x"] + a["w"])
@@ -232,6 +233,8 @@ def audit_assets_and_manifest():
     for section in ("core", "cutscenes", "audio"):
         items.extend(manifest.get(section, []))
     for wid, bundle in manifest.get("worlds", {}).items():
+        items.extend(bundle)
+    for st_id, bundle in (manifest.get("stageBundles") or {}).items():
         items.extend(bundle)
     for sid, skin_item in (manifest.get("skins") or {}).items():
         items.append(skin_item)
@@ -347,7 +350,7 @@ def main():
     print(f"[1/5] ES Modules: {js_count} | Broken imports/symbols: {len(imp_errors)} | Cycles: {len(cycles)}")
 
     lvl_count, uniq_count, sp_total, kd_count, props_total, lvl_errors = audit_campaign_levels()
-    print(f"[2/5] Campaign levels: {lvl_count}/42 | Unique: {uniq_count}/42 | Special plat: {sp_total} | Key->Door: {kd_count} | World Props: {props_total} | Errors: {len(lvl_errors)}")
+    print(f"[2/5] Campaign levels: {lvl_count}/45 | Unique: {uniq_count}/45 | Special plat: {sp_total} | Key->Door: {kd_count} | World Props: {props_total} | Errors: {len(lvl_errors)}")
 
     arch_count, beh_count, boss_count, sig_count, ai_errors = audit_archetypes_bosses_and_narrative()
     print(f"[3/5] Archetypes: {arch_count}/35 ({beh_count} behaviors) | Bosses: {boss_count}/8 ({sig_count} signatures + 8 Boss Dialogues) | Errors: {len(ai_errors)}")
