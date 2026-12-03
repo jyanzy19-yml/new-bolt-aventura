@@ -230,31 +230,6 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
               ` : ''}
             </div>
 
-            <div class="bolt-holo-panel">
-              <div class="bolt-panel-head">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5ZM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
-                </svg>
-                <h3>ACESSIBILIDADE VISUAL</h3>
-              </div>
-
-              <div class="bolt-toggle-row">
-                <label class="bolt-row-label" for="set-reduce-effects">Reduzir efeitos e flashes</label>
-                <label class="bolt-switch">
-                  <input id="set-reduce-effects" type="checkbox" ${settings.reduceEffects ? 'checked' : ''} />
-                  <span class="bolt-switch-track"></span>
-                </label>
-              </div>
-
-              <div class="bolt-toggle-row">
-                <label class="bolt-row-label" for="set-high-contrast">Alto contraste em avisos de ataque</label>
-                <label class="bolt-switch">
-                  <input id="set-high-contrast" type="checkbox" ${settings.highContrastTelegraphs ? 'checked' : ''} />
-                  <span class="bolt-switch-track"></span>
-                </label>
-              </div>
-            </div>
-
               <div class="bolt-gold-unlock-panel">
                 <div class="bolt-gold-panel-head">
                   <span class="bolt-gold-lock-ico" aria-hidden="true">

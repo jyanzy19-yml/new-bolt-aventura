@@ -27,11 +27,11 @@ test('Tela de Configurações reproduz painéis, acessibilidade, valores padrão
 
   const releaseHtml = buildSettingsHtml(DEFAULT_SETTINGS, { qaAvailable: false, allContentUnlocked: false });
   for (const needle of [
-    'CONFIGURAÇÕES', 'ÁUDIO', 'CONTROLES TOUCH', 'GRÁFICO E DESEMPENHO', 'ACESSIBILIDADE VISUAL',
+    'CONFIGURAÇÕES', 'ÁUDIO', 'CONTROLES TOUCH', 'GRÁFICO E DESEMPENHO', 
     'Volume Geral', 'Música', 'Efeitos Sonoros', 'Vozes de BOLT', 'Silenciar todo o áudio',
     'Escala dos Controles', 'Opacidade dos Controles', 'Padrão Destro (Esquerda)', 'Padrão Canhoto (Direita)',
     'Vibração Tátil', 'TESTAR', 'Alta Nitidez · 2.0x DPR', 'Qualidade adaptativa automática',
-    'Exibir Telemetria FPS / Frame Time', 'Reduzir efeitos e flashes', 'Alto contraste em avisos de ataque',
+    'Exibir Telemetria FPS / Frame Time', 
     'Economia de bateria (30 FPS)'
   ]) {
     assert.ok(releaseHtml.includes(needle), `Elemento ausente no menu de configurações: ${needle}`);

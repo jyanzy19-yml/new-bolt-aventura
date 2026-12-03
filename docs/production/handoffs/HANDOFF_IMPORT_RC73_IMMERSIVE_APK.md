@@ -45,3 +45,6 @@ NEXT OWNER: usuário (instalar APK e testar) → ChatGPT (review read-only).
 
 ## Atualização — instalação do APK falhou no aparelho ("problema no arquivo")
 Usuário autorizou `contents: write`. `android-apk.yml`: passo de verificação (`unzip -t`, `apksigner verify`, `aapt badging`) e publicação do `.apk` direto em Releases (`apk-latest`, prerelease, com SHA-256), evitando o zip de artefato. Causa raiz não confirmada (suspeita: download/extração incompleto). Não validado em aparelho.
+
+## Atualização — Configurações
+Pedido do usuário: painel "ACESSIBILIDADE VISUAL" removido da tela de Configurações; "LIBERAR TODO O CONTEÚDO" ocupa seu lugar (antes ficava cortado na base). Os valores salvos `reduceEffects`/`highContrastTelegraphs` são preservados ao salvar (sem UI para alterá-los). Verificado por captura Chromium 844×390 e 740×360: botão dentro da tela. Não validado em aparelho.

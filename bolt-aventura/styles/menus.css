@@ -1791,7 +1791,7 @@
 .bolt-gold-art-stage {
   position: relative;
   flex: 1;
-  min-height: 76px;
+  min-height: 52px;
   border-radius: 8px;
   overflow: hidden;
   display: flex;

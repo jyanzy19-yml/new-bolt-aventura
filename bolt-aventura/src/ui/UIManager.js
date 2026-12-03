@@ -513,8 +513,8 @@ export class UIManager {
         maxDpr: dprMap[qVal] ?? 2.0,
         hapticsEnabled: Boolean(document.getElementById('set-haptics')?.checked),
         adaptiveQuality: Boolean(document.getElementById('set-adaptive')?.checked),
-        reduceEffects: Boolean(document.getElementById('set-reduce-effects')?.checked),
-        highContrastTelegraphs: Boolean(document.getElementById('set-high-contrast')?.checked),
+        reduceEffects: Boolean((this.actions.getSettings?.() || settings).reduceEffects), // painel de acessibilidade removido da UI: preserva o valor salvo
+        highContrastTelegraphs: Boolean((this.actions.getSettings?.() || settings).highContrastTelegraphs),
         batterySaver30fps: Boolean(document.getElementById('set-battery-saver')?.checked),
         showPerfHud: Boolean(document.getElementById('set-perf')?.checked),
         ...(qaEl ? { qaUnlockAllLevels: qaEl.checked } : {})
