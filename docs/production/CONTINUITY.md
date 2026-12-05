@@ -48,6 +48,8 @@
 - `scripts/validate_project_docs.py` permanece porque valida documentação; testes JavaScript do scaffold permanecem. Testes GDScript foram removidos da árvore ativa.
 - Nenhum gameplay HTML5, vertical slice, APK Capacitor ou teste em Android físico é declarado concluído.
 
+- 2026-12-05: rc95 importado em `agent/claude/import-rc95-immersive-apk` (npm test 233/233, smoke e fuzz OK; sem validação em aparelho). Ver handoff IMPORT_RC95.
+
 ## Próximas ações verificáveis
 
 1. Concluir PR de consolidação e limpeza após CI integral.

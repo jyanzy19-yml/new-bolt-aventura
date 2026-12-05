@@ -315,3 +315,9 @@ O usuário autorizou ChatGPT a assumir sozinho todas as etapas de desenvolviment
 - Escopo: recuperar `.tmp` completo após interrupção e impedir sobrescrita/rotação/fallback destrutivos diante de formato futuro não suportado; manter `CampaignProgress` compatível com os novos estados de recuperação sem mascarar erros de domínio.
 - PR #57 e PR #58 permanecem abertas e não integradas; esta unidade não altera suas branches nem `main`.
 - PR #59 aberta e revisada; Godot 95 testes/652 verificações/0 falhas, Docs SUCCESS e Android Debug Export SUCCESS (run `45913709027`). APK debug exportado e verificado; não instalado em aparelho. Não integrar automaticamente. Próxima unidade: concluir auditoria de Boot, SceneFlow e LoadingOverlay na Etapa 04.
+
+## Unidade ativa — importação rc95 + APK imersivo (2026-12-05)
+
+- Claude Code é o escritor primário (instrução do product owner); ChatGPT revisor read-only.
+- Branch: `agent/claude/import-rc95-immersive-apk` sobre `5df40b9` (rc78). Substitui IMPORT-RC78 (mesmos paths); integrar só esta.
+- Handoff: `docs/production/handoffs/HANDOFF_IMPORT_RC95_IMMERSIVE_APK.md`. Não validado em aparelho físico.
