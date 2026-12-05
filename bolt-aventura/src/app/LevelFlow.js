@@ -1,10 +1,13 @@
 import { GAME_STATES, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID } from '../core/constants.js';
 import { getWorldTheme } from '../levels/WorldThemes.js';
 import { getLevelById } from '../levels/LevelRegistry.js';
+import { getSanctuarySpaceById } from '../levels/SanctuarySpaces.js';
+import { ECOS_HUB_LEVEL_ID, createEcosHubLevel } from '../levels/EcosHubLevel.js';
 import { EnemyEntity } from '../gameplay/enemies/EnemyBase.js';
 import { BossEntity } from '../gameplay/enemies/BossSystem.js';
 import { buildExpandedWorldEnemies } from '../gameplay/enemies/WorldEncounterSpawner.js';
 import { WORLD_INTROS, BOSS_DIALOGUES } from '../narrative/StoryData.js';
+import { getWorldArrivalCutscene, getBossIntroCutscene, getMidStageEventCutscenes } from '../narrative/StageCutsceneCatalog.js';
 
 export class LevelFlow {
   constructor(game) {
@@ -23,15 +26,17 @@ export class LevelFlow {
     g.ui.hideScreens();
 
     let pendingDialogue = null;
+    let pendingCutscene = null;
     const transition = await g.scenes.transition(levelId, async (onProgress) => {
       g.state = GAME_STATES.LOADING;
-      const level = getLevelById(levelId);
+      const level = (levelId === ECOS_HUB_LEVEL_ID ? createEcosHubLevel() : null) || getLevelById(levelId) || getSanctuarySpaceById(levelId);
       if (!level) throw new Error(`Fase inexistente: ${levelId}`);
 
       await g.assets.prepareLevelAssets(level, onProgress, {
         audioContext: g.audio.ctx,
         skinId: g.progress.state.selected_cosmetic || 'bolt_original'
       });
+      g.assets.disposeStageCache(level.level_id);
       g.assets.disposeLevelCache(level.world_id);
 
       g.currentLevel = level;
@@ -58,6 +63,10 @@ export class LevelFlow {
       }
       g.hazards.load(level.hazards);
       g.ecosystem.load(level, g.settingsStore.values.graphicsQuality, g.progress.state);
+      g.weather?.load?.(level, g.settingsStore.values.graphicsQuality);
+      g.microeconomy?.load?.(level);
+      g._midStageCutscenes = getMidStageEventCutscenes(level);
+      g._midCutsceneBusy = false;
       g.worldMoments.load(level, g.settingsStore.values.graphicsQuality);
       g.synergy.load(level, g.progress.state.mastery_trials_completed || []);
       g.banter.resetForLevel();
@@ -74,6 +83,12 @@ export class LevelFlow {
       g.destructibles.load(level, g.progress.state, mergedNpcs);
       g.w4SubBosses?.load?.(level, g.progress.state);
       g.w4WorldSystems?.load?.(level, g.progress.state);
+      const isSpecialSpace = Boolean(level.isSanctuary || level.isEcosHub);
+      g.ecosHub?.load?.(level, g.progress.state, { qaUnlockAll: Boolean(g.settingsStore?.values?.qaUnlockAllLevels) });
+      g.relicScanner?.load?.(level, g.progress.state);
+      g.sanctuary?.load?.(level, g.progress.state);
+      g.w4Cinematic?.load?.(isSpecialSpace ? null : level, g.progress.state);
+      g.w4Colossal?.load?.(isSpecialSpace ? null : level.level_id);
 
       const baseEnemies = level.enemies.map((e) => new EnemyEntity(e));
       const extraEnemies = buildExpandedWorldEnemies(level, baseEnemies);
@@ -122,6 +137,7 @@ export class LevelFlow {
           g.progress.setFlag(introFlag, true);
           g.progress.setFlag(bIntroFlag, true);
           await g.progress.persist();
+          pendingCutscene = getBossIntroCutscene('boss_final_architect', 'FINAL');
           if (intro) pendingDialogue = intro;
         }
       } else if (level.level_id.endsWith('-L1') && !g.progress.state.narrative_flags[introFlag]) {
@@ -129,6 +145,7 @@ export class LevelFlow {
         if (intro) {
           g.progress.setFlag(introFlag, true);
           await g.progress.persist();
+          pendingCutscene = getWorldArrivalCutscene(level.world_id);
           pendingDialogue = intro;
         }
       } else if (g.boss && !bossDelayed) {
@@ -137,6 +154,7 @@ export class LevelFlow {
         if (bDlg && !g.progress.state.narrative_flags[bIntroFlag]) {
           g.progress.setFlag(bIntroFlag, true);
           await g.progress.persist();
+          pendingCutscene = getBossIntroCutscene(g.boss.id, level.world_id);
           pendingDialogue = bDlg;
         }
       }
@@ -149,6 +167,18 @@ export class LevelFlow {
       performance.measure('bolt:levelLoad', 'bolt:levelLoad:start', 'bolt:levelLoad:end');
     }
 
+    if (transition?.ok && pendingCutscene && g.currentLevel?.level_id === levelId && g.cutscene?.layerEl) {
+      g.state = GAME_STATES.CUTSCENE;
+      g.input.clearAllState();
+      g.touchControls.resetAll();
+      g.ui.setTouchVisible(false);
+      g.audio.setDialogueVoiceMute?.(true);
+      await g.cutscene.play(pendingCutscene);
+      g.audio.setDialogueVoiceMute?.(false);
+      g.state = GAME_STATES.PLAYING;
+      g.ui.setTouchVisible(g._shouldShowTouchControls());
+      g.loop.resetClock();
+    }
     if (transition?.ok && pendingDialogue && g.currentLevel?.level_id === levelId) {
       g.state = GAME_STATES.DIALOGUE;
       await g.dialogue.open(pendingDialogue);

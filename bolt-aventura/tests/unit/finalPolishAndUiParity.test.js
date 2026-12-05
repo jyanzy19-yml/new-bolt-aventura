@@ -111,7 +111,7 @@ test('AudioManager normaliza ganho de trilhas longas (>= 20s) em 0.62 e aplica c
   assert.equal(audio._currentTrackTargetGain, 0.62);
   assert.ok(ramps.some((r) => Math.abs(r.val - 0.62) < 0.001 && Math.abs(r.t - 5.35) < 0.01));
 
-  audio.stopMusic();
+  try { audio.stopMusic(); } finally { audio.stopAmbience?.(); }
   assert.ok(stopAt !== null && Math.abs(stopAt - 5.37) < 0.01, 'stopMusic deve fazer fade-out suave de 0.35s');
 
   ramps.length = 0;
@@ -160,11 +160,11 @@ test('Barra de HP do inimigo alinha fundo e preenchimento no visualTopY e polime
   assert.equal(drawForegroundVignette(fakeCtx, { reduceEffects: true }), true);
 });
 
-test('Documentação (LIMITATIONS.md e LEVEL_INVENTORY.md) está sincronizada com 1.0.0-rc78 e alturas verticais', () => {
+test('Documentação (LIMITATIONS.md e LEVEL_INVENTORY.md) está sincronizada com 1.0.0-rc73 e alturas verticais', () => {
   const lim = fs.readFileSync(path.join(ROOT, 'docs/LIMITATIONS.md'), 'utf8');
   assert.ok(/1\.0\.0-rc\d+/.test(lim));
-  assert.ok(/\d+`? PNGs/.test(lim));
-  assert.ok(/\d+`? arquivos/.test(lim));
+  assert.ok(/\d+ PNGs/.test(lim));
+  assert.ok(/\d+ arquivos/.test(lim));
   const inv = fs.readFileSync(path.join(ROOT, 'docs/LEVEL_INVENTORY.md'), 'utf8');
   assert.ok(/1\.0\.0-rc\d+/.test(inv));
   assert.ok(inv.includes('Altura (px)'));

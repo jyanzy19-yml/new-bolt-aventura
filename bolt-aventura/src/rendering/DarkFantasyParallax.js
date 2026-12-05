@@ -20,7 +20,10 @@ const PLAYABLE_ASSET_MAP = Object.freeze({
   aqueduct_arch: 'df_arch_aqueduct',
   alpine_ledge: 'df_arch_alpine_ledge',
   imperial_balcony: 'df_arch_imperial_balcony',
-  hollow_trunk: 'df_arch_hollow_trunk'
+  hollow_trunk: 'df_arch_hollow_trunk',
+  alberia_balcony: 'df_arch_alberia_balcony',
+  oniria_float: 'df_arch_oniria_float',
+  drakoria_rampart: 'df_arch_drakoria_rampart'
 });
 
 const ARCH_FALLBACK_MAP = Object.freeze({
@@ -33,7 +36,10 @@ const ARCH_FALLBACK_MAP = Object.freeze({
   aqueduct_arch: 'df_bridge_stone_arch',
   alpine_ledge: 'df_plat_stone_voxel',
   imperial_balcony: 'df_bridge_stone_arch',
-  hollow_trunk: 'df_bridge_wood_plank'
+  hollow_trunk: 'df_bridge_wood_plank',
+  alberia_balcony: 'df_bridge_stone_arch',
+  oniria_float: 'df_plat_floating_crystal',
+  drakoria_rampart: 'df_bridge_chain_suspended'
 });
 
 export function getDarkFantasyBiome(levelId = 'W4-L1') {
@@ -63,7 +69,7 @@ export function drawDarkFantasyPlayableStructure(ctx, plat, assets, levelId = 'W
     return true;
   }
   const drawH = Math.round(pw * natRatio);
-  const yOff = style === 'stairs' ? -Math.round(drawH * 0.34) : (style === 'roof_balcony' ? -Math.round(drawH * 0.24) : 0);
+  const yOff = style === 'stairs' ? -Math.round(drawH * 0.34) : (style === 'roof_balcony' ? -Math.round(drawH * 0.24) : (style === 'alberia_balcony' ? -Math.round(drawH * 0.46) : (style === 'drakoria_rampart' ? -Math.round(drawH * 0.14) : 0)));
   ctx.drawImage(img, px, py + yOff, pw, drawH);
   return true;
 }

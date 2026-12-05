@@ -94,7 +94,7 @@ export function wireGameplayEvents(game) {
 
   events.on('tutorial:stepComplete', ({ stepId, gateX, gateY }) => {
     game.progress.recordTutorialStep(stepId);
-    game.progress.persist().catch(() => {});
+    game.progress.persist().catch((err) => console.warn('[GameplayEventBridge] Falha assíncrona:', err?.message || err));
     game.audio.playSfx('checkpoint');
     game.nexo.react('cheer', 1.3);
     game.particles.burst(gateX, gateY, { count: 16, color: '#2ee59d', speed: 175, life: 0.32 });
@@ -303,6 +303,8 @@ export function wireGameplayEvents(game) {
   });
 
   events.on('w4:subbossAwaken', ({ def }) => {
+    game.camera?.triggerCinematicFocus?.({ duration: 1.25, zoom: 1.05 });
+    game.cinematic?.showDiscoveryBanner?.(def.name, 'Guardião Secundário Despertou!', def.color || '#f43f5e');
     game.audio.playSfx('w4_roar');
     game.ui.showToast(`CHEFE SECUNDÁRIO: ${def.name}!`, 2600);
     if (def.introLines?.length && game.state === GAME_STATES.PLAYING) {

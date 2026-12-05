@@ -1,8 +1,13 @@
-import { CAMPAIGN_ID, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID, SAVE_SLOT_IDS, WORLD_IDS, getWorldBossLevelId, isWorldBossLevelId } from '../core/constants.js';
+import {
+  CAMPAIGN_ID, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID, SAVE_SLOT_IDS, WORLD_IDS,
+  TOTAL_CAMPAIGN_LEVELS, TOTAL_CAMPAIGN_CHESTS, getWorldBossLevelId, isWorldBossLevelId
+} from '../core/constants.js';
 import { BALANCE_CONFIG } from '../config/BalanceConfig.js';
 import { COSMETICS } from '../gameplay/player/Cosmetics.js';
 import { ENEMY_ARCHETYPES } from '../gameplay/enemies/EnemyArchetypes.js';
 import { getSlotSaveKey } from './SaveSystem.js';
+
+export { getWorldBossLevelId, isWorldBossLevelId };
 
 const RANK_PRIORITY = { B: 1, A: 2, S: 3 };
 
@@ -33,6 +38,10 @@ export function createDefaultCampaignProgress() {
     met_npcs: [],
     discovered_creatures: [],
     discovered_stories: [],
+    unlocked_relics: [],
+    active_quest_ids: [],
+    completed_quest_ids: [],
+    hub_decorations: [],
     mastery_trials_completed: [],
     opened_chests: [],
     df_inventory: {},
@@ -59,6 +68,19 @@ export function migrateCampaignProgress(data, fromVersion) {
     migrated.discovered_enemies = Array.isArray(data.discovered_enemies) ? data.discovered_enemies : [];
     migrated.discovered_bosses = Array.isArray(data.discovered_bosses) ? data.discovered_bosses : [];
     migrated.memory_archive = data.memory_archive && typeof data.memory_archive === 'object' ? data.memory_archive : {};
+  }
+  if (fromVersion < 4) {
+    const completed = new Set(Array.isArray(migrated.completed_level_ids) ? migrated.completed_level_ids : []);
+    const unlocked = new Set(Array.isArray(migrated.unlocked_level_ids) ? migrated.unlocked_level_ids : [TUTORIAL_LEVEL_ID, 'W1-L1']);
+    const hasMedo = Array.isArray(migrated.fragments) && migrated.fragments.includes('FRAG_MEDO');
+    if (hasMedo) {
+      for (let i = 1; i <= 12; i++) unlocked.add(`W4-L${i}`);
+      completed.add(getWorldBossLevelId('W4'));
+      unlocked.add('W5-L1');
+    }
+    migrated.completed_level_ids = [...completed];
+    migrated.unlocked_level_ids = [...unlocked];
+    migrated.opened_chests = Array.isArray(migrated.opened_chests) ? [...new Set(migrated.opened_chests)] : [];
   }
   return migrated;
 }
@@ -176,7 +198,7 @@ export class CampaignProgress {
           st.active_checkpoint_id !== null
         )
       );
-      const worldsCompleted = WORLD_IDS.filter((wid) => st.completed_level_ids.includes(getWorldBossLevelId(wid)) || (wid === 'W4' && st.completed_level_ids.includes('W4-L6') && (st.fragments || []).includes('FRAG_MEDO'))).length;
+      const worldsCompleted = WORLD_IDS.filter((wid) => st.completed_level_ids.includes(getWorldBossLevelId(wid)) || (wid === 'W4' && (st.completed_level_ids.includes('W4-L6') || st.completed_level_ids.includes('W4-L9')) && (st.fragments || []).includes('FRAG_MEDO'))).length;
       const status = !occupied ? 'empty' : (st.architect_defeated ? 'completed' : 'in_progress');
       const curWorld = (st.current_level_id || 'W1-L1').startsWith('W')
         ? st.current_level_id.split('-')[0]
@@ -240,7 +262,7 @@ export class CampaignProgress {
     if (idx <= 0) return idx === 0;
     const prevWorld = order[idx - 1];
     const hasPrevFrag = this.state.fragments.includes(frags[idx - 1]);
-    const hasPrevBossClear = this.state.completed_level_ids.includes(getWorldBossLevelId(prevWorld)) || (prevWorld === 'W4' && this.state.completed_level_ids.includes('W4-L6') && (this.state.fragments || []).includes('FRAG_MEDO'));
+    const hasPrevBossClear = this.state.completed_level_ids.includes(getWorldBossLevelId(prevWorld)) || (prevWorld === 'W4' && (this.state.completed_level_ids.includes('W4-L6') || this.state.completed_level_ids.includes('W4-L9')) && (this.state.fragments || []).includes('FRAG_MEDO'));
     const anyUnlockedInWorld = this.state.unlocked_level_ids.some((id) => id.startsWith(`${worldId}-`));
     return Boolean(hasPrevFrag || hasPrevBossClear || anyUnlockedInWorld);
   }
@@ -318,6 +340,11 @@ export class CampaignProgress {
         lore: meta.lore || ''
       };
     }
+  }
+
+  /** Alias usado por Hub Ecos, eventos de W4 e microeconomia dos NPCs (antes chamavam um método inexistente). */
+  addChronoCrystals(count = 1) {
+    return this.addCrystals(count);
   }
 
   addCrystals(count = 1) {
@@ -417,9 +444,51 @@ export class CampaignProgress {
     return isNew;
   }
 
+  recordRelicDiscovered(relicId, crystals = 15) {
+    if (!relicId) return false;
+    if (!Array.isArray(this.state.unlocked_relics)) this.state.unlocked_relics = [];
+    if (this.state.unlocked_relics.includes(relicId)) return false;
+    this.state.unlocked_relics.push(relicId);
+    if (crystals > 0) this.addChronoCrystals(crystals);
+    return true;
+  }
+
+  completeSideQuest(questId, reward = null) {
+    if (!questId) return false;
+    if (!Array.isArray(this.state.completed_quest_ids)) this.state.completed_quest_ids = [];
+    if (this.state.completed_quest_ids.includes(questId)) return false;
+    this.state.completed_quest_ids.push(questId);
+    if (reward) {
+      if (reward.crystals) this.addChronoCrystals(reward.crystals);
+      if (reward.components) this.state.upgrade_components = (this.state.upgrade_components || 0) + reward.components;
+      if (reward.relicId) this.recordRelicDiscovered(reward.relicId, 0);
+    }
+    return true;
+  }
+
+  purchaseMarketItem(item) {
+    if (!item || typeof item.cost !== 'number') return false;
+    if ((this.state.chrono_crystals || 0) < item.cost) return false;
+    if (item.kind === 'cosmetic' && item.cosmeticId) {
+      if (!Array.isArray(this.state.unlocked_cosmetics)) this.state.unlocked_cosmetics = ['bolt_original'];
+      if (this.state.unlocked_cosmetics.includes(item.cosmeticId)) return false;
+      this.state.chrono_crystals -= item.cost;
+      this.state.unlocked_cosmetics.push(item.cosmeticId);
+      return true;
+    }
+    if (item.kind === 'decor' && item.decorId) {
+      if (!Array.isArray(this.state.hub_decorations)) this.state.hub_decorations = [];
+      if (this.state.hub_decorations.includes(item.decorId)) return false;
+      this.state.chrono_crystals -= item.cost;
+      this.state.hub_decorations.push(item.decorId);
+      return true;
+    }
+    return false;
+  }
+
   computeCompletionBreakdown() {
     const st = this.state;
-    const mainLevelsCleared = st.completed_level_ids.filter((id) => /^W[1-7]-L[1-9]$/.test(id)).length;
+    const mainLevelsCleared = st.completed_level_ids.filter((id) => /^W[1-7]-L(?:[1-9]|1[0-2])$/.test(id)).length;
     const sRanks = Object.values(st.level_ranks || {}).filter((r) => r === 'S').length;
     const fragments = st.fragments.length;
     const chests = (st.opened_chests || []).length;
@@ -427,29 +496,33 @@ export class CampaignProgress {
     const puzzles = (st.solved_puzzles || []).length;
     const missions = (st.completed_missions || []).length;
     const bestiary = (st.discovered_enemies || []).length;
+    const totalMainLevels = TOTAL_CAMPAIGN_LEVELS;
+    const totalChests = TOTAL_CAMPAIGN_CHESTS;
+    const totalBestiary = Object.keys(ENEMY_ARCHETYPES).length;
+    const totalFragments = WORLD_IDS.length;
     const overallPct = Math.min(100, Math.round((
-      (mainLevelsCleared / 45) * 45 +
-      (fragments / 7) * 20 +
-      (Math.min(35, chests) / 35) * 10 +
+      (Math.min(totalMainLevels, mainLevelsCleared) / totalMainLevels) * 45 +
+      (Math.min(totalFragments, fragments) / totalFragments) * 20 +
+      (Math.min(totalChests, chests) / totalChests) * 10 +
       (Math.min(14, stories) / 14) * 10 +
-      (Math.min(7, puzzles) / 7) * 7.5 +
+      (Math.min(totalFragments, puzzles) / totalFragments) * 7.5 +
       (Math.min(14, missions) / 14) * 7.5
     )));
     return {
       mainLevelsCleared,
-      totalMainLevels: 45,
+      totalMainLevels,
       sRanks,
       fragments,
       chests,
-      totalChests: 35,
+      totalChests,
       stories,
       totalStories: 14,
       puzzles,
-      totalPuzzles: 7,
+      totalPuzzles: totalFragments,
       missions,
       totalMissions: 14,
       bestiary,
-      totalBestiary: Object.keys(ENEMY_ARCHETYPES).length,
+      totalBestiary,
       overallPct,
       eternitySkinUnlocked: st.unlocked_cosmetics.includes('skin_legendary_eternity')
     };
@@ -589,6 +662,10 @@ export class CampaignProgress {
     clean.w4_defeated_subbosses = [...new Set(clean.w4_defeated_subbosses || [])];
     clean.w4_completed_events = [...new Set(clean.w4_completed_events || [])];
     clean.energized_relays = [...new Set(clean.energized_relays || [])];
+    clean.unlocked_relics = [...new Set(clean.unlocked_relics || [])];
+    clean.active_quest_ids = [...new Set(clean.active_quest_ids || [])];
+    clean.completed_quest_ids = [...new Set(clean.completed_quest_ids || [])];
+    clean.hub_decorations = [...new Set(clean.hub_decorations || [])];
     clean.recently_unlocked_cosmetics = [...new Set(clean.recently_unlocked_cosmetics || [])];
     clean.playtime_sec = Math.max(0, Number(clean.playtime_sec) || 0);
     clean.slot_id = Number(clean.slot_id) === 2 ? 2 : (Number(clean.slot_id) === 3 ? 3 : 1);

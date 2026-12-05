@@ -581,6 +581,12 @@
   border: 1px solid var(--border-glow);
   border-radius: 16px;
   padding: 16px 20px;
+  /* Sempre cabe na tela (paisagem de celular ~390px): arte encolhe, botões ficam visíveis. */
+  max-height: calc(100dvh - 12px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .cutscene-meta {
@@ -601,10 +607,21 @@
   image-rendering: crisp-edges;
   width: 100%;
   height: auto;
+  max-height: calc(100dvh - 190px);
+  min-height: 0;
+  object-fit: contain;
   border-radius: 10px;
   border: 1px solid rgba(255,255,255,0.12);
   background: #050912;
   display: block;
+}
+
+@media (max-height: 520px) {
+  .cutscene-card { padding: 8px 14px; }
+  .cutscene-meta { margin-bottom: 4px; }
+  .cutscene-art { max-height: calc(100dvh - 158px); }
+  .cutscene-caption { margin: 6px 0; font-size: 0.85rem; line-height: 1.35; max-height: 4.2em; flex: 0 0 auto; overflow-y: auto; }
+  .cutscene-actions .btn { min-height: 38px; padding-top: 4px; padding-bottom: 4px; }
 }
 
 .cutscene-caption {
@@ -614,6 +631,7 @@
 }
 
 .cutscene-actions {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -758,4 +776,115 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* === RC81 ETAPA 1 — SPRITES AUTORAIS DO HUD IN-GAME (BOLT ROBÔ FOFO 16F + BARRAS + ÍCONES) === */
+.hud-sprite-hp-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 5px;
+  background: linear-gradient(180deg, rgba(10, 18, 40, 0.92), rgba(6, 10, 26, 0.94));
+  border: 1.5px solid rgba(56, 189, 248, 0.62);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(125, 211, 252, 0.35);
+}
+.hud-bolt-portrait {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  background-image: url('../assets/ui/hud/bolt_hud_portraits_4x4.png');
+  background-size: 400% 400%;
+  background-position: calc(var(--portrait-col, 0) * 100% / 3) calc(var(--portrait-row, 0) * 100% / 3);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 6px rgba(0, 229, 255, 0.35));
+}
+.hud-bolt-portrait.state-critical {
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.85));
+}
+.hud-hp-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 142px;
+}
+.hud-hp-header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hud-sprite-hp-track {
+  position: relative;
+  height: 18px;
+  padding: 4px 12px 4px 32px;
+  background: url('../assets/ui/hud/hud_hp_bar_frame.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  border: none !important;
+  box-shadow: none !important;
+}
+.hud-sprite-hp-track .hp-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #10b981 0 9px, #059669 9px 11px, #22d3ee 11px 20px, #0891b2 20px 22px);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
+}
+.hud-sprite-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  background-image: url('../assets/ui/hud/hud_menu_icons_4x4.png');
+  background-size: 400% 400%;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+.hud-sprite-icon.icon-crystal  { background-position: 0% 0%; }
+.hud-sprite-icon.icon-fragment { background-position: 33.333% 0%; }
+.hud-sprite-icon.icon-star     { background-position: 66.666% 0%; }
+.hud-sprite-icon.icon-key      { background-position: 100% 0%; }
+.hud-boss-bar {
+  background: url('../assets/ui/hud/hud_boss_bar_frame.png') center bottom / 100% 44px no-repeat !important;
+  padding: 2px 38px 10px 38px !important;
+  min-width: 280px;
+  image-rendering: pixelated;
+}
+.hud-boss-bar .boss-bar-track {
+  height: 12px;
+  background: rgba(24, 10, 18, 0.65);
+  border: none;
+}
+.hud-boss-bar .boss-bar-fill {
+  background: repeating-linear-gradient(90deg, #ef4444 0 9px, #991b1b 9px 11px);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.75);
+}
+.hud-level-progress-wrap {
+  background: url('../assets/ui/hud/hud_progress_track.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  height: 16px;
+  padding: 5px 14px;
+  border: none !important;
+}
+.hud-toast, .hud-interact-hint {
+  background: url('../assets/ui/hud/hud_banner_frame.png') center / 100% 100% no-repeat !important;
+  image-rendering: pixelated;
+  padding: 10px 22px !important;
+  border: none !important;
+}
+
+.hud-weather-pill {
+  border-color: rgba(56, 189, 248, 0.72) !important;
+  color: #bae6fd;
+}
+.hud-sprite-icon.icon-weather {
+  background-position: 0% 100%;
+}
+
+/* RC91_PROMPT_POLISH */
+.hud-interact-hint, #hud-interact-hint {
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  border: 1.5px solid rgba(56, 189, 248, 0.82);
+  background: rgba(8, 16, 36, 0.94);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.72), 0 0 12px rgba(56, 189, 248, 0.35);
 }

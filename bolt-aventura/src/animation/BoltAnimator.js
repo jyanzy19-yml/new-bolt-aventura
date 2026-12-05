@@ -18,9 +18,14 @@ export class BoltAnimator {
     this.tiltRad = 0;
     this.spinRad = 0;
     this.bobY = 0;
+    this.transitionBlend = 1;
+    this.transitionDuration = 0.14;
     this.thrusterPulse = 0;
     this.shootWeaponId = 'pistol';
     this.interactTimer = 0;
+    this.reactionKind = null;
+    this.reactionTimer = 0;
+    this.ambientReaction = null;
     this.victoryActive = false;
   }
 
@@ -38,6 +43,9 @@ export class BoltAnimator {
     this.bobY = 0;
     this.thrusterPulse = 0;
     this.interactTimer = 0;
+    this.reactionKind = null;
+    this.reactionTimer = 0;
+    this.ambientReaction = null;
     this.victoryActive = false;
   }
 
@@ -47,6 +55,22 @@ export class BoltAnimator {
 
   triggerInteract() {
     this.interactTimer = 0.45;
+    this.triggerReaction('pull_lever', 0.55);
+  }
+
+  triggerReaction(kind, durationSec = 0.9) {
+    this.reactionKind = kind || null;
+    this.reactionTimer = Math.max(0, durationSec);
+  }
+
+  setAmbientReaction(kind = null) {
+    this.ambientReaction = kind || null;
+  }
+
+  getActiveReaction() {
+    if (this.reactionTimer > 0 && this.reactionKind) return this.reactionKind;
+    if ((this.state === 'idle' || this.state === 'idle_alt') && this.ambientReaction) return this.ambientReaction;
+    return null;
   }
 
   triggerVictory() {
@@ -57,6 +81,10 @@ export class BoltAnimator {
     this.stateTime += dt;
     this.thrusterPulse = (this.thrusterPulse + dt * 24) % (Math.PI * 2);
     if (this.interactTimer > 0) this.interactTimer = Math.max(0, this.interactTimer - dt);
+    if (this.reactionTimer > 0) {
+      this.reactionTimer = Math.max(0, this.reactionTimer - dt);
+      if (this.reactionTimer === 0) this.reactionKind = null;
+    }
 
     const speedX = Math.abs(player.vx);
     const turning = moveAxis !== 0 && speedX > 60 && Math.sign(moveAxis) !== Math.sign(player.vx);
@@ -142,8 +170,13 @@ export class BoltAnimator {
       this.state = next;
       if (!sameSyncGroup) {
         this.stateTime = 0;
+        this.transitionBlend = 0;
+        this.transitionDuration = (next === 'land' || next === 'recover' || this.prevState === 'land') ? 0.16 : 0.11;
       }
       if (next === 'double_jump') this.spinRad = 0;
+    }
+    if (this.transitionBlend < 1) {
+      this.transitionBlend = Math.min(1, this.transitionBlend + dt / Math.max(0.05, this.transitionDuration));
     }
 
     // Inclinação corporal suave interpolada
@@ -165,7 +198,8 @@ export class BoltAnimator {
     } else if (this.state === 'long_fall') {
       targetTilt = -player.facing * 0.05;
     }
-    this.tiltRad += (targetTilt - this.tiltRad) * Math.min(1, dt * 16);
+    const smoothRate = 10 + 10 * this.transitionBlend;
+    this.tiltRad += (targetTilt - this.tiltRad) * Math.min(1, dt * smoothRate);
 
     // Arco rotacional suave no pulo duplo
     if (this.state === 'double_jump') {

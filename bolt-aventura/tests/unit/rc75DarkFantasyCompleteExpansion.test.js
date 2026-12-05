@@ -41,11 +41,11 @@ test('2. 6 biomas medievais, 6 novas criaturas (22 em W4 / 70 total) e 4 chefes 
   for (const id of ['w4_headless_knight', 'w4_bridge_troll', 'w4_basilisk', 'w4_mountain_harpie', 'w4_ancestral_werewolf', 'w4_royal_gargoyle']) {
     assert.ok(ENEMY_ARCHETYPES[id], `Nova criatura medieval ausente: ${id}`);
   }
-  assert.equal(Object.keys(W4_SECONDARY_BOSS_DEFS).length, 4);
+  assert.equal(Object.keys(W4_SECONDARY_BOSS_DEFS).length, 6);
   assert.ok(BOSS_DEFS.boss_w4_guardian, 'Chefe principal de W4 deve permanecer intacto');
 
   const mgr = new DarkFantasySubBossManager();
-  mgr.load(WORLD_4_LEVELS[7], null); // W4-L4 -> Grimvold
+  mgr.load(WORLD_4_LEVELS[10], null); // W4-L11 -> Grimvold
   assert.equal(mgr.bosses.length, 1);
   assert.equal(mgr.bosses[0].id, 'boss_w4_grimvold');
   const dealt = mgr.bosses[0].takeDamage(180, { armorBreak: true }, null);
@@ -84,6 +84,6 @@ test('3. 10 NPCs medievais, 7 mecânicas exclusivas W4, 6 eventos especiais, cic
   assert.equal(ws.active, false);
 
   for (const sfx of ['w4_bell.wav', 'w4_gate.wav', 'w4_chains.wav', 'w4_forge.wav', 'w4_roar.wav', 'w4_swamp.wav']) {
-    assert.equal(fs.existsSync(path.join(ROOT, 'assets/audio', sfx)), true, `SFX medieval ausente: ${sfx}`);
+    assert.equal(fs.existsSync(path.join(ROOT, 'assets/dark_fantasy/audio', sfx)), true, `SFX medieval ausente: ${sfx}`);
   }
 });

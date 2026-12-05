@@ -263,7 +263,7 @@ export class TouchCustomizer {
     const origXPct = this.layout[key].xPct;
     const origYPct = this.layout[key].yPct;
 
-    try { btnEl.setPointerCapture?.(e.pointerId); } catch (_) {}
+    try { btnEl.setPointerCapture?.(e.pointerId); } catch (_) { console.warn('[TouchCustomizer] Falha tratada:', _?.message || _); }
 
     const onMove = (ev) => {
       const dxPct = (ev.clientX - startX) / Math.max(1, rect.width);

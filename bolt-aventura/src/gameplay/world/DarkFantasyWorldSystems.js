@@ -10,9 +10,9 @@ export const W4_SPECIAL_EVENTS = Object.freeze([
   { id: 'evt_w4_procissao',  stageId: 'W4-L1', title: 'Procissão das Lanternas', xFrac: 0.42, color: '#67e8f9', callout: 'Lanternas mágicas acendem pelas ruas de Eldoria revelando passagens nos telhados!' },
   { id: 'evt_w4_noite_bruxas', stageId: 'W4-L2', title: 'Despertar dos Cristais', xFrac: 0.48, color: '#38bdf8', callout: 'Os cristais ancestrais de Sylvandor ressoam iluminando santuários secretos!' },
   { id: 'evt_w4_ultimo_banquete', stageId: 'W4-L5', title: 'O Conclave Arcano', xFrac: 0.50, color: '#fde047', callout: 'Os grimórios de Valtherion despertam e abrem galerias ocultas na biblioteca!' },
-  { id: 'evt_w4_torneio',    stageId: 'W4-L8', title: 'Torneio do Crepúsculo', xFrac: 0.36, color: '#f43f5e', callout: 'Arena imperial de Noctheria aberta! Resista às ondas corrompidas por cristais extras!' },
-  { id: 'evt_w4_queda_castelo', stageId: 'W4-L7', title: 'Sobrecarga das Forjas', xFrac: 0.62, color: '#fb923c', callout: 'As fornalhas de Ignis entraram em potência máxima! Atravesse as pontes metálicas!' },
-  { id: 'evt_w4_cacada_rei', stageId: 'W4-L8', title: 'A Marcha para Eclipsia', xFrac: 0.68, color: '#c084fc', callout: 'A corrupção de Malakor pulsa nas catedrais! Avance rumo ao Castelo de Eclipsia!' }
+  { id: 'evt_w4_torneio',    stageId: 'W4-L9', title: 'Torneio do Crepúsculo', xFrac: 0.36, color: '#f43f5e', callout: 'Arena imperial de Noctheria aberta! Resista às ondas corrompidas por cristais extras!' },
+  { id: 'evt_w4_queda_castelo', stageId: 'W4-L8', title: 'Sobrecarga das Forjas', xFrac: 0.62, color: '#fb923c', callout: 'As fornalhas de Ignis entraram em potência máxima! Atravesse as pontes metálicas!' },
+  { id: 'evt_w4_cacada_rei', stageId: 'W4-L11', title: 'A Marcha para Eclipsia', xFrac: 0.68, color: '#c084fc', callout: 'A corrupção de Malakor pulsa nas catedrais! Avance rumo ao Castelo de Eclipsia!' }
 ]);
 
 export const W4_DAY_NIGHT_PHASES = Object.freeze([
@@ -68,7 +68,7 @@ export class DarkFantasyWorldSystems {
     }
 
     // B. Catapulta Medieval (Campos da Guerra Eterna W4-L4 & W4-L5)
-    if (level.level_id === 'W4-L8') {
+    if (level.level_id === 'W4-L11') {
       const s = solids[Math.floor(solids.length * 0.62)] || solids[0];
       if (s) {
         this.catapults.push({
@@ -90,7 +90,7 @@ export class DarkFantasyWorldSystems {
     }
 
     // D. Forja Mágica (Reino Subterrâneo W4-L5 & Vila da Peste W4-L1)
-    if (level.level_id === 'W4-L1' || level.level_id === 'W4-L3' || level.level_id === 'W4-L7') {
+    if (level.level_id === 'W4-L1' || level.level_id === 'W4-L3' || level.level_id === 'W4-L8') {
       const s = solids[Math.floor(solids.length * 0.18)] || solids[0];
       if (s) {
         this.magicForges.push({
@@ -101,7 +101,7 @@ export class DarkFantasyWorldSystems {
     }
 
     // E. Portão Medieval com Alavanca / Sino (Mosteiro W4-L3 & Palácio)
-    if (level.level_id === 'W4-L4' || level.level_id === 'W4-L5' || level.level_id === 'W4-L6') {
+    if (level.level_id === 'W4-L4' || level.level_id === 'W4-L5' || level.level_id === 'W4-L6' || level.level_id === 'W4-L7') {
       const s = solids[Math.floor(solids.length * 0.52)] || solids[0];
       if (s) {
         this.medievalGates.push({
@@ -114,7 +114,7 @@ export class DarkFantasyWorldSystems {
     }
 
     // F. Torneio das Trevas (Arena Opcional em W4-L4)
-    if (level.level_id === 'W4-L8') {
+    if (level.level_id === 'W4-L9') {
       const s = solids[Math.floor(solids.length * 0.36)] || solids[0];
       if (s) {
         this.tournament = {
@@ -302,6 +302,8 @@ export class DarkFantasyWorldSystems {
   renderWorld(ctx, camera, time, assets) {
     if (!this.active) return;
     const mechSheet = assets?.get?.('w4_mechanisms_sheet');
+    const mechAnim12 = assets?.get?.('w4_mechanisms_anim_12x4');
+    const spellVfx12 = assets?.get?.('w4_spell_vfx_12x4');
     const hasMech = Boolean(mechSheet && mechSheet.width >= 256);
     const drawMechCell = (col, row, dx, dy, dw, dh) => {
       if (!hasMech) return false;
@@ -313,7 +315,10 @@ export class DarkFantasyWorldSystems {
     // Drawbridges & levers
     for (const db of this.drawbridges) {
       if (!camera.isVisible(db.leverX - 40, db.y - 160, db.w + 120, 200)) continue;
-      if (!drawMechCell(1, 1, db.leverX, db.leverY, 32, 38)) {
+      if (mechAnim12 && mechAnim12.width >= 1152) {
+        const lCol = (db.open ? 6 : 0) + (Math.floor((time || 0) * 8) % 6);
+        ctx.drawImage(mechAnim12, lCol * 96, 0, 96, 96, Math.round(db.leverX - 10), Math.round(db.leverY - 12), 48, 48);
+      } else if (!drawMechCell(1, 1, db.leverX, db.leverY, 32, 38)) {
         ctx.fillStyle = db.open ? '#2ee59d' : '#f59e0b';
         ctx.fillRect(db.leverX + 8, db.leverY, 10, 34);
       }
@@ -339,8 +344,11 @@ export class DarkFantasyWorldSystems {
       }
     }
     for (const b of this.boulders) {
-      ctx.fillStyle = '#fb923c';
-      ctx.beginPath(); ctx.arc(Math.round(b.x), Math.round(b.y), b.r, 0, Math.PI * 2); ctx.fill();
+      if (spellVfx12 && spellVfx12.width >= 1152) {
+        const bCol = Math.floor((time || 0) * 14) % 12;
+        const sz = Math.max(24, b.r * 2.6);
+        ctx.drawImage(spellVfx12, bCol * 96, 96, 96, 96, Math.round(b.x - sz * 0.5), Math.round(b.y - sz * 0.5), sz, sz);
+      }
     }
 
     // Suspended pulley platforms
@@ -366,6 +374,12 @@ export class DarkFantasyWorldSystems {
         ctx.fillRect(fg.x, fg.y, fg.w, fg.h);
       }
       if (!fg.used) {
+        if (spellVfx12 && spellVfx12.width >= 1152) {
+          const vCol = Math.floor((time || 0) * 10) % 12;
+          ctx.save(); ctx.globalAlpha = 0.72;
+          ctx.drawImage(spellVfx12, vCol * 96, 96, 96, 96, Math.round(fg.x + 8), Math.round(fg.y - 26), 56, 56);
+          ctx.restore();
+        }
         const bob = Math.sin((time || 0) * 4.5) * 3;
         ctx.fillStyle = '#fde047'; ctx.font = '800 10px monospace'; ctx.textAlign = 'center';
         ctx.fillText('FORJA [INT]', fg.x + fg.w * 0.5, fg.y - 8 + bob);

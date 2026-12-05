@@ -21,7 +21,7 @@ test('Etapa 2.1: Todas as 10 novas plataformas arquitetônicas estão registrada
 });
 
 test('Etapa 2.2: Bloco 2 reconstruído (W4-L4 Aquária, W4-L5 Valtherion, W4-L6 Aurelion) é 100% alcançável sem Dash e com 0 violações de props', () => {
-  const [l4, l5, l6] = [WORLD_4_LEVELS[3], WORLD_4_LEVELS[4], WORLD_4_LEVELS[5]];
+  const [l4, l5, l6] = [WORLD_4_LEVELS[3], WORLD_4_LEVELS[4], WORLD_4_LEVELS[6]];
   assert.ok(l4.moving.length >= 4 && l4.goalPortal.y <= 1140);
   assert.ok(l5.specialPlatforms.some((p) => p.kind === 'phasing') && l5.goalPortal.y <= 900);
   assert.equal(l6.bounds.height, 2480);

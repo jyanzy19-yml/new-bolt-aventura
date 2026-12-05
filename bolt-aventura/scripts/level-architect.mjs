@@ -416,7 +416,6 @@ function generate(old) {
 // ---------- execução ----------
 const summary = [];
 for (const [wi, world] of CAMPAIGN_WORLDS.entries()) {
-  // W4 (Dark Fantasy, 9 fases) é level design manual desde o rc74–rc78: este gerador NÃO pode sobrescrever world4.js.
   if (world.id === 'W4') { console.log('W4: pulado (level design manual; world4.js preservado)'); continue; }
   const out = [];
   for (const old of world.levels) {

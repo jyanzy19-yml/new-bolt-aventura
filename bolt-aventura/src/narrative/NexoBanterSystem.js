@@ -1,48 +1,48 @@
-// Sistema de vínculo emocional e conversas contextuais entre BOLT e NEXO.
+// Sistema de vínculo emocional e conversas contextuais entre BOLT e NEXO (RC86 — História Expandida).
 // Evolui conforme a campanha (0..7 fragmentos) com controle rigoroso de frequência anti-spam.
 const WORLD_ENTRY_BANTER = Object.freeze({
   W1: [
-    'Sensores sincronizados em Cybercore! Fique de olho nos drones de carga lá no alto.',
-    'Essas ruínas parecem silenciosas, mas ainda há vida nos circuitos ao redor.'
+    'Sensores sincronizados em Cybercore! Os técnicos ainda mantêm as feiras de energia acesas sob a chuva neon!',
+    'Essas ruínas parecem familiares, BOLT... há ecos da nossa antiga oficina por toda parte.'
   ],
   W2: [
-    'Cuidado para não entrar areia solar nas suas engrenagens, BOLT!',
-    'Os feixes entre as pirâmides estão ativos — esse lugar é grandioso.'
+    'Cuidado para não entrar areia solar nas suas engrenagens, BOLT! Os escribas guardam memórias raras aqui.',
+    'Os anéis turquesa sobre as pirâmides estão ativos — esse lugar guarda pistas de antes dos sete segundos.'
   ],
   W3: [
-    'Clima de mistério em Speakeasy... olhe o monotrilho passando lá atrás!',
-    'Se ouvir sussurros nos telhados, pode ser um informante com pista boa.'
+    'Os relógios de Speakeasy pararam às 23h59... olhe o monotrilho passando lá atrás no nevoeiro!',
+    'Se ouvir sussurros nos mercados noturnos, pode ser um informante com pistas sobre o Arquiteto.'
   ],
   W4: [
-    'Fique perto de mim, BOLT. Se a névoa fechar, eu aumento minha luz!',
-    'Esse lugar dá um friozinho nos circuitos... ainda bem que estamos juntos.'
+    'Fique perto de mim, BOLT. Se a névoa de Malakor fechar, eu aumento minha luz como as lanternas de Eldoria!',
+    'Doze reinos resistindo sob o eclipse... ainda bem que estamos juntos nessa travessia.'
   ],
   W5: [
-    'Que pôr do sol incrível! Até as andorinhas douradas voltaram a voar.',
-    'Muralhas altas e molas solares — prepare o pulo duplo!'
+    'Que pôr do sol incrível! Os moradores já falam sobre o “viajante azul” pelas muralhas!',
+    'Muralhas douradas, grifos no céu e molas solares — prepare o pulo duplo!'
   ],
   W6: [
-    'Ok, meus sensores quase cegaram com tanto neon... mas admito que tem estilo!',
-    'Olhe os peixes holográficos saltando no fundo! Só não se distraia nas plataformas.'
+    'Ok, meus sensores quase cegaram com tanto neon... mas sob as miragens existe uma música verdadeira!',
+    'Olhe os peixes holográficos saltando no fundo! Só não se distraia nas plataformas reais.'
   ],
   W7: [
-    'Neve, aurora boreal e arranha-céus... chegamos tão longe juntos, BOLT.',
-    'Sinto o Núcleo da Eternidade pulsando perto. Vamos com calma no gelo!'
+    'Neve, aurora boreal e barracas de chocolate quente... chegamos tão longe juntos, BOLT.',
+    'Meus arquivos antigos estão voltando, parceiro! Sinto a presença de Lira perto do Observatório.'
   ],
   FINAL: [
-    'Chegamos, BOLT. Aconteça o que acontecer lá dentro, eu protejo a sua retaguarda!'
+    'Chegamos ao Núcleo da Eternidade, BOLT. Aconteça o que acontecer, os sete mundos estão conosco!'
   ]
 });
 
 const LOW_HP_CONCERN = Object.freeze([
   'BOLT, sua integridade está baixa! Procure uma célula de energia ou ative meu Escudo de Fase!',
-  'Ei, cuidado! Não quero perder meu melhor parceiro agora — recupere energia!'
+  'Ei, cuidado! Eu ergui um escudo por você no Colapso e não vou te perder agora — recupere energia!'
 ]);
 
 const COMBO_PRAISE = Object.freeze([
   'Que sincronia! Ressonância perfeita entre nós dois!',
-  'Uau! Você viu esse movimento, BOLT?! Impecável!',
-  'Nossa, o Arquiteto não tem a menor chance contra essa dupla!'
+  'Uau! Lira ficaria orgulhosa desse movimento, BOLT!',
+  'Improviso e coragem — o Arquiteto não consegue calcular essa dupla!'
 ]);
 
 const BOND_MILESTONES = Object.freeze([
@@ -76,7 +76,7 @@ export class NexoBanterSystem {
     return active;
   }
 
-  update(dt, { player, nexo, fragmentsCount = 0 }) {
+  update(dt, { player, nexo, worldId: _worldId, fragmentsCount = 0 }) {
     if (this.cooldown > 0) this.cooldown = Math.max(0, this.cooldown - dt);
     if (this.rapidKillTimer > 0) {
       this.rapidKillTimer = Math.max(0, this.rapidKillTimer - dt);
@@ -85,7 +85,6 @@ export class NexoBanterSystem {
 
     if (!player || !nexo || player.health.dead) return;
 
-    // Preocupação genuína de NEXO quando HP cai abaixo de 30%
     if (player.health.ratio <= 0.30 && !this.lowHpWarned && this.cooldown <= 0 && !nexo.speech) {
       this.lowHpWarned = true;
       const line = LOW_HP_CONCERN[fragmentsCount >= 3 ? 1 : 0];
@@ -136,6 +135,12 @@ export class NexoBanterSystem {
   onHiddenStoryFound(story, nexo) {
     if (!nexo || !story?.nexoLine) return;
     this._speak(nexo, story.nexoLine, { durationSec: 4.0, expression: 'calm', cooldownSec: 6 });
+  }
+
+  onRelicScanned(relic, nexo) {
+    if (!nexo || !relic?.name) return;
+    const msg = `Escaneando ${relic.name} (${relic.origin || relic.worldId})... Registro salvo na memória!`;
+    this._speak(nexo, msg, { durationSec: 3.4, expression: 'happy', cooldownSec: 6 });
   }
 
   _speak(nexo, text, { durationSec = 3.2, expression = 'happy', cooldownSec = 10 } = {}) {

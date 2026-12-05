@@ -1,0 +1,15 @@
+{
+  "image": "./assets/sprites/objects/world_market_stalls.png",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "cols": 6,
+  "rows": 2,
+  "stalls": [
+    "W1_cyber_kiosk",
+    "W2_solar_spice_tent",
+    "W3_clockwork_booth",
+    "W4_W5_bakery_forge",
+    "W6_synth_kiosk",
+    "W7_cocoa_gift_stand"
+  ]
+}

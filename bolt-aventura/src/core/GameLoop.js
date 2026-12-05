@@ -16,6 +16,7 @@ export class GameLoop {
     this.targetFps = 60;
     this.frameErrorCount = 0;
     this.frameErrors = [];
+    this.lastFrameError = null;
     this._boundTick = this._tick.bind(this);
   }
 
@@ -74,6 +75,7 @@ export class GameLoop {
   getErrorReport() {
     return {
       count: this.frameErrorCount,
+      lastFrameError: this.lastFrameError,
       recent: this.frameErrors.map((e) => ({ ...e }))
     };
   }
@@ -81,6 +83,7 @@ export class GameLoop {
   clearFrameErrors() {
     this.frameErrorCount = 0;
     this.frameErrors.length = 0;
+    this.lastFrameError = null;
   }
 
   _tick(now) {
@@ -147,6 +150,7 @@ export class GameLoop {
       stack: typeof err?.stack === 'string' ? err.stack : '',
       time: Date.now()
     };
+    this.lastFrameError = entry.message;
     this.frameErrors.push(entry);
     if (this.frameErrors.length > MAX_RECORDED_FRAME_ERRORS) {
       this.frameErrors.shift();

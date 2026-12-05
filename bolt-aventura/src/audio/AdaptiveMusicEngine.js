@@ -168,7 +168,7 @@ export class AdaptiveMusicEngine {
       gain.connect(this.output);
       osc.start(now);
       osc.stop(now + dur + 0.02);
-    } catch (_) {}
+    } catch (_) { console.warn('[AdaptiveMusicEngine] Falha tratada:', _?.message || _); }
   }
 
   _percHit(now, startFreq, vol) {
@@ -185,6 +185,6 @@ export class AdaptiveMusicEngine {
       gain.connect(this.output);
       osc.start(now);
       osc.stop(now + 0.09);
-    } catch (_) {}
+    } catch (_) { console.warn('[AdaptiveMusicEngine] Falha tratada:', _?.message || _); }
   }
 }

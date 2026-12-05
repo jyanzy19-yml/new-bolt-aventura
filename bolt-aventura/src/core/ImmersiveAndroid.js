@@ -59,9 +59,9 @@ export class ImmersiveAndroid {
   _lockLandscape() {
     try {
       if (typeof screen !== 'undefined' && screen.orientation?.lock) {
-        screen.orientation.lock('landscape').catch(() => {});
+        screen.orientation.lock('landscape').catch((err) => console.warn('[ImmersiveAndroid] Falha assíncrona:', err?.message || err));
       }
-    } catch (_) {}
+    } catch (_) { console.warn('[ImmersiveAndroid] Falha tratada:', _?.message || _); }
   }
 
   async _hideSystemBarsNative() {
@@ -70,18 +70,18 @@ export class ImmersiveAndroid {
       const plugins = cap?.Plugins;
       if (!plugins) return;
       if (plugins.StatusBar?.hide) {
-        await plugins.StatusBar.hide().catch(() => {});
+        await plugins.StatusBar.hide().catch((err) => console.warn('[ImmersiveAndroid] Falha assíncrona:', err?.message || err));
       }
       if (plugins.StatusBar?.setOverlaysWebView) {
-        await plugins.StatusBar.setOverlaysWebView({ overlay: true }).catch(() => {});
+        await plugins.StatusBar.setOverlaysWebView({ overlay: true }).catch((err) => console.warn('[ImmersiveAndroid] Falha assíncrona:', err?.message || err));
       }
       if (plugins.NavigationBar?.hide) {
-        await plugins.NavigationBar.hide().catch(() => {});
+        await plugins.NavigationBar.hide().catch((err) => console.warn('[ImmersiveAndroid] Falha assíncrona:', err?.message || err));
       }
       if (plugins.SystemBars?.hide) {
-        await plugins.SystemBars.hide().catch(() => {});
+        await plugins.SystemBars.hide().catch((err) => console.warn('[ImmersiveAndroid] Falha assíncrona:', err?.message || err));
       }
-    } catch (_) {}
+    } catch (_) { console.warn('[ImmersiveAndroid] Falha tratada:', _?.message || _); }
   }
 
   async _requestWebFullscreen() {
@@ -89,8 +89,8 @@ export class ImmersiveAndroid {
       if (typeof document === 'undefined') return;
       const el = document.documentElement;
       if (!document.fullscreenElement && el?.requestFullscreen) {
-        await el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+        await el.requestFullscreen({ navigationUI: 'hide' }).catch((err) => console.warn('[ImmersiveAndroid] Falha assíncrona:', err?.message || err));
       }
-    } catch (_) {}
+    } catch (_) { console.warn('[ImmersiveAndroid] Falha tratada:', _?.message || _); }
   }
 }

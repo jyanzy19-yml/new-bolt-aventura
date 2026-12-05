@@ -10,7 +10,12 @@ export class PauseController {
     const g = this.game;
     return {
       elapsedSec: g.elapsedLevelTime,
+      parTimeSec: g.currentLevel?.par_time_sec || 75,
       crystals: g.collectibles.crystalsCollectedInSession,
+      secretsFound: g.collectibles.collectedSecretsInSession?.size || 0,
+      totalSecrets: g.currentLevel?.secrets?.length || 0,
+      stageRelicFound: Boolean(g.relicScanner?.stageRelic?.collected),
+      muted: Boolean(g.settingsStore?.values?.muted),
       hasCheckpoint: Boolean(g.progress.state.active_checkpoint_id)
     };
   }
@@ -52,7 +57,7 @@ export class PauseController {
     }
     g.loop.setPaused(true);
     if (g.progress?.hasSavedCampaign?.() || g.currentLevel) {
-      Promise.resolve(g.progress.persist?.()).catch(() => {});
+      Promise.resolve(g.progress.persist?.()).catch((err) => console.warn('[PauseController] Falha assíncrona:', err?.message || err));
     }
   }
 

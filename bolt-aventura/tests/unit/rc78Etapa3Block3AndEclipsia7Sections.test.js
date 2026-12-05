@@ -5,7 +5,7 @@ import { checkLevelReachability } from '../../src/levels/LevelReach.js';
 import { DARK_FANTASY_PROP_RULES, validatePropPlacement } from '../../src/worlds/dark_fantasy/DarkFantasyPropPlacer.js';
 
 test('Etapa 3.1: Bloco 3 reconstruído (Ignis, Noctheria e Eclipsia 7 Seções + Arena Final MALAKOR) com topologias distintas', () => {
-  const [l7, l8, l9] = [WORLD_4_LEVELS[6], WORLD_4_LEVELS[7], WORLD_4_LEVELS[8]];
+  const [l7, l8, l9] = [WORLD_4_LEVELS[7], WORLD_4_LEVELS[8], WORLD_4_LEVELS[11]];
   // Ignis: >= 4 pistões/elevadores + oficinas internas + chave/porta
   assert.ok(l7.moving.length >= 4 && l7.lockedDoors.length === 1);
   // Noctheria: Catedral vertical + jardins + plataformas fásicas
@@ -36,5 +36,5 @@ test('Etapa 3.2: Todas as 9 fases de Dark Fantasy possuem assinaturas espaciais 
     assert.ok(!sigs.has(sig), `${lvl.level_id} duplicou geometria de outra fase W4`);
     sigs.add(sig);
   }
-  assert.equal(sigs.size, 9);
+  assert.equal(sigs.size, 12);
 });

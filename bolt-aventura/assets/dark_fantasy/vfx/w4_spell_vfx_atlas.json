@@ -1,0 +1,29 @@
+{
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "cols": 12,
+  "rows": 4,
+  "totalFrames": 48,
+  "effects": {
+    "eclipse_wave": {
+      "row": 0,
+      "frames": 12,
+      "fps": 14
+    },
+    "dragon_flame": {
+      "row": 1,
+      "frames": 12,
+      "fps": 12
+    },
+    "blessing_aura": {
+      "row": 2,
+      "frames": 12,
+      "fps": 10
+    },
+    "lightning_seal": {
+      "row": 3,
+      "frames": 12,
+      "fps": 12
+    }
+  }
+}

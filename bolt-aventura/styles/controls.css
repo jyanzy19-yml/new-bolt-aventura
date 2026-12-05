@@ -309,3 +309,12 @@
     height: calc(70px * var(--touch-scale, 1));
   }
 }
+
+/* === RC91 — ANDROID LANDSCAPE TOUCH COMFORT & HIGH-CONTRAST INTERACT === */
+.touch-btn {
+  min-width: 48px;
+  min-height: 48px;
+}
+.touch-btn-int {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.55));
+}

@@ -72,7 +72,7 @@ test('AudioManager plays looping WAV music buffers, world ambient loops, stops p
   audio.playSfx('pistol');
   assert.equal(ctx.counts.started, 6);
 
-  audio.stopMusic();
+  try { audio.stopMusic(); } finally { audio.stopAmbience?.(); }
   audio.stopAmbience();
   assert.equal(ctx.counts.stopped, 4);
 });

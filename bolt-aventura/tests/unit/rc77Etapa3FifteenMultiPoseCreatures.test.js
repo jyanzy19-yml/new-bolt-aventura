@@ -10,8 +10,8 @@ const ROOT = process.cwd();
 
 test('Etapa 3: 15 criaturas Dark Fantasy possuem folhas 8x8 multi-estado registradas em stageBundles', () => {
   const all = Object.values(ENEMY_ARCHETYPES);
-  assert.equal(all.length, 79);
-  assert.equal(all.filter((e) => e.world === 'W4').length, 31);
+  assert.equal(all.length, 84);
+  assert.equal(all.filter((e) => e.world === 'W4').length, 36);
 
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/manifest.json'), 'utf8'));
   const sbIds = new Set(Object.values(manifest.stageBundles).flat().map((x) => x.id));

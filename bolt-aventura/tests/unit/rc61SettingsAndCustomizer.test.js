@@ -30,7 +30,7 @@ test('Tela de Configurações reproduz painéis, acessibilidade, valores padrão
     'CONFIGURAÇÕES', 'ÁUDIO', 'CONTROLES TOUCH', 'GRÁFICO E DESEMPENHO', 
     'Volume Geral', 'Música', 'Efeitos Sonoros', 'Vozes de BOLT', 'Silenciar todo o áudio',
     'Escala dos Controles', 'Opacidade dos Controles', 'Padrão Destro (Esquerda)', 'Padrão Canhoto (Direita)',
-    'Vibração Tátil', 'TESTAR', 'Alta Nitidez · 2.0x DPR', 'Qualidade adaptativa automática',
+    'Vibração Tátil', 'TESTAR', 'ULTRA · 2.0x DPR', 'Qualidade adaptativa automática',
     'Exibir Telemetria FPS / Frame Time', 
     'Economia de bateria (30 FPS)'
   ]) {

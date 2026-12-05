@@ -83,17 +83,28 @@ export function renderDarkFantasyEnvironment(ctx, camera, time, assets, levelId 
   // 1. Céu
   drawNaturalTiled(ctx, skyImg, cx * DARK_FANTASY_PARALLAX_SPEEDS.sky, 0, 1);
 
-  // 2. Todas as 3 camadas de Nuvens (SEMPRE atrás da Lua e atrás do Cenário!)
+  // 2. Camadas de Nuvens exclusivas do bioma em parallax duplo (SEMPRE atrás da Lua e atrás do Cenário!)
   if (biome.allowClouds) {
-    const cFar = assets.get('df_clouds_far');
-    const cMid = assets.get('df_clouds_mid');
+    const cFar = (biome.cloudsFar ? assets.get(biome.cloudsFar) : null) || assets.get('df_clouds_far');
+    const cMid = (biome.cloudsMid ? assets.get(biome.cloudsMid) : null) || assets.get('df_clouds_mid');
     const cNear = assets.get('df_clouds_near_mist');
-    if (cFar) drawNaturalTiled(ctx, cFar, cx * DARK_FANTASY_PARALLAX_SPEEDS.cloudsFar + t * 3.5, 32 + Math.round((1 - yNorm) * 44), 0.78);
-    if (cMid && !lowParticleMode) drawNaturalTiled(ctx, cMid, cx * DARK_FANTASY_PARALLAX_SPEEDS.cloudsMid + t * 7.0, 82 + Math.round((1 - yNorm) * 56), 0.88);
-    if (cNear && !lowParticleMode) drawNaturalTiled(ctx, cNear, cx * DARK_FANTASY_PARALLAX_SPEEDS.cloudsNear + t * 10.0, 194 + Math.round((1 - yNorm) * 62), 0.52);
+    if (cFar) drawNaturalTiled(ctx, cFar, cx * DARK_FANTASY_PARALLAX_SPEEDS.cloudsFar + t * 3.8, 12 + Math.round((1 - yNorm) * 32), 0.84);
+    if (cMid && !lowParticleMode) drawNaturalTiled(ctx, cMid, cx * DARK_FANTASY_PARALLAX_SPEEDS.cloudsMid + t * 7.6 + 340, 74 + Math.round((1 - yNorm) * 44), 0.76);
+    if (cNear && !lowParticleMode && !biome.cloudsFar) drawNaturalTiled(ctx, cNear, cx * DARK_FANTASY_PARALLAX_SPEEDS.cloudsNear + t * 10.0, 194 + Math.round((1 - yNorm) * 62), 0.44);
   }
 
-  // 3. Lua / Eclipse Zero-Halo NA FRENTE das Nuvens!
+  // 3A. Sol Dourado Radiante para cenários DIURNOS / ENTARDECER (NUNCA lua em fases de dia!)
+  if (biome.allowSun && !biome.allowMoon) {
+    const sunImg = assets.get(biome.stageSun || 'df_celestial_sun_golden');
+    if (sunImg && sunImg.width) {
+      const sSize = 204;
+      const sx = Math.round(LOGICAL_WIDTH * (biome.moonXFrac || 0.68) - sSize * 0.5);
+      const sy = Math.round((biome.moonYBase || 26) + (1 - yNorm) * 14);
+      ctx.drawImage(sunImg, sx, sy, sSize, sSize);
+    }
+  }
+
+  // 3B. Lua / Eclipse Zero-Halo NA FRENTE das Nuvens (APENAS em fases noturnas/crepusculares!)
   if (biome.allowMoon) {
     const stageMoon = biome.stageMoon ? assets.get(biome.stageMoon) : null;
     if (stageMoon && stageMoon.width) {

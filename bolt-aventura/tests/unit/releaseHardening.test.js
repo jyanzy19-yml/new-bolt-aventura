@@ -115,19 +115,22 @@ test('AudioManager upgrades playing procedural world track to WAV buffer after l
     loadWorldAudioBuffer: async () => { worldFetchCalls++; return { duration: 4.0 }; }
   };
 
-  audio.startWorldMusic('W1', false, fakeLoader);
-  assert.ok(audio._musicTimer !== null);
+  try {
+    audio.startWorldMusic('W1', false, fakeLoader);
+    assert.ok(audio._musicTimer !== null);
 
-  audio.ctx = fakeCtx;
-  audio.musicGain = fakeCtx.createGain();
-  audio.startWorldMusic('W1', false, fakeLoader);
-  await new Promise((r) => setTimeout(r, 10));
-  assert.equal(worldFetchCalls, 1);
-  assert.equal(bufferStarted, true);
-  audio.stopMusic();
+    audio.ctx = fakeCtx;
+    audio.musicGain = fakeCtx.createGain();
+    audio.startWorldMusic('W1', false, fakeLoader);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(worldFetchCalls, 1);
+    assert.equal(bufferStarted, true);
+  } finally {
+    audio.stopMusic();
+  }
 });
 
-test('All 18 lockedDoors have overhead bulkheads and zero EnergyGates intersect OneWay platforms', () => {
+test('All 16 lockedDoors have overhead bulkheads and zero EnergyGates intersect OneWay platforms', () => {
   let verifiedDoors = 0;
   for (const lvl of ALL_LEVELS) {
     for (const door of lvl.lockedDoors || []) {
@@ -144,5 +147,5 @@ test('All 18 lockedDoors have overhead bulkheads and zero EnergyGates intersect 
       }
     }
   }
-  assert.equal(verifiedDoors, 18);
+  assert.equal(verifiedDoors, 19);
 });

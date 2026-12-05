@@ -98,54 +98,19 @@ const NEXO_FRAME_NAMES = Object.freeze([
   'fly_left', 'fly_right', 'energy_field', 'alert_smile'
 ]);
 
-function renderWorldEmblemSvg(worldId) {
-  if (worldId === 'W1') {
-    return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-      <circle cx="18" cy="18" r="7.5" fill="none" stroke="currentColor" stroke-width="3.2"/>
-      <circle cx="18" cy="18" r="2.8" fill="currentColor"/>
-      <path d="M18 3v5M18 28v5M3 18h5M28 18h5M7.4 7.4l3.5 3.5M25.1 25.1l3.5 3.5M28.6 7.4l-3.5 3.5M10.9 25.1l-3.5 3.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-    </svg>`;
-  }
-  if (worldId === 'W2') {
-    return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-      <path d="M4 16 Q18 6 32 16 Q18 24 4 16 Z" fill="none" stroke="currentColor" stroke-width="2.6"/>
-      <circle cx="18" cy="16" r="4.2" fill="currentColor"/>
-      <path d="M16 22 v6 c0 3 -4 4 -6 2 M21 21 l6 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-    </svg>`;
-  }
-  if (worldId === 'W3') {
-    return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-      <polygon points="7,8 29,8 18,20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-      <line x1="18" y1="20" x2="18" y2="30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="12" y1="30" x2="24" y2="30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="21" y1="11" x2="26" y2="5" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
-    </svg>`;
-  }
-  if (worldId === 'W4') {
-    return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-      <path d="M10 14 c-3 -4 -2 -9 2 -10 c-1 4 1 6 3 7 h6 c2 -1 4 -3 3 -7 c4 1 5 6 2 10 c2 4 1 11 -3 14 h-10 c-4 -3 -5 -10 -3 -14 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.3"/>
-      <circle cx="14.5" cy="19" r="2.2" fill="currentColor"/>
-      <circle cx="21.5" cy="19" r="2.2" fill="currentColor"/>
-      <path d="M15 26 v4 M18 26 v4 M21 26 v4" stroke="currentColor" stroke-width="2"/>
-    </svg>`;
-  }
-  if (worldId === 'W5') {
-    return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-      <path d="M5 27 L8 11 L14 18 L18 8 L22 18 L28 11 L31 27 Z" fill="#fde047" fill-opacity="0.28" stroke="#fde047" stroke-width="2.4" stroke-linejoin="round"/>
-      <rect x="6" y="27" width="24" height="3.5" rx="1.5" fill="#fde047"/>
-    </svg>`;
-  }
-  if (worldId === 'W6') {
-    return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-      <polygon points="10,9 26,9 32,16 18,31 4,16" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M4 16 H32 M10 9 L14 16 L18 31 L22 16 L26 9" fill="none" stroke="currentColor" stroke-width="1.6"/>
-    </svg>`;
-  }
-  return `<svg viewBox="0 0 36 36" class="ws-card-emblem" aria-hidden="true">
-    <path d="M18 4 V32 M4 18 H32 M8 8 L28 28 M28 8 L8 28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M15 7 L18 10 L21 7 M15 29 L18 26 L21 29 M7 15 L10 18 L7 21 M29 15 L26 18 L29 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  </svg>`;
+const WORLD_EMBLEM_INDEX = Object.freeze({ W1: 0, W2: 1, W3: 2, W4: 3, W5: 4, W6: 5, W7: 6, FINAL: 7 });
+
+function renderWorldEmblemSprite(worldId) {
+  const idx = WORLD_EMBLEM_INDEX[worldId] ?? 0;
+  const col = idx % 4;
+  const row = Math.floor(idx / 4);
+  return `<span class="ws-card-emblem ws-emblem-sprite" style="--emblem-col:${col};--emblem-row:${row}" aria-hidden="true"></span>`;
 }
+
+function renderWorldEmblemSvg(worldId) {
+  return renderWorldEmblemSprite(worldId);
+}
+
 
 export class WorldSelectScreen {
   constructor(callbacks = {}) {
@@ -365,7 +330,7 @@ export class WorldSelectScreen {
       if (sel && typeof card.scrollIntoView === 'function') {
         try {
           card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        } catch (_) {}
+        } catch (_) { console.warn('[WorldSelectScreen] Falha tratada:', _?.message || _); }
       }
     });
 

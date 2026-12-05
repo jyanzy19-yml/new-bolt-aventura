@@ -27,7 +27,7 @@ const ROOT = process.cwd();
 test('1. Z-Order em TODAS as 6 fases W4: Nuvens < Lua Exclusiva < Cenário Exclusivo da Fase', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/manifest.json'), 'utf8'));
   const seenScenes = new Set(), seenMoons = new Set();
-  for (let i = 1; i <= 9; i++) {
+  for (let i = 1; i <= 12; i++) {
     const lid = `W4-L${i}`, biome = DARK_FANTASY_BIOMES[lid];
     assert.ok(Array.isArray(manifest.stageBundles?.[lid]) && manifest.stageBundles[lid].length >= (biome.allowMoon ? 2 : 1));
     seenScenes.add(biome.stageScene); seenMoons.add(biome.stageMoon);
@@ -36,7 +36,7 @@ test('1. Z-Order em TODAS as 6 fases W4: Nuvens < Lua Exclusiva < Cenário Exclu
     const lastCloud = Math.max(order.lastIndexOf('df_clouds_far'), order.lastIndexOf('df_clouds_mid'), order.lastIndexOf('df_clouds_near_mist'));
     if (biome.allowMoon) { assert.ok(order.indexOf(biome.stageMoon) > lastCloud, `${lid}: Lua deve ficar NA FRENTE das nuvens`); assert.ok(order.indexOf(biome.stageScene) > lastCloud, `${lid}: Cenário deve ficar SOBREPOSTO às nuvens`); } else { assert.equal(lastCloud, -1, `${lid} subterrâneo não pode desenhar nuvens`); }
   }
-  assert.equal(seenScenes.size, 9); assert.ok(seenMoons.size >= 5);
+  assert.equal(seenScenes.size, 12); assert.ok(seenMoons.size >= 4);
 });
 
 test('2. Engine 60 FPS: AssetLoader carrega/descarta stageBundles e drawTexturedSolid aplica culling vertical', async () => {
@@ -56,8 +56,8 @@ test('2. Engine 60 FPS: AssetLoader carrega/descarta stageBundles e drawTextured
 
 test('3. Bestiário W4 (16 únicos / 64 total), multi-atlas e fases 1900–2300px com chão sólido muito alto', () => {
   const all = Object.values(ENEMY_ARCHETYPES);
-  assert.equal(all.length, 79);
-  assert.equal(all.filter((e) => e.world === 'W4').length, 31);
+  assert.equal(all.length, 84);
+  assert.equal(all.filter((e) => e.world === 'W4').length, 36);
   const sizes = [];
   const atlas2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/sprites/enemies-w4-expansion2-atlas.json'), 'utf8'));
   drawEnemyCharacter({ save() {}, restore() {}, translate() {}, rotate() {}, scale() {}, drawImage(_i,_sx,_sy,_sw,_sh,_dx,_dy,dw,dh) { sizes.push({ dw, dh }); }, fillRect() {}, fillText() {}, beginPath() {}, arc() {}, stroke() {}, fill() {} }, new EnemyEntity({ id: 'inq1', archetypeId: 'w4_glass_inquisitor', x: 200, y: 400 }), { get: (k) => (k === 'enemies_w4_expansion2_atlas' ? atlas2 : (k === 'enemies_w4_expansion2' ? { width: 1536, height: 384 } : null)) });

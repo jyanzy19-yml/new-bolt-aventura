@@ -10,7 +10,9 @@ import { EXPEDITION_MISSIONS } from '../systems/ExpeditionSystem.js';
 import { NEXO_ABILITIES, UPGRADE_CATALOG, getUpgradeLevel, getNextUpgradeCost, canAffordUpgrade } from '../gameplay/equipment/EquipmentUpgradeSystem.js';
 import { COLLECTION_CATALOG, NARRATIVE_CHRONICLES } from '../systems/EncyclopediaCatalog.js';
 import { HIDDEN_STORIES } from '../systems/HiddenStoriesCatalog.js';
-import { getWorldUiProfile, renderWorldLandmarkSvg, renderCrystalSvg } from './MenuVisuals.js';
+import { RELICS_48 } from '../systems/RelicAndMarketCatalog.js';
+import { DF_NEUTRAL_SPECIES_CATALOG } from '../gameplay/world/DarkFantasyCinematicSystems.js';
+import { getWorldUiProfile, renderWorldLandmarkSvg, renderCrystalSvg, renderUiIcon } from './MenuVisuals.js';
 
 function wrapHoloBackdrop(tagRight, innerHtml) {
   return `
@@ -45,6 +47,8 @@ export function buildCentralHubHtml(progress, settings) {
     const hasFrag = prof.fragmentId && progress.state.fragments.includes(prof.fragmentId);
     const envStatus = computeWorldEnvironmentalStatus(w.id, progress.state);
     const puzSolved = (progress.state.solved_puzzles || []).includes(`PUZ_${w.id}`);
+    const worldRelicsDone = RELICS_48.filter((r) => r.worldId === w.id && (progress.state.unlocked_relics || []).includes(r.id)).length;
+    const worldRelicsTotal = RELICS_48.filter((r) => r.worldId === w.id).length;
     const statusBadge = worldCompleted
       ? '<span class="bolt-slot-pill is-done">CONCLUÍDO</span>'
       : (unlocked
@@ -67,7 +71,7 @@ export function buildCentralHubHtml(progress, settings) {
         <div style="font-weight:800;font-size:0.88rem">${idx + 1}. ${w.name}</div>
         <div class="hud-mono" style="font-size:0.66rem;color:#93c5fd">Estado: ${envStatus.label} ${puzSolved ? '· ✓ Puzzle' : ''}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:0.7rem" class="hud-mono">
-          <span>Fases: <strong>${doneCount}/6</strong></span>
+          <span>Fases: <strong>${doneCount}/${w.levels.length}</strong> · 🏺 <strong>${worldRelicsDone}/${worldRelicsTotal}</strong></span>
           <span style="color:${hasFrag ? '#ffca28' : '#94a3b8'}">${hasFrag ? '◆ Fragmento' : '◇ Fragmento'}</span>
         </div>
       </button>
@@ -114,7 +118,7 @@ export function buildCentralHubHtml(progress, settings) {
       ${bk ? `
         <div class="bolt-completion-bar hud-mono" aria-label="Progresso 100% do Slot">
           <span><strong>SLOT 0${progress.activeSlotId || 1} · ${bk.overallPct}%</strong></span>
-          <span>Fases ${bk.mainLevelsCleared}/42</span>
+          <span>Fases ${bk.mainLevelsCleared}/${bk.totalMainLevels}</span>
           <span>Ranks S: ${bk.sRanks}</span>
           <span>Baús ${bk.chests}/${bk.totalChests}</span>
           <span>Bestiário ${bk.bestiary}/${bk.totalBestiary}</span>
@@ -124,9 +128,18 @@ export function buildCentralHubHtml(progress, settings) {
 
       <div class="bolt-hub-nav" role="navigation" aria-label="Setores do Hub Central">
         <button id="hub-open-expeditions" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">🧭 Expedições (${hub.missionsDone}/14)</button>
-        <button id="hub-open-equipment" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">⚙ Equipamentos & NEXO</button>
-        <button id="hub-open-encyclopedia" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">📘 Enciclopédia (${(progress.state.unlocked_collections || []).length}/14)</button>
-        <button id="hub-open-skins" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">🛡 Skins (${progress.state.unlocked_cosmetics.length}/9)</button>
+        <button id="hub-open-equipment" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button"><span class="menu-nav-icon nav-gear" aria-hidden="true"></span> Equipamentos & NEXO</button>
+        <button id="hub-open-ecos-hub" class="bolt-chamfer-btn bolt-chamfer-cyan" type="button">${renderUiIcon('portal', 15)} Refúgio Ecos (8 Setores)</button>
+        <button id="hub-open-quests" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('quest', 15)} Missões & 34 NPCs</button>
+        <button id="hub-open-relics" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('relic', 15)} Relíquias & Mercado</button>
+        <button id="hub-open-hangar" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('weapon', 15)} Arsenal & NEXO</button>
+        <button id="hub-open-boss-arena" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('skull', 15)} Chefes</button>
+        <button id="hub-open-trophies" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('trophy', 15)} Troféus</button>
+        <button id="hub-open-extras" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('jukebox', 15)} Jukebox & Cinema</button>
+        <button id="hub-open-gallery" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('palette', 15)} Galeria</button>
+        <button id="hub-open-training" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('speedrun', 15)} Treino</button>
+        <button id="hub-open-encyclopedia" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button"><span class="menu-nav-icon nav-book" aria-hidden="true"></span> Enciclopédia (${(progress.state.unlocked_collections || []).length}/14)</button>
+        <button id="hub-open-skins" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button"><span class="menu-nav-icon nav-skins" aria-hidden="true"></span> Skins (${progress.state.unlocked_cosmetics.length}/9)</button>
         <button id="hub-talk-nexo" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">💬 NPCs do Hub</button>
       </div>
 
@@ -288,18 +301,103 @@ export function buildEncyclopediaHtml(progress, activeTab = 'chronicles') {
       `;
     }).join('')}</div>`;
   } else if (activeTab === 'worlds') {
+    const completedSet = new Set(progress.state.completed_level_ids || []);
+    const unlockedRelics = new Set(progress.state.unlocked_relics || []);
+    const ranks = progress.state.level_ranks || {};
     contentHtml = `<div class="bolt-codex-grid">${FRAGMENT_CATALOG.map((f) => {
       const owned = progress.state.fragments.includes(f.id);
       const env = computeWorldEnvironmentalStatus(f.worldId, progress.state);
       const prof = getWorldUiProfile(f.worldId);
+      const wObj = CAMPAIGN_WORLDS.find((w) => w.id === f.worldId);
+      const lvls = wObj?.levels || [];
+      const doneCount = lvls.filter((l) => completedSet.has(l.level_id)).length;
+      const sCount = lvls.filter((l) => ranks[l.level_id] === 'S').length;
+      const wRelics = RELICS_48.filter((r) => r.worldId === f.worldId);
+      const relDone = wRelics.filter((r) => unlockedRelics.has(r.id)).length;
+      const puzOk = (progress.state.solved_puzzles || []).includes(`PUZ_${f.worldId}`);
+      const nextPending = lvls.find((l) => !completedSet.has(l.level_id)) || lvls[0];
+      const worldUnlocked = progress.isWorldUnlocked?.(f.worldId);
       return `
         <article class="bolt-codex-card" style="--card-col:${prof.primary}">
           <div class="hud-mono" style="font-size:0.68rem;color:${prof.primary};font-weight:800">${f.worldId} · ${env.label.toUpperCase()}</div>
           <div class="bolt-codex-title">${f.worldName}</div>
+          <div class="bolt-tracker-pills hud-mono">
+            <span>${renderUiIcon('check', 13)} Fases ${doneCount}/${lvls.length}</span>
+            <span>${renderUiIcon('star', 13)} Rank S ${sCount}/${lvls.length}</span>
+            <span>${renderUiIcon('relic', 13)} Relíquias ${relDone}/${wRelics.length}</span>
+            <span>${renderUiIcon('fragment', 13)} Puzzle ${puzOk ? 'OK' : 'Pend.'}</span>
+          </div>
           <div class="bolt-codex-body">${owned ? f.lore : 'Derrote o Guardião deste universo para recuperar o fragmento e registrar sua história completa.'}</div>
+          ${worldUnlocked && nextPending ? `<button data-jump-stage="${nextPending.level_id}" class="bolt-chamfer-btn bolt-chamfer-cyan" style="margin-top:8px" type="button">${renderUiIcon('play', 14)} Ir Direto (${nextPending.level_id})</button>` : ''}
         </article>
       `;
     }).join('')}</div>`;
+  } else if (activeTab === 'museum') {
+    const unlockedRelicsCount = unlockedCols.size + memoryEntries.length + progress.state.fragments.length;
+    contentHtml = `
+      <div class="df-museum-banner">
+        <div class="df-museum-sprite-slot" style="background-position:0% 0%" title="Vitrine de Relíquias"></div>
+        <div class="df-museum-sprite-slot" style="background-position:33.333% 0%" title="Astrolábio dos Sete Universos"></div>
+        <div class="df-museum-sprite-slot" style="background-position:66.666% 0%" title="Púlpito dos Cronistas"></div>
+        <div class="df-museum-sprite-slot" style="background-position:100% 0%" title="Estandarte da Constelação"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px">
+        <p class="bolt-menu-head-sub" style="margin:0;flex:1">
+          Museu dos Sete Universos · Peças em exposição (${unlockedRelicsCount}): evolui conforme fragmentos, relíquias e memórias são recuperados sem revelar spoilers antecipados.
+        </p>
+        <button id="btn-enter-museum-2d" class="bolt-chamfer-btn bolt-chamfer-cyan" type="button">🚶 Explorar Museu 2D</button>
+      </div>
+      <div class="bolt-codex-grid">
+        ${FRAGMENT_CATALOG.map((f) => {
+          const owned = progress.state.fragments.includes(f.id);
+          return `
+            <article class="bolt-codex-card ${owned ? '' : 'is-undiscovered'}" style="--card-col:${owned ? '#fbbf24' : 'rgba(148,163,184,0.3)'}">
+              <div class="hud-mono" style="font-size:0.66rem;color:#fbbf24;font-weight:800">VITRINE ${f.worldId} · ${owned ? 'EXPOSTO' : 'PEDESTAL VAZIO'}</div>
+              <div class="bolt-codex-title">${owned ? f.name : 'Fragmento Aguardando Recuperação'}</div>
+              <div class="bolt-codex-body">${owned ? f.lore : `Explore ${f.worldName} para preencher esta vitrine do Museu.`}</div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (activeTab === 'garden') {
+    const seenCreatures = new Set(progress.state.discovered_creatures || []);
+    const foundCount = DF_NEUTRAL_SPECIES_CATALOG.filter((sp) => seenCreatures.has(sp.id)).length;
+    contentHtml = `
+      <div class="df-museum-banner">
+        <div class="df-museum-sprite-slot" style="background-position:0% 100%" title="Estufa Botânica"></div>
+        <div class="df-museum-sprite-slot" style="background-position:33.333% 100%" title="Fonte de Observação"></div>
+        <div class="df-museum-sprite-slot" style="background-position:66.666% 100%" title="Abrigo de Espécies Raras"></div>
+        <div class="df-museum-sprite-slot" style="background-position:100% 100%" title="Painel Ecológico"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 10px">
+        <p class="bolt-menu-head-sub" style="margin:0;flex:1">
+          Jardim de Espécies Dimensionais · Espécies catalogadas (${foundCount}/${DF_NEUTRAL_SPECIES_CATALOG.length}): criaturas neutras e raras observadas em paz durante a jornada.
+        </p>
+        <button id="btn-enter-garden-2d" class="bolt-chamfer-btn bolt-chamfer-cyan" type="button">🌿 Explorar Jardim 2D</button>
+      </div>
+      <div class="bolt-codex-grid">
+        ${DF_NEUTRAL_SPECIES_CATALOG.map((sp) => {
+          const ok = seenCreatures.has(sp.id);
+          const isFox = sp.id === 'silver_fox';
+          const bgImg = isFox ? './assets/dark_fantasy/fauna/silver_fox_12f.png' : './assets/dark_fantasy/fauna/df_neutral_species_6x4.png';
+          const bgSize = isFox ? '400% 300%' : '600% 400%';
+          const bgPos = isFox ? '0% 0%' : `${Math.round(sp.col * 20)}% 0%`;
+          return `
+            <article class="bolt-codex-card ${ok ? '' : 'is-undiscovered'}" style="--card-col:${ok ? (sp.rare ? '#38bdf8' : '#2ee59d') : 'rgba(148,163,184,0.3)'}">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div class="df-species-thumb" style="background-image:url('${bgImg}');background-size:${bgSize};background-position:${bgPos};opacity:${ok ? '1' : '0.24'}"></div>
+                <div>
+                  <div class="hud-mono" style="font-size:0.65rem;color:${sp.rare ? '#38bdf8' : '#2ee59d'};font-weight:800">${sp.realm}${sp.rare ? ' · ★ RARA' : ''}</div>
+                  <div class="bolt-codex-title" style="margin:2px 0">${ok ? sp.name : 'Espécie Ainda Não Observada'}</div>
+                </div>
+              </div>
+              <div class="bolt-codex-body" style="margin-top:6px">${ok ? `${sp.behavior} Habitat: ${sp.habitat}.` : `Explore ${sp.realm} com atenção para observar e registrar esta espécie.`}</div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
   } else if (activeTab === 'bestiary') {
     const allArch = Object.values(ENEMY_ARCHETYPES);
     const enemyCards = allArch.map((def) => {
@@ -371,9 +469,12 @@ export function buildEncyclopediaHtml(progress, activeTab = 'chronicles') {
       <div class="bolt-codex-tabs" role="tablist">
         <button class="bolt-codex-tab ${activeTab === 'chronicles' ? 'active' : ''}" data-enc-tab="chronicles" type="button">Crônicas & História</button>
         <button class="bolt-codex-tab ${activeTab === 'collections' ? 'active' : ''}" data-enc-tab="collections" type="button">Conquistas (${unlockedCols.size}/14)</button>
+        <button class="bolt-codex-tab ${activeTab === 'museum' ? 'active' : ''}" data-enc-tab="museum" type="button">🏛 Museu</button>
+        <button class="bolt-codex-tab ${activeTab === 'garden' ? 'active' : ''}" data-enc-tab="garden" type="button">🌿 Jardim de Espécies</button>
         <button class="bolt-codex-tab ${activeTab === 'worlds' ? 'active' : ''}" data-enc-tab="worlds" type="button">Sete Universos</button>
         <button class="bolt-codex-tab ${activeTab === 'bestiary' ? 'active' : ''}" data-enc-tab="bestiary" type="button">Bestiário & Chefes</button>
         <button class="bolt-codex-tab ${activeTab === 'records' ? 'active' : ''}" data-enc-tab="records" type="button">Registros & NPCs (${memoryEntries.length})</button>
+        <button id="btn-enc-open-extras" class="bolt-codex-tab" type="button">${renderUiIcon('jukebox', 14)} Jukebox & Cinema</button>
       </div>
 
       <div class="bolt-hub-scroll-area">${contentHtml}</div>

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc78",
+  "version": "1.0.0-rc95",
   "core": [
     {
       "id": "icon_192",
@@ -556,6 +556,526 @@
       "width": 320,
       "height": 180,
       "license": "W4 Stage 9 Thumbnail"
+    },
+    {
+      "id": "ui_stage_w4_l10",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l10.png",
+      "width": 320,
+      "height": 180,
+      "license": "W4-L10 Stage Thumbnail"
+    },
+    {
+      "id": "ui_stage_w4_l11",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l11.png",
+      "width": 320,
+      "height": 180,
+      "license": "W4-L11 Stage Thumbnail"
+    },
+    {
+      "id": "ui_stage_w4_l12",
+      "type": "image",
+      "src": "./assets/ui/stages/w4_l12.png",
+      "width": 320,
+      "height": 180,
+      "license": "W4-L12 Stage Thumbnail"
+    },
+    {
+      "id": "ui_hud_portraits",
+      "type": "image",
+      "src": "./assets/ui/hud/bolt_hud_portraits_4x4.png",
+      "width": 256,
+      "height": 256,
+      "license": "BOLT Cute Robot 16-Frame HUD Portraits (Zero-Halo)"
+    },
+    {
+      "id": "ui_hud_icons",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_menu_icons_4x4.png",
+      "width": 256,
+      "height": 256,
+      "license": "16 HUD & Menu Pixel-Art Icons (Zero-Halo)"
+    },
+    {
+      "id": "ui_hud_atlas",
+      "type": "json",
+      "src": "./assets/ui/hud/hud_atlas.json",
+      "license": "HUD Portraits & Icons Atlas"
+    },
+    {
+      "id": "ui_hud_hp_bar",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_hp_bar_frame.png",
+      "width": 280,
+      "height": 64,
+      "license": "HUD HP & Shield Bar Frame"
+    },
+    {
+      "id": "ui_hud_energy_bar",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_energy_bar_frame.png",
+      "width": 200,
+      "height": 56,
+      "license": "HUD Dash & NEXO Energy Bar Frame"
+    },
+    {
+      "id": "ui_hud_boss_bar",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_boss_bar_frame.png",
+      "width": 380,
+      "height": 76,
+      "license": "HUD Epic Boss Health Bar Frame"
+    },
+    {
+      "id": "ui_hud_progress_track",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_progress_track.png",
+      "width": 300,
+      "height": 56,
+      "license": "HUD Stage Progress Track"
+    },
+    {
+      "id": "ui_hud_banner_frame",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_banner_frame.png",
+      "width": 340,
+      "height": 88,
+      "license": "HUD Diegetic Event/Dialogue Banner"
+    },
+    {
+      "id": "ui_hud_hex_badge",
+      "type": "image",
+      "src": "./assets/ui/hud/hud_hex_badge.png",
+      "width": 96,
+      "height": 96,
+      "license": "HUD Hexagonal Interactive/Combo Badge"
+    },
+    {
+      "id": "ui_world_emblems",
+      "type": "image",
+      "src": "./assets/ui/menus/world_emblems_4x2.png",
+      "width": 384,
+      "height": 192,
+      "license": "8 World Emblem Medallions (Zero-Halo)"
+    },
+    {
+      "id": "ui_btn_normal",
+      "type": "image",
+      "src": "./assets/ui/menus/btn_frame_normal.png",
+      "width": 280,
+      "height": 68,
+      "license": "Menu Button Frame Normal"
+    },
+    {
+      "id": "ui_btn_hover",
+      "type": "image",
+      "src": "./assets/ui/menus/btn_frame_hover.png",
+      "width": 280,
+      "height": 68,
+      "license": "Menu Button Frame Hover"
+    },
+    {
+      "id": "ui_btn_pressed",
+      "type": "image",
+      "src": "./assets/ui/menus/btn_frame_pressed.png",
+      "width": 280,
+      "height": 68,
+      "license": "Menu Button Frame Pressed"
+    },
+    {
+      "id": "ui_card_ornate",
+      "type": "image",
+      "src": "./assets/ui/menus/card_frame_ornate.png",
+      "width": 280,
+      "height": 210,
+      "license": "Stage & Save Card Ornate Frame"
+    },
+    {
+      "id": "ui_victory_crest",
+      "type": "image",
+      "src": "./assets/ui/menus/victory_crest.png",
+      "width": 280,
+      "height": 180,
+      "license": "Victory Celebration Crest"
+    },
+    {
+      "id": "ui_defeat_crest",
+      "type": "image",
+      "src": "./assets/ui/menus/defeat_crest.png",
+      "width": 240,
+      "height": 180,
+      "license": "Defeat Shield Crest"
+    },
+    {
+      "id": "ui_menu_nav_icons",
+      "type": "image",
+      "src": "./assets/ui/menus/menu_nav_icons_4x1.png",
+      "width": 256,
+      "height": 64,
+      "license": "4 Menu Navigation Icons"
+    },
+    {
+      "id": "ui_world_eternity_card",
+      "type": "image",
+      "src": "./assets/ui/menus/world_eternity_card.png",
+      "width": 320,
+      "height": 180,
+      "license": "Eternity Core World Card"
+    },
+    {
+      "id": "vfx_weather_rain_snow",
+      "type": "image",
+      "src": "./assets/sprites/vfx/weather_rain_snow_16f.png",
+      "width": 256,
+      "height": 256,
+      "license": "16-Frame Weather Rain, Splash, Neon Rain, Storm & Snow VFX (Zero-Halo)"
+    },
+    {
+      "id": "vfx_weather_atlas",
+      "type": "json",
+      "src": "./assets/sprites/vfx/weather-vfx-atlas.json",
+      "license": "16-Frame Weather VFX Atlas"
+    },
+    {
+      "id": "world_market_stalls",
+      "type": "image",
+      "src": "./assets/sprites/objects/world_market_stalls.png",
+      "width": 768,
+      "height": 256,
+      "license": "6 Cultural World Market Stalls (6x2 @ 128x128, Zero-Halo, Zero-Text)"
+    },
+    {
+      "id": "world_market_stalls_atlas",
+      "type": "json",
+      "src": "./assets/sprites/objects/world-market-stalls-atlas.json",
+      "license": "6 Cultural World Market Stalls Atlas"
+    },
+    {
+      "id": "world_trade_goods",
+      "type": "image",
+      "src": "./assets/sprites/objects/world_trade_goods.png",
+      "width": 384,
+      "height": 128,
+      "license": "5 Carryable Trade Goods + Rain Umbrella (6x2 @ 64x64, Zero-Halo)"
+    },
+    {
+      "id": "world_trade_goods_atlas",
+      "type": "json",
+      "src": "./assets/sprites/objects/world-trade-goods-atlas.json",
+      "license": "Carryable Trade Goods & Rain Umbrella Atlas"
+    },
+    {
+      "id": "bolt_reactions_12f",
+      "type": "image",
+      "src": "./assets/sprites/skins/bolt_reactions_12f.png",
+      "width": 384,
+      "height": 384,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (BOLT Cute Robot 12-Frame Contextual Reactions & Special Interactions)"
+    },
+    {
+      "id": "df_neutral_species_6x4",
+      "type": "image",
+      "src": "./assets/dark_fantasy/fauna/df_neutral_species_6x4.png",
+      "width": 576,
+      "height": 384,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (6 Neutral & Rare Dark Fantasy Species (for World & Species Garden))"
+    },
+    {
+      "id": "df_museum_garden_8",
+      "type": "image",
+      "src": "./assets/dark_fantasy/museum_garden/df_museum_garden_8.png",
+      "width": 512,
+      "height": 256,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Museum of the Seven Universes & Dimensional Species Garden Interactive Structures)"
+    },
+    {
+      "id": "ecos_hub_landmarks",
+      "type": "image",
+      "src": "./assets/hub/ecos_hub_landmarks.png",
+      "width": 512,
+      "height": 256,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (8 Hub Central Sector Landmarks)"
+    },
+    {
+      "id": "ecos_hub_portals",
+      "type": "image",
+      "src": "./assets/hub/ecos_hub_portals.png",
+      "width": 512,
+      "height": 320,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (7 Unique Architectural World Portals + Eternity Obelisk)"
+    },
+    {
+      "id": "ecos_hub_sky_bg",
+      "type": "image",
+      "src": "./assets/hub/ecos_hub_sky_bg.png",
+      "width": 960,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Hub Central ecos_hub_sky_bg.png)"
+    },
+    {
+      "id": "ecos_hub_sanctuary_bg",
+      "type": "image",
+      "src": "./assets/hub/ecos_hub_sanctuary_bg.png",
+      "width": 960,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Hub Central ecos_hub_sanctuary_bg.png)"
+    },
+    {
+      "id": "ecos_named_npcs_4x34",
+      "type": "image",
+      "src": "./assets/sprites/narrative_npcs/ecos_named_npcs_4x34.png",
+      "width": 384,
+      "height": 3264,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (34 Unique Named Narrative NPCs (4 frames each: idle, breath, walk, interact))"
+    },
+    {
+      "id": "ecos_relics_4x48",
+      "type": "image",
+      "src": "./assets/sprites/relics/ecos_relics_4x48.png",
+      "width": 256,
+      "height": 3072,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (48 Unique World Relics & Collectibles (4 floating/glint frames each))"
+    },
+    {
+      "id": "ecos_ui_vfx",
+      "type": "image",
+      "src": "./assets/ui/expansion/ecos_ui_vfx.png",
+      "width": 512,
+      "height": 384,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Ecos Expansion Dialogue, Relic Pedestal, Quest Card, Museum Bar, NEXO Scanner & Discovery VFX)"
+    },
+    {
+      "id": "ui_icons_32bit_sheet",
+      "type": "image",
+      "src": "./assets/ui/menus/ui_icons_32bit_sheet.png",
+      "width": 512,
+      "height": 384,
+      "license": "BOLT · AVENTURA RC94 48 Official 32-Bit Pixel Art UI Icons (8x6 @ 64x64)"
+    },
+    {
+      "id": "ui_fragment_gems_7x2",
+      "type": "image",
+      "src": "./assets/ui/menu/fragment_gems_7x2.png",
+      "width": 224,
+      "height": 64,
+      "license": "BOLT · AVENTURA RC93 7 Dimensional Fragment Gems (Dormant & Active)"
+    },
+    {
+      "id": "ui_diorama_sky",
+      "type": "image",
+      "src": "./assets/ui/menu/diorama_sky.png",
+      "width": 960,
+      "height": 540,
+      "license": "BOLT · AVENTURA RC94 Refúgio Dimensional Diorama Sky"
+    },
+    {
+      "id": "ui_diorama_horizon",
+      "type": "image",
+      "src": "./assets/ui/menu/diorama_horizon.png",
+      "width": 960,
+      "height": 540,
+      "license": "BOLT · AVENTURA RC94 Refúgio 7-Worlds Horizon Layer"
+    },
+    {
+      "id": "ui_diorama_foreground",
+      "type": "image",
+      "src": "./assets/ui/menu/diorama_foreground.png",
+      "width": 960,
+      "height": 540,
+      "license": "BOLT · AVENTURA RC94 Lira Observatory Foreground Layer"
+    },
+    {
+      "id": "ui_theme_crystal_citadel",
+      "type": "image",
+      "src": "./assets/ui/menu/theme_crystal_citadel.png",
+      "width": 960,
+      "height": 540,
+      "license": "BOLT · AVENTURA RC94 Crystal Citadel Menu Theme"
+    },
+    {
+      "id": "ui_rank_medals_4x1",
+      "type": "image",
+      "src": "./assets/ui/menus/rank_medals_4x1.png",
+      "width": 256,
+      "height": 64,
+      "license": "BOLT · AVENTURA RC94 Sculpted 32-bit Rank Medals S/A/B/C"
+    },
+    {
+      "id": "ui_trophy_badges_sheet",
+      "type": "image",
+      "src": "./assets/ui/menus/trophy_badges_sheet.png",
+      "width": 256,
+      "height": 64,
+      "license": "BOLT · AVENTURA RC94 4-Tier Trophy Cups"
+    },
+    {
+      "id": "ui_nexo_portraits_4x2",
+      "type": "image",
+      "src": "./assets/ui/menus/nexo_menu_portraits_4x2.png",
+      "width": 384,
+      "height": 192,
+      "license": "BOLT · AVENTURA RC94 8 Expressive NEXO Portraits"
+    },
+    {
+      "id": "ui_arsenal_cards_sheet",
+      "type": "image",
+      "src": "./assets/ui/menus/arsenal_cards_sheet.png",
+      "width": 480,
+      "height": 420,
+      "license": "BOLT · AVENTURA RC94 6 Hangar Arsenal & NEXO Cards"
+    },
+    {
+      "id": "ui_panel_header_bar",
+      "type": "image",
+      "src": "./assets/ui/menus/panel_header_bar.png",
+      "width": 360,
+      "height": 64,
+      "license": "BOLT · AVENTURA RC94 Ornate Panel Header Bar"
+    },
+    {
+      "id": "ui_toast_frame_32bit",
+      "type": "image",
+      "src": "./assets/ui/menus/toast_frame_32bit.png",
+      "width": 360,
+      "height": 80,
+      "license": "BOLT · AVENTURA RC94 Crystal Notification Toast Frame"
+    },
+    {
+      "id": "ui_modal_frame_holo",
+      "type": "image",
+      "src": "./assets/ui/menus/modal_frame_holo.png",
+      "width": 280,
+      "height": 320,
+      "license": "BOLT · AVENTURA RC94 Ornate Holographic Modal Frame"
+    },
+    {
+      "id": "ui_slider_track",
+      "type": "image",
+      "src": "./assets/ui/menus/slider_track.png",
+      "width": 240,
+      "height": 28,
+      "license": "BOLT · AVENTURA RC94 32-bit Slider Track"
+    },
+    {
+      "id": "ui_slider_knob_crystal",
+      "type": "image",
+      "src": "./assets/ui/menus/slider_knob_crystal.png",
+      "width": 40,
+      "height": 40,
+      "license": "BOLT · AVENTURA RC94 32-bit Crystal Slider Knob"
+    },
+    {
+      "id": "ui_toggle_on",
+      "type": "image",
+      "src": "./assets/ui/menus/toggle_on.png",
+      "width": 76,
+      "height": 36,
+      "license": "BOLT · AVENTURA RC94 32-bit Toggle ON"
+    },
+    {
+      "id": "ui_toggle_off",
+      "type": "image",
+      "src": "./assets/ui/menus/toggle_off.png",
+      "width": 76,
+      "height": 36,
+      "license": "BOLT · AVENTURA RC94 32-bit Toggle OFF"
+    },
+    {
+      "id": "ui_portal_anim_8f",
+      "type": "image",
+      "src": "./assets/ui/menus/portal_anim_8f.png",
+      "width": 512,
+      "height": 64,
+      "license": "BOLT · AVENTURA RC95 8-Frame Dimensional Portal Animation"
+    },
+    {
+      "id": "ui_tutorial_bot_8f",
+      "type": "image",
+      "src": "./assets/ui/menus/tutorial_bot_8f.png",
+      "width": 512,
+      "height": 64,
+      "license": "BOLT · AVENTURA RC95 8-Frame Tutorial Messenger Bot"
+    },
+    {
+      "id": "ui_universe_clear_crest",
+      "type": "image",
+      "src": "./assets/ui/menus/universe_clear_crest.png",
+      "width": 320,
+      "height": 220,
+      "license": "BOLT · AVENTURA RC95 Universe Cleared Celebration Crest"
+    },
+    {
+      "id": "ui_photo_frame_overlay",
+      "type": "image",
+      "src": "./assets/ui/menus/photo_frame_overlay.png",
+      "width": 960,
+      "height": 540,
+      "license": "BOLT · AVENTURA RC95 Photo Mode Holographic Viewfinder"
+    },
+    {
+      "id": "ui_load_w1",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w1.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Cybercore HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_w2",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w2.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Egito Futurista HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_w3",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w3.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Speakeasy Noir HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_w4",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w4.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Dark Fantasy HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_w5",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w5.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Medieval Dourado HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_w6",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w6.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Vaporwave Vegas HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_w7",
+      "type": "image",
+      "src": "./assets/ui/loading/load_w7.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Natal NY 2099 HD Loading Artwork"
+    },
+    {
+      "id": "ui_load_final",
+      "type": "image",
+      "src": "./assets/ui/loading/load_final.png",
+      "width": 640,
+      "height": 360,
+      "license": "BOLT · AVENTURA RC95 Core of Eternity HD Loading Artwork"
     }
   ],
   "worlds": {
@@ -1067,7 +1587,7 @@
       {
         "id": "boss_w4_grimvold",
         "type": "image",
-        "src": "./assets/sprites/boss_w4_grimvold.png",
+        "src": "./assets/dark_fantasy/bosses/grimvold/boss_w4_grimvold.png",
         "width": 3072,
         "height": 192,
         "license": "Original 16-Frame Secondary Boss Grimvold"
@@ -1075,7 +1595,7 @@
       {
         "id": "boss_w4_tharagon",
         "type": "image",
-        "src": "./assets/sprites/boss_w4_tharagon.png",
+        "src": "./assets/dark_fantasy/bosses/tharagon/boss_w4_tharagon.png",
         "width": 3072,
         "height": 192,
         "license": "Original 16-Frame Secondary Boss Tharagon"
@@ -1083,7 +1603,7 @@
       {
         "id": "boss_w4_morgatha",
         "type": "image",
-        "src": "./assets/sprites/boss_w4_morgatha.png",
+        "src": "./assets/dark_fantasy/bosses/morgatha/boss_w4_morgatha.png",
         "width": 3072,
         "height": 192,
         "license": "Original 16-Frame Secondary Boss Morgatha"
@@ -1091,7 +1611,7 @@
       {
         "id": "boss_w4_valdrik",
         "type": "image",
-        "src": "./assets/sprites/boss_w4_valdrik.png",
+        "src": "./assets/dark_fantasy/bosses/valdrik/boss_w4_valdrik.png",
         "width": 3072,
         "height": 192,
         "license": "Original 16-Frame Secondary Boss Valdrik"
@@ -1113,42 +1633,42 @@
       {
         "id": "sfx_w4_bell",
         "type": "audio",
-        "src": "./assets/audio/w4_bell.wav",
+        "src": "./assets/dark_fantasy/audio/w4_bell.wav",
         "sfxKey": "w4_bell",
         "license": "Original Dark Fantasy Medieval SFX (w4_bell)"
       },
       {
         "id": "sfx_w4_gate",
         "type": "audio",
-        "src": "./assets/audio/w4_gate.wav",
+        "src": "./assets/dark_fantasy/audio/w4_gate.wav",
         "sfxKey": "w4_gate",
         "license": "Original Dark Fantasy Medieval SFX (w4_gate)"
       },
       {
         "id": "sfx_w4_chains",
         "type": "audio",
-        "src": "./assets/audio/w4_chains.wav",
+        "src": "./assets/dark_fantasy/audio/w4_chains.wav",
         "sfxKey": "w4_chains",
         "license": "Original Dark Fantasy Medieval SFX (w4_chains)"
       },
       {
         "id": "sfx_w4_forge",
         "type": "audio",
-        "src": "./assets/audio/w4_forge.wav",
+        "src": "./assets/dark_fantasy/audio/w4_forge.wav",
         "sfxKey": "w4_forge",
         "license": "Original Dark Fantasy Medieval SFX (w4_forge)"
       },
       {
         "id": "sfx_w4_roar",
         "type": "audio",
-        "src": "./assets/audio/w4_roar.wav",
+        "src": "./assets/dark_fantasy/audio/w4_roar.wav",
         "sfxKey": "w4_roar",
         "license": "Original Dark Fantasy Medieval SFX (w4_roar)"
       },
       {
         "id": "sfx_w4_swamp",
         "type": "audio",
-        "src": "./assets/audio/w4_swamp.wav",
+        "src": "./assets/dark_fantasy/audio/w4_swamp.wav",
         "sfxKey": "w4_swamp",
         "license": "Original Dark Fantasy Medieval SFX (w4_swamp)"
       },
@@ -1171,7 +1691,7 @@
       {
         "id": "w4_props_ceiling",
         "type": "image",
-        "src": "./assets/dark_fantasy/props/ceiling_hanging/props_ceiling_sheet.png",
+        "src": "./assets/dark_fantasy/props/ceiling/props_ceiling_sheet.png",
         "width": 512,
         "height": 128,
         "license": "Dark Fantasy Ceiling-Hanging Props (4x1)"
@@ -1179,7 +1699,7 @@
       {
         "id": "w4_props_wall",
         "type": "image",
-        "src": "./assets/dark_fantasy/props/wall_mounted/props_wall_sheet.png",
+        "src": "./assets/dark_fantasy/props/wall/props_wall_sheet.png",
         "width": 384,
         "height": 256,
         "license": "Dark Fantasy Wall-Mounted Props (3x2)"
@@ -1187,7 +1707,7 @@
       {
         "id": "w4_props_furniture",
         "type": "image",
-        "src": "./assets/dark_fantasy/props/ground_furniture/props_furniture_sheet.png",
+        "src": "./assets/dark_fantasy/props/ground/props_furniture_sheet.png",
         "width": 512,
         "height": 128,
         "license": "Dark Fantasy Ground Furniture Props (4x1)"
@@ -1195,7 +1715,7 @@
       {
         "id": "w4_props_ruins",
         "type": "image",
-        "src": "./assets/dark_fantasy/props/vegetation_and_ruins/props_ruins_sheet.png",
+        "src": "./assets/dark_fantasy/props/ground/props_ruins_sheet.png",
         "width": 512,
         "height": 128,
         "license": "Dark Fantasy Vegetation & Ruin Props (4x1)"
@@ -1207,6 +1727,150 @@
         "width": 768,
         "height": 768,
         "license": "8 Animated Magical Medieval Landmarks (8x8 frames)"
+      },
+      {
+        "id": "w4_props_expansion_ground",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/ground/props_w4_expansion_ground.png",
+        "width": 512,
+        "height": 128,
+        "license": "W4 Expansion Ground Props (Zero-Halo)"
+      },
+      {
+        "id": "w4_props_expansion_anim",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/interactive/props_w4_expansion_anim.png",
+        "width": 768,
+        "height": 384,
+        "license": "W4 Expansion Animated Props (Zero-Halo)"
+      },
+      {
+        "id": "w4_kingdom_npcs_12x12",
+        "type": "image",
+        "src": "./assets/dark_fantasy/npcs/w4_kingdom_npcs_12x12.png",
+        "width": 768,
+        "height": 768,
+        "license": "12 Exclusive W4 Kingdom NPCs (12x12 = 144 frames, Zero-Halo)"
+      },
+      {
+        "id": "w4_kingdom_npcs_atlas",
+        "type": "json",
+        "src": "./assets/dark_fantasy/npcs/w4_kingdom_npcs_atlas.json",
+        "license": "12 Exclusive W4 Kingdom NPCs Atlas"
+      },
+      {
+        "id": "w4_mechanisms_anim_12x4",
+        "type": "image",
+        "src": "./assets/dark_fantasy/interactive/w4_mechanisms_anim_12x4.png",
+        "width": 1152,
+        "height": 384,
+        "license": "4 Animated W4 Mechanisms (12x4 = 48 frames, Zero-Halo)"
+      },
+      {
+        "id": "w4_mechanisms_anim_atlas",
+        "type": "json",
+        "src": "./assets/dark_fantasy/interactive/w4_mechanisms_anim_atlas.json",
+        "license": "4 Animated W4 Mechanisms Atlas"
+      },
+      {
+        "id": "w4_env_scenery_anim_12x4",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/interactive/w4_env_scenery_anim_12x4.png",
+        "width": 1152,
+        "height": 384,
+        "license": "4 Animated W4 Env Water/Flora/Fountain/Pillar (12x4 = 48 frames, Zero-Halo)"
+      },
+      {
+        "id": "w4_env_scenery_anim_atlas",
+        "type": "json",
+        "src": "./assets/dark_fantasy/props/interactive/w4_env_scenery_anim_atlas.json",
+        "license": "4 Animated W4 Env Scenery Atlas"
+      },
+      {
+        "id": "w4_spell_vfx_12x4",
+        "type": "image",
+        "src": "./assets/dark_fantasy/vfx/w4_spell_vfx_12x4.png",
+        "width": 1152,
+        "height": 384,
+        "license": "4 Animated W4 Magical Spell VFX (12x4 = 48 frames, Zero-Halo)"
+      },
+      {
+        "id": "w4_spell_vfx_atlas",
+        "type": "json",
+        "src": "./assets/dark_fantasy/vfx/w4_spell_vfx_atlas.json",
+        "license": "4 Animated W4 Spell VFX Atlas"
+      },
+      {
+        "id": "df_silver_fox_12f",
+        "type": "image",
+        "src": "./assets/dark_fantasy/fauna/silver_fox_12f.png",
+        "width": 384,
+        "height": 288,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Silver Fox Rare Creature 12-Frame Sheet)"
+      },
+      {
+        "id": "df_colossal_events",
+        "type": "image",
+        "src": "./assets/dark_fantasy/colossal/df_colossal_events.png",
+        "width": 1024,
+        "height": 512,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Colossal Background Dragon (4f), Airship, Clockwork Titan, Sky Whale & Horizon Watcher)"
+      },
+      {
+        "id": "df_elites_4x8",
+        "type": "image",
+        "src": "./assets/dark_fantasy/elites/df_elites_4x8.png",
+        "width": 768,
+        "height": 384,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (4 Exclusive Dark Fantasy Elite Enemies (8f each with weakpoints))"
+      },
+      {
+        "id": "df_living_npcs_6x4",
+        "type": "image",
+        "src": "./assets/dark_fantasy/npcs/df_living_npcs_6x4.png",
+        "width": 384,
+        "height": 576,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (6 Living Named Dark Fantasy NPCs (Bram, Orin, Helga, Marina, Aldous, Selene))"
+      },
+      {
+        "id": "df_mechanics_structures",
+        "type": "image",
+        "src": "./assets/dark_fantasy/structures/df_mechanics_structures.png",
+        "width": 512,
+        "height": 256,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Bounce Mushroom (4f), Rope Bridge, Dwarven Pulley, Waterfall Fortress & Hanging Garden)"
+      },
+      {
+        "id": "df_foreground_landmarks",
+        "type": "image",
+        "src": "./assets/dark_fantasy/foreground/df_foreground_landmarks.png",
+        "width": 512,
+        "height": 256,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Foreground Depth Framing Silhouettes & Secret Microarea Landmarks)"
+      },
+      {
+        "id": "df_sanctuary_museum_bg",
+        "type": "image",
+        "src": "./assets/dark_fantasy/sanctuary/museum_hall_bg.png",
+        "width": 960,
+        "height": 270,
+        "license": "BOLT · AVENTURA RC88 (Playable 2D Museum of the Seven Universes Interior Backdrop)"
+      },
+      {
+        "id": "df_sanctuary_garden_bg",
+        "type": "image",
+        "src": "./assets/dark_fantasy/sanctuary/species_garden_bg.png",
+        "width": 960,
+        "height": 270,
+        "license": "BOLT · AVENTURA RC88 (Playable 2D Dimensional Species Garden Conservatory Backdrop)"
+      },
+      {
+        "id": "df_celestial_sun_golden",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/sun_01_golden_day.png",
+        "width": 240,
+        "height": 240,
+        "license": "BOLT · AVENTURA RC92 Radiant Golden Sun (Daytime Biomes W4-L1 & W4-L6)"
       }
     ],
     "W5": [
@@ -1416,57 +2080,769 @@
       "id": "cutscene_opening_0",
       "type": "image",
       "src": "./assets/cutscenes/opening_0.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 1 — The Great Collapse (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Opening 1 — O Grande Colapso, 480x270)"
     },
     {
       "id": "cutscene_opening_1",
       "type": "image",
       "src": "./assets/cutscenes/opening_1.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 2 — BOLT Awakening in Cybercore (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Opening 2 — Despertar na Chuva de Cybercore, 480x270)"
     },
     {
       "id": "cutscene_opening_2",
       "type": "image",
       "src": "./assets/cutscenes/opening_2.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 3 — Finding NEXO (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Opening 3 — Máquina Temporal & Encontro com NEXO, 480x270)"
     },
     {
       "id": "cutscene_opening_3",
       "type": "image",
       "src": "./assets/cutscenes/opening_3.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Opening Panel 4 — Leap Toward the Temporal Rift (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Opening 4 — Portal Dimensional & Início da Missão, 480x270)"
     },
     {
       "id": "cutscene_finale_0",
       "type": "image",
       "src": "./assets/cutscenes/finale_0.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Finale Panel 1 — Core of Eternity Restored (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Finale 1 — Convergência dos 7 Fragmentos, 480x270)"
     },
     {
       "id": "cutscene_finale_1",
       "type": "image",
       "src": "./assets/cutscenes/finale_1.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Finale Panel 2 — Seven Worlds Healed Mosaic (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Finale 2 — Os 7 Universos Restaurados, 480x270)"
     },
     {
       "id": "cutscene_finale_2",
       "type": "image",
       "src": "./assets/cutscenes/finale_2.png",
-      "width": 640,
-      "height": 220,
-      "license": "Approved Project Cutscene (Finale Panel 3 — Golden Eternity Epilogue (32-bit Pixel Art), 640x220 RGB)"
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Remake Finale 3 — Novo Horizonte de BOLT & NEXO, 480x270)"
+    },
+    {
+      "id": "cutscene_epilogue_0",
+      "type": "image",
+      "src": "./assets/cutscenes/epilogue_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Bônus Epílogo — Grande Celebração no Hub Central, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w1_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w1.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 1 — Cybercore, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w2_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w2.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 2 — Egito Futurista, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w3_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w3.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 3 — Cidade dos Segredos, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w4_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w4.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 4 — Dark Fantasy, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w5_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w5.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 5 — Reino Medieval Dourado, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w6_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w6.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 6 — Vaporwave Las Vegas, 480x270)"
+    },
+    {
+      "id": "cutscene_arrival_w7_0",
+      "type": "image",
+      "src": "./assets/cutscenes/arrival_w7.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Chegada ao Mundo 7 — Natal / Nova York, 480x270)"
+    },
+    {
+      "id": "cutscene_event_lantern_festival_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_lantern_festival.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento Vivo — Festival das Lanternas, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w1_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w1.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W1 — Núcleo Cybercore, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w2_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w2.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W2 — Esfinge Temporal, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w3_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w3.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W3 — Oráculo Cifrado, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w4_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w4.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W4 — Malakor do Eclipse, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w5_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w5.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W5 — Soberano do Poente, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w6_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w6.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W6 — Maestro Synthwave, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_w7_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_w7.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Chefe W7 — Titã da Aurora, 480x270)"
+    },
+    {
+      "id": "cutscene_boss_intro_final_0",
+      "type": "image",
+      "src": "./assets/cutscenes/boss_intro_final.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Confronto Final — O Arquiteto, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w1_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w1.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W1 — Vitória em Cybercore, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w2_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w2.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W2 — Vitória no Egito Futurista, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w3_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w3.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W3 — Vitória na Cidade dos Segredos, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w4_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w4.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W4 — Vitória em Dark Fantasy, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w5_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w5.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W5 — Vitória no Reino Medieval, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w6_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w6.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W6 — Vitória em Vaporwave, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_w7_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_w7.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim de Fase W7 — Vitória em Natal/NY, 480x270)"
+    },
+    {
+      "id": "cutscene_stage_end_final_0",
+      "type": "image",
+      "src": "./assets/cutscenes/stage_end_final.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Fim Final — Restauração do Núcleo da Eternidade, 480x270)"
+    },
+    {
+      "id": "cutscene_event_bridge_collapse_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_bridge_collapse.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Queda da Ponte, 480x270)"
+    },
+    {
+      "id": "cutscene_event_storm_onset_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_storm_onset.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Chegada da Tempestade, 480x270)"
+    },
+    {
+      "id": "cutscene_event_guardian_ambush_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_guardian_ambush.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Emboscada da Patrulha, 480x270)"
+    },
+    {
+      "id": "cutscene_event_beacon_awakening_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_beacon_awakening.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Despertar do Farol, 480x270)"
+    },
+    {
+      "id": "cutscene_event_market_alert_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_market_alert.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Alerta no Mercado Vivo, 480x270)"
+    },
+    {
+      "id": "cutscene_event_secret_vault_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_secret_vault.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Cofre Secreto Revelado, 480x270)"
+    },
+    {
+      "id": "cutscene_event_forge_ignition_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_forge_ignition.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Ignição da Grande Forja, 480x270)"
+    },
+    {
+      "id": "cutscene_event_eclipse_omen_0",
+      "type": "image",
+      "src": "./assets/cutscenes/event_eclipse_omen.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Cutscene (Evento — Presságio do Eclipse, 480x270)"
+    },
+    {
+      "id": "cutscene_memory_lira_workshop_0",
+      "type": "image",
+      "src": "./assets/cutscenes/memory_lira_workshop.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Memória 1 — A Oficina de Lira, 480x270)"
+    },
+    {
+      "id": "cutscene_memory_architect_hubris_0",
+      "type": "image",
+      "src": "./assets/cutscenes/memory_architect_hubris.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Memória 2 — A Obsessão do Arquiteto, 480x270)"
+    },
+    {
+      "id": "cutscene_memory_nexo_sacrifice_0",
+      "type": "image",
+      "src": "./assets/cutscenes/memory_nexo_sacrifice.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Memória 3 — O Sacrifício de NEXO, 480x270)"
+    },
+    {
+      "id": "cutscene_memory_living_bridge_0",
+      "type": "image",
+      "src": "./assets/cutscenes/memory_living_bridge.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Memória 4 — A Ponte Viva dos Sete Mundos, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w1_minib0_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w1_minib0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W1 História — Descoberta do Protótipo Mini-B0, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w1_market_rain_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w1_market_rain.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W1 História — Mercado Cybercore sob Chuva Neon, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w1_lira_radio_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w1_lira_radio.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W1 História — Última Transmissão de Lira, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w1_guardian_redeemed_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w1_guardian_redeemed.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W1 Pós-Chefe — Redenção do Guardião da Origem, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w2_astrolabe_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w2_astrolabe.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W2 História — O Astrolábio da Astrônoma, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w2_inverted_pyramid_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w2_inverted_pyramid.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W2 História — A Pirâmide Invertida, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w2_chrono_seeds_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w2_chrono_seeds.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W2 História — A Ânfora de Sementes Crono, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w2_sphinx_blessing_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w2_sphinx_blessing.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W2 Pós-Chefe — A Bênção da Esfinge Temporal, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w3_frozen_jazz_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w3_frozen_jazz.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W3 História — O Clube de Jazz Congelado às 23h59, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w3_midnight_monorail_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w3_midnight_monorail.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W3 História — Perseguição no Monotrilho da Meia-Noite, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w3_detective_desk_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w3_detective_desk.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W3 História — A Mesa do Investigador Desaparecido, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w3_midnight_restored_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w3_midnight_restored.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W3 Pós-Chefe — A Meia-Noite Restaurada, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_eldoria_vow_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_eldoria_vow.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — Juramento na Obsidiana de Eldoria, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_sylvandor_druid_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_sylvandor_druid.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — A Árvore Colossal de Sylvandor, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_arvand_halls_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_arvand_halls.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — Os Salões Anões de Arvand, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_aquaria_lighthouse_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_aquaria_lighthouse.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — O Farol Costeiro de Aquária, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_valtherion_bell_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_valtherion_bell.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — O Sino Silencioso de Valtherion, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_alberia_sunset_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_alberia_sunset.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — A Cidade Branca de Albéria, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_aurelion_peaks_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_aurelion_peaks.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — Os Picos Gigantes de Aurelion, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_four_champions_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_four_champions.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — Presságio dos Quatro Campeões Caídos, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_noctheria_ramparts_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_noctheria_ramparts.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — As Muralhas de Noctheria, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_oniria_isles_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_oniria_isles.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — As Ilhas Estelares de Oníria, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_drakoria_wyvern_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_drakoria_wyvern.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 História — O Voo do Dragão sobre Drakoria, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w4_malakor_freed_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w4_malakor_freed.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W4 Pós-Chefe — Malakor Liberto sob o Luar, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w5_solar_pinwheel_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w5_solar_pinwheel.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W5 História — O Catavento Solar de Madeira, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w5_blacksmith_letter_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w5_blacksmith_letter.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W5 História — A Carta do Ferreiro, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w5_griffin_flight_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w5_griffin_flight.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W5 História — O Voo dos Grifos Mecânicos, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w5_first_twilight_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w5_first_twilight.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W5 Pós-Chefe — O Primeiro Crepúsculo Estrelado, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w6_neon_chronometer_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w6_neon_chronometer.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W6 História — O Cronômetro Congelado em 7 Segundos, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w6_prism_mirrors_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w6_prism_mirrors.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W6 História — O Salão dos Espelhos Prismáticos, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w6_rooftop_music_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w6_rooftop_music.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W6 História — O Estúdio da Música Verdadeira, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w6_curtains_parting_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w6_curtains_parting.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W6 Pós-Chefe — Cortinas de Neon se Abrindo, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w7_snowglobe_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w7_snowglobe.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W7 História — O Globo de Neve dos Sete Céus, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w7_aurora_express_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w7_aurora_express.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W7 História — A Linha Expressa da Aurora, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w7_red_ribbon_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w7_red_ribbon.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W7 História — O Fio Vermelho do Observatório, 480x270)"
+    },
+    {
+      "id": "cutscene_story_w7_titan_blessing_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_w7_titan_blessing.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (W7 Pós-Chefe — A Bênção do Titã da Aurora, 480x270)"
+    },
+    {
+      "id": "cutscene_story_final_starlight_road_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_final_starlight_road.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Final — A Estrada Estelar até a Eternidade, 480x270)"
+    },
+    {
+      "id": "cutscene_story_final_architect_confession_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_final_architect_confession.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Final — A Confissão Trágica do Arquiteto, 480x270)"
+    },
+    {
+      "id": "cutscene_story_final_first_chord_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_final_first_chord.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Final — O Primeiro Acorde Após a Meia-Noite, 480x270)"
+    },
+    {
+      "id": "cutscene_story_postcredits_lira_signal_0",
+      "type": "image",
+      "src": "./assets/cutscenes/story_postcredits_lira_signal.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA 32-Bit Pixel Art Story Cutscene (Pós-Créditos — O Sinal de Lira no Horizonte, 480x270)"
+    },
+    {
+      "id": "cutscene_df_cin_vespera_fortress_0",
+      "type": "image",
+      "src": "./assets/cutscenes/df_cin_vespera_fortress.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Fortaleza das Cachoeiras & Despertar de Vespera)"
+    },
+    {
+      "id": "cutscene_df_cin_auren_peaks_0",
+      "type": "image",
+      "src": "./assets/cutscenes/df_cin_auren_peaks.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Picos de Aurelion & Auren Cavaleiro Grifo)"
+    },
+    {
+      "id": "cutscene_df_cin_colossal_dragon_0",
+      "type": "image",
+      "src": "./assets/cutscenes/df_cin_colossal_dragon.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Sobrevoo do Dragão Colossal em Drakoria)"
+    },
+    {
+      "id": "cutscene_df_cin_silver_fox_alcove_0",
+      "type": "image",
+      "src": "./assets/cutscenes/df_cin_silver_fox_alcove.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Alcova Secreta da Raposa de Prata)"
+    },
+    {
+      "id": "cutscene_ecos_hub_arrival_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_arrival_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Primeira Chegada ao Refúgio dos Sete Universos)"
+    },
+    {
+      "id": "cutscene_ecos_hub_portal1_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_portal1_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Ativação do Primeiro Portal Dimensional)"
+    },
+    {
+      "id": "cutscene_ecos_hub_workshop_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_workshop_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Restauração da Oficina de Lira)"
+    },
+    {
+      "id": "cutscene_ecos_hub_museum_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_museum_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Primeira Visita ao Museu dos Sete Universos)"
+    },
+    {
+      "id": "cutscene_ecos_hub_inhabitants_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_inhabitants_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Chegada dos Primeiros Habitantes ao Hub)"
+    },
+    {
+      "id": "cutscene_ecos_hub_observatory_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_observatory_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Observatório & Jardim da Reconstrução)"
+    },
+    {
+      "id": "cutscene_ecos_hub_all_portals_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_all_portals_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Ativação dos Sete Portais Dimensionais)"
+    },
+    {
+      "id": "cutscene_ecos_hub_celebration_0",
+      "type": "image",
+      "src": "./assets/cutscenes/ecos_hub_celebration_0.png",
+      "width": 480,
+      "height": 270,
+      "license": "BOLT · AVENTURA RC89 Ecos dos Sete Universos (Grande Celebração Pós-Campanha no Hub)"
     }
   ],
   "audio": [
@@ -1726,17 +3102,9 @@
         "license": "W4-L1 Eldoria"
       },
       {
-        "id": "df_stage_w4_l1_moon",
-        "type": "image",
-        "src": "./assets/dark_fantasy/celestial/moons/moon_01_plague_lavender.png",
-        "width": 240,
-        "height": 240,
-        "license": "Eldoria Moon"
-      },
-      {
         "id": "w4_tiles_village",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/village_stone_oak/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/01_eldoria/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Eldoria Tileset"
@@ -1744,7 +3112,7 @@
       {
         "id": "df_bridge_village",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/village_stone_oak/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/01_eldoria_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Eldoria Bridge"
@@ -1752,7 +3120,7 @@
       {
         "id": "df_subbiome_ashen_catacombs",
         "type": "image",
-        "src": "./assets/dark_fantasy/biomes/07_ashen_catacombs/scene.png",
+        "src": "./assets/dark_fantasy/biomes/sub_biomes/ashen_catacombs/scene.png",
         "width": 960,
         "height": 540,
         "license": "Sub-Biome Criptas das Cinzas"
@@ -1796,6 +3164,78 @@
         "width": 240,
         "height": 64,
         "license": "Original W4 Architectural Platform (Eldoria Telhado/Varanda)"
+      },
+      {
+        "id": "df_anim_w4_goblin_alchemist",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/goblin_alchemist/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real 8-Keyframe Multi-Pose Sheet (goblin_alchemist)"
+      },
+      {
+        "id": "df_sky_eldoria_village",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_eldoria_village.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L1)"
+      },
+      {
+        "id": "df_clouds_eldoria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_eldoria_village.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L1)"
+      },
+      {
+        "id": "df_anim_w4_bell_zealot",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bell_tower_zealot/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (bell_tower_zealot)"
+      },
+      {
+        "id": "df_anim_w4_briar_scarecrow",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/briar_scarecrow/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (briar_scarecrow)"
+      },
+      {
+        "id": "df_anim_w4_firefly_stag",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/firefly_stag/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (firefly_stag)"
+      },
+      {
+        "id": "df_anim_w4_gloom_hound",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/gloom_hound/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (gloom_hound)"
+      },
+      {
+        "id": "df_anim_w4_mountain_harpie",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/mountain_harpie/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (mountain_harpie)"
+      },
+      {
+        "id": "df_celestial_sun_golden",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/sun_01_golden_day.png",
+        "width": 240,
+        "height": 240,
+        "license": "BOLT · AVENTURA RC92 Radiant Golden Sun (Daytime Biomes W4-L1 & W4-L6)"
       }
     ],
     "W4-L2": [
@@ -1818,7 +3258,7 @@
       {
         "id": "w4_tiles_swamp",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/swamp_moss_timber/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/02_sylvandor/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Sylvandor Tileset"
@@ -1826,7 +3266,7 @@
       {
         "id": "df_bridge_swamp",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/swamp_moss_timber/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/02_sylvandor_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Sylvandor Bridge"
@@ -1878,6 +3318,54 @@
         "width": 240,
         "height": 110,
         "license": "Original W4 Architectural Platform (Sylvandor Arco Tronco Oco)"
+      },
+      {
+        "id": "df_sky_sylvandor_forest",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_sylvandor_forest.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L2)"
+      },
+      {
+        "id": "df_clouds_sylvandor",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_sylvandor_forest.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L2)"
+      },
+      {
+        "id": "df_anim_w4_briar_scarecrow",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/briar_scarecrow/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (briar_scarecrow)"
+      },
+      {
+        "id": "df_anim_w4_bridge_troll",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bridge_troll/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (bridge_troll)"
+      },
+      {
+        "id": "df_anim_w4_firefly_stag",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/firefly_stag/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (firefly_stag)"
+      },
+      {
+        "id": "df_anim_w4_thorn_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/thorn_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (thorn_knight)"
       }
     ],
     "W4-L3": [
@@ -1892,7 +3380,7 @@
       {
         "id": "w4_tiles_dwarven",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/dwarven_megalith_bronze/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/03_arvand/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Arvand Tileset"
@@ -1900,7 +3388,7 @@
       {
         "id": "df_bridge_dwarven",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/dwarven_megalith_bronze/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/03_arvand_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Arvand Bridge"
@@ -1936,6 +3424,30 @@
         "width": 240,
         "height": 100,
         "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_anim_w4_cursed_skeleton",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/cursed_skeleton/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (cursed_skeleton)"
+      },
+      {
+        "id": "df_anim_w4_mountain_harpie",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/mountain_harpie/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (mountain_harpie)"
+      },
+      {
+        "id": "df_anim_w4_stone_mimic",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/stone_mimic/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (stone_mimic)"
       }
     ],
     "W4-L4": [
@@ -1958,7 +3470,7 @@
       {
         "id": "w4_tiles_aquaria",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/aquaria_canal_travertine/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/04_aquaria/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Dedicated Tileset w4_tiles_aquaria"
@@ -1966,7 +3478,7 @@
       {
         "id": "df_bridge_aquaria",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/aquaria_canal_travertine/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/04_aquaria_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Dedicated Bridge df_bridge_aquaria"
@@ -2026,6 +3538,78 @@
         "width": 240,
         "height": 110,
         "license": "Original W4 Architectural Platform (Aquaria Comporta/Aqueduto)"
+      },
+      {
+        "id": "df_sky_aquaria_coast",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_aquaria_coast.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L4)"
+      },
+      {
+        "id": "df_clouds_aquaria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_aquaria_coast.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L4)"
+      },
+      {
+        "id": "df_anim_w4_eclipse_herald",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/eclipse_herald/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (eclipse_herald)"
+      },
+      {
+        "id": "df_anim_w4_firefly_stag",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/firefly_stag/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (firefly_stag)"
+      },
+      {
+        "id": "df_anim_w4_glass_inquisitor",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/glass_inquisitor/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (glass_inquisitor)"
+      },
+      {
+        "id": "df_anim_w4_headless_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/headless_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (headless_knight)"
+      },
+      {
+        "id": "df_anim_w4_stone_mimic",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/stone_mimic/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (stone_mimic)"
+      },
+      {
+        "id": "df_anim_w4_bridge_halberdier",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bridge_halberdier/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (bridge_halberdier)"
+      },
+      {
+        "id": "boss_w4_vespera",
+        "type": "image",
+        "src": "./assets/dark_fantasy/bosses/vespera/boss_w4_vespera.png",
+        "width": 3072,
+        "height": 192,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Vespera Waterfall Hydromancer Secondary Boss (16f))"
       }
     ],
     "W4-L5": [
@@ -2048,7 +3632,7 @@
       {
         "id": "w4_tiles_valtherion",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/valtherion_arcane_marble/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/05_valtherion/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Dedicated Tileset w4_tiles_valtherion"
@@ -2056,7 +3640,7 @@
       {
         "id": "df_bridge_valtherion",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/valtherion_arcane_marble/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/05_valtherion_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Dedicated Bridge df_bridge_valtherion"
@@ -2100,21 +3684,199 @@
         "width": 240,
         "height": 100,
         "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_sky_valtherion_arcane",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_valtherion_arcane.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L5)"
+      },
+      {
+        "id": "df_clouds_valtherion",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_valtherion_arcane.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L5)"
+      },
+      {
+        "id": "df_anim_w4_basilisk",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/basilisk/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (basilisk)"
+      },
+      {
+        "id": "df_anim_w4_eclipse_herald",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/eclipse_herald/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (eclipse_herald)"
+      },
+      {
+        "id": "df_anim_w4_glass_inquisitor",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/glass_inquisitor/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (glass_inquisitor)"
+      },
+      {
+        "id": "df_anim_w4_obsidian_golem",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/obsidian_golem/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (obsidian_golem)"
+      },
+      {
+        "id": "df_anim_w4_stone_mimic",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/stone_mimic/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (stone_mimic)"
+      },
+      {
+        "id": "df_anim_w4_wraith_lantern",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/wraith_lantern/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (wraith_lantern)"
       }
     ],
     "W4-L6": [
       {
+        "id": "df_sky_alberia_sunset",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_alberia_sunset.png",
+        "width": 960,
+        "height": 540,
+        "license": "Alberia Sunset Sky"
+      },
+      {
         "id": "df_stage_w4_l6_scene",
         "type": "image",
-        "src": "./assets/dark_fantasy/biomes/06_aurelion/scene.png",
+        "src": "./assets/dark_fantasy/biomes/06_alberia/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L6 Alberia Sunset City"
+      },
+      {
+        "id": "w4_tiles_alberia",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/06_alberia/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Alberia 4x4 Tileset"
+      },
+      {
+        "id": "df_bridge_alberia",
+        "type": "image",
+        "src": "./assets/dark_fantasy/bridges/06_alberia_bridge.png",
+        "width": 368,
+        "height": 128,
+        "license": "Alberia Sunset Bridge"
+      },
+      {
+        "id": "df_arch_alberia_balcony",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/alberia_balcony.png",
+        "width": 240,
+        "height": 132,
+        "license": "Alberia Sunset Balcony"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Arcane Elevator"
+      },
+      {
+        "id": "df_anim_w4_bell_zealot",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bell_tower_zealot/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_headless_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/headless_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_arcane_scholar",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/arcane_scholar/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_mountain_harpie",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/mountain_harpie/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_solar_sentinel",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/solar_sentinel/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real 8-Keyframe Multi-Pose Sheet (solar_sentinel)"
+      },
+      {
+        "id": "df_clouds_alberia",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_alberia_sunset.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L6)"
+      },
+      {
+        "id": "df_anim_w4_glass_inquisitor",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/glass_inquisitor/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (glass_inquisitor)"
+      },
+      {
+        "id": "df_celestial_sun_golden",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/sun_01_golden_day.png",
+        "width": 240,
+        "height": 240,
+        "license": "BOLT · AVENTURA RC92 Radiant Golden Sun (Daytime Biomes W4-L1 & W4-L6)"
+      }
+    ],
+    "W4-L7": [
+      {
+        "id": "df_stage_w4_l7_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/07_aurelion/scene.png",
         "width": 960,
         "height": 540,
         "license": "W4-L6 Aurelion"
       },
       {
-        "id": "df_stage_w4_l6_moon",
+        "id": "df_stage_w4_l7_moon",
         "type": "image",
-        "src": "./assets/dark_fantasy/celestial/moons/moon_01_plague_lavender.png",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_03_monastery_runic.png",
         "width": 240,
         "height": 240,
         "license": "Aurelion Moon"
@@ -2122,7 +3884,7 @@
       {
         "id": "w4_tiles_aurelion",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/aurelion_alpine_granite/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/07_aurelion/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Dedicated Tileset w4_tiles_aurelion"
@@ -2130,7 +3892,7 @@
       {
         "id": "df_bridge_aurelion",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/aurelion_alpine_granite/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/07_aurelion_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Dedicated Bridge df_bridge_aurelion"
@@ -2138,7 +3900,7 @@
       {
         "id": "df_subbiome_eclipse_spires",
         "type": "image",
-        "src": "./assets/dark_fantasy/biomes/08_eclipse_spires/scene.png",
+        "src": "./assets/dark_fantasy/biomes/sub_biomes/eclipse_spires/scene.png",
         "width": 960,
         "height": 540,
         "license": "Sub-Biome Torreoes da Vigilia"
@@ -2182,13 +3944,53 @@
         "width": 240,
         "height": 106,
         "license": "Original W4 Architectural Platform (Aurelion Saliencia Alpina)"
+      },
+      {
+        "id": "df_sky_aurelion_alpine",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_aurelion_alpine.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L7)"
+      },
+      {
+        "id": "df_clouds_aurelion",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_aurelion_alpine.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L7)"
+      },
+      {
+        "id": "w4_props_aurelion_alpine",
+        "type": "image",
+        "src": "./assets/dark_fantasy/props/ground/props_w4_aurelion_alpine.png",
+        "width": 128,
+        "height": 128,
+        "license": "Aurelion Nocturnal Pine & Lantern Shrine (Zero-Halo)"
+      },
+      {
+        "id": "df_anim_w4_gargoyle_diver",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/gargoyle_diver/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (gargoyle_diver)"
+      },
+      {
+        "id": "boss_w4_auren",
+        "type": "image",
+        "src": "./assets/dark_fantasy/bosses/auren/boss_w4_auren.png",
+        "width": 3072,
+        "height": 192,
+        "license": "BOLT · AVENTURA RC87 Dark Fantasy Expansion (Auren Storm-Griffin Knight Secondary Boss (16f))"
       }
     ],
-    "W4-L7": [
+    "W4-L8": [
       {
-        "id": "df_stage_w4_l7_scene",
+        "id": "df_stage_w4_l8_scene",
         "type": "image",
-        "src": "./assets/dark_fantasy/biomes/07_ignis/scene.png",
+        "src": "./assets/dark_fantasy/biomes/08_ignis/scene.png",
         "width": 960,
         "height": 540,
         "license": "W4-L7 Ignis Subterranean Forge"
@@ -2196,7 +3998,7 @@
       {
         "id": "w4_tiles_ignis",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/ignis_foundry_copper/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/08_ignis/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Dedicated Tileset w4_tiles_ignis"
@@ -2204,7 +4006,7 @@
       {
         "id": "df_bridge_ignis",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/ignis_foundry_copper/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/08_ignis_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Dedicated Bridge df_bridge_ignis"
@@ -2248,19 +4050,27 @@
         "width": 240,
         "height": 100,
         "license": "Original W4 Architectural Platform (Elevador/Balsa Arcana)"
+      },
+      {
+        "id": "df_anim_w4_obsidian_golem",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/obsidian_golem/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (obsidian_golem)"
       }
     ],
-    "W4-L8": [
+    "W4-L9": [
       {
-        "id": "df_stage_w4_l8_scene",
+        "id": "df_stage_w4_l9_scene",
         "type": "image",
-        "src": "./assets/dark_fantasy/biomes/08_noctheria/scene.png",
+        "src": "./assets/dark_fantasy/biomes/09_noctheria/scene.png",
         "width": 960,
         "height": 540,
         "license": "W4-L8 Noctheria"
       },
       {
-        "id": "df_stage_w4_l8_moon",
+        "id": "df_stage_w4_l9_moon",
         "type": "image",
         "src": "./assets/dark_fantasy/celestial/moons/moon_04_war_blood.png",
         "width": 240,
@@ -2270,7 +4080,7 @@
       {
         "id": "w4_tiles_warfield",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/warfield_fortress_iron/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/09_noctheria/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Noctheria Tileset"
@@ -2278,7 +4088,7 @@
       {
         "id": "df_bridge_warfield",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/warfield_fortress_iron/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/09_noctheria_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Noctheria Bridge"
@@ -2322,19 +4132,311 @@
         "width": 240,
         "height": 110,
         "license": "Original W4 Architectural Platform (Noctheria Varanda Imperial)"
+      },
+      {
+        "id": "df_sky_noctheria_twilight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_noctheria_twilight.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L9)"
+      },
+      {
+        "id": "df_clouds_noctheria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_noctheria_twilight.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L9)"
+      },
+      {
+        "id": "df_anim_w4_crimson_vampire",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/crimson_vampire/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (crimson_vampire)"
+      },
+      {
+        "id": "df_anim_w4_cursed_skeleton",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/cursed_skeleton/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (cursed_skeleton)"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (royal_gargoyle)"
+      },
+      {
+        "id": "df_anim_w4_reaper_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/reaper_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (reaper_knight)"
       }
     ],
-    "W4-L9": [
+    "W4-L10": [
       {
-        "id": "df_stage_w4_l9_scene",
+        "id": "df_sky_oniria_dream",
         "type": "image",
-        "src": "./assets/dark_fantasy/biomes/09_eclipsia/scene.png",
+        "src": "./assets/dark_fantasy/skies/sky_oniria_dream.png",
+        "width": 960,
+        "height": 540,
+        "license": "Oniria Dream Sky"
+      },
+      {
+        "id": "df_stage_w4_l10_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/10_oniria/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L10 Oniria Dreamscape"
+      },
+      {
+        "id": "w4_tiles_oniria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/10_oniria/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Oniria 4x4 Tileset"
+      },
+      {
+        "id": "df_bridge_oniria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/bridges/10_oniria_bridge.png",
+        "width": 368,
+        "height": 76,
+        "license": "Oniria Starlight Bridge"
+      },
+      {
+        "id": "df_arch_oniria_float",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/oniria_float.png",
+        "width": 240,
+        "height": 60,
+        "license": "Oniria Floating Slab"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Arcane Elevator"
+      },
+      {
+        "id": "df_anim_w4_arcane_scholar",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/arcane_scholar/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_swamp_hag",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/swamp_hag_stalker/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_mountain_harpie",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/mountain_harpie/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_astral_guardian",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/astral_guardian/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real 8-Keyframe Multi-Pose Sheet (astral_guardian)"
+      },
+      {
+        "id": "df_clouds_oniria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_oniria_dream.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L10)"
+      },
+      {
+        "id": "df_anim_w4_shadow_necromancer",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/shadow_necromancer/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (shadow_necromancer)"
+      },
+      {
+        "id": "df_anim_w4_hex_weaver",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/hex_weaver/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (hex_weaver)"
+      }
+    ],
+    "W4-L11": [
+      {
+        "id": "df_stage_w4_l11_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/11_drakoria/scene.png",
+        "width": 960,
+        "height": 540,
+        "license": "W4-L11 Drakoria Dragon Citadel"
+      },
+      {
+        "id": "df_stage_w4_l11_moon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/celestial/moons/moon_04_war_blood.png",
+        "width": 240,
+        "height": 240,
+        "license": "Drakoria Blood Moon"
+      },
+      {
+        "id": "w4_tiles_drakoria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/tilesets/11_drakoria/tileset.png",
+        "width": 256,
+        "height": 256,
+        "license": "Drakoria 4x4 Tileset"
+      },
+      {
+        "id": "df_bridge_drakoria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/bridges/11_drakoria_bridge.png",
+        "width": 368,
+        "height": 142,
+        "license": "Drakoria Drawbridge"
+      },
+      {
+        "id": "df_arch_drakoria_rampart",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/drakoria_rampart.png",
+        "width": 240,
+        "height": 92,
+        "license": "Drakoria Rampart Platform"
+      },
+      {
+        "id": "df_arch_elevator",
+        "type": "image",
+        "src": "./assets/dark_fantasy/platforms/medieval_elevator.png",
+        "width": 240,
+        "height": 100,
+        "license": "Arcane Elevator"
+      },
+      {
+        "id": "df_anim_w4_imperial_paladin",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/imperial_paladin/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_headless_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/headless_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_ember_forgemaster",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/ember_forgemaster/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_royal_gargoyle",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/royal_gargoyle/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Multi-Pose"
+      },
+      {
+        "id": "df_anim_w4_drakorian_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/drakorian_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real 8-Keyframe Multi-Pose Sheet (drakorian_knight)"
+      },
+      {
+        "id": "df_sky_drakoria_dragon",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_drakoria_dragon.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L11)"
+      },
+      {
+        "id": "df_clouds_drakoria",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_drakoria_storm.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L11)"
+      },
+      {
+        "id": "df_anim_w4_obsidian_golem",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/obsidian_golem/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (obsidian_golem)"
+      },
+      {
+        "id": "df_anim_w4_bridge_halberdier",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/bridge_halberdier/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (bridge_halberdier)"
+      },
+      {
+        "id": "df_anim_w4_drakorian_wyvern",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/drakorian_wyvern/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (drakorian_wyvern)"
+      }
+    ],
+    "W4-L12": [
+      {
+        "id": "df_stage_w4_l12_scene",
+        "type": "image",
+        "src": "./assets/dark_fantasy/biomes/12_eclipsia/scene.png",
         "width": 960,
         "height": 540,
         "license": "W4-L9 Eclipsia Castle of Malakor"
       },
       {
-        "id": "df_stage_w4_l9_moon",
+        "id": "df_stage_w4_l12_moon",
         "type": "image",
         "src": "./assets/dark_fantasy/celestial/moons/moon_06_palace_shattered.png",
         "width": 240,
@@ -2352,7 +4454,7 @@
       {
         "id": "w4_tiles_monastery",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/monastery_palace_marble/tileset.png",
+        "src": "./assets/dark_fantasy/tilesets/12_eclipsia/tileset.png",
         "width": 256,
         "height": 256,
         "license": "Eclipsia Tileset"
@@ -2360,7 +4462,7 @@
       {
         "id": "df_bridge_monastery",
         "type": "image",
-        "src": "./assets/dark_fantasy/tilesets/monastery_palace_marble/bridge.png",
+        "src": "./assets/dark_fantasy/bridges/12_eclipsia_bridge.png",
         "width": 368,
         "height": 64,
         "license": "Eclipsia Bridge"
@@ -2412,6 +4514,76 @@
         "width": 240,
         "height": 110,
         "license": "Original W4 Architectural Platform (Noctheria Varanda Imperial)"
+      },
+      {
+        "id": "df_anim_w4_drakorian_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/drakorian_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real 8-Keyframe Multi-Pose Sheet (drakorian_knight)"
+      },
+      {
+        "id": "df_sky_eclipsia_eclipse",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/sky_eclipsia_eclipse.png",
+        "width": 960,
+        "height": 540,
+        "license": "Dedicated Atmosphere Layer (W4-L12)"
+      },
+      {
+        "id": "df_clouds_eclipsia",
+        "type": "image",
+        "src": "./assets/dark_fantasy/skies/clouds/clouds_eclipsia_eclipse.png",
+        "width": 960,
+        "height": 220,
+        "license": "Dedicated Atmosphere Layer (W4-L12)"
+      },
+      {
+        "id": "df_anim_w4_eclipse_herald",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/eclipse_herald/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (eclipse_herald)"
+      },
+      {
+        "id": "df_anim_w4_headless_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/headless_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (headless_knight)"
+      },
+      {
+        "id": "df_anim_w4_shadow_necromancer",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/shadow_necromancer/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (shadow_necromancer)"
+      },
+      {
+        "id": "df_boss_malakor_32",
+        "type": "image",
+        "src": "./assets/dark_fantasy/bosses/malakor/sheet_32f.png",
+        "width": 1536,
+        "height": 768,
+        "license": "MALAKOR Definitive 32-Frame Boss Spritesheet (8x4 @ 192x192, Zero-Halo)"
+      },
+      {
+        "id": "df_boss_malakor_32_atlas",
+        "type": "json",
+        "src": "./assets/dark_fantasy/bosses/malakor/anim_atlas.json",
+        "license": "MALAKOR Definitive 32-Frame Boss Atlas"
+      },
+      {
+        "id": "df_anim_w4_reaper_knight",
+        "type": "image",
+        "src": "./assets/dark_fantasy/creatures/reaper_knight/sheet_8x8.png",
+        "width": 768,
+        "height": 768,
+        "license": "8x8 Real Multi-Pose Sheet (reaper_knight)"
       }
     ]
   }

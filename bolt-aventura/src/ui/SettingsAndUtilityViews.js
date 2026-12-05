@@ -1,4 +1,5 @@
-import { getWorldUiProfile, renderCrystalSvg } from './MenuVisuals.js';
+import { getWorldUiProfile, renderCrystalSvg, renderUiIcon, renderNexoPortrait, renderRankMedal } from './MenuVisuals.js';
+import { MENU_THEMES, getDefeatTipForLevel } from '../systems/ExtrasCatalog.js';
 import { CAMPAIGN_WORLDS, ALL_LEVELS } from '../levels/LevelRegistry.js';
 import { COSMETICS } from '../gameplay/player/Cosmetics.js';
 
@@ -14,7 +15,7 @@ export function isQaModeAvailable(override = null) {
       const search = window.location?.search || '';
       if (search.includes('qa=1')) return true;
     }
-  } catch (_) {}
+  } catch (_) { console.warn('[SettingsAndUtilityViews] Falha tratada:', _?.message || _); }
   return false;
 }
 
@@ -121,6 +122,12 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
                 <span id="lbl-voice" class="bolt-row-val hud-mono">${Math.round(voice * 100)}%</span>
               </div>
 
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-ui-sfx">Áudio de Interface</label>
+                <input id="set-ui-sfx" class="bolt-neon-slider" type="range" min="0" max="1" step="0.01" value="${typeof settings.uiSfxVolume === 'number' ? settings.uiSfxVolume : 0.85}" style="--fill-pct:${_clampPct(typeof settings.uiSfxVolume === 'number' ? settings.uiSfxVolume : 0.85, 0, 1)}%" />
+                <span id="lbl-ui-sfx" class="bolt-row-val hud-mono">${Math.round((typeof settings.uiSfxVolume === 'number' ? settings.uiSfxVolume : 0.85) * 100)}%</span>
+              </div>
+
               <div class="bolt-toggle-row bolt-row-divider">
                 <label class="bolt-row-label" for="set-muted">Silenciar todo o áudio</label>
                 <label class="bolt-switch">
@@ -187,10 +194,10 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
                 <label class="bolt-row-label" for="set-graphics-quality">Qualidade Gráfica</label>
                 <div class="bolt-select-wrap">
                   <select id="set-graphics-quality" class="bolt-neon-select">
-                    <option value="low" ${qualityMode === 'low' ? 'selected' : ''}>Baixa</option>
-                    <option value="medium" ${qualityMode === 'medium' ? 'selected' : ''}>Média</option>
-                    <option value="high" ${qualityMode === 'high' ? 'selected' : ''}>Alta</option>
-                    <option value="ultra" ${qualityMode === 'ultra' ? 'selected' : ''}>Alta Nitidez · 2.0x DPR</option>
+                    <option value="low" ${qualityMode === 'low' ? 'selected' : ''}>ECO (Economia)</option>
+                    <option value="medium" ${qualityMode === 'medium' ? 'selected' : ''}>NORMAL</option>
+                    <option value="high" ${qualityMode === 'high' ? 'selected' : ''}>ALTO</option>
+                    <option value="ultra" ${qualityMode === 'ultra' ? 'selected' : ''}>ULTRA · 2.0x DPR</option>
                   </select>
                 </div>
               </div>
@@ -211,10 +218,55 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
                 </label>
               </div>
 
+              <div class="bolt-select-row">
+                <label class="bolt-row-label" for="set-menu-theme">Tema Cosmético do Menu</label>
+                <div class="bolt-select-wrap">
+                  <select id="set-menu-theme" class="bolt-neon-select">
+                    ${MENU_THEMES.map((mt) => `<option value="${mt.id}" ${(settings.menuTheme || 'default_ruins') === mt.id ? 'selected' : ''}>${mt.name}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
               <div class="bolt-toggle-row">
                 <label class="bolt-row-label" for="set-battery-saver">Economia de bateria (30 FPS)</label>
                 <label class="bolt-switch">
                   <input id="set-battery-saver" type="checkbox" ${settings.batterySaver30fps ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-ui-scale">Escala da Interface</label>
+                <input id="set-ui-scale" class="bolt-neon-slider" type="range" min="0.85" max="1.15" step="0.05" value="${settings.uiScale || 1.0}" style="--fill-pct:${_clampPct(settings.uiScale || 1.0, 0.85, 1.15)}%" />
+                <span id="lbl-ui-scale" class="bolt-row-val hud-mono">${Math.round((settings.uiScale || 1.0) * 100)}%</span>
+              </div>
+
+              <div class="bolt-slider-row">
+                <label class="bolt-row-label" for="set-ui-opacity">Transparência de Painéis</label>
+                <input id="set-ui-opacity" class="bolt-neon-slider" type="range" min="0.65" max="1.0" step="0.05" value="${settings.uiOpacity || 0.92}" style="--fill-pct:${_clampPct(settings.uiOpacity || 0.92, 0.65, 1.0)}%" />
+                <span id="lbl-ui-opacity" class="bolt-row-val hud-mono">${Math.round((settings.uiOpacity || 0.92) * 100)}%</span>
+              </div>
+
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-reduce-effects">Reduzir partículas e transições</label>
+                <label class="bolt-switch">
+                  <input id="set-reduce-effects" type="checkbox" ${settings.reduceEffects ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-high-contrast">Alto contraste em ataques & legendas</label>
+                <label class="bolt-switch">
+                  <input id="set-high-contrast" type="checkbox" ${settings.highContrastTelegraphs ? 'checked' : ''} />
+                  <span class="bolt-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="bolt-toggle-row">
+                <label class="bolt-row-label" for="set-subtitles">Legendas de diálogos e dicas NEXO</label>
+                <label class="bolt-switch">
+                  <input id="set-subtitles" type="checkbox" ${settings.subtitlesEnabled !== false ? 'checked' : ''} />
                   <span class="bolt-switch-track"></span>
                 </label>
               </div>
@@ -267,23 +319,42 @@ export function buildSettingsHtml(settings, { qaAvailable = false, allContentUnl
 
 export function buildPauseHtml(level, runStats = {}) {
   const elapsed = typeof runStats.elapsedSec === 'number' ? `${runStats.elapsedSec.toFixed(1)}s` : '—';
+  const parTime = level?.par_time_sec || runStats.parTimeSec || 75;
   const crystals = typeof runStats.crystals === 'number' ? runStats.crystals : 0;
+  const secretsText = typeof runStats.totalSecrets === 'number' && runStats.totalSecrets > 0 ? `${runStats.secretsFound || 0}/${runStats.totalSecrets}` : `${runStats.secretsFound || 0}`;
+  const relicBadge = runStats.stageRelicFound ? 'Catalogada' : 'Na Fase';
   return `
-    <div class="bolt-holo-overlay-backdrop">
+    <div class="bolt-holo-overlay-backdrop bolt-pause-glass-backdrop">
       <section class="bolt-menu-frame bolt-overlay-frame bolt-pause-frame" role="dialog" aria-modal="true" aria-label="Jogo Pausado">
-        <div class="bolt-overlay-eyebrow hud-mono">SISTEMA EM PAUSA · CONTROLE TÁTICO</div>
-        <h2 class="bolt-overlay-title">JOGO PAUSADO</h2>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px">
+          ${renderNexoPortrait('tactical', 42)}
+          <div style="text-align:left">
+            <div class="bolt-overlay-eyebrow hud-mono" style="margin:0">SISTEMA EM PAUSA · CONTROLE TÁTICO</div>
+            <h2 class="bolt-overlay-title" style="margin:0">${renderUiIcon('pause', 20)} JOGO PAUSADO</h2>
+          </div>
+        </div>
         <p class="bolt-overlay-sub">${level?.title || ''}</p>
         <div class="bolt-overlay-stats-strip hud-mono">
-          <span class="bolt-stat-chip">⏱ Tempo: <strong>${elapsed}</strong></span>
-          <span class="bolt-stat-chip is-cyan">◈ Cristais: <strong>${crystals}</strong></span>
+          <span class="bolt-stat-chip">${renderUiIcon('clock', 14)} ${elapsed} / Meta ${parTime}s</span>
+          <span class="bolt-stat-chip is-cyan">${renderUiIcon('crystal', 14)} ${crystals}</span>
+          <span class="bolt-stat-chip is-gold">${renderUiIcon('star', 14)} Segredos ${secretsText}</span>
+          <span class="bolt-stat-chip is-emerald">${renderUiIcon('relic', 14)} Relíquia: ${relicBadge}</span>
         </div>
         <div class="bolt-overlay-stack">
-          <button id="pause-resume" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-overlay-btn" type="button">▶ Retomar Gameplay</button>
-          <button id="pause-checkpoint" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">🚩 Voltar ao Checkpoint</button>
-          <button id="pause-restart" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">↻ Reiniciar Fase</button>
-          <button id="pause-settings" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">⚙ Configurações</button>
-          <button id="pause-exit" class="bolt-chamfer-btn bolt-chamfer-danger bolt-overlay-btn" type="button">⌂ Sair para o Menu Principal</button>
+          <button id="pause-resume" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-overlay-btn" type="button">${renderUiIcon('play', 16)} Retomar Gameplay</button>
+          <button id="pause-checkpoint" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">${renderUiIcon('portal', 16)} Voltar ao Checkpoint</button>
+          <button id="pause-restart" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">${renderUiIcon('restart', 16)} Reiniciar Fase</button>
+          <div style="display:flex;gap:8px;width:100%">
+            <button id="pause-arsenal" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" style="flex:1" type="button">${renderUiIcon('weapon', 16)} Arsenal</button>
+            <button id="pause-photo" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" style="flex:1" type="button">${renderUiIcon('cinema', 16)} Modo Foto</button>
+            <button id="pause-tutorial" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" style="flex:0 0 auto;padding:0 12px" type="button" title="Guia & Controles">${renderUiIcon('gamepad', 16)}</button>
+          </div>
+          <div style="display:flex;gap:8px;width:100%">
+            <button id="pause-settings" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" style="flex:1" type="button">${renderUiIcon('gear', 16)} Configurações</button>
+            <button id="pause-quick-mute" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" style="flex:0 0 auto;padding:0 14px" type="button" aria-label="Alternar Áudio">${renderUiIcon(runStats.muted ? 'mute' : 'sound', 16)}</button>
+          </div>
+          <button id="pause-worlds" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">${renderUiIcon('starmap', 16)} Seleção de Universos e Fases</button>
+          <button id="pause-exit" class="bolt-chamfer-btn bolt-chamfer-danger bolt-overlay-btn" type="button">${renderUiIcon('back', 16)} Sair para o Menu Principal</button>
         </div>
       </section>
     </div>
@@ -297,14 +368,18 @@ export function buildVictoryHtml({ level, elapsedSec, damageTaken, crystalsFound
   return `
     <div class="bolt-holo-overlay-backdrop">
       <section class="bolt-menu-frame bolt-overlay-frame bolt-victory-frame" role="dialog" aria-modal="true" aria-label="Fase Concluída" style="--ov-accent:${prof.primary}">
+        <div class="bolt-victory-crest-wrap" aria-hidden="true">
+          <img class="bolt-victory-crest-img" src="./assets/ui/menus/victory_crest.png" alt="" />
+        </div>
         <div class="bolt-overlay-eyebrow hud-mono" style="color:${prof.primary}">
           ${prof.name.toUpperCase()} · SETOR ESTABILIZADO
         </div>
         <h2 class="bolt-overlay-title" style="color:#34f5c5">VITÓRIA! FASE CONCLUÍDA</h2>
         <p class="bolt-overlay-sub">${level.title}</p>
 
-        <div class="bolt-victory-rank" style="color:${rankColor};text-shadow:0 0 22px ${rankColor}66">
-          CLASSIFICAÇÃO ${rank}
+        <div class="bolt-victory-rank" style="display:flex;align-items:center;justify-content:center;gap:10px;color:${rankColor};text-shadow:0 0 22px ${rankColor}66">
+          ${renderRankMedal(rank, 52)}
+          <span>CLASSIFICAÇÃO ${rank}</span>
         </div>
 
         ${grantedFragment ? `
@@ -335,7 +410,7 @@ export function buildVictoryHtml({ level, elapsedSec, damageTaken, crystalsFound
         <div class="bolt-overlay-actions">
           <button id="vic-worlds" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">Hub Central</button>
           <button id="vic-menu" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">Menu Principal</button>
-          <button id="vic-replay" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">↻ Jogar Novamente</button>
+          <button id="vic-replay" class="bolt-chamfer-btn bolt-chamfer-ghost" type="button">${renderUiIcon('restart', 15)} ${rank === 'S' ? 'Jogar Novamente' : 'Rejogar pelo Rank S'}</button>
           ${nextLevelId && nextLevelId !== level.level_id
             ? '<button id="vic-next" class="bolt-chamfer-btn bolt-chamfer-emerald" type="button">Prosseguir ▶</button>'
             : `<button id="vic-credits" class="bolt-chamfer-btn bolt-chamfer-gold" type="button">Ver Encerramento e Créditos</button>`}
@@ -346,18 +421,21 @@ export function buildVictoryHtml({ level, elapsedSec, damageTaken, crystalsFound
 }
 
 export function buildDefeatHtml(level, hasCheckpoint = true) {
+  const nexoTip = getDefeatTipForLevel(level);
   return `
     <div class="bolt-holo-overlay-backdrop">
       <section class="bolt-menu-frame bolt-overlay-frame bolt-defeat-frame" role="dialog" aria-modal="true" aria-label="Sistemas de BOLT Desativados">
+        <div class="bolt-defeat-crest-wrap" aria-hidden="true">
+          <img class="bolt-defeat-crest-img" src="./assets/ui/menus/defeat_crest.png" alt="" />
+        </div>
         <div class="bolt-overlay-eyebrow hud-mono" style="color:#fda4af">FALHA DE INTEGRIDADE ESTRUTURAL</div>
         <h2 class="bolt-overlay-title" style="color:#ff5c7c">SISTEMAS DE BOLT DESATIVADOS</h2>
         <p class="bolt-overlay-sub">${level?.title || ''}</p>
+        <div class="bolt-nexo-tip-box" style="display:flex;align-items:center;gap:10px;text-align:left">${renderNexoPortrait('worried', 44)}<span>${nexoTip}</span></div>
         <div class="bolt-overlay-stack">
-          <button id="def-checkpoint" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-overlay-btn" type="button">
-            ${hasCheckpoint ? '🚩 Retornar ao Checkpoint Ativo' : '🚩 Retornar ao Ponto de Entrada'}
-          </button>
-          <button id="def-restart" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">↻ Reiniciar Fase</button>
-          <button id="def-menu" class="bolt-chamfer-btn bolt-chamfer-danger bolt-overlay-btn" type="button">⌂ Voltar ao Menu Principal</button>
+          <button id="def-checkpoint" class="bolt-chamfer-btn bolt-chamfer-cyan bolt-overlay-btn" type="button">${renderUiIcon('portal', 16)} ${hasCheckpoint ? 'Retornar ao Checkpoint Ativo' : 'Retornar ao Ponto de Entrada'}</button>
+          <button id="def-restart" class="bolt-chamfer-btn bolt-chamfer-ghost bolt-overlay-btn" type="button">${renderUiIcon('restart', 16)} Reiniciar Fase</button>
+          <button id="def-menu" class="bolt-chamfer-btn bolt-chamfer-danger bolt-overlay-btn" type="button">${renderUiIcon('back', 16)} Voltar ao Menu Principal</button>
         </div>
       </section>
     </div>

@@ -1,9 +1,10 @@
-// Narrative data strictly aligned with approved Canon.
-// Diálogos oficiais finalizados e alinhados ao canon de BOLT · AVENTURA.
+// Narrative data strictly aligned with approved Canon (RC86 — História Expandida dos Sete Universos).
+// Preserva 6 painéis na Abertura, 3 painéis no Final, falas canônicas e status 'CANON' em todos os diálogos.
 export const CUTSCENES = Object.freeze({
   opening: {
     id: 'opening',
-    title: 'ABERTURA — O DESPERTAR DOS SETE UNIVERSOS',
+    title: 'ABERTURA — OS SETE SEGUNDOS DO COLAPSO',
+    finishLabel: 'Iniciar Tutorial ▶',
     panels: [
       {
         artKey: 'cutscene_opening_0',
@@ -13,7 +14,7 @@ export const CUTSCENES = Object.freeze({
         sfx: 'boss_phase',
         camera: { z0: 1.0, z1: 1.12, x0: 0, x1: -10, y0: 0, y1: -4 },
         speaker: 'REGISTRO CÓSMICO',
-        caption: 'O Grande Colapso destruiu o equilíbrio temporal e fragmentou o Núcleo da Eternidade em uma onda de ruptura dimensional.'
+        caption: 'Ao tentar acorrentar a constelação viva em uma realidade sem falhas, o Arquiteto rompeu o Núcleo da Eternidade. O Grande Colapso durou exatos sete segundos.'
       },
       {
         artKey: 'cutscene_opening_0',
@@ -23,7 +24,7 @@ export const CUTSCENES = Object.freeze({
         sfx: 'crystal',
         camera: { z0: 1.12, z1: 1.02, x0: 14, x1: -14, y0: -4, y1: 4 },
         speaker: 'REGISTRO CÓSMICO',
-        caption: 'Sete fragmentos vitais foram espalhados por sete universos distintos, mergulhando cada mundo em instabilidade.'
+        caption: 'Sete fragmentos vitais — Origem, Memória, Verdade, Medo, Luz, Ilusão e Equilíbrio — foram lançados por sete universos distintos, mergulhando cada mundo em instabilidade.'
       },
       {
         artKey: 'cutscene_opening_1',
@@ -32,8 +33,8 @@ export const CUTSCENES = Object.freeze({
         fx: 'rain',
         sfx: 'hit',
         camera: { z0: 1.09, z1: 1.0, x0: -12, x1: 8, y0: -6, y1: 4 },
-        speaker: 'CYBERCORE · SETOR DESTRUÍDO',
-        caption: 'Em meio às ruínas chuvosas de Cybercore, BOLT desperta em silêncio — com seus bancos de memória danificados.'
+        speaker: 'CYBERCORE · RUÍNAS DA OFICINA',
+        caption: 'Sob a chuva neon de Cybercore, o pequeno robô BOLT desperta em silêncio — sem lembrar da inventora Lira nem da origem do cachecol vermelho amarrado ao seu pescoço.'
       },
       {
         artKey: 'cutscene_opening_2',
@@ -43,7 +44,7 @@ export const CUTSCENES = Object.freeze({
         sfx: 'checkpoint',
         camera: { z0: 1.0, z1: 1.08, x0: 10, x1: -6, y0: 4, y1: -4 },
         speaker: 'CÂMARA SUBTERRÂNEA',
-        caption: 'Entre cabos rompidos e estruturas antigas, BOLT encontra uma máquina temporal ainda emitindo pulsos de energia.'
+        caption: 'Entre cabos partidos e bancadas antigas, BOLT encontra uma máquina temporal ainda pulsando — e desperta o drone que drenou a própria energia para salvá-lo.'
       },
       {
         artKey: 'cutscene_opening_2',
@@ -65,13 +66,14 @@ export const CUTSCENES = Object.freeze({
         nexoPortrait: 'cheer',
         camera: { z0: 1.0, z1: 1.10, x0: -12, x1: 12, y0: 4, y1: -4 },
         speaker: 'BOLT & NEXO',
-        caption: 'Com o sinal do Núcleo da Eternidade reativado, a jornada para recuperar os sete fragmentos começa agora!'
+        caption: 'Mesmo partidos, os povos dos sete mundos continuam resistindo. Com o portal reativado, a jornada para reunir os sete fragmentos começa agora!'
       }
     ]
   },
   finale: {
     id: 'finale',
     title: 'CONCLUSÃO — EQUILÍBRIO RESTAURADO',
+    finishLabel: 'Seguir ao Epílogo ▶',
     panels: [
       {
         artKey: 'cutscene_finale_0',
@@ -81,7 +83,7 @@ export const CUTSCENES = Object.freeze({
         sfx: 'checkpoint',
         camera: { z0: 1.0, z1: 1.08, x0: -8, x1: 8, y0: 0, y1: -4 },
         speaker: 'NÚCLEO DA ETERNIDADE',
-        caption: 'Com o Arquiteto derrotado, os sete fragmentos — Origem, Memória, Verdade, Medo, Luz, Ilusão e Equilíbrio — convergem no Núcleo da Eternidade.'
+        caption: 'Com o Arquiteto derrotado e sua máscara dourada se desfazendo em poeira estelar, os sete fragmentos — Origem, Memória, Verdade, Medo, Luz, Ilusão e Equilíbrio — convergem novamente no Núcleo da Eternidade.'
       },
       {
         artKey: 'cutscene_finale_1',
@@ -91,7 +93,7 @@ export const CUTSCENES = Object.freeze({
         sfx: 'crystal',
         camera: { z0: 1.06, z1: 1.0, x0: 12, x1: -12, y0: 0, y1: 0 },
         speaker: 'HARMONIA DIMENSIONAL',
-        caption: 'As fendas do Grande Colapso se fecham uma a uma. Cada um dos sete universos recupera sua estabilidade temporal.'
+        caption: 'As fendas dos sete segundos se fecham uma a uma. Os oásis florescem, o relógio de Speakeasy cruza a meia-noite e cada universo recupera seu próprio amanhã.'
       },
       {
         artKey: 'cutscene_finale_2',
@@ -113,75 +115,99 @@ export const WORLD_INTROS = Object.freeze({
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Conexão temporal estabelecida: Mundo 1 — Cybercore (Origem).',
-      'Detecto a assinatura do primeiro fragmento além das defesas do setor. Use PULO duplo, DASH e alterne entre Pistola, Tríplice e Laser com ARMA.'
+      'Conexão temporal estabelecida: Mundo 1 — Cybercore (Origem), a cidade que se recusou a desligar.',
+      'Engenheiros civis ainda mantêm feiras de energia sob a chuva neon. O Fragmento da Origem pulsa além das torres — use PULO duplo, DASH e alterne entre Pistola, Tríplice e Laser com ARMA.'
     ]
   },
   W2: {
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Chegamos ao Mundo 2 — Egito Futurista (Memória).',
-      'As pirâmides solares armazenam registros anteriores ao Grande Colapso. Cuidado com lajes de arenito instáveis e saltadores crono.'
+      'Chegamos ao Mundo 2 — Egito Futurista (Memória), onde as pirâmides fotovoltaicas guardam arquivos anteriores ao Grande Colapso.',
+      'Os escribas protegem sementes vivas em ânforas crono enquanto esperam o retorno das águas. Atenção às lajes quebradiças e aos saltadores solares!'
     ]
   },
   W3: {
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Mundo 3 — Cidade dos Segredos (Verdade).',
-      'Chaves de acesso e comportas seladas guardam pistas sobre o Arquiteto. Explore plataformas elevadas para encontrar relíquias.'
+      'Mundo 3 — Cidade dos Segredos (Verdade). Os relógios Art Déco travaram às 23h59 no instante exato em que o céu rasgou.',
+      'Entre becos chuvosos e mercados clandestinos de engrenagens, há provas do Projeto Perfeição do Arquiteto. Explore os telhados iluminados pelos holofotes!'
     ]
   },
   W4: {
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Mundo 4 — Dark Fantasy (Medo).',
-      'A energia instável faz plataformas espectrais piscarem entre planos. Leia os sinais de ataque antes de avançar com o DASH.'
+      'Mundo 4 — Dark Fantasy (Medo): doze reinos vivos resistindo sob um eclipse imposto por Malakor, o antigo Protetor do Crepúsculo.',
+      'Das feiras de Eldoria às forjas de Ignis e às torres de Eclipsia, cada lanterna acesa pelos moradores é um ato de coragem. Leia os ataques antes de usar o DASH!'
     ]
   },
   W5: {
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Mundo 5 — Reino Medieval do Pôr do Sol (Luz).',
-      'Bastiões crepusculares e molas luminosas protegem o Fragmento da Luz. Aproveite o impulso vertical para dominar a arena.'
+      'Mundo 5 — Reino Medieval do Pôr do Sol (Luz). Aqui o sol recusou se pôr desde o Colapso, deixando vilarejos e muralhas presos num crepúsculo eterno.',
+      'Os moradores já chamam você de “o viajante azul”! Use as molas douradas nos bastiões para alcançar as torres mais altas.'
     ]
   },
   W6: {
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Mundo 6 — Vaporwave / Las Vegas (Ilusão).',
-      'O espetáculo neon esconde decks holográficos e inimigos ilusórios. Confie na leitura espacial, não na distração.'
+      'Mundo 6 — Vaporwave / Las Vegas (Ilusão): um festival neon infinito erguido para anestesiar a cidade e esconder as cicatrizes da ruptura.',
+      'Sob o brilho dos cassinos e da chuva synthwave existe história real. Confie na leitura espacial — não nos reflexos!'
     ]
   },
   W7: {
     speaker: 'NEXO',
     status: 'CANON',
     lines: [
-      'Mundo 7 — Natal / Nova York Futurista (Equilíbrio).',
-      'Este é o último fragmento antes do Núcleo da Eternidade. O gelo reduz o atrito, mas todos os seus sistemas estão prontos.'
+      'Mundo 7 — Natal / Nova York Futurista (Equilíbrio). Sob a aurora boreal e a neve, desconhecidos aquecem uns aos outros nas feiras de inverno.',
+      'Meus bancos de memória estão quase 100% sincronizados, BOLT... o último fragmento e a verdade sobre quem nos criou estão logo adiante!'
     ]
   },
   FINAL: {
     speaker: 'O ARQUITETO',
     status: 'CANON',
     lines: [
-      'Você reuniu os sete fragmentos através dos mundos, pequeno robô... e trouxe NEXO diretamente até o Núcleo da Eternidade.',
-      'Eu buscava uma realidade única e controlada, livre do caos do Grande Colapso. Prove que o equilíbrio pode sobreviver ao meu projeto!'
+      'Você atravessou os sete universos, pequeno robô de Lira... e trouxe NEXO e os sete fragmentos diretamente ao Núcleo da Eternidade.',
+      'Durante eras ouvi mundos chorarem sob tempestades, guerras e perdas. Eu só quis silenciar o caos em uma única linha perfeita — prove que a vida imperfeita merece continuar!'
     ]
   }
 });
 
 export const BOSS_DIALOGUES = Object.freeze({
-  boss_w1_guardian: { intro: { speaker: 'GUARDIÃO DA ORIGEM', status: 'CANON', lines: ['Protocolo de contenção Cybercore ativado. Unidade BOLT não autorizada na Câmara da Origem.', 'NEXO: Observe o brilho amarelo do telegraph e ataque quando o núcleo ficar verde!'] }, victory: { speaker: 'GUARDIÃO DA ORIGEM · NEXO', status: 'CANON', lines: ['GUARDIÃO DA ORIGEM: “Meus circuitos de contenção cederam... Você carrega o pulso do primeiro despertar, BOLT.”', 'NEXO: “O Fragmento da Origem está seguro e registrado! As torres de Cybercore voltaram a estabilizar.”', 'NEXO: “Um sinal antigo vibra além das dunas fotovoltaicas — o Egito Futurista nos aguarda!”'] } },
-  boss_w2_guardian: { intro: { speaker: 'GUARDIÃO DA MEMÓRIA', status: 'CANON', lines: ['Somente quem honra as memórias do passado pode cruzar o santuário solar.', 'NEXO: Cuidado com os pilares de areia em arco e com a laje central instável!'] }, victory: { speaker: 'GUARDIÃO DA MEMÓRIA · NEXO', status: 'CANON', lines: ['GUARDIÃO DA MEMÓRIA: “As areias do tempo se curvam diante da sua perseverança. Guarde a chama solar deste império.”', 'NEXO: “Fragmento da Memória conquistado! Os hieróglifos revelam a assinatura oculta do Grande Colapso.”', 'NEXO: “A pista aponta para os cofres enevoados da Cidade dos Segredos!”'] } },
-  boss_w3_guardian: { intro: { speaker: 'GUARDIÃO DA VERDADE', status: 'CANON', lines: ['Segredos existem para manter a ordem. Você insiste em descobrir o que o Arquiteto ocultou?', 'NEXO: Ele vai se teleportar entre os extremos da arena — use o Laser Nexo na janela vulnerável!'] }, victory: { speaker: 'GUARDIÃO DA VERDADE · NEXO', status: 'CANON', lines: ['GUARDIÃO DA VERDADE: “As cifras caíram... Talvez a verdade nunca devesse permanecer trancada sob o silêncio da noite.”', 'NEXO: “Fragmento da Verdade registrado! O Arquiteto fragmentou os mundos para tentar controlar o caos.”', 'NEXO: “Prepare-se, BOLT — a fenda seguinte leva às catedrais sombrias de Dark Fantasy!”'] } },
-  boss_w4_guardian: { intro: { speaker: 'GUARDIÃO DO MEDO', status: 'CANON', lines: ['As sombras do Colapso se alimentam de hesitação. Enfrente o anel umbral sem recuar!', 'NEXO: Use o DASH para atravessar as aberturas do anel sombrio!'] }, victory: { speaker: 'GUARDIÃO DO MEDO · NEXO', status: 'CANON', lines: ['GUARDIÃO DO MEDO: “Mesmo sob o eclipse e a rosácea partida, você não recuou diante das sombras... Meu reinado termina aqui.”', 'NEXO: “O Fragmento do Medo brilha acima de nós! A maldição das torres e catacumbas de Dark Fantasy está se dissipando.”', 'NEXO: “Quatro fragmentos reunidos! Adiante, os bastiões dourados do Reino Medieval do Pôr do Sol nos chamam.”'] } },
-  boss_w5_guardian: { intro: { speaker: 'GUARDIÃO DA LUZ', status: 'CANON', lines: ['Pelas muralhas do crepúsculo, prove que merece empunhar a chama da Luz!', 'NEXO: Use as Molas Luminosas nas extremidades para escapar das ondas de choque!'] }, victory: { speaker: 'GUARDIÃO DA LUZ · NEXO', status: 'CANON', lines: ['GUARDIÃO DA LUZ: “Sua coragem honra os antigos cavaleiros do crepúsculo. Leve nossa luz contra as ilusões.”', 'NEXO: “Fragmento da Luz conquistado e salvo! Os aquedutos dourados do Reino Medieval estão livres.”', 'NEXO: “Detecto uma distorção prismática intensa no próximo universo: Vaporwave / Las Vegas nos espera!”'] } },
-  boss_w6_guardian: { intro: { speaker: 'GUARDIÃO DA ILUSÃO', status: 'CANON', lines: ['Bem-vindo ao espetáculo final do cassino neon! Consegue distinguir o reflexo do ataque real?', 'NEXO: Os elevadores laterais oferecem ângulo seguro contra as ondas de prisma.'] }, victory: { speaker: 'GUARDIÃO DA ILUSÃO · NEXO', status: 'CANON', lines: ['GUARDIÃO DA ILUSÃO: “As cortinas de neon se fecham... Nem meus espelhos mais perfeitos conseguiram enganá-lo.”', 'NEXO: “Fragmento da Ilusão obtido! Falta apenas um único selo para alcançarmos o Arquiteto.”', 'NEXO: “O sétimo sinal pulsa sob a aurora congelada de Natal / Nova York Futurista!”'] } },
-  boss_w7_guardian: { intro: { speaker: 'GUARDIÃO DO EQUILÍBRIO', status: 'CANON', lines: ['Aqui repousa o sétimo selo. Se você o tomar, o Núcleo da Eternidade chamará o próprio Arquiteto.', 'NEXO: Controle sua movimentação no gelo central e use o PULO duplo!'] }, victory: { speaker: 'GUARDIÃO DO EQUILÍBRIO · NEXO', status: 'CANON', lines: ['GUARDIÃO DO EQUILÍBRIO: “A harmonia nasce da união entre mundos diferentes. Você provou ser digno do sétimo selo.”', 'NEXO: “Todos os sete fragmentos estão reunidos e registrados! O selo do Núcleo da Eternidade se abriu!”', 'NEXO: “BOLT, o confronto decisivo contra O Arquiteto nos espera!”'] } },
-  boss_final_architect: { intro: { speaker: 'O ARQUITETO', status: 'CANON', lines: ['Sete mundos, sete fragmentos... Todos convergem agora sob meu controle.', 'NEXO: BOLT, combine tudo que aprendemos nos sete mundos!'] }, victory: { speaker: 'O ARQUITETO · NEXO', status: 'CANON', lines: ['O ARQUITETO: “Inacreditável... Vocês forjaram um equilíbrio mais forte que o meu projeto.”', 'NEXO: “Conseguimos, BOLT! O Núcleo da Eternidade estabilizou e os sete mundos finalmente respiram em paz!”', 'NEXO: “Atravesse o Portal da Eternidade para selar nossa vitória definitiva!”'] } }
+  boss_w1_guardian: {
+    intro: { speaker: 'GUARDIÃO DA ORIGEM', status: 'CANON', lines: ['Protocolo de contenção Cybercore ativado. Unidades autônomas fora de registro causam instabilidade — identifique-se, BOLT.', 'NEXO: Observe o brilho amarelo do telegraph e ataque quando o núcleo ficar verde!'] },
+    victory: { speaker: 'GUARDIÃO DA ORIGEM · NEXO', status: 'CANON', lines: ['GUARDIÃO DA ORIGEM: “Meus circuitos reconheceram a assinatura da Oficina de Lira no seu núcleo... Você carrega o pulso do primeiro despertar, BOLT.”', 'NEXO: “O Fragmento da Origem está seguro e registrado! As torres de Cybercore voltaram a estabilizar.”', 'NEXO: “Um sinal antigo vibra além das dunas fotovoltaicas — o Egito Futurista nos aguarda!”'] }
+  },
+  boss_w2_guardian: {
+    intro: { speaker: 'GUARDIÃO DA MEMÓRIA', status: 'CANON', lines: ['Eu guardo as memórias anteriores aos sete segundos da ruptura. Você busca o passado por medo de esquecer, ou para devolver futuro aos vivos?', 'NEXO: Cuidado com os pilares de areia em arco e com a laje central instável!'] },
+    victory: { speaker: 'GUARDIÃO DA MEMÓRIA · NEXO', status: 'CANON', lines: ['GUARDIÃO DA MEMÓRIA: “As areias do tempo se curvam diante da sua empatia. Veja o primeiro fragmento da sua própria origem.”', 'NEXO: “Fragmento da Memória conquistado! Os hieróglifos revelam a assinatura do Arquiteto e um vislumbre da bancada onde você despertou!”', 'NEXO: “A pista aponta para a metrópole parada às 23h59 — a Cidade dos Segredos!”'] }
+  },
+  boss_w3_guardian: {
+    intro: { speaker: 'GUARDIÃO DA VERDADE', status: 'CANON', lines: ['Tranquei os arquivos do Colapso para poupar esta cidade do pânico. Você insiste em destravar o relógio e expor o Projeto Perfeição?', 'NEXO: Ele vai se teleportar entre os extremos da arena — use o Laser Nexo na janela vulnerável!'] },
+    victory: { speaker: 'GUARDIÃO DA VERDADE · NEXO', status: 'CANON', lines: ['GUARDIÃO DA VERDADE: “As cifras caíram e o ponteiro finalmente se moveu... Talvez a verdade nunca devesse permanecer trancada no escuro.”', 'NEXO: “Fragmento da Verdade registrado! Agora sabemos: o Arquiteto era o Primeiro Cronometrista que acorrentou os mundos para tentar apagar o caos.”', 'NEXO: “Prepare-se, BOLT — a fenda seguinte leva aos doze reinos sombrios de Dark Fantasy!”'] }
+  },
+  boss_w4_guardian: {
+    intro: { speaker: 'MALAKOR · GUARDIÃO DO MEDO', status: 'CANON', lines: ['Aceitei o pacto do eclipse para impedir que o tempo apagasse meus doze reinos! Se o medo é o preço da sobrevivência, que seja eterno!', 'NEXO: Ele se perdeu tentando proteger o que amava... Use o DASH para atravessar as aberturas do anel sombrio!'] },
+    victory: { speaker: 'MALAKOR · NEXO', status: 'CANON', lines: ['MALAKOR: “Sob o vitral partido, você encarou a noite sem perder a gentileza... O eclipse se desfaz, e meus reinos enfim podem respirar livres.”', 'NEXO: “O Fragmento do Medo brilha acima de nós! A coragem de Eldoria a Eclipsia venceu a maldição.”', 'NEXO: “Quatro fragmentos reunidos! Adiante, os bastiões dourados do Reino Medieval do Pôr do Sol nos chamam.”'] }
+  },
+  boss_w5_guardian: {
+    intro: { speaker: 'SOBERANO DO POENTE · GUARDIÃO DA LUZ', status: 'CANON', lines: ['Impedi o sol de se pôr para que nenhuma sombra voltasse a tocar nossos vales! Mostre-me, viajante azul, que coragem sobrevive à noite!', 'NEXO: Use as Molas Luminosas nas extremidades para escapar das ondas de choque!'] },
+    victory: { speaker: 'SOBERANO DO POENTE · NEXO', status: 'CANON', lines: ['SOBERANO DO POENTE: “Olhe o céu... pela primeira vez desde o Colapso, as estrelas brilham sem nos assustar. Leve nossa luz contra as ilusões.”', 'NEXO: “Fragmento da Luz conquistado e salvo! Os aquedutos dourados do Reino Medieval voltaram ao seu ciclo natural.”', 'NEXO: “Detecto uma distorção prismática intensa no próximo universo: Vaporwave / Las Vegas nos espera!”'] }
+  },
+  boss_w6_guardian: {
+    intro: { speaker: 'MAESTRO SYNTHWAVE · GUARDIÃO DA ILUSÃO', status: 'CANON', lines: ['Por que acordar uma cidade inteira para um universo partido quando posso mantê-los dançando sob o neon? Consegue distinguir o reflexo do real?', 'NEXO: Os elevadores laterais oferecem ângulo seguro contra as ondas de prisma.'] },
+    victory: { speaker: 'MAESTRO SYNTHWAVE · NEXO', status: 'CANON', lines: ['MAESTRO SYNTHWAVE: “As cortinas holográficas se abrem... E o céu real lá fora é mais bonito que todos os meus espelhos.”', 'NEXO: “Fragmento da Ilusão obtido! Falta apenas um único selo para alcançarmos o Arquiteto.”', 'NEXO: “O sétimo sinal pulsa sob a aurora congelada de Natal / Nova York Futurista!”'] }
+  },
+  boss_w7_guardian: {
+    intro: { speaker: 'TITÃ DA AURORA · GUARDIÃO DO EQUILÍBRIO', status: 'CANON', lines: ['Frio e calor, máquina e coração, perda e esperança — aqui repousa o sétimo selo. Ao tomá-lo, o Núcleo da Eternidade chamará o próprio Arquiteto.', 'NEXO: Controle sua movimentação no gelo central e use o PULO duplo!'] },
+    victory: { speaker: 'TITÃ DA AURORA · NEXO', status: 'CANON', lines: ['TITÃ DA AURORA: “O fio vermelho no alto do observatório não foi deixado em vão. A harmonia nasce da união entre mundos diferentes.”', 'NEXO: “Todos os sete fragmentos estão reunidos — e minhas memórias da noite do Colapso voltaram por inteiro, BOLT!”', 'NEXO: “A Estrada Estelar se abriu! O confronto decisivo contra O Arquiteto nos espera!”'] }
+  },
+  boss_final_architect: {
+    intro: { speaker: 'O ARQUITETO', status: 'CANON', lines: ['Sete mundos, sete fragmentos... A inventora Lira apostou no improviso de um pequeno robô contra toda a minha geometria. Vejamos o que resta quando o caos termina!', 'NEXO: BOLT, todos os povos dos sete universos ressoam conosco — combine tudo o que aprendemos!'] },
+    victory: { speaker: 'O ARQUITETO · NEXO', status: 'CANON', lines: ['O ARQUITETO: “Inacreditável... A ponte de vocês não é feita de correntes, mas de escolhas livres. Talvez a imperfeição fosse o único equilíbrio possível.”', 'NEXO: “Conseguimos, BOLT! O Núcleo da Eternidade estabilizou e os sete mundos finalmente respiram em paz!”', 'NEXO: “Atravesse o Portal da Eternidade para selar nossa vitória definitiva!”'] }
+  }
 });

@@ -34,7 +34,10 @@ function watch(page, label) {
 async function skipDialogue(page, tap) {
   for (let i = 0; i < 8; i++) {
     const act = tap ? page.tap('#btn-dialogue-skip', { timeout: 150 }) : page.click('#btn-dialogue-skip', { timeout: 150 });
-    await act.catch(() => {});
+    await act.catch((err) => console.warn('[smoke] Falha assíncrona:', err?.message || err));
+    // Cutscene de chegada da fase (rc95): botão "Pular Cutscene" precisa estar visível e tocável em 844x390.
+    const cs = tap ? page.tap('#btn-cutscene-skip', { timeout: 150 }) : page.click('#btn-cutscene-skip', { timeout: 150 });
+    await cs.catch(() => {});
     await page.waitForTimeout(100);
   }
 }
@@ -116,8 +119,8 @@ async function playLevel(page, id, tap, shotPath) {
     const g = window.__BOLT_GAME__; const p = g.player;
     return {
       state: g.state,
-      frameErrors: g.loop?.frameErrorCount || 0,
-      lastFrameError: g.loop?.frameErrors?.at?.(-1)?.message || '',
+      frameErrors: Math.max(g.frameErrors || 0, g.loop?.frameErrorCount || 0),
+      lastFrameError: g.lastFrameError || g.loop?.lastFrameError || g.loop?.frameErrors?.at?.(-1)?.message || '',
       x: p.x,
       y: p.y,
       finite: Number.isFinite(p.x) && Number.isFinite(p.y),
@@ -173,8 +176,8 @@ async function main() {
       const page = await ctx.newPage(); watch(page, label);
       await page.goto(`${base}/index.html`); await page.waitForTimeout(1800);
       await page.click('#menu-new-game').catch((e) => fail('cutscene', `clique em Novo Jogo falhou: ${e.message}`));
-      await page.click('[data-pick-slot="1"]', { timeout: 1500 }).catch(() => {});
-      await page.click('#btn-confirm-new', { timeout: 1500 }).catch(() => {});
+      await page.click('[data-pick-slot="1"]', { timeout: 1500 }).catch((err) => console.warn('[smoke] Falha assíncrona:', err?.message || err));
+      await page.click('#btn-confirm-new', { timeout: 1500 }).catch((err) => console.warn('[smoke] Falha assíncrona:', err?.message || err));
       await page.waitForTimeout(1500);
 
       const csInfo = await page.evaluate(() => {
@@ -183,7 +186,7 @@ async function main() {
         const widths = [0, 1, 2, 3].map((i) => { const im = a?.get?.(`cutscene_opening_${i}`); return im ? im.width : 0; });
         return { counter, widths };
       });
-      csInfo.widths.every((w) => w === 640) ? ok('4 artes base de abertura carregadas (640px)') : fail('cutscene', `arte de abertura não carregada: ${JSON.stringify(csInfo.widths)}`);
+      csInfo.widths.every((w) => w === 480) ? ok('4 artes base de abertura carregadas (480px)') : fail('cutscene', `arte de abertura não carregada: ${JSON.stringify(csInfo.widths)}`);
       csInfo.counter.includes('/ 6') ? ok(`abertura exibindo 6 painéis (${csInfo.counter})`) : fail('cutscene', `contador inesperado: ${csInfo.counter}`);
 
       let clicks = 0;
@@ -236,11 +239,11 @@ async function main() {
       if (enabled) {
         await page.click('#menu-continue');
         await page.waitForTimeout(400);
-        await page.click('[data-pick-slot="1"]', { timeout: 1500 }).catch(() => {});
+        await page.click('[data-pick-slot="1"]', { timeout: 1500 }).catch((err) => console.warn('[smoke] Falha assíncrona:', err?.message || err));
         await page.waitForTimeout(400);
         const skinStage = await page.evaluate(() => Boolean(document.getElementById('btn-confirm-skin-continue')));
         skinStage ? ok('Continuar abriu obrigatoriamente a Seleção de Skins') : fail('save', 'Seleção de Skins não abriu ao continuar');
-        await page.click('#btn-confirm-skin-continue', { timeout: 1500 }).catch(() => {});
+        await page.click('#btn-confirm-skin-continue', { timeout: 1500 }).catch((err) => console.warn('[smoke] Falha assíncrona:', err?.message || err));
         await page.waitForTimeout(400);
         const openedHub = await page.evaluate(() => Boolean(document.querySelector('[data-open-world="W1"]')));
         openedHub ? ok('Confirmação da skin abriu o Hub Central (Seleção de Mundos)') : fail('save', 'Hub Central não abriu após seleção de skin');

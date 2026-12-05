@@ -66,9 +66,22 @@ export class CanvasRenderer {
     this.ctx.imageSmoothingEnabled = false;
   }
 
-  renderWorld(scene) {
+  validateFrameState(frameState) {
+    if (!frameState || typeof frameState !== 'object') {
+      throw new TypeError('CanvasRenderer.renderWorld: frameState inválido (esperado objeto).');
+    }
+    for (const reqKey of ['theme', 'camera', 'physics', 'player']) {
+      if (!frameState[reqKey]) {
+        throw new TypeError(`CanvasRenderer.renderWorld: frameState.${reqKey} ausente.`);
+      }
+    }
+    return frameState;
+  }
+
+  renderWorld(frameState) {
     const ctx = this.ctx;
     if (!ctx) return;
+    const state = this.validateFrameState(frameState);
     if (this._viewTransform) {
       ctx.setTransform(
         this._viewTransform.scale, 0, 0, this._viewTransform.scale,
@@ -78,14 +91,22 @@ export class CanvasRenderer {
     this.drawCalls = 0;
     ctx.imageSmoothingEnabled = false;
     const {
-      theme, camera, physics, hazards, checkpoints, collectibles,
-      interactions, props = [], ecosystem = null, destructibles = null, w4WorldSystems = null, w4SubBosses = null, worldMoments = null, synergy = null, cinematic = null, player, nexo = null, enemies, boss, combat, particles,
-      cosmeticId, time, alpha = 1, fadeAlpha = 0, assets = null, lowParticleMode = false,
+      theme, camera, physics, hazards = null, checkpoints = null, collectibles = null,
+      interactions = null, props = [], ecosystem = null, weather = null, microeconomy = null, destructibles = null,
+      w4WorldSystems = null, w4SubBosses = null, w4Cinematic = null, w4Colossal = null, sanctuary = null, ecosHub = null, progressState = null, relicScanner = null,
+      worldMoments = null, synergy = null, cinematic = null, player, nexo = null,
+      enemies = [], boss = null, combat = null, particles = null,
+      cosmeticId, time = 0, alpha = 1, fadeAlpha = 0, assets = null, lowParticleMode = false,
       reduceEffects = false, highContrastTelegraphs = false, levelId = null
-    } = scene;
+    } = state;
 
     // 1. Multi-layer Parallax, World Weather & Spontaneous Phenomena
-    drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets, lowParticleMode, levelId);
+    const usedCustomBg = (ecosHub?.active && ecosHub.renderBackground(ctx, camera, assets))
+      || (sanctuary?.active && sanctuary.renderBackground(ctx, camera, assets));
+    if (!usedCustomBg) {
+      drawWorldParallaxAndAtmosphere(ctx, theme, camera, time, assets, lowParticleMode, levelId);
+    }
+    if (w4Colossal) { w4Colossal.renderBackground(ctx, assets, time, { reduceEffects }); this.drawCalls++; }
     if (worldMoments) {
       worldMoments.renderBackgroundPhenomena(ctx, theme, time, lowParticleMode);
       this.drawCalls += 2;
@@ -159,6 +180,15 @@ export class CanvasRenderer {
         const furnPropsImg = assets?.get?.('w4_props_furniture');
         const ruinPropsImg = assets?.get?.('w4_props_ruins');
         const landmarksImg = assets?.get?.('w4_nine_landmarks_anim');
+        const expGroundImg = assets?.get?.('w4_props_expansion_ground');
+        const expAnimImg = assets?.get?.('w4_props_expansion_anim');
+        const aurAlpineImg = assets?.get?.('w4_props_aurelion_alpine');
+        const mechAnim12 = assets?.get?.('w4_mechanisms_anim_12x4');
+        const envAnim12 = assets?.get?.('w4_env_scenery_anim_12x4');
+        const mechAnimMap = { df_runic_lever: 0, df_forge_cogwheel: 1, df_arcane_beacon: 2, df_astral_portal: 3 };
+        const envAnimMap = { df_cascading_waterfall: 0, df_luminous_flora: 1, df_village_fountain: 2, df_astral_pillar: 3 };
+        const expGroundMap = { df_goblin_mushrooms: 0, df_goblin_garden: 1, df_canal_boat: 2, df_dragon_statue: 3 };
+        const expAnimMap = { df_coastal_lighthouse: 0, df_sunset_fountain: 1, df_dream_mirror: 2, df_dragon_banner: 3 };
         const lmCol = Math.floor((time || 0) * 8) % 8;
         const lmMap = { df_lm_windmill: 0, df_lm_fountain: 1, df_lm_crystals: 2, df_lm_waterwheel: 3, df_lm_spellbook: 4, df_lm_portal: 5, df_lm_ignis_gear: 6, df_lm_corrupt_pil: 7 };
         const medPropMap = { df_barrel: [0, 0], df_crate: [2, 0], df_cart: [3, 0], df_banquet_table: [0, 1], df_armor_stand: [1, 1], df_stone_tomb: [2, 1], df_candelabra: [3, 1] };
@@ -185,6 +215,23 @@ export class CanvasRenderer {
             this.drawCalls += 1;
           } else if (furnPropMap[pr.kind] !== undefined && furnPropsImg && furnPropsImg.width >= 512) {
             ctx.drawImage(furnPropsImg, furnPropMap[pr.kind] * 128, 0, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (expGroundMap[pr.kind] !== undefined && expGroundImg && expGroundImg.width >= 512) {
+            ctx.drawImage(expGroundImg, expGroundMap[pr.kind] * 128, 0, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (mechAnimMap[pr.kind] !== undefined && mechAnim12 && mechAnim12.width >= 1152) {
+            const mCol = Math.floor((time || 0) * 9 + i * 2) % 12;
+            ctx.drawImage(mechAnim12, mCol * 96, mechAnimMap[pr.kind] * 96, 96, 96, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (envAnimMap[pr.kind] !== undefined && envAnim12 && envAnim12.width >= 1152) {
+            const eCol = Math.floor((time || 0) * 10 + i * 3) % 12;
+            ctx.drawImage(envAnim12, eCol * 96, envAnimMap[pr.kind] * 96, 96, 96, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (pr.kind === 'df_alpine_pine_shrine' && aurAlpineImg && aurAlpineImg.width >= 128) {
+            ctx.drawImage(aurAlpineImg, 0, 0, 128, 128, Math.round(pr.x), drawY, pw, ph);
+            this.drawCalls += 1;
+          } else if (expAnimMap[pr.kind] !== undefined && expAnimImg && expAnimImg.width >= 768) {
+            ctx.drawImage(expAnimImg, lmCol * 96, expAnimMap[pr.kind] * 96, 96, 96, Math.round(pr.x), drawY, pw, ph);
             this.drawCalls += 1;
           } else if (lmMap[pr.kind] !== undefined && landmarksImg && landmarksImg.width >= 768) {
             ctx.drawImage(landmarksImg, lmCol * 96, lmMap[pr.kind] * 96, 96, 96, Math.round(pr.x), drawY, pw, ph);
@@ -423,6 +470,12 @@ export class CanvasRenderer {
       }
     }
 
+    // 10b. Microeconomia Viva (barracas culturais, moradores negociando, carregando mercadorias e guarda-chuvas)
+    if (microeconomy) {
+      microeconomy.render(ctx, camera, time, assets);
+      this.drawCalls += 3;
+    }
+
     // 11. NPCs (população variada por universo com silhuetas, vestimentas e animações próprias)
     for (const npc of interactions.npcs) {
       if (!camera.isVisible(npc.x, npc.y, npc.w, npc.h)) continue;
@@ -430,16 +483,32 @@ export class CanvasRenderer {
         const nx = Math.round(npc.x); const ny = Math.round(npc.y); const fIdx = Math.floor((time || 0) * 6) % 8;
         const stallImg = assets?.get?.('w4_shop_stall_anim'); const merchImg = assets?.get?.('w4_merchant_anim');
         if (stallImg && stallImg.width >= 1280) ctx.drawImage(stallImg, fIdx * 160, 0, 160, 128, nx - 78, ny + npc.h - 102, 132, 106);
-        if (merchImg && merchImg.width >= 512) ctx.drawImage(merchImg, fIdx * 64, 0, 64, 64, nx - 12, ny + npc.h - 62, 62, 62);
+        if (merchImg && merchImg.width >= 512) ctx.drawImage(merchImg, fIdx * 64, 0, 64, 64, nx - 22, ny + npc.h - 84, 84, 84);
         const bob = Math.sin((time || 0) * 4.5) * 3;
         ctx.save(); ctx.fillStyle = 'rgba(18, 6, 38, 0.88)'; ctx.fillRect(nx - 26, ny - 26 + bob, 92, 16); ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 1.4; ctx.strokeRect(nx - 26, ny - 26 + bob, 92, 16); ctx.fillStyle = '#fde047'; ctx.font = '800 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('★ LOJA [INT]', nx + 20, ny - 15 + bob); ctx.restore();
         this.drawCalls += 3; continue;
+      }
+      if (typeof npc.kingdomNpcRow === 'number') {
+        const kSheet = assets?.get?.('w4_kingdom_npcs_12x12');
+        if (kSheet && kSheet.width >= 768) {
+          const isTalking = Boolean(npc.interacted || npc.surprisedTimer > 0);
+          const kCol = isTalking
+            ? (8 + (Math.floor((time || 0) * 7 + (npc.animPhase || 0)) % 4))
+            : (Math.floor((time || 0) * 6 + (npc.animPhase || 0)) % 8);
+          ctx.drawImage(kSheet, kCol * 64, npc.kingdomNpcRow * 64, 64, 64, Math.round(npc.x - 24), Math.round(npc.y + npc.h - 84), 84, 84);
+          const bob = Math.sin((time || 0) * 4.2) * 3;
+          ctx.fillStyle = npc.interacted ? '#2ee59d' : '#fde047';
+          ctx.font = 'bold 12px monospace';
+          ctx.fillText(npc.interacted ? '✓' : '!', Math.round(npc.x + npc.w * 0.5 - 4), Math.round(npc.y - 12 + bob));
+          this.drawCalls += 2;
+          continue;
+        }
       }
       if (typeof npc.medievalNpcRow === 'number') {
         const medSheet = assets?.get?.('w4_medieval_npcs_anim');
         if (medSheet && medSheet.width >= 512) {
           const mCol = npc.interacted ? (6 + (Math.floor((time || 0) * 5) % 2)) : (Math.floor((time || 0) * 5 + (npc.animPhase || 0)) % 4);
-          ctx.drawImage(medSheet, mCol * 64, npc.medievalNpcRow * 64, 64, 64, Math.round(npc.x - 14), Math.round(npc.y + npc.h - 62), 62, 62);
+          ctx.drawImage(medSheet, mCol * 64, npc.medievalNpcRow * 64, 64, 64, Math.round(npc.x - 24), Math.round(npc.y + npc.h - 84), 84, 84);
           const bob = Math.sin((time || 0) * 4) * 3;
           ctx.fillStyle = npc.interacted ? '#2ee59d' : '#fde047';
           ctx.font = 'bold 12px monospace';
@@ -453,7 +522,9 @@ export class CanvasRenderer {
         const ny = Math.round(npc.y);
         const npcRow = npc.isPuzzleTerminal ? 2 : (npc.isHiddenStory ? 3 : (npc.headStyle === 'crown' || npc.headStyle === 'pharaoh' ? 1 : 0));
         const npcCol = Math.floor((time || 0) * 6 + (npc.animPhase || 0)) % 6;
-        if (drawSheetFrame(ctx, assets, 'ambient_npcs_and_fauna', npcCol, npcRow, nx - 10, ny - 12, npc.w + 20, npc.h + 14, npc.facing < 0)) {
+        const ambW = Math.max(72, npc.w + 34);
+        const ambH = Math.max(82, npc.h + 34);
+        if (drawSheetFrame(ctx, assets, 'ambient_npcs_and_fauna', npcCol, npcRow, nx - Math.round((ambW - npc.w) * 0.5), ny + npc.h - ambH, ambW, ambH, npc.facing < 0)) {
           const bob = Math.sin(time * 4) * 3;
           ctx.fillStyle = npc.interacted ? '#2ee59d' : (npc.surprisedTimer > 0 ? '#ffca28' : '#00e5ff');
           ctx.font = 'bold 13px monospace';
@@ -501,7 +572,7 @@ export class CanvasRenderer {
       } else if (entSheet && entAtlas) {
         const frame = Math.floor(time * 2.4) % 2 === 0 ? 'npc_idle0' : 'npc_idle1';
         const idx = entAtlas.frames.indexOf(frame);
-        ctx.drawImage(entSheet, idx * entFW, entRow * entFH, entFW, entFH, npc.x - 7, npc.y - 16, 48, 64);
+        ctx.drawImage(entSheet, idx * entFW, entRow * entFH, entFW, entFH, npc.x - 16, npc.y + npc.h - 84, 66, 84);
       } else {
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(npc.x + 2, npc.y + 14, npc.w - 4, npc.h - 14);
@@ -517,6 +588,10 @@ export class CanvasRenderer {
 
     // 11b. Interactive Chrono Chests, Destructible Crates & Diegetic Relays
     if (w4WorldSystems) { w4WorldSystems.renderWorld(ctx, camera, time, assets); this.drawCalls += 4; }
+    if (ecosHub?.active) { ecosHub.renderWorld(ctx, camera, time, assets, progressState); this.drawCalls += 4; }
+    if (relicScanner?.active) { relicScanner.render(ctx, camera, time, assets); this.drawCalls += 2; }
+    if (sanctuary?.active) { sanctuary.renderWorld(ctx, camera, time, assets); this.drawCalls += 3; }
+    if (w4Cinematic) { w4Cinematic.render(ctx, camera, time, assets); this.drawCalls += 4; }
     if (w4SubBosses) { w4SubBosses.render(ctx, camera, time, assets); this.drawCalls += 3; }
     if (destructibles) {
       destructibles.render(ctx, camera, time, assets);
@@ -652,8 +727,14 @@ export class CanvasRenderer {
       this.drawCalls += 2;
     }
 
+    // 16c. Dynamic Weather World Layer (chuva, respingos nas plataformas, poças e neve)
+    if (weather) {
+      weather.renderWorld(ctx, camera, assets, { reduceEffects });
+      this.drawCalls += 3;
+    }
+
     // 17. Particles & Floating Combat Text
-    particles.render(ctx, assets);
+    if (particles) particles.render(ctx, assets);
 
     // 17a. NEXO Holographic Speech Bubble (layout & measureText cacheados por texto; zero alocação por frame)
     if (nexo && nexo.speech && nexo.speech.text) {
@@ -701,7 +782,9 @@ export class CanvasRenderer {
     ctx.restore();
 
     if (theme?.id === 'W4') { renderDarkFantasyAmbientVfx(ctx, camera, time, levelId || 'W4-L1', reduceEffects); }
+    if (w4Colossal) { w4Colossal.renderGroundShadowOverlay(ctx, { reduceEffects }); w4Colossal.renderForegroundDepth(ctx, camera, assets, { lowParticleMode, reduceEffects }); }
     if (w4WorldSystems) { w4WorldSystems.renderDayNightOverlay(ctx, reduceEffects); }
+    if (weather) { weather.renderScreenOverlay(ctx, assets, { reduceEffects }); }
     // 18. Soft Multi-Edge Dark Gradient Vignette (Camada 7 removida para leitura limpa estilo Apple Knight 2)
     drawForegroundVignette(ctx, { reduceEffects });
     this.drawCalls++;

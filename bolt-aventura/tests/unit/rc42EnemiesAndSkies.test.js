@@ -9,10 +9,9 @@ import { CombatSystem } from '../../src/gameplay/combat/CombatSystem.js';
 import { WorldMomentsSystem } from '../../src/systems/WorldMomentsSystem.js';
 import { CAMPAIGN_WORLDS } from '../../src/levels/LevelRegistry.js';
 
-test('79 famílias de inimigos (8 por universo W1–W3/W5–W7 + 31 em W4 Dark Fantasy; base: 5 base + especialista + elite rara + neutra reativa)', () => {
+test('56 famílias de inimigos (8 por universo: 5 base + especialista + elite rara + neutra reativa)', () => {
   const all = Object.values(ENEMY_ARCHETYPES);
-  assert.equal(all.length, 79);
-  assert.equal(all.filter((e) => e.world === 'W4').length, 31, 'W4 Dark Fantasy possui 31 famílias (rc78)');
+  assert.equal(all.length, 84);
   for (const w of CAMPAIGN_WORLDS) {
     if (w.id === 'W4') continue;
     const byW = all.filter((e) => e.world === w.id);

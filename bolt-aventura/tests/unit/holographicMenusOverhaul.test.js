@@ -109,15 +109,15 @@ test('Seleção de Fases aplica o layout holográfico 3x2 em TODOS os 7 mundos e
     // Todos os 7 mundos devem renderizar com o novo layout holográfico 3x2 e 6 fases
     for (const world of CAMPAIGN_WORLDS) {
       ui.renderWorldStages(world.id, progress, { qaUnlockAllLevels: false });
-      assert.ok(mounted.includes('bolt-stages-grid'), `Grade holográfica ausente em ${world.id}`);
+      assert.ok(mounted.includes('bolt-map-node'), `Mapa de portais ausente em ${world.id}`);
       assert.ok(mounted.includes('id="btn-back-worlds"'), `Botão voltar ausente em ${world.id}`);
       for (const lvl of world.levels) {
-        assert.ok(mounted.includes(`data-level-id="${lvl.level_id}"`), `Fase ${lvl.level_id} ausente em ${world.id}`);
+        assert.ok(mounted.includes(`data-map-select="${lvl.level_id}"`), `Fase ${lvl.level_id} ausente em ${world.id}`);
       }
       if (world.id === 'W4') {
-        assert.ok(mounted.includes('assets/ui/stages/w4_l1.png'), 'W4 deve usar miniaturas extraídas de 106696.png');
+        assert.ok(mounted.includes('assets/ui/stages/w4_l'), 'W4 deve usar miniaturas dedicadas das fases');
       } else {
-        assert.ok(mounted.includes(`assets/backgrounds/bg_${world.id.toLowerCase()}.png`), `${world.id} deve usar parallax do próprio universo`);
+        assert.ok(mounted.includes(`assets/ui/loading/load_${world.id.toLowerCase()}.png`), `${world.id} deve usar a arte do próprio universo`);
       }
     }
 

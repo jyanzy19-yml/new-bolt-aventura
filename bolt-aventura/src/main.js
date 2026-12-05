@@ -14,6 +14,7 @@ function collectDom() {
     loadingRetryBtn: document.getElementById('btn-loading-retry'),
     orientationGuard: document.getElementById('orientation-guard'),
     dismissOrientationBtn: document.getElementById('btn-dismiss-orientation'),
+    boltPortrait: document.getElementById('hud-bolt-portrait'),
     hpFill: document.getElementById('hud-hp-fill'),
     hpText: document.getElementById('hud-hp-text'),
     shieldPill: document.getElementById('hud-shield-pill'),
@@ -35,6 +36,9 @@ function collectDom() {
     crystalsCount: document.getElementById('hud-crystals-count'),
     secretsCount: document.getElementById('hud-secrets-count'),
     keyPill: document.getElementById('hud-key-pill'),
+    weatherPill: document.getElementById('hud-weather-pill'),
+    weatherIcon: document.getElementById('hud-weather-icon'),
+    weatherLabel: document.getElementById('hud-weather-label'),
     levelTitle: document.getElementById('hud-level-title'),
     objective: document.getElementById('hud-objective'),
     levelProgressWrap: document.getElementById('hud-level-progress-wrap'),
@@ -83,6 +87,6 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => console.warn('[main] Falha assíncrona:', err?.message || err));
   }
 });

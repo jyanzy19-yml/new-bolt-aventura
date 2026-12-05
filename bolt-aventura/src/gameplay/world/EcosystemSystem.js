@@ -205,6 +205,36 @@ export class EcosystemSystem {
         isHiddenStory: true
       });
     }
+    if (this.worldId === 'W4') {
+      const kingdomNpcRoster = {
+        'W4-L1':  { row: 0,  name: 'Duende Artesão de Eldoria',    lines: ['Bem-vindo a Eldoria! Nossas lanternas douradas mantêm os cães de bruma longe das praças.', 'Suba pelos telhados curvos das oficinas — deixamos cristais e atalhos para quem explora o alto!'], blessing: { kind: 'crystals', amount: 18, label: 'Oficina de Eldoria (+18 ◈)' } },
+        'W4-L2':  { row: 1,  name: 'Druida de Sylvandor',          lines: ['As raízes ancestrais de Sylvandor ainda cantam, mesmo sob a sombra que desce de Eclipsia.', 'Receba a seiva luminosa da floresta e respeite o Cervo de Vaga-Lumes!'], blessing: { kind: 'heal', amount: 45, label: 'Seiva de Sylvandor (+45 HP)' } },
+        'W4-L3':  { row: 2,  name: 'Engenheiro Anão de Arvand',    lines: ['Escavamos estes salões sob a montanha com cristais turquesa e elevadores de contrapeso.', 'Desconfie de baús imóveis demais: o Mímico de Pedra adora emboscar mineradores distraídos!'], blessing: { kind: 'shield', label: 'Blindagem de Arvand (Escudo!)' } },
+        'W4-L4':  { row: 3,  name: 'Guardiã do Farol de Aquária',  lines: ['Nosso farol guia os barcos pelos canais mesmo quando as marés arcanas sobem.', 'Use os aquedutos e pontes costeiras para flanquear as Sentinelas das Marés!'], blessing: { kind: 'heal', amount: 45, label: 'Brisa do Farol (+45 HP)' } },
+        'W4-L5':  { row: 4,  name: 'Arquimago de Valtherion',      lines: ['Os vitrais de Valtherion condensam luz estelar em plataformas de fase.', 'Toque o sino no campanário elevado para abrir o portão antigo da biblioteca!'], blessing: { kind: 'crystals', amount: 25, label: 'Grimório de Valtherion (+25 ◈)' } },
+        'W4-L6':  { row: 5,  name: 'Cronista do Poente',           lines: ['Albéria sempre brilhou em pedra branca e ouro, mesmo quando a névoa começou a rondar as muralhas.', 'Guarde estas anotações do poente — as varandas altas escondem relíquias antigas.'], blessing: { kind: 'shield', label: 'Bandeira de Albéria (Escudo!)' } },
+        'W4-L7':  { row: 6,  name: 'Vigia Alpino de Aurelion',     lines: ['As noites em Aurelion são frias e claras entre os pinheiros e picos gigantes.', 'Sincronize os elevadores das encostas e cuidado com os mergulhos das Gárgulas de Obsidiana!'], blessing: { kind: 'heal', amount: 50, label: 'Chá Alpino (+50 HP)' } },
+        'W4-L8':  { row: 7,  name: 'Mestre Ferreiro de Ignis',     lines: ['Nossas forjas não são ruínas — são o coração mecânico do continente!', 'Ative a Forja Mágica próxima para imbuir suas armas com calor de bronze encantado!'], blessing: { kind: 'shield', label: 'Têmpera de Ignis (Escudo!)' } },
+        'W4-L9':  { row: 8,  name: 'Sentinela do Crepúsculo',      lines: ['Em Noctheria o crepúsculo nunca cessa. O Lorde Vampiro Carmesim ronda os terraços superiores.', 'Leve o incenso de prata para restaurar suas forças antes da travessia.'], blessing: { kind: 'heal', amount: 50, label: 'Incenso Crepuscular (+50 HP)' } },
+        'W4-L10': { row: 9,  name: 'Oráculo Astral de Oníria',     lines: ['Sob o céu noturno estrelado de Oníria, ilhas flutuantes respondem ao ritmo das constelações.', 'Mire nos cristais pulsantes e não se distraia com os feitiços do Tecelão de Sombras.'], blessing: { kind: 'crystals', amount: 30, label: 'Astrolábio Astral (+30 ◈)' } },
+        'W4-L11': { row: 10, name: 'Escudeiro da Ordem Dracônica', lines: ['Os bastiões de Drakoria resistiram a séculos de dragões e cercos.', 'Erga as pontes levadiças com cuidado e prepare-se: além destas muralhas ergue-se Eclipsia!'], blessing: { kind: 'shield', label: 'Juramento Dracônico (Escudo!)' } },
+        'W4-L12': { row: 11, name: 'Cronista Real de Eclipsia',    lines: ['Você chegou ao Castelo de MALAKOR! Atravesse os salões cerimoniais até a Seção 7.', 'Quando MALAKOR erguer a espada do eclipse, observe o clarão ciano-carmesim antes do golpe. Leve esta bênção final!'], blessing: { kind: 'heal', amount: 65, label: 'Chave da Esperança (+65 HP)' } }
+      };
+      const kDef = kingdomNpcRoster[level.level_id];
+      if (kDef && baseSolids.length) {
+        const kAnchor = baseSolids[Math.min(baseSolids.length - 1, Math.max(0, Math.floor(baseSolids.length * 0.14)))];
+        const kx = Math.round(kAnchor.x + Math.min(kAnchor.w - 56, Math.max(48, kAnchor.w * 0.35)));
+        this.ambientNpcs.push({
+          id: `w4_kingdom_npc_${level.level_id}`,
+          name: kDef.name, role: 'kingdom_inhabitant', kingdomNpcRow: kDef.row,
+          bodyColor: '#1e293b', cloakColor: '#38bdf8', headStyle: 'hood',
+          x: kx, homeX: kx, minX: kAnchor.x + 16, maxX: kAnchor.x + kAnchor.w - 48,
+          y: Math.round(kAnchor.y - 54), w: 36, h: 54, facing: -1, animPhase: kDef.row * 0.7, surprisedTimer: 0,
+          status: 'CANON', lines: kDef.lines, blessing: kDef.blessing || null, interacted: false,
+          isAmbientNpc: true
+        });
+      }
+    }
     if (this.worldId === 'W4' && !level.boss) {
       const medievalNpcRoster = {
         'W4-L1': [
@@ -375,26 +405,11 @@ export class EcosystemSystem {
         continue;
       }
 
-      ctx.fillStyle = c.color;
-      if (c.mode === 'ground') {
-        ctx.beginPath();
-        ctx.ellipse(rx, ry, 7, 4.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = c.accent;
-        ctx.fillRect(rx + c.facing * 4, ry - 3, 2.5, 2.5);
-      } else {
-        ctx.beginPath();
-        ctx.ellipse(rx, ry, 6, 4, 0, 0, Math.PI * 2);
-        ctx.fill();
-        const flap = Math.sin(c.phase * 7) * 4;
-        ctx.strokeStyle = c.accent;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.moveTo(rx - c.facing * 2, ry);
-        ctx.lineTo(rx - c.facing * 8, ry - 4 + flap);
-        ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(rx + c.facing * 2, ry - 1, 2, 2);
+      const spSheet = assets?.get?.('df_neutral_species_6x4');
+      if (spSheet && spSheet.width >= 576) {
+        const sCol = c.mode === 'ground' ? 5 : 1;
+        const sRow = Math.floor((time || 0) * 5 + (c.phase || 0)) % 4;
+        ctx.drawImage(spSheet, sCol * 96, sRow * 96, 96, 96, rx - 18, ry - 26, 36, 36);
       }
     }
     ctx.restore();

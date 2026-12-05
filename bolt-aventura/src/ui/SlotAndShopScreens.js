@@ -6,7 +6,7 @@ import {
   getNextUpgradeCost,
   canAffordUpgrade
 } from '../gameplay/equipment/EquipmentUpgradeSystem.js';
-import { getWorldUiProfile, renderCrystalSvg } from './MenuVisuals.js';
+import { getWorldUiProfile, renderCrystalSvg, renderUiIcon } from './MenuVisuals.js';
 
 function formatPlaytime(sec = 0) {
   const s = Math.max(0, Math.floor(sec));
@@ -105,6 +105,13 @@ export function buildSaveSlotsHtml(summaries, mode = 'new_game') {
               : (slot.occupied ? '↻ Substituir' : '▶ Iniciar Novo Jogo')}
           </button>
           ${slot.occupied ? `
+            <button
+              class="bolt-chamfer-btn bolt-chamfer-ghost bolt-slot-trash"
+              data-export-slot="${slot.slotId}"
+              type="button"
+              title="Exportar backup JSON deste slot"
+              aria-label="Exportar ${slot.label}"
+            >${renderUiIcon('save', 16)}</button>
             <button
               class="bolt-chamfer-btn bolt-chamfer-ghost bolt-slot-trash"
               data-delete-slot="${slot.slotId}"

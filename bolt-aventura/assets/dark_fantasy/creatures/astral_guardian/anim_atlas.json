@@ -1,0 +1,76 @@
+{
+  "id": "w4_astral_guardian",
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "cols": 8,
+  "rows": 8,
+  "states": {
+    "idle": {
+      "row": 0,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "move": {
+      "row": 1,
+      "frames": 8,
+      "fps": 11,
+      "loop": true
+    },
+    "jump": {
+      "row": 2,
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "nextState": "idle"
+    },
+    "fall": {
+      "row": 3,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "telegraph": {
+      "row": 4,
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "events": {
+        "2": [
+          "telegraph_spark"
+        ]
+      }
+    },
+    "attack": {
+      "row": 5,
+      "frames": 8,
+      "fps": 12,
+      "loop": false,
+      "nextState": "idle",
+      "events": {
+        "2": [
+          "strike_hit",
+          "strike_sfx"
+        ]
+      }
+    },
+    "hurt": {
+      "row": 6,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "nextState": "idle"
+    },
+    "death": {
+      "row": 7,
+      "frames": 8,
+      "fps": 9,
+      "loop": false,
+      "events": {
+        "1": [
+          "death_burst"
+        ]
+      }
+    }
+  }
+}

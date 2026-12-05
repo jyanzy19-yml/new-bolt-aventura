@@ -178,7 +178,7 @@ export class BossEntity {
           this.activePattern = this.def.patterns[this.patternIndex % this.def.patterns.length];
           this.patternIndex++;
           this.state = 'telegraph';
-          this.stateTimer = Math.max(0.42, 0.72 - (this.phase - 1) * 0.1);
+          this.stateTimer = Math.max(0.52, 0.76 - (this.phase - 1) * 0.1);
           this.vx = 0;
           events?.emit('boss:telegraph', { id: this.id, pattern: this.activePattern });
         }

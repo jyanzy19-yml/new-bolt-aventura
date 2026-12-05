@@ -1,5 +1,5 @@
 export const FALLBACK_MANIFEST = Object.freeze({
-  version: '1.0.0-rc78',
+  version: '1.0.0-rc95',
   core: [
     { id: 'icon_192', type: 'image', src: './icons/icon-192.png' },
     { id: 'bolt_skins_atlas', type: 'json', src: './assets/sprites/bolt-skins-atlas.json' },
@@ -65,6 +65,9 @@ export const FALLBACK_MANIFEST = Object.freeze({
     { id: 'ui_stage_w4_l7', type: 'image', src: './assets/ui/stages/w4_l7.png' },
     { id: 'ui_stage_w4_l8', type: 'image', src: './assets/ui/stages/w4_l8.png' },
     { id: 'ui_stage_w4_l9', type: 'image', src: './assets/ui/stages/w4_l9.png' },
+    { id: 'ui_stage_w4_l10', type: 'image', src: './assets/ui/stages/w4_l10.png' },
+    { id: 'ui_stage_w4_l11', type: 'image', src: './assets/ui/stages/w4_l11.png' },
+    { id: 'ui_stage_w4_l12', type: 'image', src: './assets/ui/stages/w4_l12.png' },
     { id: 'ui_menus_cosmic_bg', type: 'image', src: './assets/ui/menus-cosmic-bg.png' },
     { id: 'ui_skin_pedestal_stage', type: 'image', src: './assets/ui/skin-pedestal-stage.png' },
     { id: 'ui_skin_legendary_bg', type: 'image', src: './assets/ui/skin-legendary-bg.png' },
@@ -74,7 +77,70 @@ export const FALLBACK_MANIFEST = Object.freeze({
     { id: 'ui_shop_item_umbral_tonic', type: 'image', src: './assets/ui/shop/item_umbral_tonic.png' },
     { id: 'ui_shop_item_rune_core', type: 'image', src: './assets/ui/shop/item_rune_core.png' },
     { id: 'ui_shop_item_raven_amulet', type: 'image', src: './assets/ui/shop/item_raven_amulet.png' },
-    { id: 'ui_shop_item_overcharge_prism', type: 'image', src: './assets/ui/shop/item_overcharge_prism.png' }
+    { id: 'ui_shop_item_overcharge_prism', type: 'image', src: './assets/ui/shop/item_overcharge_prism.png' },
+    { id: 'ui_hud_portraits', type: 'image', src: './assets/ui/hud/bolt_hud_portraits_4x4.png' },
+    { id: 'ui_hud_icons', type: 'image', src: './assets/ui/hud/hud_menu_icons_4x4.png' },
+    { id: 'ui_hud_atlas', type: 'json', src: './assets/ui/hud/hud_atlas.json' },
+    { id: 'ui_hud_hp_bar', type: 'image', src: './assets/ui/hud/hud_hp_bar_frame.png' },
+    { id: 'ui_hud_energy_bar', type: 'image', src: './assets/ui/hud/hud_energy_bar_frame.png' },
+    { id: 'ui_hud_boss_bar', type: 'image', src: './assets/ui/hud/hud_boss_bar_frame.png' },
+    { id: 'ui_hud_progress_track', type: 'image', src: './assets/ui/hud/hud_progress_track.png' },
+    { id: 'ui_hud_banner_frame', type: 'image', src: './assets/ui/hud/hud_banner_frame.png' },
+    { id: 'ui_hud_hex_badge', type: 'image', src: './assets/ui/hud/hud_hex_badge.png' },
+    { id: 'ui_world_emblems', type: 'image', src: './assets/ui/menus/world_emblems_4x2.png' },
+    { id: 'ui_btn_normal', type: 'image', src: './assets/ui/menus/btn_frame_normal.png' },
+    { id: 'ui_btn_hover', type: 'image', src: './assets/ui/menus/btn_frame_hover.png' },
+    { id: 'ui_btn_pressed', type: 'image', src: './assets/ui/menus/btn_frame_pressed.png' },
+    { id: 'ui_card_ornate', type: 'image', src: './assets/ui/menus/card_frame_ornate.png' },
+    { id: 'ui_victory_crest', type: 'image', src: './assets/ui/menus/victory_crest.png' },
+    { id: 'ui_defeat_crest', type: 'image', src: './assets/ui/menus/defeat_crest.png' },
+    { id: 'ui_menu_nav_icons', type: 'image', src: './assets/ui/menus/menu_nav_icons_4x1.png' },
+    { id: 'ui_world_eternity_card', type: 'image', src: './assets/ui/menus/world_eternity_card.png' },
+    { id: 'vfx_weather_rain_snow', type: 'image', src: './assets/sprites/vfx/weather_rain_snow_16f.png' },
+    { id: 'vfx_weather_atlas', type: 'json', src: './assets/sprites/vfx/weather-vfx-atlas.json' },
+    { id: 'world_market_stalls', type: 'image', src: './assets/sprites/objects/world_market_stalls.png' },
+    { id: 'world_market_stalls_atlas', type: 'json', src: './assets/sprites/objects/world-market-stalls-atlas.json' },
+    { id: 'world_trade_goods', type: 'image', src: './assets/sprites/objects/world_trade_goods.png' },
+    { id: 'world_trade_goods_atlas', type: 'json', src: './assets/sprites/objects/world-trade-goods-atlas.json' },
+    { id: 'bolt_reactions_12f', type: 'image', src: './assets/sprites/skins/bolt_reactions_12f.png' },
+    { id: 'df_neutral_species_6x4', type: 'image', src: './assets/dark_fantasy/fauna/df_neutral_species_6x4.png' },
+    { id: 'df_museum_garden_8', type: 'image', src: './assets/dark_fantasy/museum_garden/df_museum_garden_8.png' },
+    { id: 'ecos_hub_landmarks', type: 'image', src: './assets/hub/ecos_hub_landmarks.png' },
+    { id: 'ecos_hub_portals', type: 'image', src: './assets/hub/ecos_hub_portals.png' },
+    { id: 'ecos_hub_sky_bg', type: 'image', src: './assets/hub/ecos_hub_sky_bg.png' },
+    { id: 'ecos_hub_sanctuary_bg', type: 'image', src: './assets/hub/ecos_hub_sanctuary_bg.png' },
+    { id: 'ecos_named_npcs_4x34', type: 'image', src: './assets/sprites/narrative_npcs/ecos_named_npcs_4x34.png' },
+    { id: 'ecos_relics_4x48', type: 'image', src: './assets/sprites/relics/ecos_relics_4x48.png' },
+    { id: 'ecos_ui_vfx', type: 'image', src: './assets/ui/expansion/ecos_ui_vfx.png' },
+    { id: 'ui_icons_32bit_sheet', type: 'image', src: './assets/ui/menus/ui_icons_32bit_sheet.png' },
+    { id: 'ui_fragment_gems_7x2', type: 'image', src: './assets/ui/menu/fragment_gems_7x2.png' },
+    { id: 'ui_diorama_sky', type: 'image', src: './assets/ui/menu/diorama_sky.png' },
+    { id: 'ui_diorama_horizon', type: 'image', src: './assets/ui/menu/diorama_horizon.png' },
+    { id: 'ui_diorama_foreground', type: 'image', src: './assets/ui/menu/diorama_foreground.png' },
+    { id: 'ui_theme_crystal_citadel', type: 'image', src: './assets/ui/menu/theme_crystal_citadel.png' },
+    { id: 'ui_rank_medals_4x1', type: 'image', src: './assets/ui/menus/rank_medals_4x1.png' },
+    { id: 'ui_trophy_badges_sheet', type: 'image', src: './assets/ui/menus/trophy_badges_sheet.png' },
+    { id: 'ui_nexo_portraits_4x2', type: 'image', src: './assets/ui/menus/nexo_menu_portraits_4x2.png' },
+    { id: 'ui_arsenal_cards_sheet', type: 'image', src: './assets/ui/menus/arsenal_cards_sheet.png' },
+    { id: 'ui_panel_header_bar', type: 'image', src: './assets/ui/menus/panel_header_bar.png' },
+    { id: 'ui_toast_frame_32bit', type: 'image', src: './assets/ui/menus/toast_frame_32bit.png' },
+    { id: 'ui_modal_frame_holo', type: 'image', src: './assets/ui/menus/modal_frame_holo.png' },
+    { id: 'ui_slider_track', type: 'image', src: './assets/ui/menus/slider_track.png' },
+    { id: 'ui_slider_knob_crystal', type: 'image', src: './assets/ui/menus/slider_knob_crystal.png' },
+    { id: 'ui_toggle_on', type: 'image', src: './assets/ui/menus/toggle_on.png' },
+    { id: 'ui_toggle_off', type: 'image', src: './assets/ui/menus/toggle_off.png' },
+    { id: 'ui_portal_anim_8f', type: 'image', src: './assets/ui/menus/portal_anim_8f.png' },
+    { id: 'ui_tutorial_bot_8f', type: 'image', src: './assets/ui/menus/tutorial_bot_8f.png' },
+    { id: 'ui_universe_clear_crest', type: 'image', src: './assets/ui/menus/universe_clear_crest.png' },
+    { id: 'ui_photo_frame_overlay', type: 'image', src: './assets/ui/menus/photo_frame_overlay.png' },
+    { id: 'ui_load_w1', type: 'image', src: './assets/ui/loading/load_w1.png' },
+    { id: 'ui_load_w2', type: 'image', src: './assets/ui/loading/load_w2.png' },
+    { id: 'ui_load_w3', type: 'image', src: './assets/ui/loading/load_w3.png' },
+    { id: 'ui_load_w4', type: 'image', src: './assets/ui/loading/load_w4.png' },
+    { id: 'ui_load_w5', type: 'image', src: './assets/ui/loading/load_w5.png' },
+    { id: 'ui_load_w6', type: 'image', src: './assets/ui/loading/load_w6.png' },
+    { id: 'ui_load_w7', type: 'image', src: './assets/ui/loading/load_w7.png' },
+    { id: 'ui_load_final', type: 'image', src: './assets/ui/loading/load_final.png' }
   ],
   worlds: {},
   skins: {},
@@ -191,9 +257,10 @@ export class AssetLoader {
     }
   }
 
-  async loadCutsceneArt(cutsceneId) {
+  async loadCutsceneArt(cutsceneId, explicitArtKeys = null) {
     const prefix = `cutscene_${cutsceneId}_`;
-    const list = (this.manifest?.cutscenes || []).filter((item) => item.id?.startsWith(prefix));
+    const keySet = Array.isArray(explicitArtKeys) && explicitArtKeys.length ? new Set(explicitArtKeys) : null;
+    const list = (this.manifest?.cutscenes || []).filter((item) => item.id?.startsWith(prefix) || (keySet && keySet.has(item.id)));
     const owned = this.cutsceneKeys.get(cutsceneId) || new Set();
     const results = await Promise.allSettled(list.map(async (item) => {
       const value = await this._loadItem(item);

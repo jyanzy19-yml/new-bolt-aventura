@@ -38,7 +38,8 @@ export class CutsceneManager {
 
   async play(cutsceneDef) {
     if (!cutsceneDef || !cutsceneDef.panels?.length) return;
-    await this.assets?.loadCutsceneArt?.(cutsceneDef.id);
+    const artKeys = [...new Set(cutsceneDef.panels.map((p) => p?.artKey).filter(Boolean))];
+    await this.assets?.loadCutsceneArt?.(cutsceneDef.id, artKeys);
     this.active = true;
     this.scene = cutsceneDef;
     this.index = 0;
@@ -105,7 +106,8 @@ export class CutsceneManager {
     }
     if (this.captionEl) this.captionEl.textContent = '';
     if (this.nextBtn) {
-      this.nextBtn.textContent = this.index === this.scene.panels.length - 1 ? 'Iniciar Tutorial ▶' : 'Continuar ▶';
+      const doneLabel = this.scene.finishLabel || (this.scene.id === 'opening' ? 'Iniciar Tutorial ▶' : 'Continuar ▶');
+      this.nextBtn.textContent = this.index === this.scene.panels.length - 1 ? doneLabel : 'Próximo ▶';
     }
 
     this._renderFrame(0);

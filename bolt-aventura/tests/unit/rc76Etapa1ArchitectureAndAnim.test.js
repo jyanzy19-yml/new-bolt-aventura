@@ -14,20 +14,32 @@ const ROOT = process.cwd();
 
 test('Etapa 1.1: Estrutura elaborada de pastas Dark Fantasy existe e Reino Subterrâneo proíbe céu/nuvens/lua', () => {
   for (const rel of [
+    'assets/dark_fantasy/skies',
     'assets/dark_fantasy/celestial/moons',
     'assets/dark_fantasy/biomes/01_eldoria',
     'assets/dark_fantasy/biomes/03_arvand',
-    'assets/dark_fantasy/biomes/07_ignis',
-    'assets/dark_fantasy/biomes/08_noctheria',
-    'assets/dark_fantasy/tilesets/dwarven_megalith_bronze',
+    'assets/dark_fantasy/biomes/06_alberia',
+    'assets/dark_fantasy/biomes/10_oniria',
+    'assets/dark_fantasy/biomes/11_drakoria',
+    'assets/dark_fantasy/biomes/12_eclipsia',
+    'assets/dark_fantasy/biomes/sub_biomes/ashen_catacombs',
+    'assets/dark_fantasy/biomes/sub_biomes/eclipse_spires',
+    'assets/dark_fantasy/tilesets/03_arvand',
+    'assets/dark_fantasy/bridges',
+    'assets/dark_fantasy/platforms',
     'assets/dark_fantasy/creatures/headless_knight',
-    'assets/dark_fantasy/props/ceiling_hanging'
+    'assets/dark_fantasy/bosses/grimvold',
+    'assets/dark_fantasy/props/ground',
+    'assets/dark_fantasy/props/wall',
+    'assets/dark_fantasy/props/ceiling',
+    'assets/dark_fantasy/props/interactive',
+    'assets/dark_fantasy/audio'
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT, rel)), true, `Pasta ausente: ${rel}`);
   }
 
   assert.equal(isSubterraneanBiome('W4-L3'), true);
-  assert.equal(isSubterraneanBiome('W4-L7'), true);
+  assert.equal(isSubterraneanBiome('W4-L8'), true);
   assert.equal(DARK_FANTASY_BIOME_CATALOG['W4-L3'].allowSky, false);
   assert.equal(DARK_FANTASY_BIOME_CATALOG['W4-L3'].allowMoon, false);
   assert.equal(DARK_FANTASY_BIOME_CATALOG['W4-L3'].allowDayNight, false);
@@ -67,7 +79,7 @@ test('Etapa 1.2: DarkFantasyAnimationController suporta múltiplos estados, FPS 
 test('Etapa 1.3: DarkFantasyPropPlacer bloqueia sino no chão, tumba no Reino Anão e valida ancoragem real', () => {
   const solids = [{ x: 0, y: 500, w: 400, h: 128 }];
   // Sino apoiado no chão -> REJEITADO!
-  const badBell = validatePropPlacement({ kind: 'df_bell', x: 80, y: 460, w: 44, h: 48 }, { levelId: 'W4-L5', solids, floorY: 500 });
+  const badBell = validatePropPlacement({ kind: 'df_bell', x: 80, y: 460, w: 44, h: 48 }, { levelId: 'W4-L3', solids, floorY: 500 });
   assert.equal(badBell.ok, false);
   // Sino suspenso com suporte superior -> APROVADO!
   const goodBell = validatePropPlacement({ kind: 'df_bell', x: 80, y: 340, w: 44, h: 48, hasOverheadSupport: true }, { levelId: 'W4-L5', solids, floorY: 500 });

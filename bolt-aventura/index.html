@@ -25,11 +25,16 @@
       <div id="low-hp-vignette" class="low-hp-vignette hidden" aria-hidden="true"></div>
       <div id="hud-layer" class="overlay-layer hidden" aria-live="polite">
         <div class="hud-top-left">
-          <div class="hud-hp-card hud-tech-chamfer">
-            <span class="hud-badge">BOLT</span>
-            <div class="hp-bar-track"><div id="hud-hp-fill" class="hp-bar-fill"></div></div>
-            <span id="hud-hp-text" class="hud-mono">100/100</span>
-            <span id="hud-shield-pill" class="hud-pill hud-shield-badge hidden">ESCUDO</span>
+          <div class="hud-hp-card hud-tech-chamfer hud-sprite-hp-card">
+            <div id="hud-bolt-portrait" class="hud-bolt-portrait state-normal" aria-label="Retrato animado do robô BOLT"></div>
+            <div class="hud-hp-cluster">
+              <div class="hud-hp-header-row">
+                <span class="hud-badge">BOLT</span>
+                <span id="hud-hp-text" class="hud-mono">100/100</span>
+                <span id="hud-shield-pill" class="hud-pill hud-shield-badge hidden">ESCUDO</span>
+              </div>
+              <div class="hp-bar-track hud-sprite-hp-track"><div id="hud-hp-fill" class="hp-bar-fill"></div></div>
+            </div>
           </div>
           <div class="hud-status-row">
             <div class="hud-pill hud-tech-pill hud-dash-pill" title="Recarga do Dash">
@@ -41,18 +46,21 @@
               <span class="hud-nexo-gem" aria-hidden="true">◆</span>
             </button>
             <div class="hud-pill hud-tech-pill hud-fragments-pill" id="hud-fragments-pill" title="Fragmentos da Campanha">
-              <span class="hud-frag-icon" aria-hidden="true">◆</span><span id="hud-fragments-count" class="hud-mono">0/7</span>
+              <span class="hud-sprite-icon icon-fragment" aria-hidden="true"></span><span id="hud-fragments-count" class="hud-mono">0/7</span>
             </div>
           </div>
           <div class="hud-counters-row">
             <div class="hud-pill hud-tech-pill hud-crystals-pill" id="hud-crystals-pill" title="Diamantes / Cristais Crono">
-              <span class="hud-diamond-icon" aria-hidden="true">◈</span><span id="hud-crystals-count" class="hud-mono">0</span>
+              <span class="hud-sprite-icon icon-crystal" aria-hidden="true"></span><span id="hud-crystals-count" class="hud-mono">0</span>
             </div>
             <div class="hud-pill hud-tech-pill hud-secrets-pill" id="hud-secrets-pill" title="Estrelas / Registros de Memória">
-              <span class="hud-star-icon" aria-hidden="true">★</span><span id="hud-secrets-count" class="hud-mono">0</span>
+              <span class="hud-sprite-icon icon-star" aria-hidden="true"></span><span id="hud-secrets-count" class="hud-mono">0</span>
             </div>
             <div class="hud-pill hud-tech-pill hud-key-pill hidden" id="hud-key-pill">
-              <span>🔑</span><span>CHAVE</span>
+              <span class="hud-sprite-icon icon-key" aria-hidden="true"></span><span>CHAVE</span>
+            </div>
+            <div class="hud-pill hud-tech-pill hud-weather-pill hidden" id="hud-weather-pill" title="Clima Dinâmico">
+              <span id="hud-weather-icon" class="hud-sprite-icon icon-weather" aria-hidden="true"></span><span id="hud-weather-label" class="hud-mono">CHUVA</span>
             </div>
           </div>
           <!-- Controles de arma/tiro ocultos no HUD (funcionalidade preservada via ARMA e TIRO TOQUE) -->
@@ -145,7 +153,7 @@
               <span id="cutscene-counter" class="hud-mono">1 / 6</span>
             </div>
           </div>
-          <canvas id="cutscene-art-canvas" width="640" height="220" class="cutscene-art"></canvas>
+          <canvas id="cutscene-art-canvas" width="480" height="270" class="cutscene-art"></canvas>
           <p id="cutscene-caption" class="cutscene-caption"></p>
           <div class="cutscene-actions">
             <button id="btn-cutscene-skip" class="btn btn-ghost" type="button">Pular Cutscene</button>

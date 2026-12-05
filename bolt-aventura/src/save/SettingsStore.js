@@ -4,6 +4,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   masterVolume: 0.75,
   musicVolume: 0.55,
   sfxVolume: 0.85,
+  uiSfxVolume: 0.85,
   voiceVolume: 0.80,
   muted: false,
   touchScale: 1.0,
@@ -20,6 +21,11 @@ export const DEFAULT_SETTINGS = Object.freeze({
   highContrastTelegraphs: false,
   batterySaver30fps: false,
   showPerfHud: false,
+  uiScale: 1.0,
+  uiOpacity: 0.92,
+  subtitlesEnabled: true,
+  speedrunTimer: false,
+  menuTheme: 'diorama_refugio',
   qaUnlockAllLevels: false
 });
 
@@ -37,7 +43,8 @@ export class SettingsStore {
       if (parsed && typeof parsed === 'object') {
         this.values = { ...DEFAULT_SETTINGS, ...parsed };
       }
-    } catch (_) {
+    } catch (err) {
+      console.warn('[SettingsStore] Falha ao carregar configurações:', err?.message || err);
       this.values = { ...DEFAULT_SETTINGS };
     }
     return this.values;
@@ -49,7 +56,9 @@ export class SettingsStore {
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.values));
       }
-    } catch (_) {}
+    } catch (err) {
+      console.warn('[SettingsStore] Falha ao persistir configurações:', err?.message || err);
+    }
     return this.values;
   }
 

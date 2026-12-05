@@ -18,12 +18,19 @@ def check_es_imports_and_symbols():
     js_files = list((ROOT / "src").rglob("*.js")) + list((ROOT / "tests").rglob("*.js"))
     import_re = re.compile(r'''(?:import|export)\s+(?:[\s\S]*?from\s+)?['"]([^'"]+)['"]''')
     export_sym_re = re.compile(r'export\s+(?:async\s+)?(?:function|class|const|let|var)\s+([A-Za-z0-9_$]+)')
+    export_list_re = re.compile(r'export\s*\{([^}]+)\}')
     named_import_re = re.compile(r'''import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]''')
 
     exports_map = {}
     for f in js_files:
         text = f.read_text(encoding="utf-8")
-        exports_map[f.resolve()] = set(export_sym_re.findall(text))
+        syms = set(export_sym_re.findall(text))
+        for lst in export_list_re.findall(text):
+            for raw in lst.split(","):
+                name = raw.strip().split(" as ")[-1].strip()
+                if name:
+                    syms.add(name)
+        exports_map[f.resolve()] = syms
 
     graph = {}
     errors = []
@@ -72,9 +79,23 @@ def check_es_imports_and_symbols():
 def extract_json_levels(js_path):
     text = js_path.read_text(encoding="utf-8")
     m = re.search(r"export const WORLD_\d+_LEVELS = (\[.*\]);", text, re.S)
-    if not m:
-        raise ValueError(f"Could not parse JSON array in {js_path}")
-    return json.loads(m.group(1))
+    if m:
+        try:
+            return json.loads(m.group(1))
+        except json.JSONDecodeError:
+            pass
+    sub_imports = re.findall(r"""from\s+['"]\./([^'"]+)['"]""", text)
+    if sub_imports:
+        out = []
+        for rel in sub_imports:
+            sub_p = js_path.parent / rel
+            sub_txt = sub_p.read_text(encoding="utf-8")
+            ms = re.search(r"export const [A-Za-z0-9_]+ = (\{.*\});", sub_txt, re.S)
+            if not ms:
+                raise ValueError(f"Could not parse JSON object in {sub_p}")
+            out.append(json.loads(ms.group(1)))
+        return out
+    raise ValueError(f"Could not parse JSON levels in {js_path}")
 
 def audit_campaign_levels():
     required = [
@@ -85,7 +106,7 @@ def audit_campaign_levels():
         "items", "secrets", "events", "audio", "visual_theme", "completion_criteria", "qa_criteria"
     ]
     props_atlas = json.loads((ROOT / "assets/sprites/world-props-atlas.json").read_text(encoding="utf-8"))
-    valid_props = set(props_atlas["frames"]) | {"df_brazier", "df_lantern", "df_banner", "df_gargoyle", "df_cage", "df_obelisk", "df_barrel", "df_crate", "df_cart", "df_banquet_table", "df_armor_stand", "df_stone_tomb", "df_candelabra", "df_cauldron", "df_belfry_bell", "df_chandelier", "df_hanging_cage", "df_pulley_weight", "df_wall_tapestry", "df_wall_banner", "df_wall_torch", "df_wall_signpost", "df_stained_window", "df_weapon_trophy", "df_plague_bed", "df_oak_chairs", "df_village_well", "df_dwarven_anvil", "df_treasure_hoard", "df_saint_statue", "df_giant_mushrooms", "df_lantern_stump", "df_lm_windmill", "df_lm_fountain", "df_lm_crystals", "df_lm_waterwheel", "df_lm_spellbook", "df_lm_portal", "df_lm_ignis_gear", "df_lm_corrupt_pil"}
+    valid_props = set(props_atlas["frames"]) | {"df_brazier", "df_lantern", "df_banner", "df_gargoyle", "df_cage", "df_obelisk", "df_barrel", "df_crate", "df_cart", "df_banquet_table", "df_armor_stand", "df_stone_tomb", "df_candelabra", "df_cauldron", "df_belfry_bell", "df_chandelier", "df_hanging_cage", "df_pulley_weight", "df_wall_tapestry", "df_wall_banner", "df_wall_torch", "df_wall_signpost", "df_stained_window", "df_weapon_trophy", "df_plague_bed", "df_oak_chairs", "df_village_well", "df_dwarven_anvil", "df_treasure_hoard", "df_saint_statue", "df_giant_mushrooms", "df_lantern_stump", "df_lm_windmill", "df_lm_fountain", "df_lm_crystals", "df_lm_waterwheel", "df_lm_spellbook", "df_lm_portal", "df_lm_ignis_gear", "df_lm_corrupt_pil", "df_goblin_mushrooms", "df_goblin_garden", "df_canal_boat", "df_dragon_statue", "df_coastal_lighthouse", "df_sunset_fountain", "df_dream_mirror", "df_dragon_banner", "df_alpine_pine_shrine", "df_runic_lever", "df_forge_cogwheel", "df_arcane_beacon", "df_astral_portal", "df_cascading_waterfall", "df_luminous_flora", "df_village_fountain", "df_astral_pillar"}
 
     all_levels = []
     errors = []
@@ -100,7 +121,7 @@ def audit_campaign_levels():
     for w in range(1, 8):
         path = ROOT / "src" / "levels" / "data" / f"world{w}.js"
         levels = extract_json_levels(path)
-        expected_n = 9 if w == 4 else 6
+        expected_n = 12 if w == 4 else 6
         if len(levels) != expected_n:
             errors.append(f"World {w} has {len(levels)} levels, expected {expected_n}")
         for idx, lvl in enumerate(levels):
@@ -350,7 +371,7 @@ def main():
     print(f"[1/5] ES Modules: {js_count} | Broken imports/symbols: {len(imp_errors)} | Cycles: {len(cycles)}")
 
     lvl_count, uniq_count, sp_total, kd_count, props_total, lvl_errors = audit_campaign_levels()
-    print(f"[2/5] Campaign levels: {lvl_count}/45 | Unique: {uniq_count}/45 | Special plat: {sp_total} | Key->Door: {kd_count} | World Props: {props_total} | Errors: {len(lvl_errors)}")
+    print(f"[2/5] Campaign levels: {lvl_count}/48 | Unique: {uniq_count}/48 | Special plat: {sp_total} | Key->Door: {kd_count} | World Props: {props_total} | Errors: {len(lvl_errors)}")
 
     arch_count, beh_count, boss_count, sig_count, ai_errors = audit_archetypes_bosses_and_narrative()
     print(f"[3/5] Archetypes: {arch_count}/35 ({beh_count} behaviors) | Bosses: {boss_count}/8 ({sig_count} signatures + 8 Boss Dialogues) | Errors: {len(ai_errors)}")

@@ -1,0 +1,83 @@
+{
+  "frameWidth": 96,
+  "frameHeight": 96,
+  "cols": 12,
+  "rows": 4,
+  "totalFrames": 48,
+  "items": {
+    "df_runic_lever": {
+      "row": 0,
+      "idleCols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "activeCols": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 8
+    },
+    "df_forge_cogwheel": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 10
+    },
+    "df_arcane_beacon": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 9
+    },
+    "df_astral_portal": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 11
+    }
+  }
+}

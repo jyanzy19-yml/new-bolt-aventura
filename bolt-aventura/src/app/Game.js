@@ -7,6 +7,8 @@ import { ImmersiveAndroid } from '../core/ImmersiveAndroid.js';
 import { NexoCompanion } from '../gameplay/companion/NexoCompanion.js';
 import { TutorialDirector } from '../gameplay/tutorial/TutorialDirector.js';
 import { EcosystemSystem } from '../gameplay/world/EcosystemSystem.js';
+import { WeatherSystem } from '../gameplay/world/WeatherSystem.js';
+import { NpcMicroeconomySystem } from '../gameplay/world/NpcMicroeconomySystem.js';
 import { DestructibleAndChestSystem } from '../gameplay/world/DestructibleAndChestSystem.js';
 import { verifyAnimationAssets } from '../animation/AnimationCatalog.js';
 import { computeHubState } from '../systems/HubEvolution.js';
@@ -14,6 +16,11 @@ import { evaluateExpeditions } from '../systems/ExpeditionSystem.js';
 import { purchaseDarkFantasyItem, useInventoryDarkFantasyItem, hasOwnedDarkFantasyRelic } from '../gameplay/world/DarkFantasyShop.js';
 import { DarkFantasySubBossManager } from '../gameplay/enemies/DarkFantasySubBossSystem.js';
 import { DarkFantasyWorldSystems } from '../gameplay/world/DarkFantasyWorldSystems.js';
+import { DarkFantasyCinematicSystems } from '../gameplay/world/DarkFantasyCinematicSystems.js';
+import { SanctuarySpaceController } from '../gameplay/world/SanctuarySpaceController.js';
+import { EcosHubController } from '../gameplay/world/EcosHubController.js';
+import { RelicScannerSystem } from '../gameplay/world/RelicScannerSystem.js';
+import { DarkFantasyColossalEvents } from '../worlds/dark_fantasy/DarkFantasyColossalEvents.js';
 import { getUpgradeDef, getNextUpgradeCost, computeWeaponModifiers, computeNexoModifiers } from '../gameplay/equipment/EquipmentUpgradeSystem.js';
 import { WorldMomentsSystem } from '../systems/WorldMomentsSystem.js';
 import { SynergySystem } from '../gameplay/combat/SynergySystem.js';
@@ -42,6 +49,8 @@ import { CampaignProgress } from '../save/CampaignProgress.js';
 import { SettingsStore } from '../save/SettingsStore.js';
 import { DialogueManager } from '../narrative/DialogueManager.js';
 import { CutsceneManager } from '../narrative/CutsceneManager.js';
+import { CUTSCENES } from '../narrative/StoryData.js';
+import { EPILOGUE_CUTSCENE } from '../narrative/StageCutsceneCatalog.js';
 import { AudioManager } from '../audio/AudioManager.js';
 import { ParticleSystem } from '../rendering/ParticleSystem.js';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js';
@@ -94,9 +103,18 @@ export class Game {
     this.collectibles = new CollectibleSystem();
     this.interactions = new InteractionSystem();
     this.ecosystem = new EcosystemSystem();
+    this.weather = new WeatherSystem();
+    this.microeconomy = new NpcMicroeconomySystem();
+    this._midStageCutscenes = [];
+    this._midCutsceneBusy = false;
     this.destructibles = new DestructibleAndChestSystem();
     this.w4SubBosses = new DarkFantasySubBossManager();
     this.w4WorldSystems = new DarkFantasyWorldSystems();
+    this.w4Cinematic = new DarkFantasyCinematicSystems();
+    this.sanctuary = new SanctuarySpaceController();
+    this.ecosHub = new EcosHubController();
+    this.relicScanner = new RelicScannerSystem();
+    this.w4Colossal = new DarkFantasyColossalEvents();
     this.ecosystem.onCreatureDiscovered = (kind) => this.progress.recordCreatureDiscovered(kind);
     this.worldMoments = new WorldMomentsSystem();
     this.synergy = new SynergySystem();
@@ -122,7 +140,10 @@ export class Game {
     this.fadeAlpha = 0;
 
     this.ui = new UIManager(dom, {
-      onUiClick: (cue = 'ui') => { this.audio.unlock(this.assets); this.audio.playSfx(cue || 'ui'); },
+      onUiClick: (cue = 'ui') => {
+        this.audio.unlock(this.assets);
+        if (!this.audio.playUiCue(cue || 'ui')) this.audio.playSfx('ui');
+      },
       onContinue: () => this.continueCampaign(),
       onOpenNewGameSlots: () => this.session.openNewGameSlots(),
       onSelectContinueSlot: (slotId) => this.session.selectContinueSlot(slotId),
@@ -146,6 +167,13 @@ export class Game {
       onPuzzleSolved: (puzzle) => this.handlePuzzleSolved(puzzle),
       onPuzzleClosed: () => this.handlePuzzleClosed(),
       onDeleteSaveSlot: (slotId, mode) => this.session.deleteSaveSlot(slotId, mode),
+      onExportSaveSlot: (slotId) => {
+        const jsonStr = JSON.stringify({ slotId, exportedAt: new Date().toISOString(), progress: this.progress.state }, null, 2);
+        if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(jsonStr).catch((err) => console.warn('[Game] Clipboard falhou:', err?.message || err));
+        }
+        this.ui.showToast(`Backup JSON do SLOT 0${slotId} preparado com segurança!`, 2200);
+      },
       onOpenCosmetics: (opts) => this.ui.renderCosmetics(this.progress, null, opts || {}),
       onOpenArchive: (tab = null) => this.ui.renderArchive(this.progress, tab),
       onSelectCosmetic: (skinId, opts) => this.selectCosmetic(skinId, opts),
@@ -163,6 +191,22 @@ export class Game {
       getSettings: () => this.settingsStore.values,
       getAssets: () => this.assets,
       onOpenCredits: () => this.openCredits(),
+      onPlayJukeboxTrack: (trk) => {
+        this.audio.unlock(this.assets);
+        if (trk.worldId === 'MENU') this.audio.startMenuMusic(this.assets);
+        else this.audio.startWorldMusic(trk.worldId, Boolean(trk.isBoss), this.assets);
+      },
+      onStopJukeboxTrack: () => { this.audio.startMenuMusic(this.assets); },
+      onReplayCutscene: async (key) => {
+        const cs = key === 'epilogue' ? EPILOGUE_CUTSCENE : (CUTSCENES[key] || CUTSCENES.opening);
+        if (!cs || !this.cutscene?.layerEl) return;
+        this.state = GAME_STATES.CUTSCENE;
+        this.audio.setDialogueVoiceMute?.(true);
+        await this.cutscene.play(cs);
+        this.audio.setDialogueVoiceMute?.(false);
+        this.state = GAME_STATES.MENU;
+        this.ui.renderExtras(this.progress, this.settingsStore.values, 'cinema', 'menu');
+      },
       onReturnToMenu: () => this.enterMenu(),
       onTogglePause: () => this.togglePause(),
       onToggleMute: () => this.toggleMute(),
@@ -172,6 +216,10 @@ export class Game {
       onToggleAutoFire: () => this.toggleAutoFireQuick(),
       onResumeFromPause: () => this.resumeGameplay(),
       onReturnToPause: () => this.ui.renderPauseMenu(this.currentLevel, this._getPauseRunStats()),
+      onOpenPauseArsenal: () => this.ui.renderArsenalHangar(this.progress, 'weapons', 'pistol', 'pause'),
+      onOpenPauseTutorial: () => this.ui.renderTutorialGuide(this.progress, 'move', 'pause'),
+      onOpenChronology: () => this.ui.renderDimensionalTerminal(this.progress, 'chronology', 'menu'),
+      onPersistProgress: () => this.progress.persist?.(),
       onRespawnCheckpoint: () => this.respawnAtCheckpoint(),
       onRestartLevel: () => this.currentLevel && this.loadAndPlayLevel(this.currentLevel.level_id, { ignoreSavedCheckpoint: true }),
       onExitToMenu: () => this.enterMenu()
@@ -212,7 +260,7 @@ export class Game {
     });
 
     this.scenes = new SceneManager({
-      onShowLoading: (msg) => this.ui.showLoading(msg),
+      onShowLoading: (msg) => this.ui.showLoading(msg, { worldId: this.currentLevel?.world_id || (this.progress?.state?.current_level_id || 'W1').split('-')[0], stageTitle: this.currentLevel?.title || null }),
       onHideLoading: () => this.ui.hideLoading(),
       onLoadingProgress: (ratio, label) => this.ui.setLoadingProgress(ratio, label),
       onError: (err) => {
@@ -433,6 +481,11 @@ export class Game {
     this.audio.applySettings(values);
     this.renderer.setMaxDpr(values.maxDpr);
     this.loop?.setTargetFps?.(values.batterySaver30fps ? 30 : 60);
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.style.setProperty('--bolt-ui-scale', String(values.uiScale || 1.0));
+      document.documentElement.style.setProperty('--bolt-ui-opacity', String(values.uiOpacity || 0.92));
+      document.documentElement.classList.toggle('is-high-contrast', Boolean(values.highContrastTelegraphs));
+    }
     this.touchControls.applyVisualSettings({
       scale: values.touchScale,
       opacity: values.touchOpacity,
@@ -462,7 +515,7 @@ export class Game {
         if (document.documentElement.requestFullscreen) {
           await document.documentElement.requestFullscreen();
           // Best-effort landscape lock where supported by mobile browser/WebView
-          screen.orientation?.lock?.('landscape').catch(() => {});
+          screen.orientation?.lock?.('landscape').catch((err) => console.warn('[Game] Falha assíncrona:', err?.message || err));
         } else {
           this.ui.showToast('Tela cheia não suportada neste navegador.', 1800);
         }
@@ -589,6 +642,21 @@ export class Game {
     this.destructibles.update(simDt, this.player, this.combat, this.events);
     this.w4SubBosses.update(simDt, this.player, this.combat, this.events);
     this.w4WorldSystems.update(simDt, this.player, { audio: this.audio, particles: this.particles, ui: this.ui, progress: this.progress, events: this.events });
+    this.w4Colossal.update(simDt, {
+      audio: this.audio,
+      onFirstSighting: (sp) => this.ui.showToast?.(`✦ ${sp.label}`, 3000)
+    });
+    this.ecosHub.update(simDt, this.player, { combat: this.combat, ui: this.ui });
+    this.relicScanner.update(simDt, this.player, {
+      progress: this.progress, nexo: this.nexo, banter: this.banter,
+      audio: this.audio, particles: this.particles, cinematic: this.cinematic, ui: this.ui
+    });
+    this.sanctuary.update(simDt, this.player);
+    this.w4Cinematic.update(simDt, this.player, {
+      combat: this.combat, enemies: this.enemies, colossalEvents: this.w4Colossal,
+      isRaining: this.weather.isRaining(), audio: this.audio, particles: this.particles,
+      ui: this.ui, progress: this.progress, events: this.events
+    });
     for (const p of this.combat.projectiles) {
       if (p.active && p.owner === 'player' && this.w4SubBosses.hitWithProjectile(p, this.events)) {
         if (!p.piercing) p.active = false;
@@ -601,6 +669,7 @@ export class Game {
 
     this.encounters.update(dt);
     for (const enemy of this.enemies) {
+      enemy.updateSquadInteractions?.(this.enemies, dt);
       enemy.update(dt, this.player, this.physics, this.combat, this.events, this.encounters);
     }
     if (this.boss) {
@@ -632,8 +701,31 @@ export class Game {
       npcs: this.interactions.npcs
     });
 
-    if (this.w4WorldSystems.active && !this.interactions.nearbyInteractable && this.input.consumeBuffered(ACTIONS.INTERACT)) {
-      this.w4WorldSystems.tryInteract(this.player, { progress: this.progress, combat: this.combat, audio: this.audio, particles: this.particles, ui: this.ui, events: this.events });
+    if ((this.relicScanner.active || this.ecosHub.active || this.sanctuary.active || this.w4WorldSystems.active || this.w4Cinematic.active) && !this.interactions.nearbyInteractable && this.input.consumeBuffered(ACTIONS.INTERACT)) {
+      const handledRelic = this.relicScanner.active && this.relicScanner.tryScanOrCollect(this.player, {
+        progress: this.progress, nexo: this.nexo, banter: this.banter,
+        audio: this.audio, particles: this.particles, cinematic: this.cinematic, ui: this.ui
+      });
+      if (handledRelic) {
+        this.progress.persist?.().catch((err) => console.warn('[Game] Falha assíncrona:', err?.message || err));
+      }
+      const handledEcos = this.ecosHub.active && this.ecosHub.tryInteract(this.player, {
+        progress: this.progress, audio: this.audio, particles: this.particles, ui: this.ui, dialogue: this.dialogue,
+        onEnterPortal: (targetId) => this.loadAndPlayLevel(targetId),
+        onOpenMarket: () => { this.state = GAME_STATES.MENU; this.ui.setHudVisible(false); this.ui.renderEcosView(this.progress, this.settingsStore.values, 'market', 'market'); },
+        onOpenMuseum: () => { this.state = GAME_STATES.MENU; this.ui.setHudVisible(false); this.ui.renderArchive(this.progress, 'museum', null, 'hub', this.settingsStore.values); },
+        onOpenGarden: () => { this.state = GAME_STATES.MENU; this.ui.setHudVisible(false); this.ui.renderArchive(this.progress, 'garden', null, 'hub', this.settingsStore.values); }
+      });
+      const handledSanct = !handledEcos && this.sanctuary.active && this.sanctuary.tryInteract(this.player, {
+        audio: this.audio, particles: this.particles, ui: this.ui, dialogue: this.dialogue
+      });
+      const handled = handledSanct || this.w4Cinematic.tryInteract(this.player, {
+        progress: this.progress, audio: this.audio, particles: this.particles, ui: this.ui,
+        dialogue: this.dialogue, cosmeticId: this.progress.state.selected_cosmetic || 'bolt_original', events: this.events
+      });
+      if (!handled && this.w4WorldSystems.active) {
+        this.w4WorldSystems.tryInteract(this.player, { progress: this.progress, combat: this.combat, audio: this.audio, particles: this.particles, ui: this.ui, events: this.events });
+      }
     }
     if (this.interactions.nearbyInteractable && this.input.consumeBuffered(ACTIONS.INTERACT)) {
       const npc = this.interactions.nearbyInteractable;
@@ -644,7 +736,7 @@ export class Game {
         npc.interacted = true;
         const st = npc.story;
         const isNew = this.progress.recordHiddenStory(st.id, st.crystals);
-        this.progress.persist().catch(() => {});
+        this.progress.persist().catch((err) => console.warn('[Game] Falha assíncrona:', err?.message || err));
         this.audio.playSfx('collect');
         this.cinematic.showDiscoveryBanner(st.title, st.objectLabel, st.color);
         this.banter.onHiddenStoryFound(st, this.nexo);
@@ -693,6 +785,16 @@ export class Game {
     }
 
     this.ecosystem.update(dt, this.player, this.camera);
+    this.weather.update(dt, this.camera, { reduceEffects: this.settingsStore.values.reduceEffects });
+    this.microeconomy.update(dt, this.player, { isRaining: this.weather.isRaining(), ui: this.ui, progress: this.progress, events: this.events });
+    if (!this._midCutsceneBusy && this._midStageCutscenes?.length && this.state === GAME_STATES.PLAYING && this.cutscene?.layerEl) {
+      for (const trig of this._midStageCutscenes) {
+        if (this.player.x >= trig.triggerX && !this.progress.state.narrative_flags[trig.flagId]) {
+          this._triggerMidStageCutscene(trig);
+          break;
+        }
+      }
+    }
     this.worldMoments.update(dt, { player: this.player, events: this.events });
     this.synergy.update(dt, this.player, this.events);
     this.combo.update(dt);
@@ -758,8 +860,10 @@ export class Game {
       progress: this.progress,
       collectibles: this.collectibles,
       nearbyNpc: this.interactions.nearbyInteractable,
+      contextualPrompt: this.relicScanner?.getContextualPrompt?.() || this.ecosHub?.getContextualPrompt?.() || this.sanctuary?.getContextualPrompt?.() || this.w4Cinematic?.getContextualPrompt?.(this.player) || null,
       perfText: this.perf.formatBadge(),
       showPerf: this.settingsStore.values.showPerfHud,
+      weather: this.weather?.getHudWeatherState?.() || null,
       muted: this.settingsStore.values.muted
     });
 
@@ -777,8 +881,16 @@ export class Game {
       interactions: this.interactions,
       props: this.currentLevel?.props || [],
       ecosystem: this.ecosystem,
+      weather: this.weather,
+      microeconomy: this.microeconomy,
       destructibles: this.destructibles,
       w4WorldSystems: this.w4WorldSystems,
+      w4Cinematic: this.w4Cinematic,
+      sanctuary: this.sanctuary,
+      ecosHub: this.ecosHub,
+      progressState: this.progress.state,
+      relicScanner: this.relicScanner,
+      w4Colossal: this.w4Colossal,
       w4SubBosses: this.w4SubBosses,
       worldMoments: this.worldMoments,
       synergy: this.synergy,
@@ -810,6 +922,14 @@ export class Game {
     return this.session.handleLevelVictory();
   }
 
+  get frameErrors() {
+    return this.loop?.frameErrorCount || 0;
+  }
+
+  get lastFrameError() {
+    return this.loop?.lastFrameError || this.loop?.frameErrors?.at?.(-1)?.message || null;
+  }
+
   _wireGameplayEvents() {
     wireGameplayEvents(this);
   }
@@ -829,7 +949,31 @@ export class Game {
   _vibrate(pattern) {
     if (!this.settingsStore.values.hapticsEnabled) return;
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-      try { navigator.vibrate(pattern); } catch (_) {}
+      try { navigator.vibrate(pattern); } catch (_) { console.warn('[Game] Falha tratada:', _?.message || _); }
+    }
+  }
+
+  async _triggerMidStageCutscene(trig) {
+    if (!trig || this._midCutsceneBusy || this.state !== GAME_STATES.PLAYING) return;
+    this._midCutsceneBusy = true;
+    this.progress.setFlag(trig.flagId, true);
+    this.progress.persist?.().catch((err) => { console.warn('[MidCutscene] persist:', err); });
+    this.state = GAME_STATES.CUTSCENE;
+    this.combat.setAutoFire(false, this.events);
+    this.input.clearAllState();
+    this.touchControls.resetAll();
+    this.ui.setTouchVisible(false);
+    this.audio.setDialogueVoiceMute?.(true);
+    try {
+      await this.cutscene.play(trig.cutscene);
+    } finally {
+      this.audio.setDialogueVoiceMute?.(false);
+      this._midCutsceneBusy = false;
+      if (this.state === GAME_STATES.CUTSCENE) {
+        this.state = GAME_STATES.PLAYING;
+        this.ui.setTouchVisible(this._shouldShowTouchControls());
+        this.loop.resetClock();
+      }
     }
   }
 

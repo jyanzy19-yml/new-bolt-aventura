@@ -3574,3 +3574,305 @@
 .bolt-stages-grid.is-nine-stages .bolt-stage-footer {
   font-size: clamp(0.54rem, 1.1vh, 0.64rem);
 }
+
+/* RC79 — Compact 4x3 Landscape Stage Grid for 12-Level Dark Fantasy (W4) */
+.bolt-stages-grid.is-twelve-stages {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(4px, 0.7vw, 8px);
+  overflow-y: auto;
+}
+.bolt-stages-grid.is-twelve-stages .bolt-stage-card {
+  padding: clamp(3px, 0.6vh, 5px);
+  gap: 2px;
+}
+.bolt-stages-grid.is-twelve-stages .bolt-stage-thumb {
+  min-height: clamp(30px, 8vh, 58px);
+}
+.bolt-stages-grid.is-twelve-stages .bolt-stage-title {
+  font-size: clamp(0.58rem, 1.25vh, 0.74rem);
+}
+.bolt-stages-grid.is-twelve-stages .bolt-stage-footer {
+  font-size: clamp(0.50rem, 1.0vh, 0.60rem);
+}
+
+/* === RC81 ETAPA 1 — SPRITES AUTORAIS DE TODOS OS MENUS === */
+.bolt-victory-crest-wrap, .bolt-defeat-crest-wrap {
+  display: flex;
+  justify-content: center;
+  margin: -6px auto 6px;
+}
+.bolt-victory-crest-img {
+  width: 148px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 14px rgba(250, 204, 21, 0.45));
+}
+.bolt-defeat-crest-img {
+  width: 112px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 14px rgba(244, 63, 94, 0.45));
+}
+.menu-nav-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url('../assets/ui/menus/menu_nav_icons_4x1.png');
+  background-size: 400% 100%;
+  image-rendering: pixelated;
+  vertical-align: -4px;
+  margin-right: 4px;
+}
+.menu-nav-icon.nav-gear  { background-position: 0% 0%; }
+.menu-nav-icon.nav-book  { background-position: 33.333% 0%; }
+.menu-nav-icon.nav-skins { background-position: 66.666% 0%; }
+.menu-nav-icon.nav-shop  { background-position: 100% 0%; }
+.bolt-stage-card {
+  background-image: url('../assets/ui/menus/card_frame_ornate.png');
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+.bolt-overlay-btn {
+  background: url('../assets/ui/menus/btn_frame_normal.png') center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.bolt-overlay-btn:hover, .bolt-overlay-btn:focus-visible {
+  background-image: url('../assets/ui/menus/btn_frame_hover.png');
+}
+.bolt-overlay-btn:active {
+  background-image: url('../assets/ui/menus/btn_frame_pressed.png');
+}
+
+/* === RC87 — MUSEU DOS SETE UNIVERSOS & JARDIM DE ESPÉCIES DIMENSIONAIS === */
+.df-museum-banner {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: linear-gradient(180deg, rgba(14, 18, 42, 0.85), rgba(8, 12, 28, 0.92));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+}
+.df-museum-sprite-slot {
+  width: 68px;
+  height: 68px;
+  background-image: url('../assets/dark_fantasy/museum_garden/df_museum_garden_8.png');
+  background-size: 400% 200%;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+}
+.df-species-thumb {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  image-rendering: pixelated;
+  background-color: rgba(10, 16, 36, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  border-radius: 8px;
+}
+
+/* === RC92 — MENU REFEITO DO ZERO (IDENTIDADE OFICIAL 106588 / 106589 / 105614) === */
+.main-menu-stage.menu-rc92-overhaul {
+  position: relative;
+  background-image: url('../assets/ui/menu-backdrop.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  image-rendering: pixelated;
+}
+.main-menu-stage.menu-rc92-overhaul::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 42% 62%, rgba(8, 12, 32, 0.0) 0%, rgba(5, 8, 22, 0.28) 100%);
+  pointer-events: none;
+}
+.menu-top-right-motto {
+  position: absolute;
+  top: clamp(12px, 2.4vh, 22px);
+  right: clamp(16px, 2.8vw, 34px);
+  z-index: 6;
+  text-align: right;
+  font-size: clamp(0.58rem, 1.25vh, 0.78rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.38;
+  color: rgba(224, 242, 254, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 12px rgba(56, 189, 248, 0.55);
+  pointer-events: none;
+}
+.main-menu-stage.menu-rc92-overhaul .menu-logo-header {
+  position: relative;
+  z-index: 5;
+  padding-top: clamp(6px, 1.4vh, 14px);
+}
+.main-menu-stage.menu-rc92-overhaul .menu-hero-logo-img {
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 16px rgba(0, 229, 255, 0.48));
+}
+.main-menu-stage.menu-rc92-overhaul .menu-png-btn {
+  transition: transform 0.08s ease, filter 0.12s ease;
+  filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+}
+.main-menu-stage.menu-rc92-overhaul .menu-png-btn:hover:not(:disabled) {
+  transform: scale(1.035);
+  filter: brightness(1.14) drop-shadow(0 6px 18px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 16px rgba(56, 189, 248, 0.72));
+}
+.bolt-holo-screen-backdrop {
+  background-image: linear-gradient(180deg, rgba(6, 10, 26, 0.42), rgba(5, 8, 22, 0.72)), url('../assets/ui/menus-cosmic-bg.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* === RC93 — COMPLETE 32-BIT MENU SPRITES, GEMS, NEXO, JUKEBOX & TRACKER === */
+.bolt-ui-ico32 { display: inline-block; vertical-align: -3px; flex-shrink: 0; image-rendering: pixelated; background-image: url('../assets/ui/menus/ui_icons_32bit_sheet.png'); background-size: 1600% 200%; background-repeat: no-repeat; margin-right: 4px; }
+.bolt-frag-gems-bar { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 4px; padding: 4px 12px; border-radius: 999px; background: rgba(6, 14, 34, 0.78); border: 1px solid rgba(0, 229, 255, 0.42); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.65); }
+.bolt-frag-gem { width: 22px; height: 22px; display: inline-block; image-rendering: pixelated; background-image: url('../assets/ui/menu/fragment_gems_7x2.png'); background-size: 700% 200%; background-repeat: no-repeat; }
+.bolt-frag-gem.is-lit { filter: drop-shadow(0 0 6px rgba(56, 224, 248, 0.85)); }
+.menu-nexo-companion { position: absolute; left: 50%; bottom: clamp(10px, 2.2vh, 22px); transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 8px; max-width: min(460px, 52vw); padding: 5px 12px 5px 8px; border-radius: 999px; background: rgba(6, 14, 34, 0.86); border: 1.5px solid rgba(0, 229, 255, 0.62); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75); pointer-events: none; }
+.menu-nexo-drone { width: 30px; height: 30px; flex: 0 0 30px; image-rendering: pixelated; background-image: url('../assets/sprites/nexo-sheet.png'); background-size: 400% 400%; background-position: 33.333% 0%; animation: nexoMenuFloat 2.4s ease-in-out infinite; }
+.is-reduced-fx .menu-nexo-drone { animation: none; }
+@keyframes nexoMenuFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.menu-nexo-bubble { font-size: clamp(0.62rem, 1.3vh, 0.74rem); font-weight: 600; color: #e0f2fe; line-height: 1.25; }
+.menu-continue-resume-pill { position: absolute; bottom: -6px; right: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(14, 22, 48, 0.94); border: 1px solid #fde047; color: #fde047; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.04em; pointer-events: none; }
+.menu-smart-badge { position: absolute; top: -5px; right: -4px; padding: 2px 6px; border-radius: 999px; background: #f43f5e; border: 1px solid #fff1f2; color: #ffffff; font-size: 0.56rem; font-weight: 900; box-shadow: 0 0 10px rgba(244, 63, 94, 0.8); pointer-events: none; }
+.menu-smart-badge.is-gold { background: #f59e0b; color: #161005; border-color: #fef3c7; }
+.menu-smart-badge.is-emerald { background: #10b981; color: #022c22; border-color: #d1fae5; }
+.bolt-pedestal-viewport.is-bg-day { background-image: url('../assets/ui/stages/w4_l1.png') !important; background-size: cover !important; }
+.bolt-pedestal-viewport.is-bg-night { background-image: url('../assets/ui/stages/w4_l12.png') !important; background-size: cover !important; }
+.bolt-pedestal-nexo-mini { position: absolute; top: 26%; right: 16%; width: 44px; height: 44px; image-rendering: pixelated; background-image: url('../assets/sprites/nexo-sheet.png'); background-size: 400% 400%; background-position: 33.333% 0%; animation: nexoMenuFloat 2.2s ease-in-out infinite; pointer-events: none; }
+.bolt-pedestal-tools-row, .bolt-world-filter-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 4px 0 8px; }
+.bolt-mini-pill, .bolt-filter-pill { min-height: 32px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(10, 22, 48, 0.88); color: #bae6fd; font-size: 0.68rem; font-weight: 800; cursor: pointer; }
+.bolt-mini-pill.active, .bolt-filter-pill.active { background: rgba(0, 229, 255, 0.24); border-color: #00e5ff; color: #ffffff; }
+.bolt-tracker-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; font-size: 0.64rem; color: #bae6fd; }
+.bolt-nexo-tip-box { margin: 6px 0 10px; padding: 8px 12px; border-radius: 8px; background: rgba(8, 20, 46, 0.9); border: 1px solid rgba(56, 189, 248, 0.55); color: #e0f2fe; font-size: 0.74rem; line-height: 1.35; }
+.bolt-cinema-thumb { width: 100%; height: 82px; border-radius: 6px; background-size: cover; background-position: center; border: 1px solid rgba(56, 189, 248, 0.4); }
+.bolt-eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+.bolt-eq-bars span { width: 4px; background: #2ee59d; border-radius: 2px; animation: eqPulse 0.75s ease-in-out infinite alternate; }
+.bolt-eq-bars span:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+.bolt-eq-bars span:nth-child(3) { animation-delay: 0.30s; height: 10px; }
+.bolt-eq-bars span:nth-child(4) { animation-delay: 0.45s; height: 16px; }
+@keyframes eqPulse { from { height: 5px; } to { height: 18px; } }
+
+/* === RC94 — REFÚGIO DIMENSIONAL VIVO, 10 TRANSIÇÕES CINEMATOGRÁFICAS & 48 ÍCONES 32-BIT === */
+.bolt-ui-ico32 { background-size: 800% 600% !important; }
+.bolt-nexo-portrait-32 { display: inline-block; flex-shrink: 0; image-rendering: pixelated; background-image: url('../assets/ui/menus/nexo_menu_portraits_4x2.png'); background-size: 400% 200%; background-repeat: no-repeat; filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.55)); }
+.bolt-rank-medal-32 { display: inline-block; flex-shrink: 0; image-rendering: pixelated; background-image: url('../assets/ui/menus/rank_medals_4x1.png'); background-size: 400% 100%; background-repeat: no-repeat; filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.72)); }
+.bolt-trophy-cup-32 { display: inline-block; flex-shrink: 0; image-rendering: pixelated; background-image: url('../assets/ui/menus/trophy_badges_sheet.png'); background-size: 400% 100%; background-repeat: no-repeat; }
+.bolt-trophy-cup-32.is-locked { filter: grayscale(1) brightness(0.45); opacity: 0.55; }
+.bolt-world-emblem-32 { display: inline-block; flex-shrink: 0; image-rendering: pixelated; background-image: url('../assets/ui/menus/world_emblems_4x2.png'); background-size: 400% 200%; background-repeat: no-repeat; }
+.bolt-arsenal-card-art { flex-shrink: 0; image-rendering: pixelated; background-image: url('../assets/ui/menus/arsenal_cards_sheet.png'); background-size: 300% 200%; background-repeat: no-repeat; border-radius: 6px; }
+.menu-rc94-refugio { position: relative; overflow: hidden; background-color: #060918; }
+.refugio-diorama-layers { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.refugio-layer { position: absolute; inset: -12px; background-size: cover; background-position: center; image-rendering: pixelated; }
+.refugio-layer-sky { background-image: url('../assets/ui/menu/diorama_sky.png'); animation: refugioSkyDrift 26s ease-in-out infinite alternate; }
+.refugio-layer-horizon { background-image: url('../assets/ui/menu/diorama_horizon.png'); animation: refugioHorizonDrift 18s ease-in-out infinite alternate; }
+.refugio-layer-foreground { background-image: url('../assets/ui/menu/diorama_foreground.png'); }
+.menu-rc94-refugio.is-frags-full .refugio-layer-sky { filter: brightness(1.12) saturate(1.18); }
+.menu-rc94-refugio.is-reduced-fx .refugio-layer { animation: none !important; }
+@keyframes refugioSkyDrift { from { transform: scale(1.03) translateX(-6px); } to { transform: scale(1.05) translateX(6px); } }
+@keyframes refugioHorizonDrift { from { transform: translateX(8px); } to { transform: translateX(-8px); } }
+.refugio-actors-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; image-rendering: pixelated; }
+.menu-rc94-refugio .menu-logo-header, .menu-rc94-refugio .menu-columns-grid, .menu-rc94-refugio .menu-nexo-companion { position: relative; z-index: 5; }
+.menu-rc94-refugio.is-demo-mode .menu-columns-grid, .menu-rc94-refugio.is-demo-mode .menu-quick-dock { opacity: 0.16; transition: opacity 0.5s ease; }
+.menu-top-left-status { position: absolute; top: 10px; left: 14px; z-index: 7; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(6, 14, 34, 0.84); border: 1px solid var(--world-glow, #00e5ff); color: #e0f2fe; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; }
+.menu-top-right-controls { position: absolute; top: 10px; right: 14px; z-index: 7; display: flex; gap: 6px; align-items: center; }
+.bolt-frag-gem-btn { background: transparent; border: 0; padding: 2px; cursor: pointer; border-radius: 6px; transition: transform 0.12s ease; }
+.bolt-frag-gem-btn:hover { transform: scale(1.22); }
+.menu-frag-popover { margin-top: 4px; padding: 4px 12px; border-radius: 999px; background: rgba(6, 14, 34, 0.92); border: 1px solid rgba(0, 229, 255, 0.65); color: #e0f2fe; font-size: 0.68rem; text-align: center; }
+.menu-demo-banner { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); z-index: 9; padding: 5px 14px; border-radius: 999px; background: rgba(6, 14, 34, 0.92); border: 1px solid #fde047; color: #fde047; font-size: 0.66rem; font-weight: 800; }
+.menu-quick-dock { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 8; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; padding: 4px 8px; border-radius: 999px; background: rgba(5, 11, 28, 0.86); border: 1px solid rgba(0, 229, 255, 0.45); }
+.bolt-dock-btn { min-height: 34px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(10, 24, 54, 0.9); color: #e0f2fe; font-size: 0.68rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.bolt-dock-btn:hover { border-color: #00e5ff; background: rgba(0, 229, 255, 0.2); }
+.menu-rc94-nexo { bottom: 52px !important; }
+.bolt-astral-obs-bg { background-image: linear-gradient(180deg, rgba(6, 10, 26, 0.40), rgba(5, 8, 22, 0.68)), url('../assets/ui/menus-cosmic-bg.png') !important; background-size: cover !important; background-position: center !important; }
+.bolt-pause-glass-backdrop { background: rgba(4, 10, 24, 0.46) !important; backdrop-filter: blur(4px); }
+.bolt-hangar-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; align-items: start; }
+.bolt-hangar-stage { padding: 10px; border-radius: 10px; background: rgba(7, 15, 36, 0.92); border: 1.5px solid rgba(0, 229, 255, 0.45); }
+.bolt-hangar-canvas { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.45); display: block; image-rendering: pixelated; }
+.bolt-hangar-list { display: flex; flex-direction: column; gap: 8px; }
+.bolt-hangar-pick-card { cursor: pointer; }
+.bolt-hangar-pick-card.is-selected { box-shadow: 0 0 16px rgba(0, 229, 255, 0.45); border-color: #00e5ff !important; }
+.bolt-boss-thumb { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 8px; background-size: cover; background-position: left center; image-rendering: pixelated; border: 1px solid rgba(56, 189, 248, 0.45); }
+.bolt-stats-hero-row { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; }
+.bolt-completion-ring { width: 136px; height: 136px; border-radius: 50%; margin: 0 auto; background: conic-gradient(#00e5ff calc(var(--pct, 0) * 1%), rgba(30, 41, 59, 0.8) 0); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(0, 229, 255, 0.35); }
+.bolt-completion-ring-inner { width: 106px; height: 106px; border-radius: 50%; background: #071026; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #e0f2fe; }
+.bolt-completion-ring-inner strong { font-size: 1.55rem; color: #00e5ff; }
+.bolt-completion-ring-inner span { font-size: 0.56rem; letter-spacing: 0.1em; color: #94a3b8; }
+.bolt-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
+.bolt-art-lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(4, 8, 20, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; }
+.bolt-art-lightbox-img { max-width: 90vw; max-height: 76vh; border-radius: 10px; border: 2px solid #00e5ff; image-rendering: pixelated; }
+.bolt-art-lightbox-bar { display: flex; align-items: center; gap: 16px; color: #f8fafc; }
+.fx-tr-dimensional_dissolve { animation: trDissolve var(--tr-ms, 240ms) ease-out; }
+.fx-tr-energy_pulse         { animation: trEnergy var(--tr-ms, 240ms) ease-out; }
+.fx-tr-holo_scan            { animation: trHoloScan var(--tr-ms, 240ms) ease-out; }
+.fx-tr-fragment_burst       { animation: trFrag var(--tr-ms, 240ms) ease-out; }
+.fx-tr-panel_slide          { animation: trSlide var(--tr-ms, 220ms) ease-out; }
+.fx-tr-camera_zoom          { animation: trZoom var(--tr-ms, 240ms) ease-out; }
+.fx-tr-motion_blur          { animation: trBlur var(--tr-ms, 220ms) ease-out; }
+.fx-tr-cinema_fade          { animation: trFade var(--tr-ms, 240ms) ease-out; }
+.fx-tr-portal_warp          { animation: trPortal var(--tr-ms, 260ms) ease-out; }
+.fx-tr-particle_sweep       { animation: trSweep var(--tr-ms, 240ms) ease-out; }
+@keyframes trDissolve { from { opacity: 0; filter: brightness(1.35); } to { opacity: 1; filter: none; } }
+@keyframes trEnergy   { from { opacity: 0; transform: scale(0.96); filter: drop-shadow(0 0 18px var(--tr-accent, #00e5ff)); } to { opacity: 1; transform: scale(1); filter: none; } }
+@keyframes trHoloScan { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes trFrag     { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes trSlide    { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes trZoom     { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes trBlur     { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+@keyframes trFade     { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trPortal   { from { opacity: 0; clip-path: circle(8% at 50% 50%); } to { opacity: 1; clip-path: circle(100% at 50% 50%); } }
+@keyframes trSweep    { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+/* === RC95 — STAGE MAP, PORTAL 8F, TUTORIAL BOT 8F, PHOTO MODE & CHRONOLOGY === */
+.bolt-stage-map-body { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 12px; align-items: stretch; margin-top: 8px; }
+.bolt-stage-trail-panel { padding: 10px; border-radius: 10px; background: rgba(6, 14, 34, 0.88); border: 1.5px solid rgba(0, 229, 255, 0.35); overflow-y: auto; max-height: 332px; }
+.bolt-map-trail-grid { display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: center; }
+.bolt-map-node-wrap { display: inline-flex; align-items: center; gap: 4px; }
+.bolt-map-node { position: relative; width: 92px; min-height: 88px; padding: 6px 4px; border-radius: 10px; background: rgba(10, 20, 46, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.38); color: #e0f2fe; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease; }
+.bolt-map-node:hover:not(:disabled), .bolt-map-node.is-focused { transform: translateY(-2px); border-color: var(--node-col, #00e5ff); box-shadow: 0 0 14px rgba(0, 229, 255, 0.45); }
+.bolt-map-node.is-done { border-color: #2ee59d; }
+.bolt-map-node.is-boss { border-color: #fde047; background: rgba(34, 22, 8, 0.9); }
+.bolt-map-node.is-locked { opacity: 0.48; cursor: not-allowed; }
+.bolt-map-connector { width: 16px; height: 3px; border-radius: 2px; background: rgba(71, 85, 105, 0.65); }
+.bolt-map-connector.is-lit { background: linear-gradient(90deg, #00e5ff, #2ee59d); box-shadow: 0 0 8px rgba(0, 229, 255, 0.6); }
+.bolt-portal-sprite-8f { width: 42px; height: 42px; display: block; image-rendering: pixelated; background-image: url('../assets/ui/menus/portal_anim_8f.png'); background-size: 800% 100%; background-repeat: no-repeat; }
+.bolt-portal-sprite-8f.is-spinning { animation: portalSpin8f 0.85s steps(8) infinite; }
+.bolt-portal-sprite-8f.is-dim { filter: grayscale(1) brightness(0.45); }
+@keyframes portalSpin8f { from { background-position: 0% 0%; } to { background-position: 100% 0%; } }
+.bolt-map-node-num { position: absolute; top: 4px; left: 6px; font-size: 0.62rem; font-weight: 900; color: #fde047; display: inline-flex; align-items: center; gap: 2px; }
+.bolt-map-rank-tag { position: absolute; top: 3px; right: 4px; }
+.bolt-map-secret-dot { position: absolute; bottom: 22px; right: 5px; }
+.bolt-map-node-lbl { font-size: 0.62rem; font-weight: 700; text-align: center; line-height: 1.15; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bolt-stage-preview-panel { padding: 10px; border-radius: 10px; background: rgba(7, 15, 36, 0.94); border: 2px solid var(--card-col, #00e5ff); display: flex; flex-direction: column; }
+.bolt-stage-preview-art { position: relative; width: 100%; height: 136px; border-radius: 8px; background-size: cover; background-position: center; border: 1px solid rgba(56, 189, 248, 0.4); overflow: hidden; }
+.bolt-stage-preview-badge { position: absolute; top: 6px; left: 6px; padding: 3px 8px; border-radius: 6px; background: rgba(5, 11, 28, 0.88); border: 1px solid rgba(0, 229, 255, 0.55); color: #e0f2fe; font-size: 0.62rem; font-weight: 800; }
+.bolt-stage-preview-medal { position: absolute; bottom: 6px; right: 6px; }
+.bolt-stage-preview-title { margin: 8px 0 4px; font-size: 1.02rem; color: #f8fafc; }
+.bolt-stage-preview-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 0.68rem; color: #bae6fd; margin: 4px 0 6px; }
+.bolt-stage-preview-status { font-size: 0.65rem; font-weight: 800; margin-top: auto; }
+.bolt-tut-layout { display: grid; grid-template-columns: 230px 1fr; gap: 12px; align-items: start; }
+.bolt-tut-list { display: flex; flex-direction: column; gap: 5px; max-height: 332px; overflow-y: auto; }
+.bolt-tut-topic-btn { min-height: 38px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(10, 22, 48, 0.88); color: #e0f2fe; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.bolt-tut-topic-btn.active { border-color: #00e5ff; background: rgba(0, 229, 255, 0.22); }
+.bolt-tut-topic-btn.is-seen { border-color: rgba(46, 229, 157, 0.55); }
+.bolt-tut-stage { padding: 14px; border-radius: 10px; background: rgba(7, 15, 36, 0.92); border: 1.5px solid rgba(0, 229, 255, 0.45); }
+.bolt-tut-bot-row { display: flex; gap: 14px; align-items: center; }
+.bolt-tut-bot-sprite { width: 96px; height: 96px; flex: 0 0 96px; image-rendering: pixelated; background-image: url('../assets/ui/menus/tutorial_bot_8f.png'); background-size: 800% 100%; background-repeat: no-repeat; animation: nexoMenuFloat 2.1s ease-in-out infinite; }
+.bolt-tut-speech-bubble { flex: 1; padding: 12px 14px; border-radius: 12px; background: rgba(10, 26, 58, 0.92); border: 1.5px solid #00e5ff; box-shadow: 0 4px 18px rgba(0, 229, 255, 0.2); }
+.bolt-photo-mode-layer { position: fixed; inset: 0; z-index: 950; pointer-events: none; }
+.bolt-photo-viewfinder { position: absolute; inset: 0; background-image: url('../assets/ui/menus/photo_frame_overlay.png'); background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none; }
+.bolt-photo-top-bar { position: absolute; top: 12px; left: 20px; right: 20px; pointer-events: auto; display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; border-radius: 999px; background: rgba(5, 11, 28, 0.84); border: 1px solid rgba(0, 229, 255, 0.55); color: #e0f2fe; font-size: 0.72rem; }
+.bolt-photo-bottom-bar { position: absolute; bottom: 14px; left: 20px; right: 20px; pointer-events: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 14px; border-radius: 14px; background: rgba(5, 11, 28, 0.88); border: 1px solid rgba(0, 229, 255, 0.5); }
+.bolt-photo-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.bolt-universe-crest-img { width: 172px; height: auto; display: block; margin: 0 auto 6px; image-rendering: pixelated; filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.55)); }
+.bolt-chronology-list { display: flex; flex-direction: column; gap: 10px; padding-left: 14px; border-left: 2px solid rgba(0, 229, 255, 0.45); }
+.bolt-chronology-item { position: relative; padding-left: 12px; }
+.bolt-chronology-dot { position: absolute; left: -21px; top: 10px; width: 12px; height: 12px; border-radius: 50%; background: #00e5ff; border: 2px solid #060e22; box-shadow: 0 0 10px #00e5ff; }
+.bolt-chronology-item.is-locked .bolt-chronology-dot { background: #475569; box-shadow: none; }
+.bolt-chronology-card { padding: 8px 12px; border-radius: 8px; background: rgba(10, 20, 46, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); }
+.bolt-chronology-item.is-locked .bolt-chronology-card { opacity: 0.55; }
+.bolt-notif-banner { position: fixed; top: 16px; right: 16px; z-index: 1200; min-width: 260px; max-width: 340px; display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 10px; background: rgba(6, 14, 34, 0.94); border: 2px solid var(--notif-col, #00e5ff); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.72); color: #f8fafc; transform: translateX(120%); opacity: 0; transition: transform 0.24s ease, opacity 0.24s ease; pointer-events: none; }
+.bolt-notif-banner.is-visible { transform: translateX(0); opacity: 1; }
+.bolt-notif-title { font-size: 0.78rem; font-weight: 800; color: var(--notif-col, #00e5ff); }
+.bolt-notif-body { font-size: 0.68rem; color: #cbd5e1; margin-top: 2px; }

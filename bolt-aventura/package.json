@@ -1,7 +1,7 @@
 {
   "name": "bolt-aventura",
-  "version": "1.0.0-rc78",
-  "description": "BOLT · AVENTURA — Release 1.0 RC78: Reconstrução Completa do Level Design dos 9 Níveis Dark Fantasy (9 Topologias Autorais Distintas · 10 Novas Plataformas Arquitetônicas Zero-Halo · Eclipsia Expandida para 7 Seções + Arena Final com Despertar Tardio de MALAKOR · 45/45 Alcançáveis sem Dash · 0% Alteração nos Outros 6 Mundos).",
+  "version": "1.0.0-rc95",
+  "description": "BOLT · AVENTURA — Release 1.0 RC95 (Sistema Completo de Menus do Zero em HTML5/Canvas 2D + Visual Canônico Oficial de BOLT): MenuNavigator Centralizado, Banco de 11 Sons de Interface Web Audio, Mapa Ilustrado com Trilhas & Portais Animados 8f, Conclusão de Universo, Tutorial Visual com Robô Mensageiro 8f, Modo Fotografia Real PNG, Terminal Dimensional, Cronologia Anti-Spoiler, Central de Notificações e 8 Artes HD de Carregamento.",
   "type": "module",
   "engines": {
     "node": ">=18.0.0"
@@ -20,17 +20,21 @@
     "smoke:quick": "node scripts/smoke.mjs --quick",
     "audit:assets": "python3 scripts/audit_assets.py",
     "inventory": "node scripts/gen_inventory.mjs",
-    "verify": "npm test && python3 scripts/validate_project.py && python3 scripts/audit_assets.py && python3 scripts/audit_architecture.py && node scripts/gen_inventory.mjs --check && node scripts/smoke.mjs --quick",
+    "verify": "node scripts/verify_all.mjs",
     "playbot": "node scripts/playbot.mjs",
     "playbot:report": "node scripts/playbot.mjs --md=docs/BALANCE_REPORT.md --json=playbot-out/report.json",
     "audit:arch": "python3 scripts/audit_architecture.py",
     "check:ids": "node scripts/check_identifiers.mjs",
     "soak": "node scripts/soak.mjs --levels=W1-L1,W1-L2,W3-L3,W4-L2,W5-L4,W6-L3 --seconds=60",
-    "lint": "npx eslint -c eslint.config.mjs src scripts tests"
+    "lint": "npx eslint -c eslint.config.mjs src scripts tests",
+    "validate:schema": "node scripts/validate_level_schema.mjs",
+    "perf:report": "node scripts/perf_report.mjs",
+    "playbot:w4": "node scripts/playbot_w4_guided.mjs"
   },
   "devDependencies": {
     "vite": "6.0.0",
-    "playwright": "1.49.0"
+    "playwright": "1.49.0",
+    "eslint": "^9.15.0"
   },
   "optionalDependencies": {
     "@capacitor/core": "^6.0.0",

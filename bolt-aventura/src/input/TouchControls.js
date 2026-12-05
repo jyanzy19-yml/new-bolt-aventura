@@ -63,7 +63,7 @@ export class TouchControls {
         this._joyPointerId = pid;
         try {
           joyZone.setPointerCapture?.(pid);
-        } catch (_) {}
+        } catch (_) { console.warn('[TouchControls] Falha tratada:', _?.message || _); }
 
         const rect = this._joyBaseEl?.getBoundingClientRect?.() || joyZone.getBoundingClientRect?.();
         if (rect && rect.width > 0) {
@@ -88,7 +88,7 @@ export class TouchControls {
       }
       try {
         btn.setPointerCapture?.(pid);
-      } catch (_) {}
+      } catch (_) { console.warn('[TouchControls] Falha tratada:', _?.message || _); }
       this._pointerToAction.set(pid, action);
       this._incrementAction(action);
     };

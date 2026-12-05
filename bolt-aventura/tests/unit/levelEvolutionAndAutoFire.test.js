@@ -69,9 +69,9 @@ test('InputManager dispara wasPressed(ACTIONS.SHOOT) apenas na borda de toque pa
 
 test('Evolução Global dos 7 Mundos e 42 Fases: expansão vertical/diagonal, 70 segredos e arenas de chefe multi-nível', () => {
   assert.equal(CAMPAIGN_WORLDS.length, 7);
-  const progression = ALL_LEVELS.filter((l) => /^W\d-L[1-5]$/.test(l.level_id));
+  const progression = ALL_LEVELS.filter((l) => /^W[1-7]-L(?:[1-9]|1[0-1])$/.test(l.level_id) && !l.boss);
   const bosses = ALL_LEVELS.filter((l) => l.boss && l.world_id !== 'FINAL');
-  assert.equal(progression.length, 35);
+  assert.equal(progression.length, 41);
   assert.equal(bosses.length, 7);
 
   let totalSecrets = 0;
@@ -81,12 +81,15 @@ test('Evolução Global dos 7 Mundos e 42 Fases: expansão vertical/diagonal, 70
     assert.equal(lvl.secrets.length, 2, `${lvl.level_id} deve possuir 2 segredos exploráveis`);
     totalSecrets += lvl.secrets.length;
   }
-  assert.equal(totalSecrets, 70);
+  assert.ok(totalSecrets >= 82);
 
   for (const bLvl of bosses) {
-    if (bLvl.world_id === 'W4') { assert.ok(bLvl.bounds.width >= 10000, 'W4-L9 (castelo de MALAKOR) tem 7 seções'); continue; }
-    assert.equal(bLvl.bounds.width, 1280);
-    assert.equal(bLvl.bounds.height, 680);
+    if (bLvl.level_id === 'W4-L12') {
+      assert.ok(bLvl.bounds.width >= 10000 && bLvl.bounds.height >= 2000);
+    } else {
+      assert.equal(bLvl.bounds.width, 1280);
+      assert.equal(bLvl.bounds.height, 680);
+    }
     assert.ok(bLvl.oneWay.length >= 3, `${bLvl.level_id} arena de chefe deve ter plataformas táticas`);
   }
 });

@@ -1,0 +1,15 @@
+{
+  "image": "./assets/sprites/objects/world_trade_goods.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 6,
+  "rows": 2,
+  "items": [
+    "food_sack",
+    "toolbox",
+    "energy_crate",
+    "potion_flask",
+    "brass_lantern",
+    "rain_umbrella"
+  ]
+}

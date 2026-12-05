@@ -1,3 +1,4 @@
+import { UI_ICON_MAP, FRAGMENT_ORDER_7, NEXO_PORTRAIT_MAP, RANK_MEDAL_MAP, ARSENAL_CARD_MAP } from '../systems/ExtrasCatalog.js';
 import { getCosmeticById } from '../gameplay/player/Cosmetics.js';
 
 export const WORLD_UI_PROFILES = Object.freeze({
@@ -335,4 +336,59 @@ export function renderBoltNexoHeroDiorama(selectedCosmeticId = 'bolt_original') 
       </svg>
     </div>
   `;
+}
+
+export function renderUiIcon(name, size = 18, extraClass = '') {
+  const spec = UI_ICON_MAP[name] || UI_ICON_MAP.star;
+  const xPct = (spec.col / 7) * 100;
+  const yPct = (spec.row / 5) * 100;
+  return `<span class="bolt-ui-ico32 ${extraClass}" style="width:${size}px;height:${size}px;background-position:${xPct.toFixed(3)}% ${yPct.toFixed(3)}%" aria-hidden="true"></span>`;
+}
+
+export function renderNexoPortrait(mood = 'happy', size = 44, extraClass = '') {
+  const spec = NEXO_PORTRAIT_MAP[mood] || NEXO_PORTRAIT_MAP.happy;
+  const xPct = (spec.col / 3) * 100;
+  const yPct = spec.row * 100;
+  return `<span class="bolt-nexo-portrait-32 ${extraClass}" style="width:${size}px;height:${size}px;background-position:${xPct.toFixed(3)}% ${yPct}%" aria-hidden="true"></span>`;
+}
+
+export function renderRankMedal(rank = 'S', size = 48) {
+  const idx = RANK_MEDAL_MAP[rank] ?? 2;
+  const xPct = (idx / 3) * 100;
+  return `<span class="bolt-rank-medal-32" style="width:${size}px;height:${size}px;background-position:${xPct.toFixed(3)}% 0%" aria-label="Rank ${rank}"></span>`;
+}
+
+export function renderTrophyCup(tierCol = 0, size = 44, locked = false) {
+  const xPct = (Math.max(0, Math.min(3, tierCol)) / 3) * 100;
+  return `<span class="bolt-trophy-cup-32 ${locked ? 'is-locked' : ''}" style="width:${size}px;height:${size}px;background-position:${xPct.toFixed(3)}% 0%" aria-hidden="true"></span>`;
+}
+
+export function renderWorldEmblem(worldIndex = 0, size = 56) {
+  const idx = Math.max(0, Math.min(7, worldIndex));
+  const col = idx % 4;
+  const row = Math.floor(idx / 4);
+  const xPct = (col / 3) * 100;
+  const yPct = row * 100;
+  return `<span class="bolt-world-emblem-32" style="width:${size}px;height:${size}px;background-position:${xPct.toFixed(3)}% ${yPct}%" aria-hidden="true"></span>`;
+}
+
+export function renderArsenalCardVisual(cardId = 'pistol', width = 104, height = 136) {
+  const spec = ARSENAL_CARD_MAP[cardId] || ARSENAL_CARD_MAP.pistol;
+  const xPct = (spec.col / 2) * 100;
+  const yPct = spec.row * 100;
+  return `<div class="bolt-arsenal-card-art" style="width:${width}px;height:${height}px;background-position:${xPct.toFixed(3)}% ${yPct}%" aria-hidden="true"></div>`;
+}
+
+export function renderFragmentGemsBar(ownedFragments = [], { interactive = false } = {}) {
+  const owned = new Set(ownedFragments || []);
+  const gemsHtml = FRAGMENT_ORDER_7.map((f) => {
+    const active = owned.has(f.id);
+    const xPct = (f.col / 6) * 100;
+    const yPct = active ? 100 : 0;
+    if (interactive) {
+      return `<button class="bolt-frag-gem-btn ${active ? 'is-lit' : 'is-dim'}" data-inspect-frag="${f.worldId}" type="button" title="${f.worldId} · ${f.worldName} (${f.name})" aria-label="${f.worldName} — Fragmento ${f.name}"><span class="bolt-frag-gem ${active ? 'is-lit' : 'is-dim'}" style="background-position:${xPct.toFixed(3)}% ${yPct}%"></span></button>`;
+    }
+    return `<span class="bolt-frag-gem ${active ? 'is-lit' : 'is-dim'}" title="${f.worldId} · ${f.name} (${active ? 'Recuperado' : 'Pendente'})" style="background-position:${xPct.toFixed(3)}% ${yPct}%"></span>`;
+  }).join('');
+  return `<div class="bolt-frag-gems-bar" aria-label="Fragmentos recuperados: ${owned.size} de 7">${gemsHtml}</div>`;
 }

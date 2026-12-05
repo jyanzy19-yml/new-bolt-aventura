@@ -1,0 +1,105 @@
+{
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 12,
+  "rows": 12,
+  "totalFrames": 144,
+  "clips": {
+    "idle": {
+      "cols": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 7
+    },
+    "talk": {
+      "cols": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 8
+    }
+  },
+  "npcs": [
+    {
+      "row": 0,
+      "levelId": "W4-L1",
+      "id": "eldoria_goblin_artisan",
+      "name": "Duende Artesão de Eldoria"
+    },
+    {
+      "row": 1,
+      "levelId": "W4-L2",
+      "id": "sylvandor_forest_druid",
+      "name": "Druida de Sylvandor"
+    },
+    {
+      "row": 2,
+      "levelId": "W4-L3",
+      "id": "arvand_dwarven_engineer",
+      "name": "Engenheiro Anão de Arvand"
+    },
+    {
+      "row": 3,
+      "levelId": "W4-L4",
+      "id": "aquaria_lighthouse_keeper",
+      "name": "Guardiã do Farol de Aquária"
+    },
+    {
+      "row": 4,
+      "levelId": "W4-L5",
+      "id": "valtherion_arcane_archmage",
+      "name": "Arquimago de Valtherion"
+    },
+    {
+      "row": 5,
+      "levelId": "W4-L6",
+      "id": "alberia_sunset_chronicler",
+      "name": "Cronista do Poente"
+    },
+    {
+      "row": 6,
+      "levelId": "W4-L7",
+      "id": "aurelion_alpine_watchman",
+      "name": "Vigia Alpino de Aurelion"
+    },
+    {
+      "row": 7,
+      "levelId": "W4-L8",
+      "id": "ignis_master_blacksmith",
+      "name": "Mestre Ferreiro de Ignis"
+    },
+    {
+      "row": 8,
+      "levelId": "W4-L9",
+      "id": "noctheria_twilight_sentinel",
+      "name": "Sentinela do Crepúsculo"
+    },
+    {
+      "row": 9,
+      "levelId": "W4-L10",
+      "id": "oniria_astral_oracle",
+      "name": "Oráculo Astral de Oníria"
+    },
+    {
+      "row": 10,
+      "levelId": "W4-L11",
+      "id": "drakoria_dragon_squire",
+      "name": "Escudeiro da Ordem Dracônica"
+    },
+    {
+      "row": 11,
+      "levelId": "W4-L12",
+      "id": "eclipsia_royal_survivor",
+      "name": "Cronista Real de Eclipsia"
+    }
+  ]
+}

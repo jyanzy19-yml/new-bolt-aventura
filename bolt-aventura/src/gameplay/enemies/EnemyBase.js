@@ -32,6 +32,8 @@ export class EnemyEntity {
     this.cooldown = Math.random() * 0.6;
     this.telegraphing = false;
     this.animTime = Math.random() * 5;
+    this.stateAnimTime = 0;
+    this._lastAnimRow = -1;
     this.dead = false;
     this.deathAnimTimer = 0;
     this.deathAnimDuration = 0.65;
@@ -46,6 +48,12 @@ export class EnemyEntity {
     this.scaleX = 1;
     this.scaleY = 1;
     this.tiltRad = 0;
+    this.socialTimer = 0.8 + Math.random() * 1.4;
+    this.playerJumpCount = 0;
+    this.playerDashCount = 0;
+    this._prevPlayerGround = true;
+    this._prevPlayerDash = false;
+    this.adaptedGlintTimer = 0;
     this.animator = new EnemyAnimator();
   }
 
@@ -64,6 +72,58 @@ export class EnemyEntity {
     this.scaleY = 1;
     this.tiltRad = 0;
     this.animator = new EnemyAnimator();
+  }
+
+  updateSquadInteractions(allEnemies, dt) {
+    if (this.dead || !Array.isArray(allEnemies) || allEnemies.length < 2) return;
+    this.socialTimer -= dt;
+    if (this.socialTimer > 0) return;
+    this.socialTimer = 0.45;
+    const cx = this.x + this.w * 0.5;
+    const cy = this.y + this.h * 0.5;
+    for (const other of allEnemies) {
+      if (!other || other === this || other.dead) continue;
+      const dx = (other.x + other.w * 0.5) - cx;
+      const dy = Math.abs((other.y + other.h * 0.5) - cy);
+      if (Math.abs(dx) > 210 || dy > 96) continue;
+      // 1. Espécies pacíficas/cautelosas cedem espaço diante de predadores agressivos
+      if (this.def.passive && !other.def.passive && Math.abs(dx) < 120) {
+        this.facing = dx >= 0 ? -1 : 1;
+        this.state = 'retreat';
+        this.stateTimer = 0.8;
+        return;
+      }
+      // 2. Guardas investigam alertas de aliados próximos da mesma zona
+      if (!this.def.passive && (this.state === 'patrol' || this.state === 'ambient') && (other.state === 'attack' || other.state === 'telegraph' || other.state === 'alert')) {
+        this.facing = other.lastSeenX >= cx ? 1 : -1;
+        this.lastSeenX = other.lastSeenX || (other.x + other.w * 0.5);
+        this.state = 'alert';
+        this.stateTimer = 0.32;
+        this.alertTimer = 0.45;
+        return;
+      }
+      // 3. Patrulha coordenada em dupla (mantém espaçamento limpo sem sobrepor sprites)
+      if (!this.def.passive && this.state === 'patrol' && other.state === 'patrol' && Math.abs(dx) < 52) {
+        this.facing = dx >= 0 ? -1 : 1;
+      }
+    }
+  }
+
+  _trackPlayerPattern(player, dt) {
+    if (!player) return;
+    if (this.adaptedGlintTimer > 0) this.adaptedGlintTimer = Math.max(0, this.adaptedGlintTimer - dt);
+    if (this._prevPlayerGround && !player.onGround && player.vy < -180) {
+      this.playerJumpCount = Math.min(4, this.playerJumpCount + 1);
+    } else {
+      this.playerJumpCount = Math.max(0, this.playerJumpCount - dt * 0.35);
+    }
+    if (!this._prevPlayerDash && player.isDashing) {
+      this.playerDashCount = Math.min(4, this.playerDashCount + 1);
+    } else {
+      this.playerDashCount = Math.max(0, this.playerDashCount - dt * 0.35);
+    }
+    this._prevPlayerGround = Boolean(player.onGround);
+    this._prevPlayerDash = Boolean(player.isDashing);
   }
 
   notifySquadAlert(playerX, alertX, alertY) {
@@ -145,6 +205,7 @@ export class EnemyEntity {
     if (!this.dead || this.deathAnimTimer <= 0) return false;
     this.deathAnimTimer = Math.max(0, this.deathAnimTimer - dt);
     this.animTime += dt;
+    this.stateAnimTime += dt;
     this.animator?.update?.(dt, this);
     return true;
   }
@@ -155,7 +216,9 @@ export class EnemyEntity {
       return;
     }
     this.animTime += dt;
+    this.stateAnimTime += dt;
     this.health.update(dt);
+    this._trackPlayerPattern(player, dt);
     if (this.cooldown > 0) this.cooldown = Math.max(0, this.cooldown - dt);
     if (this.alertTimer > 0) this.alertTimer = Math.max(0, this.alertTimer - dt);
     if (this.staggerTimer > 0) this.staggerTimer = Math.max(0, this.staggerTimer - dt);
@@ -470,7 +533,10 @@ export class EnemyEntity {
 
   _enterTelegraph(px, py) {
     this.state = 'telegraph';
-    this.stateTimer = this.def.telegraphSec;
+    const isAdapting = (this.playerJumpCount >= 2.6 || this.playerDashCount >= 2.4);
+    const adaptDelta = isAdapting ? 0.08 : 0;
+    if (isAdapting) this.adaptedGlintTimer = 0.55;
+    this.stateTimer = Math.max(0.34, (this.def.telegraphSec || 0.45) - adaptDelta);
     this.diveTargetX = px;
     this.diveTargetY = py;
   }
@@ -600,6 +666,14 @@ export class EnemyEntity {
         color: this.def.accent, range: 400, size: 10
       });
       this.stateTimer = 0.32;
+    } else if (b === 'lob_grenadier') {
+      combatSystem.spawnProjectile({
+        owner: 'enemy', x: cx + this.facing * 12, y: cy - 10,
+        vx: this.facing * Math.max(150, Math.min(285, Math.abs(dx) * 0.85)),
+        vy: -360,
+        damage: this.def.damage, color: this.def.accent || '#2dd4bf',
+        range: 620, size: 8, gravity: 780
+      });
     } else if (b === 'homing_orb_caster') {
       const d = dist || 1;
       const nx = dx / d;

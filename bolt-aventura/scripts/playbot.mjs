@@ -17,7 +17,7 @@ async function skipDialogue(page) {
   for (let i = 0; i < 14; i++) {
     const st = await page.evaluate(() => window.__BOLT_GAME__.state);
     if (st === 'playing') return true;
-    await page.click('#btn-dialogue-skip', { timeout: 120 }).catch(() => {});
+    await page.click('#btn-dialogue-skip', { timeout: 120 }).catch((err) => console.warn('[playbot] Falha assíncrona:', err?.message || err));
     await page.waitForTimeout(100);
   }
   return (await page.evaluate(() => window.__BOLT_GAME__.state)) === 'playing';

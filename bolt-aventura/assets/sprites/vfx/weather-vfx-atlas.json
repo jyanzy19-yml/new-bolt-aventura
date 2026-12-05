@@ -1,0 +1,50 @@
+{
+  "image": "./assets/sprites/vfx/weather_rain_snow_16f.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "cols": 4,
+  "rows": 4,
+  "totalFrames": 16,
+  "clips": {
+    "rain_splash": {
+      "row": 0,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 12
+    },
+    "neon_rain": {
+      "row": 1,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 14
+    },
+    "lightning": {
+      "row": 2,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 16
+    },
+    "snow_flurry": {
+      "row": 3,
+      "cols": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 8
+    }
+  }
+}

@@ -9,7 +9,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#1e3a8a',
       cloakColor: '#00e5ff',
       headStyle: 'visor',
-      height: 44,
+      height: 66,
       lines: [
         'Os servidores de Cybercore oscilaram desde o Grande Colapso. Fique atento aos condutos elevados!',
         'Dica: alternar para o Laser Nexo rompe escudos frontais de unidades blindadas.'
@@ -22,7 +22,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#0f172a',
       cloakColor: '#7c4dff',
       headStyle: 'antenna',
-      height: 40,
+      height: 62,
       lines: [
         'Vi pequenos drones de faísca fugindo em direção às torres superiores — costuma haver Registros de Memória lá em cima.'
       ]
@@ -36,7 +36,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#92400e',
       cloakColor: '#fbbf24',
       headStyle: 'pharaoh',
-      height: 46,
+      height: 68,
       lines: [
         'As pirâmides solares guardam memórias do tempo anterior ao Colapso.',
         'Cuidado com as lajes quebradiças sobre os cânions — salte antes que terminem de vibrar!'
@@ -49,7 +49,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#78350f',
       cloakColor: '#22d3ee',
       headStyle: 'hood',
-      height: 42,
+      height: 64,
       lines: [
         'As molas ocultas nos cânions subterrâneos ajudam a voltar rapidamente para as rotas principais.'
       ]
@@ -63,7 +63,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#334155',
       cloakColor: '#f59e0b',
       headStyle: 'hat',
-      height: 46,
+      height: 68,
       lines: [
         'Na Cidade dos Segredos, chaves de acesso ficam quase sempre nas passarelas mais altas.',
         'Mantenha os olhos nos telhados iluminados pelos holofotes.'
@@ -76,7 +76,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#1e293b',
       cloakColor: '#cbd5e1',
       headStyle: 'hat',
-      height: 41,
+      height: 63,
       lines: [
         'O Arquiteto tentou silenciar nossos registros. Cada memória recuperada enfraquece o plano dele.'
       ]
@@ -88,9 +88,9 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       blessing: { kind: 'heal', amount: 40, label: 'Luz do Vitral (+40 HP)!' },
       role: 'rest',
       bodyColor: '#3b0764',
-      cloakColor: '#e879f9',
+      cloakColor: '#38bdf8',
       headStyle: 'hood',
-      height: 44,
+      height: 66,
       lines: [
         'Não tema as plataformas espectrais — observe o brilho intermitente para sincronizar seu salto duplo.'
       ]
@@ -100,9 +100,9 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       blessing: { kind: 'shield', label: 'Barreira Rúnica ativada!' },
       role: 'observe',
       bodyColor: '#1e1b4b',
-      cloakColor: '#c084fc',
+      cloakColor: '#f59e0b',
       headStyle: 'crown',
-      height: 46,
+      height: 68,
       lines: [
         'Os cogumelos luminosos e vagalumes sempre marcam passagens seguras nas galerias escuras.'
       ]
@@ -116,7 +116,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#7c2d12',
       cloakColor: '#fde047',
       headStyle: 'helmet',
-      height: 46,
+      height: 68,
       lines: [
         'As molas douradas nos bastiões foram forjadas para alcançar as muralhas mais altas do reino!'
       ]
@@ -128,7 +128,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#9a3412',
       cloakColor: '#fb923c',
       headStyle: 'hood',
-      height: 40,
+      height: 62,
       lines: [
         'Os pássaros solares sobrevoam os aquedutos quando o caminho está livre de perigos.'
       ]
@@ -142,7 +142,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#581c87',
       cloakColor: '#00f5ff',
       headStyle: 'visor',
-      height: 44,
+      height: 66,
       lines: [
         'Entre o brilho neon de Las Vegas, plataformas reais sempre mantêm contorno firme. Use o Dash com confiança!'
       ]
@@ -154,7 +154,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#831843',
       cloakColor: '#ff4ecd',
       headStyle: 'antenna',
-      height: 41,
+      height: 63,
       lines: [
         'Ative o disparo contínuo no botão TIRO para focar 100% nas esquivas aéreas.'
       ]
@@ -167,7 +167,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#0f172a',
       cloakColor: '#2dd4bf',
       headStyle: 'hat',
-      height: 44,
+      height: 66,
       lines: [
         'O gelo reduz o atrito dos pés de BOLT — antecipe os saltos e use o Pulo Duplo para corrigir a aterrissagem.'
       ]
@@ -178,7 +178,7 @@ export const WORLD_NPC_TEMPLATES = Object.freeze({
       bodyColor: '#1e3a8a',
       cloakColor: '#f8fafc',
       headStyle: 'hood',
-      height: 42,
+      height: 64,
       lines: [
         'Com o sétimo fragmento reunido, o Núcleo da Eternidade abrirá suas portas. Boa sorte, BOLT!'
       ]

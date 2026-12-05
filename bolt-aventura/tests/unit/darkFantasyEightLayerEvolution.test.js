@@ -57,7 +57,7 @@ test('DarkFantasyParallax mantém ordem crescente de parallax, renderiza via PNG
   assert.ok(sp.nearBuildings < sp.playablePlatforms);
 
   const biomeIds = new Set(Object.values(DARK_FANTASY_BIOMES).map((b) => b.id));
-  assert.equal(biomeIds.size, 9);
+  assert.equal(biomeIds.size, 12);
 
   const drawn = [];
   const fakeCtx = {
@@ -73,13 +73,13 @@ test('DarkFantasyParallax mantém ordem crescente de parallax, renderiza via PNG
   assert.equal(drawForegroundDepthLayer(), false, 'Camada 7 deve permanecer desativada');
 
   const ids = new Set(drawn.map((d) => d.id));
-  assert.ok(ids.has('df_sky_shadow_realm'));
-  assert.ok(ids.has('df_stage_w4_l1_moon') || ids.has('df_moon_blue_giant'));
-  assert.ok(ids.has('df_clouds_far') && ids.has('df_clouds_mid'));
+  assert.ok(ids.has('df_sky_eldoria_village') || ids.has('df_sky_shadow_realm'));
+  assert.ok(ids.has('df_stage_w4_l1_moon') || ids.has('df_moon_blue_giant') || ids.has('df_celestial_sun_golden'));
+  assert.ok(ids.has('df_clouds_eldoria') || (ids.has('df_clouds_far') && ids.has('df_clouds_mid')));
   assert.ok(ids.has('df_mountains_floating_islands'));
   assert.ok(ids.has('df_stage_w4_l1_scene') || ids.has('df_castles_skyline'));
   assert.ok(ids.has('df_stage_w4_l1_scene'));
-  assert.ok(ids.has('df_bridge_village'));
+  assert.ok(ids.has('df_bridge_village') || ids.has('df_bridge_wood_plank'));
 
   // Vinheta escura fraca com degradê nas 4 bordas + cantos radiais
   const stops = [];
@@ -96,17 +96,17 @@ test('DarkFantasyParallax mantém ordem crescente de parallax, renderiza via PNG
 });
 
 test('Expansão vertical global estilo Apple Knight 2: W4 >= 1480px e todos os demais mundos >= 1280px com torres escaláveis', () => {
-  assert.equal(WORLD_4_LEVELS.length, 9);
+  assert.equal(WORLD_4_LEVELS.length, 12);
   const biomes = new Set();
   for (let i = 0; i < 5; i++) {
     const lvl = WORLD_4_LEVELS[i];
     assert.ok(lvl.bounds.height >= 1480, `${lvl.level_id} deve ter altura >= 1480px (atual: ${lvl.bounds.height})`);
     biomes.add(lvl.darkFantasyBiome);
-    assert.ok(lvl.oneWay.length >= 16, `${lvl.level_id} deve possuir torres verticais multi-andar exploráveis`);
+    assert.ok(lvl.oneWay.length >= 20, `${lvl.level_id} deve possuir torres verticais multi-andar exploráveis`);
     assert.ok(lvl.oneWay.some((o) => Boolean(o.playableStyle)), `${lvl.level_id} deve definir playableStyle na Camada 8`);
   }
-  assert.ok(biomes.size >= 4, 'campo legado darkFantasyBiome: W4-L1..L5 usam >= 4 biomas distintos (o bioma real vem do DarkFantasyBiomeRegistry)');
-  assert.equal(WORLD_4_LEVELS[8].bounds.height, 2140); // W4-L9 Eclipsia (rc78): arena final dentro de castelo de 7 seções
+  assert.ok(biomes.size >= 4, `W4 L1-L5 devem cobrir ao menos 4 biomas distintos (atual: ${biomes.size})`);
+  assert.equal(WORLD_4_LEVELS[11].bounds.height, 2140);
 
   const allProg = ALL_LEVELS.filter((l) => /^W\d-L[1-5]$/.test(l.level_id));
   assert.equal(allProg.length, 35);

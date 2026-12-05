@@ -27,7 +27,7 @@ async function runSoakOnLevel(page, levelId, durationSec) {
   for (let i = 0; i < 20; i++) {
     const st = await page.evaluate(() => window.__BOLT_GAME__.state);
     if (st === 'playing') break;
-    await page.click('#btn-dialogue-skip', { timeout: 150 }).catch(() => {});
+    await page.click('#btn-dialogue-skip', { timeout: 150 }).catch((err) => console.warn('[soak] Aviso não-bloqueante:', err?.message || err));
     await page.waitForTimeout(100);
   }
 
@@ -99,7 +99,7 @@ async function runSoakOnLevel(page, levelId, durationSec) {
       }
       lastSimTime = snap.simTime;
     } else if (snap.state === 'dialogue') {
-      await page.click('#btn-dialogue-skip', { timeout: 150 }).catch(() => {});
+      await page.click('#btn-dialogue-skip', { timeout: 150 }).catch((err) => console.warn('[soak] Aviso não-bloqueante:', err?.message || err));
     } else if (snap.state === 'defeat') {
       await page.evaluate(() => window.__BOLT_GAME__?.respawnAtCheckpoint?.());
     }
@@ -140,8 +140,7 @@ async function main() {
   }
 
   if (failures.length) {
-    console.error(`
-SOAK FALHOU (${failures.length} erro(s)):`);
+    console.error(`\nSOAK FALHOU (${failures.length} erro(s)):`);
     for (const f of failures) console.error(' -', f);
     process.exit(1);
   }

@@ -1,0 +1,319 @@
+{
+  "id": "boss_w4_guardian",
+  "name": "MALAKOR \u2014 Soberano do Eclipse",
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "cols": 8,
+  "rows": 4,
+  "totalFrames": 32,
+  "states": {
+    "idle": {
+      "frames": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "fps": 7,
+      "loop": true
+    },
+    "intro": {
+      "frames": [
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "fps": 6,
+      "loop": false
+    },
+    "reposition": {
+      "frames": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "fps": 9,
+      "loop": true
+    },
+    "dash": {
+      "frames": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "fps": 14,
+      "loop": true
+    },
+    "jump": {
+      "frames": [
+        [
+          6,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    "fall": {
+      "frames": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "land": {
+      "frames": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    "telegraph": {
+      "frames": [
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "attack": {
+      "frames": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "signature_cast": {
+      "frames": [
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "fps": 11,
+      "loop": false
+    },
+    "phase_shift": {
+      "frames": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          7,
+          0
+        ]
+      ],
+      "fps": 9,
+      "loop": true
+    },
+    "hurt": {
+      "frames": [
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "vulnerable": {
+      "frames": [
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "fps": 6,
+      "loop": true
+    },
+    "vulnerable_recover": {
+      "frames": [
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "defeated": {
+      "frames": [
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "fps": 6,
+      "loop": false
+    },
+    "victory_pose": {
+      "frames": [
+        [
+          7,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

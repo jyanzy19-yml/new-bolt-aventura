@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0-rc81",
+  "portraits": {
+    "image": "./assets/ui/hud/bolt_hud_portraits_4x4.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "cols": 4,
+    "rows": 4,
+    "totalFrames": 16,
+    "states": {
+      "normal": {
+        "row": 0,
+        "frames": 4,
+        "fps": 4
+      },
+      "alert": {
+        "row": 1,
+        "frames": 4,
+        "fps": 7
+      },
+      "damage": {
+        "row": 2,
+        "frames": 4,
+        "fps": 10
+      },
+      "critical": {
+        "row": 3,
+        "frames": 4,
+        "fps": 6
+      }
+    }
+  },
+  "icons": {
+    "image": "./assets/ui/hud/hud_menu_icons_4x4.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "cols": 4,
+    "rows": 4,
+    "map": {
+      "crystal": [
+        0,
+        0
+      ],
+      "fragment": [
+        1,
+        0
+      ],
+      "star": [
+        2,
+        0
+      ],
+      "key": [
+        3,
+        0
+      ],
+      "pistol": [
+        0,
+        1
+      ],
+      "triple": [
+        1,
+        1
+      ],
+      "laser": [
+        2,
+        1
+      ],
+      "nexo_emp": [
+        3,
+        1
+      ],
+      "rank_s": [
+        0,
+        2
+      ],
+      "rank_a": [
+        1,
+        2
+      ],
+      "rank_b": [
+        2,
+        2
+      ],
+      "cleared": [
+        3,
+        2
+      ],
+      "weather_rain": [
+        0,
+        3
+      ],
+      "weather_storm": [
+        1,
+        3
+      ],
+      "weather_neon_rain": [
+        2,
+        3
+      ],
+      "weather_snow": [
+        3,
+        3
+      ]
+    }
+  }
+}

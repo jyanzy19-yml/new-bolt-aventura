@@ -1,7 +1,9 @@
 import { GAME_STATES, TUTORIAL_LEVEL_ID, FINAL_BOSS_LEVEL_ID } from '../core/constants.js';
 import { CUTSCENES } from '../narrative/StoryData.js';
+import { EPILOGUE_CUTSCENE, getStageEndCutscene } from '../narrative/StageCutsceneCatalog.js';
 import { computeLevelRank } from '../save/CampaignProgress.js';
 import { evaluateExpeditions } from '../systems/ExpeditionSystem.js';
+import { SIDE_QUESTS_14 } from '../systems/SideQuestCatalog.js';
 
 /**
  * Coordena os fluxos macro de sessão com proteção anti-corrida assíncrona (`_navSeq`):
@@ -201,6 +203,20 @@ export class SessionCoordinator {
     g.audio.playBoltVoice?.(g.progress.state.selected_cosmetic, 'victory', { force: true });
 
     const level = g.currentLevel;
+    if (level?.isEcosHub) {
+      g.ui.showToast('Retornando do Hub Central para a Seleção de Mundos.', 1800);
+      g.state = GAME_STATES.MENU;
+      g.ui.setHudVisible(false);
+      g.ui.renderLevelSelect(g.progress, g.settingsStore.values);
+      return;
+    }
+    if (level?.isSanctuary) {
+      g.ui.showToast(`Retornando do ${level.title} ao Hub.`, 1800);
+      g.state = GAME_STATES.MENU;
+      g.ui.setHudVisible(false);
+      g.ui.renderLevelSelect(g.progress, g.settingsStore.values);
+      return;
+    }
     if (level?.level_id === TUTORIAL_LEVEL_ID) {
       g.progress.markTutorialCompleted();
       await g.progress.persist();
@@ -224,14 +240,40 @@ export class SessionCoordinator {
       rank
     });
     evaluateExpeditions(g.progress);
+    for (const q of SIDE_QUESTS_14) {
+      if (q.isUnlocked(g.progress.state) && q.isCompleted(g.progress.state)) {
+        g.progress.completeSideQuest?.(q.id, q.reward);
+      }
+    }
     await g.progress.persist();
 
     if (level.level_id === FINAL_BOSS_LEVEL_ID) {
       g.state = GAME_STATES.CUTSCENE;
       g.audio.setDialogueVoiceMute?.(true);
       await g.cutscene.play(CUTSCENES.finale);
+      await g.cutscene.play(EPILOGUE_CUTSCENE);
       g.audio.setDialogueVoiceMute?.(false);
       this.openCredits();
+      return;
+    }
+
+    const stageEndCs = getStageEndCutscene(level, { rank, grantedFragment: level.granted_fragment || null });
+    if (stageEndCs && g.cutscene?.layerEl) {
+      g.state = GAME_STATES.CUTSCENE;
+      g.audio.setDialogueVoiceMute?.(true);
+      await g.cutscene.play(stageEndCs);
+      g.audio.setDialogueVoiceMute?.(false);
+      g.state = GAME_STATES.VICTORY;
+    }
+
+    if (level.granted_fragment && level.world_id && level.world_id !== 'FINAL') {
+      g.ui.renderUniverseCleared({
+        worldId: level.world_id,
+        grantedFragment: level.granted_fragment,
+        rank,
+        crystalsFound: g.collectibles.crystalsCollectedInSession,
+        elapsedSec: g.elapsedLevelTime
+      });
       return;
     }
 

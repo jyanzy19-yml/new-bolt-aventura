@@ -18,10 +18,9 @@ test('Mundo 04 Dark Fantasy possui todas as spritesheets atualizadas, 7 props g�
   for (const lvl of WORLD_4_LEVELS) {
     for (const pr of lvl.props || []) usedInW4.add(pr.kind);
   }
-  // rc78: os 9 níveis usam o catálogo `df_*` (Dark Fantasy); o atlas legado W4_* continua disponível (acima) e W4_gate segue em uso.
-  assert.ok(usedInW4.has('W4_gate'), 'Prop W4_gate não utilizado nas fases de world4.js');
-  const dfKinds = [...usedInW4].filter((k) => String(k).startsWith('df_'));
-  assert.ok(dfKinds.length >= 20, `Esperados >= 20 tipos de props df_* em world4.js, encontrados ${dfKinds.length}`);
+  // rc91: W4 passou a usar props df_* dedicados (Dark Fantasy 12 fases); o legado W4_gate segue em uso.
+  assert.ok(usedInW4.has('W4_gate'), 'Prop W4_gate deve continuar em uso nas fases de world4.js');
+  assert.ok([...usedInW4].filter((k) => k.startsWith('df_')).length >= 20, 'W4 deve usar ao menos 20 tipos de props df_*');
 
   assert.equal(WORLD_ENVIRONMENT_SPECS.W4.celestial, 'bg_baked');
   assert.equal(WORLD_ENVIRONMENT_SPECS.W4.architecture, 'bg_baked');

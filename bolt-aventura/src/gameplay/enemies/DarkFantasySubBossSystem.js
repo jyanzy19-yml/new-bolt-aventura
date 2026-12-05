@@ -10,7 +10,7 @@ export const W4_SECONDARY_BOSS_DEFS = Object.freeze({
   boss_w4_grimvold: {
     id: 'boss_w4_grimvold',
     name: 'GRIMVOLD — O Carrasco Real',
-    stageId: 'W4-L8',
+    stageId: 'W4-L11',
     spriteKey: 'boss_w4_grimvold',
     w: 76, h: 92, hp: 320, speed: 92, damage: 24,
     flying: false, color: '#dc2626', accent: '#fde047', crystalReward: 60,
@@ -26,7 +26,7 @@ export const W4_SECONDARY_BOSS_DEFS = Object.freeze({
   boss_w4_tharagon: {
     id: 'boss_w4_tharagon',
     name: 'THARAGON — A Serpente Ancestral',
-    stageId: 'W4-L7',
+    stageId: 'W4-L8',
     spriteKey: 'boss_w4_tharagon',
     w: 84, h: 86, hp: 350, speed: 128, damage: 24,
     flying: true, segmented: true, color: '#ea580c', accent: '#fbbf24', crystalReward: 70,
@@ -70,6 +70,38 @@ export const W4_SECONDARY_BOSS_DEFS = Object.freeze({
       'VALDRIK: “Honrado seja teu valor... Liberte meu reino das garras de Malakor no salão do trono.”',
       'NEXO: “O Rei Sepultado descansou em paz! +75 Cristais Crono registrados!”'
     ]
+  },
+  boss_w4_vespera: {
+    id: 'boss_w4_vespera',
+    name: 'VESPERA — Hidromante das Cachoeiras',
+    stageId: 'W4-L4',
+    spriteKey: 'boss_w4_vespera',
+    w: 72, h: 92, hp: 310, speed: 112, damage: 22,
+    flying: true, color: '#2dd4bf', accent: '#38bdf8', crystalReward: 65,
+    introLines: [
+      'VESPERA: “As águas da Fortaleza das Cachoeiras obedecem apenas a quem suporta a força da maré!”',
+      'NEXO: “Apresentação cinematográfica detectada! Use as plataformas altas quando a onda turquesa subir, BOLT!”'
+    ],
+    defeatLines: [
+      'VESPERA: “Sua determinação acalmou até a tempestade costeira... Que a água límpida guie seu caminho até Valtherion.”',
+      'NEXO: “Vespera vencida! +65 Cristais Crono e o segredo da Fortaleza das Cachoeiras revelado!”'
+    ]
+  },
+  boss_w4_auren: {
+    id: 'boss_w4_auren',
+    name: 'AUREN — Cavaleiro Grifo das Tormentas',
+    stageId: 'W4-L7',
+    spriteKey: 'boss_w4_auren',
+    w: 82, h: 94, hp: 340, speed: 132, damage: 24,
+    flying: true, color: '#e2e8f0', accent: '#38bdf8', crystalReward: 70,
+    introLines: [
+      'AUREN: “Pelos picos de Aurelion, apenas asas ou coragem inabalável cruzam esta tempestade!”',
+      'NEXO: “Ele mergulha em rasante ciclônico! Observe o brilho dourado nas asas antes de usar o Dash!”'
+    ],
+    defeatLines: [
+      'AUREN: “Um pequeno guerreiro sem asas que dominou os ventos alpinos... Você merece descer às Forjas de Ignis!”',
+      'NEXO: “Auren saudou nossa vitória! +70 Cristais Crono e passagem dos picos aberta!”'
+    ]
   }
 });
 
@@ -89,6 +121,7 @@ export class SecondaryBossEntity {
     this.health = new HealthComponent(def.hp);
     this.dead = false;
     this.activated = false;
+    this.introAnimTimer = 0;
     this.phase = 1;
     this.state = 'idle'; // idle | telegraph | attack | transform | hurt | dead
     this.stateTimer = 0;
@@ -146,12 +179,19 @@ export class SecondaryBossEntity {
     const dist = Math.hypot(dx, dy);
 
     if (!this.activated) {
-      if (dist < 420) {
+      if (dist < 440) {
         this.activated = true;
+        this.introAnimTimer = 1.25;
+        this.state = 'transform';
         events?.emit?.('w4:subbossAwaken', { boss: this, def: this.def });
       } else {
         return;
       }
+    }
+    if (this.introAnimTimer > 0) {
+      this.introAnimTimer = Math.max(0, this.introAnimTimer - dt);
+      if (this.introAnimTimer === 0) this.state = 'idle';
+      return;
     }
 
     this.facing = dx >= 0 ? 1 : -1;
@@ -295,26 +335,39 @@ export class DarkFantasySubBossManager {
   render(ctx, camera, time, assets) {
     for (const b of this.bosses) {
       if (b.dead || !camera.isVisible(b.x - 80, b.y - 80, b.w + 160, b.h + 160)) continue;
-      // Draw articulated serpent body segments for Tharagon
+      // Draw articulated serpent body segments for Tharagon using real sprite segments (ZERO plain circles!)
       if (b.segments.length) {
-        ctx.save();
-        for (let i = b.segments.length - 1; i >= 0; i--) {
-          const seg = b.segments[i];
-          const rad = Math.max(10, 22 - i * 2);
-          ctx.fillStyle = i % 2 === 0 ? '#451a03' : '#7c2d12';
-          ctx.strokeStyle = '#fb923c';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(Math.round(seg.x), Math.round(seg.y), rad, 0, Math.PI * 2);
-          ctx.fill(); ctx.stroke();
+        const thSheet = assets?.get?.(b.def.spriteKey);
+        if (thSheet && thSheet.width >= 192) {
+          ctx.save();
+          for (let i = b.segments.length - 1; i >= 0; i--) {
+            const seg = b.segments[i];
+            const sz = Math.max(28, 54 - i * 4);
+            ctx.globalAlpha = Math.max(0.55, 0.92 - i * 0.06);
+            ctx.drawImage(thSheet, 68, 96, 68, 68, Math.round(seg.x - sz * 0.5), Math.round(seg.y - sz * 0.5), sz, sz);
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
 
       const drawW = 148, drawH = 148;
       const cx = Math.round(b.x + b.w * 0.5);
       const footY = Math.round(b.y + b.h);
-      b.anim?.draw(ctx, assets, cx, footY, drawW, drawH, { flipX: b.facing > 0, anchorBottom: true });
+      if (b.introAnimTimer > 0) {
+        const u = 1 - Math.min(1, b.introAnimTimer / 1.25);
+        ctx.save();
+        ctx.strokeStyle = b.def.accent || '#38bdf8';
+        ctx.lineWidth = 3;
+        ctx.globalAlpha = (1 - u) * 0.85;
+        ctx.beginPath();
+        ctx.ellipse(cx, footY - 12, 30 + u * 72, 10 + u * 22, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 0.25 + u * 0.75;
+        b.anim?.draw(ctx, assets, cx, footY - Math.round((1 - u) * 18), drawW, drawH, { flipX: b.facing > 0, anchorBottom: true });
+        ctx.restore();
+      } else {
+        b.anim?.draw(ctx, assets, cx, footY, drawW, drawH, { flipX: b.facing > 0, anchorBottom: true });
+      }
 
       // High-contrast sub-boss HP bar & name above head
       const barW = 128, barX = cx - 64, barY = footY - drawH - 12;

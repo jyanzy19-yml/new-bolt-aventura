@@ -28,7 +28,7 @@ export class SaveSystem {
     // Keep previous primary as backup ONLY if it is valid parseable save JSON
     const existingRaw = await this._readRaw(key);
     if (existingRaw && this._isValidEnvelopeRaw(existingRaw)) {
-      await this._writeRaw(`${key}_backup`, existingRaw).catch(() => {});
+      await this._writeRaw(`${key}_backup`, existingRaw).catch((err) => console.warn('[SaveSystem] Falha assíncrona:', err?.message || err));
     }
 
     await this._writeRaw(key, serialized);
@@ -48,7 +48,7 @@ export class SaveSystem {
         schemaVersion: SAVE_SCHEMA_VERSION,
         savedAt: new Date().toISOString(),
         data: backup.data
-      })).catch(() => {});
+      })).catch((err) => console.warn('[SaveSystem] Falha assíncrona:', err?.message || err));
       return {
         data: backup.data,
         source: 'backup',
@@ -200,7 +200,7 @@ export class SaveSystem {
       if (typeof localStorage !== 'undefined') {
         return localStorage.getItem(LS_PREFIX + key);
       }
-    } catch (_) {}
+    } catch (_) { console.warn('[SaveSystem] Falha tratada:', _?.message || _); }
     return null;
   }
 
@@ -226,7 +226,7 @@ export class SaveSystem {
       if (typeof localStorage !== 'undefined') {
         localStorage.removeItem(LS_PREFIX + key);
       }
-    } catch (_) {}
+    } catch (_) { console.warn('[SaveSystem] Falha tratada:', _?.message || _); }
   }
 }
 

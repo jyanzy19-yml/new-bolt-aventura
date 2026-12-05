@@ -102,7 +102,7 @@ export const ENEMY_ARCHETYPES = Object.freeze({
     id: 'w4_gloom_hound', world: 'W4', name: 'Cão de Bruma', role: 'leaper',
     w: 34, h: 26, hp: 60, speed: 145, damage: 17, detectRange: 320, attackRange: 200,
     telegraphSec: 0.42, attackCooldown: 1.55, behavior: 'leap_pounce',
-    color: '#6b21a8', accent: '#e879f9', flying: false, shieldedFront: false
+    color: '#334155', accent: '#22d3ee', flying: false, shieldedFront: false
   },
   w4_wraith_lantern: {
     id: 'w4_wraith_lantern', world: 'W4', name: 'Lanterna Espectral', role: 'aerial_burst',
@@ -291,26 +291,26 @@ export const ENEMY_ARCHETYPES = Object.freeze({
     id: 'w4_stone_mimic', world: 'W4', name: 'Mímico de Pedra', role: 'specialist_ambush', tier: 'specialist',
     w: 34, h: 36, hp: 82, speed: 118, damage: 19, detectRange: 250, attackRange: 185,
     telegraphSec: 0.45, attackCooldown: 1.9, behavior: 'ambush_pounce',
-    color: '#4c1d95', accent: '#e879f9', flying: false, shieldedFront: false, crystalReward: 9
+    color: '#334155', accent: '#2dd4bf', flying: false, shieldedFront: false, crystalReward: 9
   },
   w4_eclipse_herald: {
     id: 'w4_eclipse_herald', world: 'W4', name: 'Arauto do Eclipse', role: 'elite_vanguard', tier: 'elite',
     w: 42, h: 52, hp: 170, speed: 92, damage: 24, detectRange: 380, attackRange: 320,
     telegraphSec: 0.62, attackCooldown: 2.4, behavior: 'elite_ring_cast',
-    color: '#581c87', accent: '#c084fc', flying: true, shieldedFront: false, crystalReward: 16
+    color: '#991b1b', accent: '#22d3ee', flying: true, shieldedFront: false, crystalReward: 16
   },
   w4_firefly_stag: {
     id: 'w4_firefly_stag', world: 'W4', name: 'Cervo de Vaga-Lumes', role: 'neutral_ambient', tier: 'neutral', passive: true,
     w: 28, h: 28, hp: 35, speed: 105, damage: 0, detectRange: 155, attackRange: 0,
     telegraphSec: 0.4, attackCooldown: 2.0, behavior: 'ambient_wander',
-    color: '#a855f7', accent: '#e879f9', flying: false, shieldedFront: false, crystalReward: 2
+    color: '#b45309', accent: '#fde047', flying: false, shieldedFront: false, crystalReward: 2
   },
 
   w4_reaper_knight: { id: 'w4_reaper_knight', world: 'W4', name: 'Cavaleiro Ceifador', role: 'charger', tier: 'specialist', w: 40, h: 52, hp: 118, speed: 108, chargeSpeed: 360, damage: 22, detectRange: 360, attackRange: 250, telegraphSec: 0.50, attackCooldown: 1.85, behavior: 'dash_feint_striker', color: '#3b0764', accent: '#e879f9', flying: false, shieldedFront: false, crystalReward: 12 },
   w4_shadow_necromancer: { id: 'w4_shadow_necromancer', world: 'W4', name: 'Necromante das Sombras', role: 'blink_caster', tier: 'specialist', w: 36, h: 48, hp: 96, speed: 94, damage: 20, detectRange: 420, attackRange: 360, telegraphSec: 0.54, attackCooldown: 2.0, behavior: 'homing_orb_caster', color: '#4c1d95', accent: '#38bdf8', flying: true, shieldedFront: false, crystalReward: 12 },
   w4_obsidian_golem: { id: 'w4_obsidian_golem', world: 'W4', name: 'Golem de Obsidiana Rúnica', role: 'elite_vanguard', tier: 'elite', w: 48, h: 56, hp: 195, speed: 66, chargeSpeed: 310, damage: 26, detectRange: 350, attackRange: 240, telegraphSec: 0.62, attackCooldown: 2.35, behavior: 'elite_charge_shock', color: '#2e1065', accent: '#fb923c', flying: false, shieldedFront: true, crystalReward: 18 },
   w4_crimson_vampire: { id: 'w4_crimson_vampire', world: 'W4', name: 'Lorde Vampiro Carmesim', role: 'aerial_dive', tier: 'elite', w: 40, h: 50, hp: 138, speed: 132, damage: 23, detectRange: 410, attackRange: 300, telegraphSec: 0.48, attackCooldown: 1.80, behavior: 'swoop_dive', color: '#7f1d1d', accent: '#fb7185', flying: true, shieldedFront: false, crystalReward: 16 },
-  w4_briar_scarecrow: { id: 'w4_briar_scarecrow', world: 'W4', name: 'Espantalho Espinhoso', role: 'specialist_ambush', tier: 'specialist', w: 38, h: 50, hp: 92, speed: 112, damage: 19, detectRange: 330, attackRange: 230, telegraphSec: 0.46, attackCooldown: 1.85, behavior: 'ambush_pounce', color: '#581c87', accent: '#f472b6', flying: false, shieldedFront: false, crystalReward: 10 },
+  w4_briar_scarecrow: { id: 'w4_briar_scarecrow', world: 'W4', name: 'Espantalho Espinhoso', role: 'specialist_ambush', tier: 'specialist', w: 38, h: 50, hp: 92, speed: 112, damage: 19, detectRange: 330, attackRange: 230, telegraphSec: 0.46, attackCooldown: 1.85, behavior: 'ambush_pounce', color: '#4d7c0f', accent: '#fbbf24', flying: false, shieldedFront: false, crystalReward: 10 },
   w4_bridge_halberdier: { id: 'w4_bridge_halberdier', world: 'W4', name: 'Alabardeiro da Ponte', role: 'shield_guard', tier: 'specialist', w: 42, h: 54, hp: 132, speed: 78, chargeSpeed: 330, damage: 22, detectRange: 340, attackRange: 240, telegraphSec: 0.54, attackCooldown: 2.0, behavior: 'dash_feint_striker', color: '#312e81', accent: '#fbbf24', flying: false, shieldedFront: true, crystalReward: 13 },
   w4_cursed_skeleton: { id: 'w4_cursed_skeleton', world: 'W4', name: 'Espadachim Amaldiçoado', role: 'leaper', tier: 'specialist', w: 36, h: 48, hp: 88, speed: 126, damage: 20, detectRange: 350, attackRange: 220, telegraphSec: 0.44, attackCooldown: 1.65, behavior: 'leap_pounce', color: '#4c1d95', accent: '#38bdf8', flying: false, shieldedFront: false, crystalReward: 11 },
   w4_glass_inquisitor: { id: 'w4_glass_inquisitor', world: 'W4', name: 'Inquisidor do Vitral', role: 'elite_vanguard', tier: 'elite', w: 46, h: 56, hp: 185, speed: 84, damage: 25, detectRange: 390, attackRange: 310, telegraphSec: 0.58, attackCooldown: 2.2, behavior: 'elite_ring_cast', color: '#6b21a8', accent: '#facc15', flying: false, shieldedFront: true, crystalReward: 18 },
@@ -332,6 +332,12 @@ export const ENEMY_ARCHETYPES = Object.freeze({
   w4_arcane_scholar: { id: 'w4_arcane_scholar', world: 'W4', name: 'Arcanista de Valtherion', role: 'blink_caster', tier: 'specialist', w: 38, h: 52, hp: 128, speed: 108, damage: 22, detectRange: 420, attackRange: 360, telegraphSec: 0.52, attackCooldown: 1.95, behavior: 'homing_orb_caster', color: '#2563eb', accent: '#facc15', flying: true, shieldedFront: false, crystalReward: 17 },
   w4_ember_forgemaster: { id: 'w4_ember_forgemaster', world: 'W4', name: 'Mestre Forjador de Ignis', role: 'elite_vanguard', tier: 'elite', w: 50, h: 58, hp: 220, speed: 74, chargeSpeed: 330, damage: 28, detectRange: 370, attackRange: 250, telegraphSec: 0.58, attackCooldown: 2.20, behavior: 'elite_charge_shock', color: '#c2410c', accent: '#38bdf8', flying: false, shieldedFront: true, crystalReward: 22 },
   w4_imperial_paladin: { id: 'w4_imperial_paladin', world: 'W4', name: 'Paladino Imperial Corrompido', role: 'elite_vanguard', tier: 'elite', w: 46, h: 56, hp: 205, speed: 108, chargeSpeed: 380, damage: 26, detectRange: 400, attackRange: 290, telegraphSec: 0.52, attackCooldown: 1.95, behavior: 'dash_feint_striker', color: '#881337', accent: '#e879f9', flying: false, shieldedFront: true, crystalReward: 22 },
+
+  w4_goblin_alchemist: { id: 'w4_goblin_alchemist', world: 'W4', name: 'Duende Alquimista de Eldoria', role: 'ranged_sniper', tier: 'specialist', w: 36, h: 48, hp: 112, speed: 128, damage: 19, detectRange: 390, attackRange: 320, telegraphSec: 0.46, attackCooldown: 1.85, behavior: 'lob_grenadier', color: '#15803d', accent: '#2dd4bf', flying: false, shieldedFront: false, crystalReward: 15 },
+  w4_solar_sentinel: { id: 'w4_solar_sentinel', world: 'W4', name: 'Sentinela Solar de Albéria', role: 'elite_vanguard', tier: 'elite', w: 46, h: 56, hp: 196, speed: 102, chargeSpeed: 360, damage: 25, detectRange: 390, attackRange: 270, telegraphSec: 0.50, attackCooldown: 1.95, behavior: 'dash_feint_striker', color: '#f59e0b', accent: '#38bdf8', flying: false, shieldedFront: true, crystalReward: 21 },
+  w4_astral_guardian: { id: 'w4_astral_guardian', world: 'W4', name: 'Guardião Onírico de Oníria', role: 'blink_caster', tier: 'specialist', w: 42, h: 54, hp: 152, speed: 114, damage: 24, detectRange: 430, attackRange: 360, telegraphSec: 0.50, attackCooldown: 1.90, behavior: 'homing_orb_caster', color: '#1e3a8a', accent: '#22d3ee', flying: true, shieldedFront: false, crystalReward: 20 },
+  w4_drakorian_wyvern: { id: 'w4_drakorian_wyvern', world: 'W4', name: 'Dragão Wyvern de Drakoria', role: 'aerial_dive', tier: 'elite', w: 46, h: 44, hp: 168, speed: 128, damage: 25, detectRange: 440, attackRange: 340, telegraphSec: 0.52, attackCooldown: 1.95, behavior: 'swoop_dive', color: '#991b1b', accent: '#f59e0b', flying: true, shieldedFront: false, crystalReward: 18 },
+  w4_drakorian_knight: { id: 'w4_drakorian_knight', world: 'W4', name: 'Cavaleiro Dracônico de Drakoria', role: 'elite_vanguard', tier: 'elite', w: 50, h: 58, hp: 235, speed: 118, chargeSpeed: 395, damage: 29, detectRange: 420, attackRange: 290, telegraphSec: 0.52, attackCooldown: 1.90, behavior: 'elite_charge_shock', color: '#991b1b', accent: '#10b981', flying: false, shieldedFront: true, crystalReward: 25 },
 
   // --- W5: REINO MEDIEVAL DO PÔR DO SOL ---
   w5_banner_bearer: {

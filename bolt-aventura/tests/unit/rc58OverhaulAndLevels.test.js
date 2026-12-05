@@ -60,13 +60,13 @@ test('ComboSystem multiplica cristais em sequência e IA em esquadrão alerta al
   assert.equal(ally.state, 'alert');
 });
 
-test('Todas as 35 fases de progressão possuem inícios variados (sem repetição de spawn.y + largura inicial) e forte verticalidade', () => {
-  const prog = ALL_LEVELS.filter((l) => /^W\d-L[1-5]$/.test(l.level_id));
-  assert.equal(prog.length, 35);
+test('Todas as 41 fases de progressão possuem inícios variados (sem repetição de spawn.y + largura inicial) e forte verticalidade', () => {
+  const prog = ALL_LEVELS.filter((l) => /^W[1-7]-L(?:[1-9]|1[0-1])$/.test(l.level_id) && !l.boss);
+  assert.equal(prog.length, 41);
   const startSigs = new Set();
   for (const lvl of prog) {
-    startSigs.add(`${lvl.spawn.y}|${lvl.solids[0].w}|${lvl.bounds.height}`); // rc78: W4-L2 e W4-L4 compartilham spawn+largura, mas têm alturas de fase distintas
+    startSigs.add(`${lvl.spawn.y}|${lvl.solids[0].w}|${lvl.bounds.height}`); // altura distingue fases com mesmo spawn+largura
     assert.ok(lvl.bounds.height >= 900, `${lvl.level_id} deve ter espaço vertical expandido`);
   }
-  assert.equal(startSigs.size, 35, 'Nenhuma fase deve repetir a abertura (altura + largura inicial) de outra');
+  assert.equal(startSigs.size, 41, 'Nenhuma fase deve repetir a abertura (altura + largura inicial) de outra');
 });

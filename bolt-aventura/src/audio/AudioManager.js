@@ -1,6 +1,7 @@
 import { BoltVoiceEngine } from './BoltVoiceEngine.js';
 import { AdaptiveMusicEngine } from './AdaptiveMusicEngine.js';
 import { SoundscapeEngine } from './SoundscapeEngine.js';
+import { UiSoundBank } from './UiSoundBank.js';
 // Web Audio API engine supporting:
 // - 10 real multi-voice looping WAV music tracks (assets/audio/music_*.wav) with smooth crossfade
 // - 21 real PCM WAV SFX buffers with anti-overlap polyphony throttling
@@ -26,7 +27,7 @@ export class AudioManager {
     this.sfxGain = null;
     this.voiceGain = null;
     this.unlocked = false;
-    this.settings = { masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, voiceVolume: 0.80, muted: false };
+    this.settings = { masterVolume: 0.75, musicVolume: 0.55, sfxVolume: 0.85, uiSfxVolume: 0.85, voiceVolume: 0.80, muted: false };
 
     this._musicTimer = null;
     this._musicSource = null;
@@ -48,6 +49,7 @@ export class AudioManager {
     this.adaptive = new AdaptiveMusicEngine();
     this.soundscape = new SoundscapeEngine();
     this.voices = new BoltVoiceEngine();
+    this.uiBank = new UiSoundBank();
   }
 
   unlock(assetLoader = null) {
@@ -74,7 +76,7 @@ export class AudioManager {
     }
 
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
+      this.ctx.resume().catch((err) => console.warn('[AudioManager] Operação de áudio falhou:', err?.message || err));
     }
     this.unlocked = true;
 
@@ -87,12 +89,21 @@ export class AudioManager {
         if (this._desiredTrack && !this._musicSource) {
           this.startWorldMusic(this._desiredTrack.worldId, this._desiredTrack.isBoss, assetLoader);
         }
-      }).catch(() => {});
+      }).catch((err) => console.warn('[AudioManager] Operação de áudio falhou:', err?.message || err));
     }
+  }
+
+  playUiCue(cue = 'ui') {
+    if (this.settings.muted) return false;
+    if (this.ctx && this.sfxGain) {
+      return this.uiBank.play(this.ctx, this.sfxGain, cue, { muted: this.settings.muted });
+    }
+    return false;
   }
 
   applySettings(settings) {
     this.settings = { ...this.settings, ...settings };
+    if (typeof this.settings.uiSfxVolume === 'number') this.uiBank.setVolume(this.settings.uiSfxVolume);
     if (!this.ctx) return;
     const now = this.ctx.currentTime;
     const master = this.settings.muted ? 0 : this.settings.masterVolume;
@@ -148,13 +159,13 @@ export class AudioManager {
   suspend() {
     this.adaptive?.pause();
     if (this.ctx && this.ctx.state === 'running') {
-      this.ctx.suspend().catch(() => {});
+      this.ctx.suspend().catch((err) => console.warn('[AudioManager] Operação de áudio falhou:', err?.message || err));
     }
   }
 
   resume() {
     if (this.unlocked && this.ctx && this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
+      this.ctx.resume().catch((err) => console.warn('[AudioManager] Operação de áudio falhou:', err?.message || err));
     }
     this.adaptive?.resume();
   }
@@ -184,7 +195,7 @@ export class AudioManager {
         if (buf && this._ambientWorld === worldId && !this._ambientSource) {
           this._playAmbientBuffer(buf);
         }
-      }).catch(() => {});
+      }).catch((err) => console.warn('[AudioManager] Operação de áudio falhou:', err?.message || err));
     }
   }
 
@@ -200,7 +211,7 @@ export class AudioManager {
 
   stopAmbience() {
     if (this._ambientSource) {
-      try { this._ambientSource.stop(); } catch (_) {}
+      try { this._ambientSource.stop(); } catch (_) { console.warn('[AudioManager] Falha tratada:', _?.message || _); }
       this._ambientSource = null;
     }
     this._ambientWorld = null;
@@ -225,7 +236,9 @@ export class AudioManager {
             this._clearProceduralTimer();
             this._playLoopingBuffer(buf);
           }
-        }).catch(() => {});
+        }).catch((err) => {
+          console.warn('[AudioManager] Falha no upgrade tardio de trilha WAV:', err?.message || err);
+        });
       }
       return;
     }
@@ -254,7 +267,7 @@ export class AudioManager {
           this._clearProceduralTimer();
           this._playLoopingBuffer(buf);
         }
-      }).catch(() => {});
+      }).catch((err) => console.warn('[AudioManager] Operação de áudio falhou:', err?.message || err));
     }
 
     // 3. Immediate seamless procedural fallback while WAV decodes or in offline fallback
@@ -345,7 +358,7 @@ export class AudioManager {
         } else {
           src.stop();
         }
-      } catch (_) {}
+      } catch (_) { console.warn('[AudioManager] Falha tratada:', _?.message || _); }
     }
     this._currentTrack = null;
     this._desiredTrack = null;

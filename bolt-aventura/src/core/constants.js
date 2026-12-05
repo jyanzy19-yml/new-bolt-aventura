@@ -42,15 +42,32 @@ export const ACTIONS = Object.freeze({
 
 export const WORLD_IDS = Object.freeze(['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7']);
 
-/** Fase do chefe de cada mundo: W4 (Dark Fantasy) tem 9 fases e o chefe MALAKOR fica em W4-L9; os demais em L6. */
-export function getWorldBossLevelId(worldId) {
-  return worldId === 'W4' ? 'W4-L9' : `${worldId}-L6`;
+/** Fonte única de verdade das contagens da campanha (W4 Dark Fantasy = 12 fases; demais = 6). */
+export const WORLD_LEVEL_COUNTS = Object.freeze({
+  W1: 6, W2: 6, W3: 6, W4: 12, W5: 6, W6: 6, W7: 6
+});
+
+export const TOTAL_CAMPAIGN_LEVELS = Object.values(WORLD_LEVEL_COUNTS).reduce((acc, n) => acc + n, 0);
+export const TOTAL_ALL_LEVELS = TOTAL_CAMPAIGN_LEVELS + 2;
+export const WORLD_CHEST_COUNTS = Object.freeze({
+  W1: 5, W2: 5, W3: 5, W4: 33, W5: 5, W6: 5, W7: 5
+});
+export const TOTAL_CAMPAIGN_CHESTS = Object.values(WORLD_CHEST_COUNTS).reduce((acc, n) => acc + n, 0);
+
+export function getWorldLevelCount(worldId) {
+  return WORLD_LEVEL_COUNTS[worldId] || 6;
 }
+
+/** Fase do chefe de cada mundo: W4 (Dark Fantasy, 12 fases) → W4-L12; os demais → L6. */
+export function getWorldBossLevelId(worldId) {
+  return `${worldId}-L${getWorldLevelCount(worldId)}`;
+}
+
 export function isWorldBossLevelId(levelId) {
   return WORLD_IDS.some((wid) => getWorldBossLevelId(wid) === levelId);
 }
 
-export const SAVE_SCHEMA_VERSION = 3;
+export const SAVE_SCHEMA_VERSION = 4;
 export const SAVE_SLOT_IDS = Object.freeze([1, 2, 3]);
 export const CAMPAIGN_ID = 'main';
 export const TUTORIAL_LEVEL_ID = 'TUTORIAL';

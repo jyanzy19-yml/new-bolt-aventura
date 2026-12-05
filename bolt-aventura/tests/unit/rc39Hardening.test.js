@@ -93,6 +93,6 @@ test('AudioManager.suspend() pausa o timer de AdaptiveMusicEngine em segundo pla
   assert.ok(audio.adaptive._timer !== null, 'Timer adaptativo deve retomar ao voltar do segundo plano');
   assert.equal(audio.adaptive._paused, false);
 
-  audio.stopMusic();
+  try { audio.stopMusic(); } finally { audio.stopAmbience?.(); }
   assert.equal(audio.adaptive._timer, null);
 });

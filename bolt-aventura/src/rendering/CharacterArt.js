@@ -147,7 +147,33 @@ export function drawBoltCharacter(ctx, player, cosmeticId, weapon, alpha = 1, as
       ctx.translate(0, h * 0.5);
     }
     if (player.facing < 0) ctx.scale(-1, 1);
-    ctx.drawImage(sheet, rect.sx, rect.sy, rect.sw, rect.sh, -spriteDrawW * 0.5, -spriteDrawH + 4, spriteDrawW, spriteDrawH);
+    const activeReaction = anim?.getActiveReaction?.() || null;
+    const reactSheet = activeReaction ? assets?.get?.('bolt_reactions_12f') : null;
+    const REACTION_MAP = {
+      wind_brace: [0, 0], sky_awe: [1, 0], curious_inspect: [2, 0], watch_creature: [3, 0],
+      examine_relic: [0, 1], pull_lever: [1, 1], npc_greet: [2, 1], surprise_hop: [3, 1],
+      pet_creature: [0, 2], nexo_channel: [1, 2], secret_triumph: [2, 2], hero_vista: [3, 2]
+    };
+    const rPos = activeReaction ? REACTION_MAP[activeReaction] : null;
+    if (reactSheet && reactSheet.width >= 384 && rPos && (cosmeticId === 'bolt_original' || anim?.reactionTimer > 0)) {
+      ctx.drawImage(reactSheet, rPos[0] * 96, rPos[1] * 128, 96, 128, -spriteDrawW * 0.5, -spriteDrawH + 4, spriteDrawW, spriteDrawH);
+    } else {
+      ctx.drawImage(sheet, rect.sx, rect.sy, rect.sw, rect.sh, -spriteDrawW * 0.5, -spriteDrawH + 4, spriteDrawW, spriteDrawH);
+    }
+    // Detalhes sutis exclusivos por skin durante movimento/repouso (estritamente visuais)
+    if (!player.health.dead) {
+      const t = player.animTime || 0;
+      if (cosmeticId === 'skin_legendary_eternity') {
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.85)';
+        ctx.fillRect(Math.round(Math.cos(t * 4) * 18), Math.round(-h - 8 + Math.sin(t * 5) * 3), 3, 3);
+      } else if (cosmeticId === 'skin_w4_dark') {
+        ctx.fillStyle = 'rgba(192, 132, 252, 0.72)';
+        ctx.fillRect(Math.round(Math.sin(t * 3.5) * 16), Math.round(-h * 0.7 + Math.cos(t * 4) * 4), 2, 2);
+      } else if (cosmeticId === 'skin_w7_natal') {
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.80)';
+        ctx.fillRect(Math.round(Math.cos(t * 3) * 16), Math.round(-h * 0.85 + Math.sin(t * 3) * 5), 2, 2);
+      }
+    }
     ctx.restore();
 
     // Overlay Overcharge Shield, Held Weapon, and NEXO companion cleanly on top
@@ -397,9 +423,15 @@ export function drawEnemyCharacter(ctx, enemy, assets = null, { highContrastTele
     else if (!enemy.def.flying && !enemy.onGround && (enemy.vy || 0) >= -40) { row8 = 3; nFrames = 6; fps8 = 10; }
     else if (!enemy.def.flying && !enemy.onGround && (enemy.vy || 0) < -40) { row8 = 2; nFrames = 6; fps8 = 10; }
     else if (Math.abs(enemy.vx || 0) > 12 || enemy.def.flying) { row8 = 1; nFrames = 8; fps8 = 11; }
+    if (enemy._lastAnimRow !== row8) {
+      enemy._lastAnimRow = row8;
+      enemy.stateAnimTime = 0;
+    }
+    const nonLoop = (row8 === 2 || row8 === 5 || row8 === 6);
+    const localT = Number.isFinite(enemy.stateAnimTime) ? enemy.stateAnimTime : (enemy.animTime || 0);
     const col8 = (enemy.dead && enemy.deathAnimDuration)
       ? Math.min(nFrames - 1, Math.floor((1 - Math.max(0, (enemy.deathAnimTimer || 0) / enemy.deathAnimDuration)) * nFrames))
-      : (Math.floor((enemy.animTime || 0) * fps8) % nFrames);
+      : (nonLoop ? Math.min(nFrames - 1, Math.floor(localT * fps8)) : (Math.floor(localT * fps8) % nFrames));
     const cx = Math.round(enemy.x + enemy.w * 0.5);
     const by = Math.round(enemy.y + enemy.h);
     const drawW = Math.round(Math.max(84, Math.max(enemy.w, enemy.h) * 1.92));
@@ -747,20 +779,37 @@ export function drawEnemyCharacter(ctx, enemy, assets = null, { highContrastTele
 }
 
 export function drawBossCharacter(ctx, boss, assets = null, { highContrastTelegraphs = false, reduceEffects = false } = {}) {
+  const malakor32 = boss.id === 'boss_w4_guardian' ? assets?.get?.('df_boss_malakor_32') : null;
+  const malakorAtlas = boss.id === 'boss_w4_guardian' ? assets?.get?.('df_boss_malakor_32_atlas') : null;
   const bKey = `boss_${(boss.def.world || 'W1').toLowerCase()}`;
-  const bSheet = assets?.get?.(bKey);
+  const bSheet = malakor32 || assets?.get?.(bKey);
   if (bSheet) {
-    const bAtlas = assets?.get?.('bosses_atlas') || null;
-    const totalCols = bAtlas?.frames?.length || 16;
-    const bfw = Math.round((bSheet.width || (bAtlas?.frameWidth || 192) * totalCols) / totalCols);
-    const bfh = bSheet.height || bAtlas?.frameHeight || 192;
-    let colIdx = 0;
-    if (boss.animator?.getFrameRect) {
-      colIdx = Math.min(totalCols - 1, boss.animator.getFrameRect({ ...bAtlas, frameWidth: bfw, frameHeight: bfh }).col);
+    let bfw = 192, bfh = 192, sx = 0, sy = 0;
+    if (malakor32 && malakorAtlas?.states) {
+      bfw = malakorAtlas.frameWidth || 192;
+      bfh = malakorAtlas.frameHeight || 192;
+      const stName = boss.dead ? 'defeated' : (boss.animator?.state || (boss.vulnerable ? 'vulnerable' : (boss.telegraphing ? 'telegraph' : 'idle')));
+      const clip = malakorAtlas.states[stName] || malakorAtlas.states.idle;
+      const frames = clip?.frames || [[0, 0]];
+      const tAnim = boss.animator?.stateTime ?? boss.animTime ?? 0;
+      const rawIdx = Math.floor(tAnim * (clip?.fps || 8));
+      const fIdx = clip?.loop === false ? Math.min(frames.length - 1, rawIdx) : (rawIdx % frames.length);
+      const [col, row] = frames[fIdx] || [0, 0];
+      sx = col * bfw;
+      sy = row * bfh;
     } else {
-      colIdx = boss.vulnerable ? 14 : (boss.telegraphing ? 9 : 0);
+      const bAtlas = assets?.get?.('bosses_atlas') || null;
+      const totalCols = bAtlas?.frames?.length || 16;
+      bfw = Math.round((bSheet.width || (bAtlas?.frameWidth || 192) * totalCols) / totalCols);
+      bfh = bSheet.height || bAtlas?.frameHeight || 192;
+      let colIdx = 0;
+      if (boss.animator?.getFrameRect) {
+        colIdx = Math.min(totalCols - 1, boss.animator.getFrameRect({ ...bAtlas, frameWidth: bfw, frameHeight: bfh }).col);
+      } else {
+        colIdx = boss.vulnerable ? 14 : (boss.telegraphing ? 9 : 0);
+      }
+      sx = colIdx * bfw;
     }
-    const sx = colIdx * bfw;
     const cx = Math.round(boss.x + boss.w * 0.5);
     const bobY = boss.animator ? Math.round(boss.animator.bobY) : 0;
     const footY = Math.round(boss.y + boss.h + bobY);
@@ -795,7 +844,19 @@ export function drawBossCharacter(ctx, boss, assets = null, { highContrastTelegr
     const sxScale = (boss.facing !== nativeDir ? -1 : 1) * (boss.animator?.scaleX || 1);
     const syScale = boss.animator?.scaleY || 1;
     ctx.scale(sxScale, syScale);
-    ctx.drawImage(bSheet, sx, 0, bfw, bfh, -drawW * 0.5, -drawH, drawW, drawH);
+    ctx.drawImage(bSheet, sx, sy, bfw, bfh, -drawW * 0.5, -drawH, drawW, drawH);
+    if (boss.id === 'boss_w4_guardian' && !reduceEffects) {
+      const malVfx = assets?.get?.('w4_spell_vfx_12x4');
+      const bSt = boss.animator?.state || boss.state;
+      if (malVfx && malVfx.width >= 1152 && (bSt === 'attack' || bSt === 'signature_cast' || bSt === 'phase_shift' || boss.telegraphing)) {
+        const vRow = (bSt === 'phase_shift' || boss.telegraphing) ? 3 : 0;
+        const vCol = Math.floor((boss.animTime || 0) * 14) % 12;
+        ctx.save();
+        ctx.globalAlpha = 0.82;
+        ctx.drawImage(malVfx, vCol * 96, vRow * 96, 96, 96, -drawW * 0.42, -drawH * 0.92, drawW * 0.96, drawH * 0.96);
+        ctx.restore();
+      }
+    }
 
     // Hit-flash nítido sem voltar ao sprite procedural
     if (boss.health.hitFlashTimer > 0) {

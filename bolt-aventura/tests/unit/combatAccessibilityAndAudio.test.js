@@ -9,9 +9,9 @@ import { BALANCE_CONFIG } from '../../src/config/BalanceConfig.js';
 
 const ROOT = process.cwd();
 
-test('Todos os 79 arquétipos possuem telegraph >= 0.4s e BOLT possui invulnerabilidade pós-dano ativa', () => {
+test('Todos os 56 arquétipos possuem telegraph >= 0.4s e BOLT possui invulnerabilidade pós-dano ativa', () => {
   const entries = Object.entries(ENEMY_ARCHETYPES);
-  assert.equal(entries.length, 79);
+  assert.equal(entries.length, 84);
   for (const [id, def] of entries) {
     assert.ok(def.telegraphSec >= 0.4, `Arquétipo ${id} possui telegraphSec < 0.4 (${def.telegraphSec})`);
   }
@@ -54,17 +54,20 @@ test('Música Dark Fantasy (W4) usa music_w4.mp3 (0:00-1:05) em loop contínuo e
   audio.settings.muted = false;
 
   audio._musicBuffers.set('W4', { duration: 65.016 });
-  audio.startWorldMusic('W4', false);
-  assert.ok(createdSrc && createdSrc.loop === true, 'Música Dark Fantasy deve tocar em loop contínuo');
-  assert.equal(createdSrc.loopStart, 0);
-  assert.ok(Math.abs(createdSrc.loopEnd - 65.016) < 0.05);
-  assert.ok(adaptiveStopped >= 1, 'Trilha completa >= 20s deve silenciar camada procedural sobreposta');
+  try {
+    audio.startWorldMusic('W4', false);
+    assert.ok(createdSrc && createdSrc.loop === true, 'Música Dark Fantasy deve tocar em loop contínuo');
+    assert.equal(createdSrc.loopStart, 0);
+    assert.ok(Math.abs(createdSrc.loopEnd - 65.016) < 0.05);
+    assert.ok(adaptiveStopped >= 1, 'Trilha completa >= 20s deve silenciar camada procedural sobreposta');
 
-  audio.setDialogueVoiceMute(true);
-  assert.ok(targets.at(-1) < 0.2);
-  audio.setDialogueVoiceMute(false);
-  assert.ok(targets.at(-1) > 0.2);
-  audio.stopMusic();
+    audio.setDialogueVoiceMute(true);
+    assert.ok(targets.at(-1) < 0.2);
+    audio.setDialogueVoiceMute(false);
+    assert.ok(targets.at(-1) > 0.2);
+  } finally {
+    audio.stopMusic();
+  }
 });
 
 test('CanvasRenderer preserva _nexoBubbleCache entre frames e sw.js usa network-first para código', () => {

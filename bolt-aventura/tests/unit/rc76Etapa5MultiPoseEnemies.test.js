@@ -9,8 +9,8 @@ const ROOT = process.cwd();
 
 test('Etapa 5.1: 74 arquétipos no total (26 exclusivos em W4) e 6 criaturas núcleo com folha 8x8 multi-estado', () => {
   const all = Object.values(ENEMY_ARCHETYPES);
-  assert.equal(all.length, 79);
-  assert.equal(all.filter((e) => e.world === 'W4').length, 31);
+  assert.equal(all.length, 84);
+  assert.equal(all.filter((e) => e.world === 'W4').length, 36);
 
   for (const folder of ['headless_knight', 'bridge_troll', 'basilisk', 'mountain_harpie', 'ancestral_werewolf', 'royal_gargoyle']) {
     const atlas = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/dark_fantasy/creatures', folder, 'anim_atlas.json'), 'utf8'));

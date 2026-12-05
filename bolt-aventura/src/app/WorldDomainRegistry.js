@@ -1,4 +1,4 @@
-import { WORLD_IDS } from '../core/constants.js';
+import { WORLD_IDS, getWorldLevelCount } from '../core/constants.js';
 import { CAMPAIGN_WORLDS } from '../levels/LevelRegistry.js';
 import { WORLD_THEMES } from '../levels/WorldThemes.js';
 import { ENEMY_ARCHETYPES } from '../gameplay/enemies/EnemyArchetypes.js';
@@ -75,7 +75,7 @@ export function auditWorldDomainCompleteness() {
   for (const wid of WORLD_IDS) {
     const d = DOMAIN_MAP.get(wid);
     if (!d) { issues.push(`${wid}: domínio ausente`); continue; }
-    const expectedLevels = wid === 'W4' ? 9 : 6; // W4 Dark Fantasy tem 9 fases (rc78)
+    const expectedLevels = getWorldLevelCount(wid);
     if (d.levels.length !== expectedLevels) issues.push(`${wid}: esperado ${expectedLevels} fases, encontrado ${d.levels.length}`);
     if (d.enemies.length < 5) issues.push(`${wid}: esperado >= 5 arquétipos, encontrado ${d.enemies.length}`);
     if (!d.boss) issues.push(`${wid}: guardião ausente`);

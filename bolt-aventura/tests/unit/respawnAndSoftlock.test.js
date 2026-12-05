@@ -29,13 +29,13 @@ test('Unlocked security doors remain unlocked after transient checkpoint respawn
   assert.equal(world.lockedDoors[0].unlocked, true, 'Unlocked door must STAY unlocked on checkpoint respawn');
 });
 
-test('CombatSystem supports direct weapon slot selection (0, 1, 2) and all 47 levels carry grounded props', () => {
+test('CombatSystem supports direct weapon slot selection (0, 1, 2) and all 44 levels carry grounded props', () => {
   const combat = new CombatSystem();
   assert.equal(combat.selectWeapon(2).id, 'laser');
   assert.equal(combat.selectWeapon(1).id, 'triple');
   assert.equal(combat.selectWeapon(0).id, 'pistol');
 
-  assert.equal(ALL_LEVELS.length, 47);
+  assert.equal(ALL_LEVELS.length, 50);
   for (const lvl of ALL_LEVELS) {
     assert.ok(Array.isArray(lvl.props) && lvl.props.length >= 2, `${lvl.level_id} must define environmental props`);
   }

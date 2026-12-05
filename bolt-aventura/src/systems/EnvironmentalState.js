@@ -56,7 +56,7 @@ export function computeWorldEnvironmentalStatus(worldId, progressState) {
   const completed = progressState?.completed_level_ids || [];
 
   let status = 'unstable';
-  if (frags.includes(WORLD_FRAG[wid]) || completed.includes(wid === 'W4' ? 'W4-L9' : `${wid}-L6`)) {
+  if (frags.includes(WORLD_FRAG[wid]) || completed.includes(wid === 'W4' ? 'W4-L12' : `${wid}-L6`) || (wid === 'W4' && completed.includes('W4-L9'))) {
     status = 'restored';
   } else if (puzzles.includes(`PUZ_${wid}`) || missions.some((m) => m.startsWith(`MIS_${wid}_`))) {
     status = 'stabilizing';

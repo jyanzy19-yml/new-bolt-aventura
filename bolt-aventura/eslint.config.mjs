@@ -1,7 +1,7 @@
 export default [
   {
     files: ['src/**/*.js', 'scripts/**/*.mjs', 'tests/**/*.js'],
-    ignores: ['src/levels/data/world*.js', 'dist/**', 'node_modules/**'],
+    ignores: ['src/levels/data/world*.js', 'src/levels/data/world4/**', 'dist/**', 'node_modules/**'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -12,6 +12,7 @@ export default [
         location: 'readonly',
         screen: 'readonly',
         localStorage: 'readonly',
+        indexedDB: 'readonly',
         performance: 'readonly',
         requestAnimationFrame: 'readonly',
         cancelAnimationFrame: 'readonly',
@@ -29,7 +30,6 @@ export default [
         process: 'readonly',
         globalThis: 'readonly',
         caches: 'readonly',
-        indexedDB: 'readonly',
         self: 'readonly'
       }
     },

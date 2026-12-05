@@ -1,5 +1,7 @@
-// Controlador dedicado da camada de HUD em tempo real, overlay de carregamento,
+// Controlador dedicado da camada de HUD em tempo real, overlay de carregamento personalizado por universo,
 // notificações (toasts) e guarda de orientação paisagem — desacoplado dos menus de tela cheia.
+import { LOADING_TIPS_BY_WORLD } from '../systems/ExtrasCatalog.js';
+
 export class HudController {
   constructor(dom, actions) {
     this.dom = dom;
@@ -38,15 +40,26 @@ export class HudController {
     this.dom.touchLayer?.classList.toggle('hidden', !visible);
   }
 
-  showLoading(message = 'Inicializando sistemas...') {
-    if (this.dom.loadingStatus) this.dom.loadingStatus.textContent = message;
+  showLoading(message = 'Inicializando sistemas...', { worldId = null, stageTitle = null } = {}) {
+    if (this.dom.loadingStatus) {
+      this.dom.loadingStatus.textContent = stageTitle ? `${stageTitle} — ${message}` : message;
+    }
     if (this.dom.loadingFill) this.dom.loadingFill.style.width = '0%';
     const pctEl = this.dom.loadingPercent || (typeof document !== 'undefined' ? document.getElementById('loading-percent') : null);
     if (pctEl) pctEl.textContent = '0%';
     this.dom.loadingRetryBtn?.classList.add('hidden');
-    if (this.dom.loadingTip && this._loadingTips.length) {
-      const tip = this._loadingTips[Math.floor(Math.random() * this._loadingTips.length)];
-      this.dom.loadingTip.textContent = tip;
+    const wSpec = worldId ? LOADING_TIPS_BY_WORLD[worldId] : null;
+    if (this.dom.loadingLayer?.style) {
+      this.dom.loadingLayer.style.backgroundImage = wSpec
+        ? `linear-gradient(180deg, rgba(6,10,26,0.72), rgba(5,8,20,0.92)), url('${wSpec.bg}')`
+        : '';
+      this.dom.loadingLayer.style.backgroundSize = 'cover';
+      this.dom.loadingLayer.style.backgroundPosition = 'center';
+    }
+    if (this.dom.loadingTip) {
+      const pool = wSpec?.tips?.length ? wSpec.tips : this._loadingTips;
+      const tip = pool[Math.floor(Math.random() * pool.length)];
+      this.dom.loadingTip.textContent = wSpec ? `${wSpec.name}: ${tip}` : tip;
     }
     this.dom.loadingLayer?.classList.remove('hidden');
   }
@@ -88,9 +101,31 @@ export class HudController {
     this.dom.orientationGuard?.classList.toggle('hidden', isLandscape);
   }
 
-  updateHud({ player, weapon, weaponIndex = 0, autoFire = false, nexoAbility = 'emp_pulse', nexoReadyRatio = 1, level, boss, progress, collectibles, nearbyNpc, perfText, showPerf, muted = false }) {
+  updateHud({ player, weapon, weaponIndex = 0, autoFire = false, nexoAbility = 'emp_pulse', nexoReadyRatio = 1, level, boss, progress, collectibles, nearbyNpc, contextualPrompt = null, weather = null, perfText, showPerf, muted = false }) {
     if (this.dom.hpFill) {
       this.dom.hpFill.style.width = `${Math.round(player.health.ratio * 100)}%`;
+    }
+    if (this.dom.boltPortrait && player?.health) {
+      const hpRatio = player.health.ratio ?? 1;
+      const isHurt = (player.health.hitFlashTimer || 0) > 0 || (player.health.invulnTimer || 0) > 0.45;
+      const isCrit = !player.health.dead && hpRatio <= 0.25;
+      const isAlert = Boolean(boss && !boss.dead) || Boolean(autoFire) || Boolean(player.isDashing);
+      const pState = isHurt ? 'damage' : (isCrit ? 'critical' : (isAlert ? 'alert' : 'normal'));
+      const pRow = pState === 'damage' ? 2 : (pState === 'critical' ? 3 : (pState === 'alert' ? 1 : 0));
+      const pFps = pState === 'damage' ? 10 : (pState === 'alert' ? 7 : (pState === 'critical' ? 6 : 4));
+      const nowSec = (typeof performance !== 'undefined' ? performance.now() : Date.now()) * 0.001;
+      const pCol = Math.floor(nowSec * pFps) % 4;
+      this.dom.boltPortrait.setAttribute?.('data-portrait-state', pState);
+      if (this.dom.boltPortrait.style) {
+        this.dom.boltPortrait.style.setProperty('--portrait-col', String(pCol));
+        this.dom.boltPortrait.style.setProperty('--portrait-row', String(pRow));
+      }
+      if (this.dom.boltPortrait.classList) {
+        this.dom.boltPortrait.classList.toggle('state-normal', pState === 'normal');
+        this.dom.boltPortrait.classList.toggle('state-alert', pState === 'alert');
+        this.dom.boltPortrait.classList.toggle('state-damage', pState === 'damage');
+        this.dom.boltPortrait.classList.toggle('state-critical', pState === 'critical');
+      }
     }
     if (this.dom.hpText) {
       this.dom.hpText.textContent = `${Math.ceil(player.health.hp)}/${player.health.maxHp}`;
@@ -142,6 +177,16 @@ export class HudController {
       const hasKey = Boolean(collectibles && collectibles.keysHeld.size > 0);
       this.dom.keyPill.classList.toggle('hidden', !hasKey);
     }
+    if (this.dom.weatherPill) {
+      const hasW = Boolean(weather && weather.label);
+      this.dom.weatherPill.classList.toggle('hidden', !hasW);
+      if (hasW) {
+        if (this.dom.weatherLabel) this.dom.weatherLabel.textContent = weather.label;
+        if (this.dom.weatherIcon?.style) {
+          this.dom.weatherIcon.style.backgroundPosition = `${Math.round((weather.iconCol || 0) * 33.333)}% 100%`;
+        }
+      }
+    }
     if (this.dom.levelTitle && level) {
       this.dom.levelTitle.textContent = level.title;
     }
@@ -168,9 +213,12 @@ export class HudController {
       }
     }
     if (this.dom.interactHint) {
-      this.dom.interactHint.classList.toggle('hidden', !nearbyNpc);
+      const showHint = Boolean(nearbyNpc || contextualPrompt);
+      this.dom.interactHint.classList.toggle('hidden', !showHint);
       if (nearbyNpc) {
         this.dom.interactHint.textContent = `Toque em INT para falar com ${nearbyNpc.name}`;
+      } else if (contextualPrompt) {
+        this.dom.interactHint.textContent = `${contextualPrompt.icon || '✦'} ${contextualPrompt.label}`;
       }
     }
     if (this.dom.muteBtn) {
